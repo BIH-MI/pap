@@ -1,0 +1,175 @@
+﻿@* Licensed under the Apache License, Version 2.0 (the "License"); *@
+@* you may not use this file except in compliance with the License. *@
+@* You may obtain a copy of the License at *@
+@* http://www.apache.org/licenses/LICENSE-2.0 *@
+@* Unless required by applicable law or agreed to in writing, *@
+@* software distributed under the License is distributed on an *@
+@* "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, *@
+@* either express or implied. See the License for the specific *@
+@* language governing permissions and limitations under the License. *@
+
+
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var lang = Thread.CurrentThread.CurrentUICulture.Name;
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/lib/datatables.net-bs5/dataTables.bootstrap5.min.css" />
+    <link rel="stylesheet" href="~/lib/datatables.net-buttons-bs5/buttons.bootstrap5.min.css" />
+    <link rel="stylesheet" href="~/lib/datatables.net-datetime1.4/dataTables.dateTime.min.css" />
+    <link rel="stylesheet" href="~/lib/datatables.net-fixedheader-bs5/fixedHeader.bootstrap5.min.css" />
+    <link rel="stylesheet" href="~/lib/datatables.net-responsive-bs5/responsive.bootstrap5.min.css" />
+    <link rel="stylesheet" href="~/lib/datatables.net-scroller-bs5/scroller.bootstrap5.min.css" />
+}
+
+<partial name="_HeadingBanner" model="@ViewData["Title"]?.ToString()">
+
+<div class="justify-content-center align-items-top shadow-sm" id="table-root">
+    <table id="datatable" class="table row-border table-striped table-hover w-100 d-none" @await RenderSectionAsync("TableOrder", required: false)>
+        <!--data-page-length="10"-->
+        <!-- head and body here: <tr class="clickable-row" data-href="Url">-->
+        @RenderBody()
+    </table>
+</div>
+
+<div class="text-center">
+    <div class="spinner-border text-success position-fixed" style="width: 3rem; height: 3rem;" role="status">
+    </div>
+</div>
+
+@section Scripts {
+        
+    <script src="/lib/datatables.net/jquery.dataTables.min.js"></script>
+    <script src="/lib/datatables.net-bs5/dataTables.bootstrap5.min.js"></script>
+
+    <script src="/lib/moment.js/moment-with-locales.min.js"></script>
+    <script src="/lib/datatables.net-plugins/sorting/datetime-moment.min.js"></script>
+
+    <script src="/lib/jszip/jszip.min.js"></script>
+    <script src="/lib/pdfmake/pdfmake.min.js"></script>
+    <script src="/lib/pdfmake/vfs_fonts.min.js"></script>
+
+    <script src="/lib/datatables-responsive/dataTables.responsive.js"></script>
+    <script src="/lib/datatables.net-responsive-bs5/responsive.bootstrap5.min.js"></script>
+
+    <script src="/lib/datatables-buttons/js/dataTables.buttons.min.js"></script>
+    <script src="/lib/datatables.net-buttons-bs5/buttons.bootstrap5.min.js"></script>
+    <script src="/lib/datatables-buttons/js/buttons.colVis.min.js"></script>
+    <script src="/lib/datatables-buttons/js/buttons.flash.min.js"></script>
+    <script src="/lib/datatables-buttons/js/buttons.html5.min.js"></script>
+    <script src="/lib/datatables-buttons/js/buttons.print.min.js"></script>
+
+    <script src="/lib/datatables.net-datetime1.4/dataTables.dateTime.min.js"></script>
+    <script src="/lib/datatables.net-fixedheader-bs5/fixedHeader.bootstrap5.min.js"></script>
+    <script src="/lib/datatables.net-scroller/dataTables.scroller.min.js"></script>
+
+    <script type="text/javascript">
+        $('#table-root').hide();
+
+        $(document).ready(function () {
+
+            $.fn.dataTable.ext.errMode = 'throw';
+            let langfile = '@Url.Content("~/I18n/datatables/de-DE.json")';
+            
+            if ('@lang' == 'de') {
+                moment.locale('de');
+                $.fn.dataTable.moment('DD.MM.YYYY HH:mm:ss'); /// 05.03.2024 15:45:04
+            } else {
+                moment.locale('en-gb');
+                $.fn.dataTable.moment('M/D/YYYY h:mm:ss A'); /// 9/7/2023 3:08:02 PM
+                langfile = '@Url.Content("~/I18n/datatables/en-GB.json")';
+                console.log(langfile);
+            }
+            console.log(moment.locale());
+
+            var table = $('#datatable').DataTable({
+                dom: 'Bfrtip',
+                paging: true,
+                ordering: true,
+                // order: [[2, 'desc']],
+                searching: true,
+                info: true,
+                lengthChange: true,
+                "lengthMenu": [10, 20, 30, 40, 60],
+                buttons: [
+                    'pageLength', 'colvis',
+                    {
+                        extend: 'collection',
+                        text: 'Export',
+                                buttons: ['@Localizer["Copy"]', 'pdf', 'excel', '@Localizer["Print"]']
+                    },
+                ],
+                scroller: false,
+                fixedHeader: true,
+                responsive: {
+                    details: {
+                        renderer: function (api, rowIdx, columns) {
+                            let hiddenColumns = 0;
+                            var data = $.map(columns, function (col, i) {
+                                if(col.hidden) hiddenColumns += 1;
+                                return col.hidden
+                                    ? '<tr data-dt-row="' +
+                                            col.rowIndex +
+                                            '" data-dt-column="' +
+                                            col.columnIndex +
+                                            '">' +
+                                            '<td>' +
+                                            col.title +
+                                            ':' +
+                                            '</td> ' +
+                                            '<td>' +
+                                            col.data +
+                                            '</td>' +
+                                            '</tr>'
+                                    : '';
+                            }).join('');
+                            // console.log(data);
+                            // console.log(hiddenColumns);
+                            // console.log(jQuery.type(data));
+
+                            if (data) {
+                                data = ('<tr data-dt-row="' +
+                                        rowIdx +
+                                        '" data-dt-column="' +
+                                        '0' +
+                                        '">' +
+                                        '<td colspan="' + hiddenColumns + '" style="background-color: var(--pap-lightblue);color: white;opacity: 0.7;padding-left: 5px;">' +
+                                        ' @Localizer["HiddenColumns"] ' +
+                                        '</td>' +
+                                        '</tr>').concat(data);
+                                data = data.replace('d-inline-block', '');
+                            }
+                            return data ? $('<table/>').append(data) : false;
+                        }
+                    }
+                },
+                language: {
+                    url: langfile,
+                    processing: '<div class="spinner"></div>'
+                },
+                initComplete: function (settings, json) {
+                    $('#table-root').show();
+                    $('#datatable').removeClass('d-none');
+                    $('.spinner-border').hide();
+                    $('#datatable tr').css('cursor', 'pointer');
+                }
+                });
+                table.buttons().container()
+                    .appendTo($('.col-sm-6:eq(0)', table.table().container()));
+        });
+
+        $(document).ready(function ($) {
+            $(".clickable-row").click(function (e) {
+                // prevent follow link if only the controls for responsive details are clicked 
+                if (!$(e.target).hasClass('dtr-control')) {
+                    if (!$(e.target).is("i")) {
+                        window.document.location = $(this).attr('data-href');
+                    }
+                }
+            });
+        });
+    </script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+}

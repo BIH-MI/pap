@@ -1,0 +1,12 @@
+﻿
+i.bi.bi-eye, i.bi.bi-eye-slash {
+    cursor: pointer;
+}
+
+.bg-pap-blue {
+    background-color: var(--pap-blue)
+}
+
+.text-pap-blue {
+    color: var(--pap-blue)
+}

@@ -1,0 +1,15 @@
+﻿td > p {
+    margin-bottom: 0;
+}
+
+.scope-label-30 {
+    flex: 0 0 30%;
+    max-width: 30%;
+    min-width: 30%;
+    word-break: break-word;
+}
+
+.list-group66 {
+    max-width: 66%;
+    min-width: 66%;
+}

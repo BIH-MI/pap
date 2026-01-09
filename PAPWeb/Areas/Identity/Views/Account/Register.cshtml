@@ -1,0 +1,97 @@
+﻿@* Licensed under the Apache License, Version 2.0 (the "License"); *@
+@* you may not use this file except in compliance with the License. *@
+@* You may obtain a copy of the License at *@
+@* http://www.apache.org/licenses/LICENSE-2.0 *@
+@* Unless required by applicable law or agreed to in writing, *@
+@* software distributed under the License is distributed on an *@
+@* "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, *@
+@* either express or implied. See the License for the specific *@
+@* language governing permissions and limitations under the License. *@
+
+@model RegisterViewModel
+@{
+    ViewData["Title"] = Localizer["Register"];
+}
+
+<div class="vh-90 d-flex justify-content-center align-items-center">
+    <div class="col-md-4 col-sm-12 shadow-lg p-5 bg-light">
+        <div class="text-center">
+            <h3 class="text-pap-blue">@Localizer["CreateAccount"]</h3>
+        </div>
+
+        <form id="myform" asp-controller="Account" asp-action="Register" asp-route-returnurl="@ViewData["ReturnUrl"]" method="post" class="form-horizontal" role="form">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <span asp-validation-for="Email" class="text-danger"></span>
+            <div class="input-group mb-3">
+                <span class="input-group-text"><i class="bi bi-envelope-at-fill"></i></span>
+                <div class="form-floating">
+                    <input asp-for="Email" class="form-control" placeholder="Email" />
+                    <label asp-for="Email"></label>
+
+                </div>
+            </div>
+
+            <span asp-validation-for="Password" class="text-danger"></span>
+            <div class="input-group mb-3" id="pwd" style="display: none;">
+                <span class="input-group-text"><i class="bi bi-key-fill"></i></span>
+                <div class="form-floating">
+                    <input asp-for="Password" class="form-control" placeholder="Password" />
+                    <label asp-for="Password"></label>
+
+                </div>
+                <span class="input-group-text" onclick="password_show_hide();"><i class="bi bi-eye" id="eye"></i></span>
+            </div>
+
+            <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
+            <div class="input-group mb-3" id="pwdconfirmation" style="display:none;">
+                <span class="input-group-text"><i class="bi bi-key-fill"></i></span>
+                <div class="form-floating">
+                    <input asp-for="ConfirmPassword" class="form-control" placeholder="ConfirmPassword" />
+                    <label asp-for="ConfirmPassword"></label>
+
+                </div>
+                <span class="input-group-text" onclick="password_show_hide();"><i class="bi bi-eye" id="eye2"></i></span>
+            </div>
+
+            <input asp-for="Institutional" type="hidden" value="true"/>
+
+            <div class="btn-group w-100 mt-3">
+                <a class="btn btn-secondary border-light" asp-controller="Home" asp-action="Index" asp-area="">@Localizer["Back"]</a>
+                <button class="btn btn-primary text-center w-100" type="submit">
+                    @Localizer["Register"]
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    <script src="/js/CustomValidation.js" asp-append-version="true"></script>
+
+    <script type="text/javascript">
+        function password_show_hide() {
+            var btnId = event.target.id;
+            var x;
+            if (btnId === 'eye') {
+                x = document.getElementById("Password");
+            } else {
+                x = document.getElementById("ConfirmPassword");
+            }
+            var eye = document.getElementById(btnId);
+
+            eye.classList.remove("d-none");
+            if (x.type === "password") {
+                x.type = "text";
+                eye.classList.add("bi-eye-slash");
+                eye.classList.remove("bi-eye");
+            } else {
+                x.type = "password";
+                eye.classList.add("bi-eye");
+                eye.classList.remove("bi-eye-slash");
+            }
+        }
+    </script>
+}

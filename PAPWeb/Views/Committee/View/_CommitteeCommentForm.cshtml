@@ -1,0 +1,27 @@
+﻿@* Licensed under the Apache License, Version 2.0 (the "License"); *@
+@* you may not use this file except in compliance with the License. *@
+@* You may obtain a copy of the License at *@
+@* http://www.apache.org/licenses/LICENSE-2.0 *@
+@* Unless required by applicable law or agreed to in writing, *@
+@* software distributed under the License is distributed on an *@
+@* "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, *@
+@* either express or implied. See the License for the specific *@
+@* language governing permissions and limitations under the License. *@
+
+@using PAP.Web.Models.ViewModels.Committee;
+@model CreateCommitteeCommentViewModel
+<form asp-action="Comment" asp-controller="Committee" asp-route-id="@Model.ID" method="post">
+        <span asp-validation-for="Text" class="text-danger"></span>
+    <div class="message-input">
+            <div class="wrap">
+                <input type="text" id="Text" name="Text" placeholder="@Localizer["YourMessage"]" />
+                <input type="hidden" id="MentionedUserIds" name="MentionedUserIds" />
+                <button class="btn rounded-0" id="sendBtn" title="@Localizer["Send"]">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" class="bi bi-send" viewBox="0 0 16 16">
+                    <path d="M15.854.146a.5.5 0 0 1 .11.54l-5.819 14.547a.75.75 0 0 1-1.329.124l-3.178-4.995L.643 7.184a.75.75 0 0 1 .124-1.33L15.314.037a.5.5 0 0 1 .54.11ZM6.636 10.07l2.761 4.338L14.13 2.576zm6.787-8.201L1.591 6.602l4.339 2.76z" />
+                </svg>
+                </button>
+            </div>
+    </div>
+</form>
+

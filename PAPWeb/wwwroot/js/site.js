@@ -1,0 +1,491 @@
+﻿// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//     http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+// Extends jQuery to display toast notifications.
+$.fn.Inform = function (title, message, type, placement = TOAST_PLACEMENT.TOP_RIGHT, timeout = 5000) {
+    Toast.setPlacement(placement); // set userdefined placement
+    Toast.setTheme(TOAST_THEME.LIGHT); // standard-Light-Theme
+    Toast.enableTimers(timeout > 0 ? TOAST_TIMERS.ENABLED : TOAST_TIMERS.DISABLED); // activate or deactivate timer
+
+    function ShowMessage(title, message, type) {
+        let status = TOAST_STATUS.INFO;
+        switch (type) {
+            case "success":
+                status = TOAST_STATUS.SUCCESS;
+                break;
+            case "alert":
+                status = TOAST_STATUS.DANGER;
+                break;
+            case "warning":
+                status = TOAST_STATUS.WARNING;
+                break;
+            case "info":
+                status = TOAST_STATUS.INFO;
+                break;
+            default:
+                status = TOAST_STATUS.INFO;
+        }
+
+        const configs = {
+            title: title,
+            message: message,
+            status: status,
+            timeout: timeout // set user-defined duration
+        };
+        Toast.create(configs);
+    }
+
+    ShowMessage(title, message, type);
+};
+
+// Executes when the document is ready.
+$.when($.ready).then(function () {
+    // get the current page path
+    const path = globalThis.location.pathname;
+    const calloutKey = "hideCallout_" + path; // dynamic key based on the page path
+
+    let callout = $(".header-callout"); // target only the header callout
+
+    // check if the callout for this page has already been closed
+    if (localStorage.getItem(calloutKey) !== "true") {
+        $(this).find('i.bi-question-circle').toggleClass('bi-question-circle bi-x-circle-fill');
+        callout.show('fast');
+    }
+
+    // close the callout
+    $(".close-callout").on("click", function () {
+        // save the status in localStorage for this page
+        localStorage.setItem(calloutKey, !callout.is(':hidden'));
+
+        // change calloutToggleIcon
+        if (callout.is(':visible')) {
+
+            // x <i class="bi bi-x-circle-fill">
+            //console.log("visible");
+            $(this).find('i.bi-x-circle-fill').toggleClass('bi-x-circle-fill bi-question-circle');
+        } else {
+            // ? <i class="bi bi-x-circle-fill">
+            //console.log("invisible");
+            $(this).find('i.bi-question-circle').toggleClass('bi-question-circle bi-x-circle-fill');
+        }
+
+        // toggle callout
+        callout.toggle();
+    });
+});
+
+// Add asterisks to required fields
+$.when($.ready).then(function () {
+    $("[data-val-required]").each(function () {
+        // Check if the element is not a radio button or checkbox
+        if (!($(this).is(":radio") || $(this).is(":checkbox"))) {
+            let label = $('label[for="' + $(this).attr("id") + '"]');
+            let asterisksHtml = '<span style="color:red">&nbsp;*</span>';
+            // Check if the label has text and doesn't already contain the asterisk
+            if (label.text().length > 0 && label.html().includes(asterisksHtml)) {
+                label.append(asterisksHtml);
+            }
+        }
+    });
+});
+
+// Add max file upload size
+$.when($.ready).then(function () {
+    $("input:file").each(function(index) {
+        $(this.labels).append(" [max. total 40 MB]");
+    });
+});
+
+// Check if the profile text is an email and animate the link
+$.when($.ready).then(function () {
+    const profilText = $("a[title='Profil']").text().trim();
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if (emailRegex.test(profilText)) {
+        const link = $("a[title='Profil']");
+        startAnimation();
+        function startAnimation() {
+            link.animate({ opacity: 0.25 }, "slow", "linear");
+            link.animate({ opacity: 1 }, "slow", "linear", startAnimation);
+        }
+        $("#infocallout").removeClass('d-none');
+    }
+});
+
+// Sub-menu toggle functionality
+$.when($.ready).then(function () {
+    $(".sub-menu a").on('click', (function () {
+        $(this).parent(".sub-menu").children("ul").slideToggle("100");
+        $(this).find(".right").toggleClass("bi-caret-up bi-caret-down");
+    }));
+});
+
+// Array sorting function
+(function () {
+    if (typeof Object.defineProperty === 'function') {
+        try { Object.defineProperty(Array.prototype, 'sortBy', { value: sb }); } catch (e) { }
+    }
+    if (!Array.prototype.sortBy) Array.prototype.sortBy = sb;
+
+    function sb(f) {
+        for (let i = this.length; i;) {
+            let o = this[--i];
+            this[i] = [].concat(f.call(o, o, i), o);
+        }
+        this.sort(function (a, b) {
+            for (let i = 0, len = a.length; i < len; ++i) {
+                if (a[i] != b[i]) return a[i] < b[i] ? -1 : 1;
+            }
+            return 0;
+        });
+        for (let i = this.length; i;) {
+            this[--i] = this[i][this[i].length - 1];
+        }
+        return this;
+    }
+})();
+
+// reset unobtrusive validation in a form
+$.fn.resetUnobtrusiveValidation = function () {
+    return this.each(function () {
+        let $form = $(this);
+
+        // remove error classes from inputs
+        $form.find('.input-validation-error')
+            .removeClass('input-validation-error');
+
+        // remove error texts from fields
+        $form.find('.field-validation-error')
+            .removeClass('field-validation-error')
+            .addClass('field-validation-valid')
+            .empty();
+
+        // remove Validation Summary if necessary
+        $form.find('[data-valmsg-summary=true]')
+            .removeClass('validation-summary-errors')
+            .addClass('validation-summary-valid')
+            .empty();
+
+        // if jQuery Validation is active: reset the internal status
+        if ($form.data('validator')) {
+            $form.validate().resetForm();
+        }
+    });
+};
+
+
+
+// === Upload-UX Module (Multi-/Single-Upload, Labels, Notifications, Limit) ===
+
+// Usage: UploadUX.init(
+//{
+//    limitMB: 20,
+//        ajax: {
+//        url: '',
+//        headerName: '',
+//        token: ''
+//    },
+//    groups:
+//    [{
+//        key: 'group1',
+//        inputSelector: '#fileInput1',
+//        countFieldName: 'fileCount1',
+//        single: false,
+//        fileType: 'doc',
+//        containerSelector: '.labelcontainer1'
+//    }, ... ]
+//});
+
+globalThis.UploadUX = (function () {
+    const BYTES_MB = 1024 * 1024;
+    let LIMIT_MB = 20;
+    let AJAX = { url: null, headerName: null, token: null };
+    const groups = new Map();
+
+    // ---- Helpers ----
+    const mb = b => (b / BYTES_MB).toFixed(1);
+    const createFileList = files => {
+        const dt = new DataTransfer();
+        files.forEach(f => dt.items.add(f));
+        return dt.files;
+    };
+    const sig = f => `${f.name}|${f.size}|${f.lastModified}`;
+    const dedupePush = (bucket, file) => {
+        if (!bucket.__set) bucket.__set = new Set(bucket.map(sig));
+        const s = sig(file);
+        if (bucket.__set.has(s)) return false;
+        bucket.push(file);
+        bucket.__set.add(s);
+        return true;
+    };
+    const removeByName = (bucket, name) => {
+        const i = bucket.findIndex(f => f.name === name);
+        if (i >= 0) {
+            const [rm] = bucket.splice(i, 1);
+            bucket.__set && bucket.__set.delete(sig(rm));
+            return true;
+        }
+        return false;
+    };
+
+    function totalAcross() {
+        let bytes = 0, count = 0;
+        for (const g of groups.values()) {
+            for (const f of g.bucket) { count++; bytes += f.size || 0; }
+        }
+        return { bytes, count };
+    }
+
+    function notifyAndBlock() {
+        const { bytes, count } = totalAcross();
+        if (count === 0) return; // only notify if at least 1 new file
+        const over = bytes > LIMIT_MB * BYTES_MB;
+        const title = (globalThis.i18n?.warnTitle) || 'Info';
+        const tmpl = (globalThis.i18n?.uploadTotalMsg)
+            || 'Currently selected: {0} file(s), total {1} MB (Limit {2} MB).';
+        const msg = tmpl.replace('{0}', count).replace('{1}', mb(bytes)).replace('{2}', LIMIT_MB);
+        $.fn.Inform(title, msg, over ? 'warning' : 'info', 8000);
+        $('form button[type=submit], form input[type=submit]').prop('disabled', over);
+    }
+
+    function hardBlockOnSubmit(e) {
+        const { bytes } = totalAcross();
+        if (bytes > LIMIT_MB * BYTES_MB) {
+            notifyAndBlock();
+            e.preventDefault();
+            e.stopImmediatePropagation();
+        }
+    }
+
+    // --- Helper (for Modul) ----------------------------------------------
+    function getCount($div, countFieldName) {
+        if (!countFieldName) return 0;
+        const $c = $div.find(`input[name='${countFieldName}']`);
+        return Number.parseInt(($c.val() ?? '0'), 10) || 0;
+    }
+    function setCount($div, countFieldName, val) {
+        if (!countFieldName) return;
+        const $c = $div.find(`input[name='${countFieldName}']`);
+        if ($c.length) $c.val(Math.max(0, val));
+    }
+    function adjustCount($div, countFieldName, delta) {
+        if (!countFieldName) return;
+        setCount($div, countFieldName, getCount($div, countFieldName) + delta);
+    }
+    function syncSingleButton($div, countFieldName, isSingle) {
+        if (!isSingle) return;
+        const $btn = $div.find('.upload-btn');
+        if (!$btn.length) return;
+        const n = getCount($div, countFieldName);
+        $btn.toggleClass('d-none', n > 0);
+    }
+
+    // Helper: Validate target and count
+    function revalidateTargetAndCount($div, input, countFieldName) {
+        const $form = $div.closest('form');
+
+        if ($.validator?.unobtrusive) {
+            $form.removeData('validator');
+            $form.removeData('unobtrusiveValidation');
+            $.validator.unobtrusive.parse($form);
+        }
+        const v = $form.data('validator') || $form.validate();
+
+        const okTarget = v.element(input);
+        if (countFieldName) {
+            const $count = $div.find(`input[name='${countFieldName}']`);
+            if ($count.length) {
+                const prevIgnore = v.settings.ignore;
+                v.settings.ignore = "";       // Allow hidden
+                const okCount = v.element($count[0]);
+                v.settings.ignore = prevIgnore;
+            }
+        }
+    }
+
+    /** Entfernt in dieser .filediv das Hidden-Paar "[List][i]" + "List.index" zum Dateinamen */
+    function removeHiddenPairByFilename($div, filename) {
+        const $values = $div.find("input[type='hidden'][name$=']']"); // ...[i]
+        let removed = false;
+        $values.each(function () {
+            const $val = $(this);
+            if ($val.val() !== filename) return;
+            const n = $val.attr('name');               // z.B. "EthicsCommitteeFileNames[3]"
+            const m = n && n.match(/^([^\[]+)\[(\d+)\]$/);
+            if (!m) return;
+            const base = m[1];                          // "EthicsCommitteeFileNames"
+            const idx = m[2];                          // "3"
+            $val.remove();                              // Wert entfernen
+            $div.find(`input[type='hidden'][name='${base}.index'][value='${idx}']`).remove(); // Index entfernen
+            removed = true;
+            return false; // break
+        });
+        return removed;
+    }
+
+    // ---- AJAX Load Label ----
+    function insertServerLabel($div, entry, file, idx, isMulti) {
+        const $container = $div.find(entry.containerSelector || '.labelcontainer').first();
+        if (!AJAX.url) return $.Deferred().resolve().promise();
+        return $.ajax({
+            type: 'GET',
+            url: AJAX.url,
+            beforeSend: xhr => {
+                if (AJAX.headerName && AJAX.token) xhr.setRequestHeader(AJAX.headerName, AJAX.token);
+            },
+            xhrFields: { withCredentials: true },
+            data: { Name: file.name, FileType: entry.fileType || '', Id: idx, SizeBytes: file.size }
+        }).done(html => {
+            if (isMulti) $container.append(html);
+            else $container.html(html);
+        });
+    }
+
+    // ---- Events ----
+    function bindGroup(gcfg) {
+        const entry = { ...gcfg, bucket: [] };
+        groups.set(entry.key, entry);
+
+        $(gcfg.inputSelector).each(function () {
+            const $div = $(this).closest('.filediv');
+            $div.attr('data-ux-key', entry.key);
+            $div.attr('data-ux-input', gcfg.inputSelector);
+            $div.attr('data-ux-count', entry.countFieldName || '');
+            $div.attr('data-ux-name', entry.nameFieldName || '');
+            $div.attr('data-ux-single', entry.single ? '1' : '0');
+        });
+
+        // Optional: Getter, damit der Handler die Gruppe aus der Map holen kann
+        if (!UploadUX._getGroup) {
+            UploadUX._getGroup = key => groups.get(key);
+        }
+
+        // File select event
+        $(document).on('change.uploadux', entry.inputSelector, function (e) {
+            const input = e.target;
+            const $div = $(input).closest('.filediv');
+            const isMulti = $(input).is('[multiple]') && !entry.single;
+            const files = Array.from(input.files || []);
+
+            // Single: remove existing labels (we replace)
+            let existingLabels = 0;
+            if (!isMulti) {
+                existingLabels = $div.find('.labelcontainer h6').length; // 0 or 1 (typically)
+                entry.bucket.length = 0;
+                $div.find('.labelcontainer').empty();
+            }
+
+            const inserts = [];
+            let addedCount = 0;
+
+            files.forEach((file, idx) => {
+                if (dedupePush(entry.bucket, file)) {
+                    addedCount++;
+                    inserts.push(insertServerLabel($div, entry, file, idx, isMulti));
+                }
+            });
+
+            // Reflect FileList in the input
+            input.files = createFileList(entry.bucket);
+
+            // After Server-Label insertion: adjust Count + validate + notify
+            $.when.apply($, inserts).always(() => {
+                const delta = isMulti ? addedCount : (addedCount - existingLabels);
+                if (delta !== 0) adjustCount($div, entry.countFieldName, delta);
+
+                revalidateTargetAndCount($div, input, entry.countFieldName);
+
+                // Wenn Single & nameFieldName gesetzt: Hidden-Name auf erste gewählte Datei setzen
+                if (entry.single === true && entry.nameFieldName) {
+                    const $name = $div.find(`input[name='${entry.nameFieldName}']`);
+                    if ($name.length) {
+                        const first = entry.bucket[0]; // Single → genau eine im Bucket
+                        $name.val(first ? first.name : '');
+                    }
+                }
+
+                // 👉 Synchronize button now (after Count-Update!)
+                syncSingleButton($div, entry.countFieldName, entry.single === true);
+
+                notifyAndBlock();
+
+                // optional: Event for custom listeners
+                $div.trigger('uploadux:count-changed', [getCount($div, entry.countFieldName)]);
+            });
+        });
+
+
+        // File remove event
+        $(document).off('click.uploadux').on('click.uploadux', '.filediv .bi-x', function () {
+            const $div = $(this).closest('.filediv');
+            const key = $div.attr('data-ux-key');
+            if (!key) return;
+
+            // Gruppe & Konfig holen
+            const entry = UploadUX._getGroup(key);
+            if (!entry) return;
+
+            const inputSelector = $div.attr('data-ux-input') || entry.inputSelector;
+            const countFieldName = $div.attr('data-ux-count') || '';
+            const nameFieldName = $div.attr('data-ux-name') || '';
+            const isSingle = ($div.attr('data-ux-single') === '1');
+            const input = $div.find(inputSelector).get(0);
+            if (!input) return;
+
+            const $h6 = $(this).closest('h6');
+            const name = $h6.find('.filename').text();
+
+            // 1) Falls NEU gewählte Datei: auch aus Bucket herausnehmen und FileList spiegeln
+            if (removeByName(entry.bucket, name)) {
+                input.files = createFileList(entry.bucket);
+            }
+
+            // 2) UI-Label entfernen
+            $h6.remove();
+
+            // 3) Edit-Fall: Bestands-Hidden entfernen (passt zum gezeigten Markup)
+            //    → sucht das Hidden-Paar mit genau diesem Dateinamen und entfernt es
+            removeHiddenPairByFilename($div, name);
+
+            // 4) Count IMMER um 1 dekrementieren
+            adjustCount($div, countFieldName, -1);
+
+            // 5) Single: Name-Hidden leeren (falls konfiguriert)
+            if (isSingle && nameFieldName) {
+                const $nameH = $div.find(`input[name='${nameFieldName}']`);
+                if ($nameH.length) $nameH.val('');
+            }
+
+            // 6) Re-Validierung + Button + Notify
+            revalidateTargetAndCount($div, input, countFieldName);
+            syncSingleButton($div, countFieldName, isSingle);
+            notifyAndBlock();
+
+            // (optional) Event auslösen
+            $div.trigger('uploadux:count-changed', [getCount($div, countFieldName)]);
+        });
+
+        // --- initialer Button-Status je Gruppe (für Edit mit vorhandener Datei) -----
+        const $divInit = $(gcfg.inputSelector).closest('.filediv');
+        syncSingleButton($divInit, gcfg.countFieldName, gcfg.single === true);
+    }
+
+    return {
+        init: function (opts) {
+            LIMIT_MB = Number(opts?.limitMB ?? 20);
+            AJAX = opts?.ajax || {};
+            (opts?.groups || []).forEach(bindGroup);
+            $(document).off('submit.uploadux').on('submit.uploadux', 'form', hardBlockOnSubmit);
+        },
+        bucketLen: key => (groups.get(key)?.bucket.length || 0)
+    };
+})();

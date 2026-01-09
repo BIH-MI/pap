@@ -1,0 +1,322 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AcademicTitle_Dr" xml:space="preserve">
+    <value>Dr.</value>
+  </data>
+  <data name="AcademicTitle_None" xml:space="preserve">
+    <value>Keiner</value>
+  </data>
+  <data name="AcademicTitle_PhD" xml:space="preserve">
+    <value>Ph.D.</value>
+  </data>
+  <data name="AcademicTitle_Prof" xml:space="preserve">
+    <value>Prof.</value>
+  </data>
+  <data name="AcademicTitle_ProfDr" xml:space="preserve">
+    <value>Prof. Dr.</value>
+  </data>
+  <data name="MaterialStatus_Delivered" xml:space="preserve">
+    <value>abgegeben</value>
+  </data>
+  <data name="MaterialStatus_NotAvailable" xml:space="preserve">
+    <value>ncht verfügbar</value>
+  </data>
+  <data name="MaterialStatus_PartiallyDelivered" xml:space="preserve">
+    <value>teilweise abgegeben</value>
+  </data>
+  <data name="MaterialStatus_Requested" xml:space="preserve">
+    <value>angefragt</value>
+  </data>
+  <data name="ProjectStatus_Approved" xml:space="preserve">
+    <value>Genehmigt</value>
+  </data>
+  <data name="ProjectStatus_Closed" xml:space="preserve">
+    <value>Geschlossen</value>
+  </data>
+  <data name="ProjectStatus_Completed" xml:space="preserve">
+    <value>Fertiggestellt</value>
+  </data>
+  <data name="ProjectStatus_Draft" xml:space="preserve">
+    <value>Entwurf</value>
+  </data>
+  <data name="ProjectStatus_InCommittee" xml:space="preserve">
+    <value>Abstimmung</value>
+  </data>
+  <data name="ProjectStatus_Rejected" xml:space="preserve">
+    <value>Abgelehnt</value>
+  </data>
+  <data name="ProjectStatus_Requested" xml:space="preserve">
+    <value>Anfragestellung</value>
+  </data>
+  <data name="ProjectStatus_Review" xml:space="preserve">
+    <value>Prüfung</value>
+  </data>
+  <data name="ProjectStatus_Surveyed" xml:space="preserve">
+    <value>Befragt</value>
+  </data>
+  <data name="ProjectType_Research" xml:space="preserve">
+    <value>Forschungsprojekt</value>
+  </data>
+  <data name="VoteStatus_Approved" xml:space="preserve">
+    <value>Zustimmung</value>
+  </data>
+  <data name="VoteStatus_Open" xml:space="preserve">
+    <value>Offen</value>
+  </data>
+  <data name="VoteStatus_Rejected" xml:space="preserve">
+    <value>Ablehnung</value>
+  </data>
+  <data name="VoteStatus_WithReservations" xml:space="preserve">
+    <value>Zustimmung unter Vorbehalt</value>
+  </data>
+  <data name="LegalBasis_Other" xml:space="preserve">
+    <value>Andere Rechtsgrundlage</value>
+  </data>
+  <data name="LegalBasis_Care" xml:space="preserve">
+    <value>Versorgung</value>
+  </data>
+  <data name="LegalBasis_InfectionProtectionAct" xml:space="preserve">
+    <value>Infektionsschutzgesetz</value>
+  </data>
+  <data name="LegalBasis_QualityAssurance" xml:space="preserve">
+    <value>Qualitätssicherung</value>
+  </data>
+  <data name="LegalBasis_Research_SpecificConsent" xml:space="preserve">
+    <value>Spezifische Einwilligung</value>
+  </data>
+  <data name="DataProtection_NotApplicable" xml:space="preserve">
+    <value>Nicht zutreffend</value>
+  </data>
+  <data name="DataProtection_InVote" xml:space="preserve">
+    <value>Noch in Abstimmung</value>
+  </data>
+  <data name="DataProtection_PositiveVote" xml:space="preserve">
+    <value>Positive Abstimmung mit Datenschutzbeauftragtem/Datenschutzvotum/DSFA</value>
+  </data>
+  <data name="Pseudonymization_NoPseudonyms" xml:space="preserve">
+    <value>Keine. Ausleitung als Klardaten</value>
+  </data>
+  <data name="Pseudonymization_PseudonymsDefined" xml:space="preserve">
+    <value>Pseudonyme sind bereits Projekt-seitig definiert</value>
+  </data>
+  <data name="Pseudonymization_PseudonymsCreate" xml:space="preserve">
+    <value>Pseudonyme sollen erstellt werden</value>
+  </data>
+  <data name="EthicsApplication_Approved" xml:space="preserve">
+    <value>genehmigt</value>
+  </data>
+  <data name="EthicsApplication_InReview" xml:space="preserve">
+    <value>in Prüfung</value>
+  </data>
+  <data name="EthicsApplication_NotRequired" xml:space="preserve">
+    <value>nicht benötigt</value>
+  </data>
+  <data name="funding_thirdparty" xml:space="preserve">
+    <value>Drittmittel</value>
+  </data>
+  <data name="funding_departmental" xml:space="preserve">
+    <value>Abteilungsmittel</value>
+  </data>
+  <data name="notapplicabe_common" xml:space="preserve">
+    <value>Nicht zutreffend</value>
+  </data>
+  <data name="scope_local" xml:space="preserve">
+    <value>Lokal</value>
+  </data>
+  <data name="scope_regional" xml:space="preserve">
+    <value>Regional</value>
+  </data>
+  <data name="scope_national" xml:space="preserve">
+    <value>National</value>
+  </data>
+  <data name="scope_eu" xml:space="preserve">
+    <value>Europäisch</value>
+  </data>
+  <data name="scope_international" xml:space="preserve">
+    <value>International</value>
+  </data>
+  <data name="ProjectType_audit" xml:space="preserve">
+    <value>Audit</value>
+  </data>
+  <data name="ProjectType_qm" xml:space="preserve">
+    <value>Qualitätsmanagement</value>
+  </data>
+  <data name="ProjectType_cdss" xml:space="preserve">
+    <value>Entwicklung Klinisches Unterstützungssystem (KUS)</value>
+  </data>
+  <data name="ProjectType_infra" xml:space="preserve">
+    <value>Infrastrukturaufbau</value>
+  </data>
+  <data name="ProjectType_feasablestudy" xml:space="preserve">
+    <value>Machbarkeitsprüfung</value>
+  </data>
+  <data name="ProjectType_service" xml:space="preserve">
+    <value>Serviceerbringung</value>
+  </data>
+  <data name="datacategory_billing" xml:space="preserve">
+    <value>Abrechnung</value>
+  </data>
+  <data name="datacategory_imageData" xml:space="preserve">
+    <value>Bilddaten</value>
+  </data>
+  <data name="datacategory_biobank" xml:space="preserve">
+    <value>Biobank</value>
+  </data>
+  <data name="datacategory_demographics" xml:space="preserve">
+    <value>Demographie</value>
+  </data>
+  <data name="datacategory_diagnoses" xml:space="preserve">
+    <value>Diagnosen</value>
+  </data>
+  <data name="datacategory_diagnostics" xml:space="preserve">
+    <value>Diagnostik</value>
+  </data>
+  <data name="datacategory_consentStatus" xml:space="preserve">
+    <value>Einwilligungsstatus</value>
+  </data>
+  <data name="datacategory_caseData" xml:space="preserve">
+    <value>Falldaten</value>
+  </data>
+  <data name="datacategory_intensiveCare" xml:space="preserve">
+    <value>Intensivmedizin (PDMS)</value>
+  </data>
+  <data name="datacategory_clinicalDocumentation" xml:space="preserve">
+    <value>Klinische Dokumentation</value>
+  </data>
+  <data name="datacategory_laboratoryFindings" xml:space="preserve">
+    <value>Laborbefunde</value>
+  </data>
+  <data name="datacategory_medication" xml:space="preserve">
+    <value>Medikation</value>
+  </data>
+  <data name="datacategory_omics" xml:space="preserve">
+    <value>OMICS</value>
+  </data>
+  <data name="datacategory_oncology" xml:space="preserve">
+    <value>Onkologie</value>
+  </data>
+  <data name="datacategory_procedures" xml:space="preserve">
+    <value>Prozeduren</value>
+  </data>
+  <data name="datacategory_structuralData" xml:space="preserve">
+    <value>Strukturdaten</value>
+  </data>
+  <data name="datacategory_studyData" xml:space="preserve">
+    <value>Studiendaten</value>
+  </data>
+  <data name="datacategory_syntheticData" xml:space="preserve">
+    <value>Synthetische Testdaten</value>
+  </data>
+  <data name="other_common" xml:space="preserve">
+    <value>Andere</value>
+  </data>
+  <data name="MaterialStatus_Created" xml:space="preserve">
+    <value>erstellt</value>
+  </data>
+  <data name="MaterialStatus_Completed" xml:space="preserve">
+    <value>vollständig</value>
+  </data>
+  <data name="LegalBasis_Research_BroadConsent" xml:space="preserve">
+    <value>Breite Einwilligung</value>
+  </data>
+  <data name="LegalBasis_Research_OtherLegalBasis" xml:space="preserve">
+    <value>Andere Rechtsgrundlage</value>
+  </data>
+  <data name="ProjectType_Research_Internal" xml:space="preserve">
+    <value>Forschung intern</value>
+  </data>
+  <data name="ProjectType_Research_External" xml:space="preserve">
+    <value>Forschung in Kooperation mit Extern</value>
+  </data>
+  <data name="ProjectType_Research_JointResearch" xml:space="preserve">
+    <value>Verbundforschung</value>
+  </data>
+  <data name="funding_serviceagreement" xml:space="preserve">
+    <value>Entsprechend bestehender Dienstleistungsvereinbarung</value>
+  </data>
+  <data name="Pseudonymization_AnonymousData" xml:space="preserve">
+    <value>Ausleitung von anonymisierten Daten</value>
+  </data>
+  <data name="Pseudonymization_SyntheticData" xml:space="preserve">
+    <value>Erstellung synthetischer Testdaten</value>
+  </data>
+  <data name="ProjectType_Research_ContractResearch" xml:space="preserve">
+    <value>Auftragsforschung (Industrie)</value>
+  </data>
+  <data name="funding_other" xml:space="preserve">
+    <value>Andere Finanzierung</value>
+  </data>
+  <data name="scope_other" xml:space="preserve">
+    <value>Anderer Geltungsbereich</value>
+  </data>
+  <data name="ProjectType_other" xml:space="preserve">
+    <value>Andere Projektart</value>
+  </data>
+  <data name="datacategory_other" xml:space="preserve">
+    <value>Andere Datenkategorie</value>
+  </data>
+  <data name="LegalBasis_StateHospitalLaw" xml:space="preserve">
+    <value>Landeskrankenhausgesetz</value>
+  </data>
+  <data name="LegalBasis_HealthDataUtilizationLaw" xml:space="preserve">
+    <value>Gesundheitsdatennutzungsgesetz</value>
+  </data>
+</root>

@@ -1,0 +1,60 @@
+﻿@* Licensed under the Apache License, Version 2.0 (the "License"); *@
+@* you may not use this file except in compliance with the License. *@
+@* You may obtain a copy of the License at *@
+@* http://www.apache.org/licenses/LICENSE-2.0 *@
+@* Unless required by applicable law or agreed to in writing, *@
+@* software distributed under the License is distributed on an *@
+@* "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, *@
+@* either express or implied. See the License for the specific *@
+@* language governing permissions and limitations under the License. *@
+
+@using PAP.Web.Models.ViewModels.Project;
+@using PAP.Web.Extensions;
+@model List<ProjectTimelineViewModel>
+@inject IAuthorizationService _authService
+@inject IConfiguration configuration
+
+@{
+}
+
+<section class="cd-horizontal-timeline">
+	<div class="timeline">
+		<div class="events-wrapper">
+			<div class="events">
+				<ol>
+					@foreach(var item in Model) 
+					{
+						<li><a href="#0" data-date="@(item.CreationDate.ToString("MM/dd/yyyy/H/m/s", System.Globalization.CultureInfo.InvariantCulture))" @(item == Model[0] ? "class=selected" : string.Empty)>@item.Status.GetDisplayName()</a></li>
+					}
+				</ol>
+
+				<span class="filling-line" aria-hidden="true"></span>
+			</div> <!-- .events -->
+		</div> <!-- .events-wrapper -->
+
+		<ul class="cd-timeline-navigation">
+			<li><a href="#0" class="prev inactive">Prev</a></li>
+			<li><a href="#0" class="next">Next</a></li>
+		</ul> <!-- .cd-timeline-navigation -->
+	</div> <!-- .timeline -->
+
+	<div class="events-content">
+		<ol>
+            @foreach (var item in Model)
+            {
+				<li @(item == Model[0] ? "class=selected" : string.Empty) data-date="@(item.CreationDate.ToString("MM/dd/yyyy/H/m/s", System.Globalization.CultureInfo.InvariantCulture))">
+                    <h3>@item.Status.GetDisplayName()</h3>
+					<em>@item.CreationDate.ToString("dd. MMMM yyyy"), @(item.Person != null ? item.Person.FullName : string.Empty)</em>
+                    <p>@item.Comment</p>
+                </li>
+            }
+		</ol>
+	</div> <!-- .events-content -->
+</section>
+<!-- Section: Timeline -->
+
+@Html.PartialSectionScripts(
+
+	@<script src="~/js/timeline.js"></script>
+)
+

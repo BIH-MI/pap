@@ -1,0 +1,48 @@
+﻿@* Licensed under the Apache License, Version 2.0 (the "License"); *@
+@* you may not use this file except in compliance with the License. *@
+@* You may obtain a copy of the License at *@
+@* http://www.apache.org/licenses/LICENSE-2.0 *@
+@* Unless required by applicable law or agreed to in writing, *@
+@* software distributed under the License is distributed on an *@
+@* "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, *@
+@* either express or implied. See the License for the specific *@
+@* language governing permissions and limitations under the License. *@
+
+@using PAP.Web.Models.ViewModels.Project;
+@model DetailsProjectRequesterViewModel
+@{
+}
+
+<div class="card mx-auto" style="width: 40%;">
+    <i class="bi-person-circle mx-auto pt-2" style="font-size: 2rem;color: var(--pap-lightblue);"></i>
+    <div class="card-body" style="text-align:center;">
+        <h5 class="card-title">@Html.DisplayFor(m => m.PersonFullName)</h5>
+        <p class="card-text">@Html.DisplayFor(m => m.PositionName)</p>
+    </div>
+    <ul class="list-group list-group-flush">
+        <li class="list-group-item">
+            <i class="bi-person-circle float-start px-2"></i>
+            <p class="m-0"><label asp-for="Superior"></label>: @Html.DisplayFor(m => m.Superior)</p>
+        </li>
+        <li class="list-group-item">
+            <i class="bi-person-circle float-start px-2"></i>
+            <p class="m-0"><label asp-for="SuperiorEmail"></label>: @Html.DisplayFor(m => m.SuperiorEmail)</p>
+        </li>
+        <li class="list-group-item">
+            <i class="float-start px-2"><partial name="_CheckmarkTag" for="RequesterIsPI" /></i>
+            <p class="m-0"><label asp-for="RequesterIsPI"></label></p>
+        </li>
+        <li class="list-group-item">
+            <i class="bi-telephone float-start px-2"></i>
+            <p class="m-0"><label asp-for="PersonTelephoneNumber"></label>: @Html.DisplayFor(m => m.PersonTelephoneNumber)</p>
+        </li>
+        <li class="list-group-item">
+            <i class="bi-envelope-at float-start px-2"></i>
+            <p class="m-0"><label asp-for="PersonEmail"></label>: @Html.DisplayFor(m => m.PersonEmail)</p>
+        </li>
+        <li class="list-group-item">
+            <i class="bi-hospital float-start px-2"></i>
+            <p class="m-0"><label asp-for="Centrum"></label>: @Html.DisplayFor(m => m.Centrum)@Html.DisplayFor(m => m.CentrumOther)</p>
+        </li>
+    </ul>
+</div>

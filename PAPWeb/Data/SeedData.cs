@@ -1,0 +1,743 @@
+﻿// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+// 
+//     http://www.apache.org/licenses/LICENSE-2.0
+// 
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+using Microsoft.AspNetCore.Identity;
+using Microsoft.EntityFrameworkCore;
+using PAP.Domain.DAL;
+using PAP.Domain.Models.Identity;
+using PAP.Domain.Models.PAP.Committee;
+using PAP.Domain.Models.PAP.Request;
+using PAP.Domain.Models.PAP.User;
+using PAP.Web.Shared.Authorization;
+using PAP.Web.Shared.Permission;
+using PAP.Web.Shared.Role;
+using PAP.Web.Shared.Tenant;
+using PAP.Web.Shared.User;
+using System.Collections.ObjectModel;
+
+namespace PAP.Web.Data
+{
+    public static class SeedData
+    {
+#pragma warning disable CS8602 // Dereference of a possibly null reference.
+        public static async Task Initialize(IServiceProvider serviceProvider, string initialUserPwd, string initialUserEmail)
+        {
+            var identityContext = serviceProvider.GetRequiredService<IdentityContext>();
+            var papDbContext = serviceProvider.GetRequiredService<PAPContext>();
+
+            // apply migration scripts async
+            await papDbContext.Database.MigrateAsync();
+            await identityContext.Database.MigrateAsync();
+
+            if (await identityContext.Users.AnyAsync())
+            {
+                return;   // DB has been seeded
+            }
+
+            var adminId = await EnsureUser(serviceProvider, initialUserPwd, initialUserEmail);
+
+            // tenants
+            await EnsureTenants(serviceProvider);
+
+            // tenant for admin
+            await EnsureRoleTenant(serviceProvider, adminId, nameof(Administrator), TenantManager.TENANT_BIOBANK);
+
+            // person for admin
+            papDbContext.Persons.Add(
+                new Person
+                {
+                    FirstName = string.Empty,
+                    LastName = initialUserEmail,
+                    AcademicTitle = AcademicTitle.None,
+                    Email = initialUserEmail,
+                    UserID = adminId,
+                    LastUpdated = DateTime.Now,
+                });
+        }
+
+        public static async Task SeedUser(IServiceProvider serviceProvider, string initialUserPwd)
+        {
+            var context = serviceProvider.GetRequiredService<IdentityContext>();
+
+            if (await context.Users.CountAsync() > 1) // more than the standard admin user
+            {
+                return;   // DB has been seeded
+            }
+
+            var papUser = await EnsureUser(serviceProvider, initialUserPwd, "mario@pap.de");
+            await EnsureRoleTenant(serviceProvider, papUser, nameof(Coordinator), TenantManager.TENANT_BIOBANK);
+
+            papUser = await EnsureUser(serviceProvider, initialUserPwd, "moritz@mueller.de");
+            await EnsureRoleTenant(serviceProvider, papUser, nameof(Voter), TenantManager.TENANT_BIOBANK);
+
+            papUser = await EnsureUser(serviceProvider, initialUserPwd, "bea@beispiel.de");
+            await EnsureRoleTenant(serviceProvider, papUser, nameof(Requester), TenantManager.TENANT_BIOBANK, TenantManager.TENANT_DIZ);
+
+            papUser = await EnsureUser(serviceProvider, initialUserPwd, "max@mustermann.de");
+            await EnsureRoleTenant(serviceProvider, papUser, nameof(Voter), TenantManager.TENANT_BIOBANK);
+
+            papUser = await EnsureUser(serviceProvider, initialUserPwd, "marie@mustermann.de");
+            await EnsureRoleTenant(serviceProvider, papUser, nameof(Coordinator), TenantManager.TENANT_BIOBANK);
+
+            papUser = await EnsureUser(serviceProvider, initialUserPwd, "demo@user.de");
+            await EnsureRoleTenant(serviceProvider, papUser, nameof(Administrator));
+
+            papUser = await EnsureUser(serviceProvider, initialUserPwd, "michael@mustermann.de");
+            await EnsureRoleTenant(serviceProvider, papUser, nameof(Coordinator), TenantManager.TENANT_BIOBANK);
+        }
+
+        private static async Task EnsureTenants(IServiceProvider serviceProvider)
+        {
+            ArgumentNullException.ThrowIfNull(serviceProvider.GetService<TenantManager>());
+
+            var tenantManager = serviceProvider.GetService<TenantManager>();
+            await tenantManager.AddAsync(new ApplicationTenant()
+            {
+                Name = TenantManager.TENANT_BIOBANK
+            });
+
+            await tenantManager.AddAsync(new ApplicationTenant()
+            {
+                Name = TenantManager.TENANT_DIZ
+            });
+
+            await tenantManager.AddAsync(new ApplicationTenant()
+            {
+                Name = TenantManager.TENANT_BIODIZ
+            });
+        }
+
+        private static async Task<string> EnsureUser(IServiceProvider serviceProvider, string initialUserPwd, string UserName)
+        {
+            var userManager = serviceProvider.GetService<UserManager>();
+
+            var user = await userManager.FindByNameAsync(UserName);
+            if (user == null)
+            {
+                user = new ApplicationUser
+                {
+                    UserName = UserName,
+                    EmailConfirmed = true,
+                    IsApproved = true
+                };
+                var result = await userManager.CreateAsync(user, initialUserPwd);
+
+                if (!result.Succeeded)
+                {
+                    var errors = string.Join(
+                        "; ",
+                        result.Errors.Select(e => $"{e.Code}: {e.Description}"));
+
+                    throw new InvalidOperationException(
+                        $"Failed to create initial user {UserName}. {errors}");
+                }
+            }
+
+            return user.Id;
+        }
+
+        private static async Task<IdentityResult> EnsureRoleTenant(IServiceProvider serviceProvider, string uid, string role, params string[] tenants)
+        {
+            var userRoleTenantManager = serviceProvider.GetService<IUserRoleTenantManager>();
+            var roleManager = serviceProvider.GetService<RoleManager>();
+            var permissionManager = serviceProvider.GetService<PermissionManager>();
+
+            ArgumentNullException.ThrowIfNull(permissionManager);
+            ArgumentNullException.ThrowIfNull(userRoleTenantManager);
+            ArgumentNullException.ThrowIfNull(roleManager);
+
+            if (!await roleManager.RoleExistsAsync(role))
+            {
+                await roleManager.CreateAsync(new ApplicationRole(role, nameof(role)));
+
+                // add standard rights
+                switch (role)
+                {
+                    case nameof(Administrator): await permissionManager.AddToPermissionAsync(role, Administrator); break;
+                    case nameof(Coordinator): await permissionManager.AddToPermissionAsync(role, Coordinator); break;
+                    case nameof(Requester): await permissionManager.AddToPermissionAsync(role, Requester); break;
+                    case nameof(Voter): await permissionManager.AddToPermissionAsync(role, Voter); break;
+                    default: break;
+                }
+            }
+            foreach (var tenant in tenants)
+            {
+                var result = await userRoleTenantManager.AssignRoleToUserInTenantAsync(uid, role, tenant);
+                if (result != IdentityResult.Success)
+                {
+                    return result;
+                }
+            }
+            return await Task.FromResult(IdentityResult.Success);
+        }
+
+        public static async Task SeedPAPDb(IServiceProvider serviceProvider)
+        {
+            var papDbContext = serviceProvider.CreateScope().ServiceProvider.GetRequiredService<PAPContext>();
+
+            if (!(await papDbContext.Persons.CountAsync() > 1)) // the first user was the admin user initialised before
+            {
+                // do initializations
+                await SeedPersons(papDbContext, serviceProvider);
+
+                await SeedProjectRequests(papDbContext, serviceProvider);
+
+                await SeedMaterialRequests(papDbContext);
+
+                await SeedCommittee(papDbContext);
+            }
+        }
+
+        private static async Task SeedCommittee(PAPContext context)
+        {
+            /*AMG_0_2016*/
+            var project = await context.Projects.FirstAsync(x => x.PublicID.Equals("AMG_0_2016"));
+            project.VoteDeadline = DateTime.Now.AddDays(10);
+
+            context.Votes.Add(
+                new Vote
+                {
+                    Status = VoteStatus.Open,
+                    Project = project,
+                    DateCreated = DateTime.Now.AddDays(-2),
+                    Person = await context.Persons.FirstAsync(x => x.FirstName == "Max"),
+                });
+
+            context.Votes.Add(
+                new Vote
+                {
+                    Status = VoteStatus.Open,
+                    Project = project,
+                    DateCreated = DateTime.Now.AddDays(-2).AddHours(-1),
+                    Person = await context.Persons.FirstAsync(x => x.FirstName == "Moritz"),
+                });
+
+            context.Votes.Add(
+                new Vote
+                {
+                    Status = VoteStatus.Approved,
+                    Project = project,
+                    DateCreated = DateTime.Now.AddDays(-1),
+                    DateVoted = DateTime.Now.AddDays(-1),
+                    Person = await context.Persons.FirstAsync(x => x.FirstName == "Moritz"),
+                    Comment = "Alles Klar."
+                });
+
+            context.CommitteeComments.Add(
+               new CommitteeComment
+               {
+                   Author = await context.Persons.FirstAsync(x => x.FirstName == "Moritz"),
+                   DateCreated = DateTime.Now.AddDays(-1).AddMinutes(10),
+                   Project = project,
+                   Text = "Stimm mal ab, Max!"
+               });
+
+            /*R_4_2015*/
+            project = await context.Projects.FirstAsync(x => x.PublicID.Equals("R_4_2015"));
+            project.VoteDeadline = DateTime.Now.AddDays(30);
+
+            context.Votes.Add(
+                new Vote
+                {
+                    Status = VoteStatus.Open,
+                    Project = project,
+                    DateCreated = DateTime.Now.AddYears(-3).AddHours(-1).AddMinutes(-23),
+                    Person = await context.Persons.FirstAsync(x => x.FirstName == "Max"),
+                });
+
+            context.Votes.Add(
+                new Vote
+                {
+                    Status = VoteStatus.Approved,
+                    Project = project,
+                    DateCreated = DateTime.Now.AddYears(-3).AddDays(10).AddHours(-2).AddMinutes(10),
+                    DateVoted = DateTime.Now.AddYears(-3).AddDays(10).AddHours(-2).AddMinutes(-23),
+                    Person = await context.Persons.FirstAsync(x => x.FirstName == "Max"),
+                    Comment = "Okay."
+                });
+
+            context.Votes.Add(
+                new Vote
+                {
+                    Status = VoteStatus.Open,
+                    Project = project,
+                    DateCreated = DateTime.Now.AddYears(-3).AddHours(-1).AddMinutes(33),
+                    Person = await context.Persons.FirstAsync(x => x.FirstName == "Moritz")
+                });
+
+            context.Votes.Add(
+                new Vote
+                {
+                    Status = VoteStatus.Approved,
+                    Project = project,
+                    DateCreated = DateTime.Now.AddYears(-3).AddDays(9).AddHours(-1).AddMinutes(33),
+                    DateVoted = DateTime.Now.AddYears(-3).AddDays(9).AddHours(-1).AddMinutes(33),
+                    Person = await context.Persons.FirstAsync(x => x.FirstName == "Moritz")
+                });
+
+            await context.SaveChangesAsync();
+        }
+
+        private static async Task SeedPersons(PAPContext context, IServiceProvider serviceProvider)
+        {
+            var userManager = serviceProvider.GetService<UserManager>() ?? throw new Exception("userManager null");
+
+            context.Persons.Add(
+                new Person
+                {
+                    FirstName = "Michael",
+                    LastName = "Mustermann",
+                    AcademicTitle = AcademicTitle.None,
+                    Email = "michael@mustermann.de",
+                    UserID = (await userManager.FindByEmailAsync("michael@mustermann.de")).Id,
+                    LastUpdated = DateTime.Now,
+                    TelephoneNumber = "0012/110220",
+                });
+            context.Persons.Add(
+                new Person
+                {
+                    FirstName = "Demo",
+                    LastName = "User",
+                    AcademicTitle = AcademicTitle.None,
+                    Email = "demo@user.de",
+                    UserID = (await userManager.FindByEmailAsync("demo@user.de")).Id,
+                    LastUpdated = DateTime.Now,
+                    TelephoneNumber = "4567/456789",
+                });
+            context.Persons.Add(
+                new Person
+                {
+                    FirstName = "Marie",
+                    LastName = "Mustermann",
+                    AcademicTitle = AcademicTitle.None,
+                    Email = "marie@mustermann.de",
+                    UserID = (await userManager.FindByEmailAsync("marie@mustermann.de")).Id,
+                    LastUpdated = DateTime.Now,
+                    TelephoneNumber = "4567/456789",
+                });
+            context.Persons.Add(
+                new Person
+                {
+                    FirstName = "Max",
+                    LastName = "Mustermann",
+                    AcademicTitle = AcademicTitle.ProfDr,
+                    Email = "max@mustermann.de",
+                    UserID = (await userManager.FindByEmailAsync("max@mustermann.de")).Id,
+                    LastUpdated = DateTime.Now,
+                    TelephoneNumber = "0123/456789",
+                });
+            context.Persons.Add(
+                new Person
+                {
+                    FirstName = "Bea",
+                    LastName = "Beispiel",
+                    AcademicTitle = AcademicTitle.ProfDr,
+                    Email = "bea@beispiel.de",
+                    UserID = (await userManager.FindByEmailAsync("bea@beispiel.de")).Id,
+                    TelephoneNumber = "1234/567890",
+                });
+            context.Persons.Add(
+                new Person
+                {
+                    FirstName = "Moritz",
+                    LastName = "Müller",
+                    AcademicTitle = AcademicTitle.None,
+                    Email = "moritz@mueller.de",
+                    UserID = (await userManager.FindByEmailAsync("moritz@mueller.de")).Id,
+                    LastUpdated = DateTime.Now.AddDays(-1),
+                    TelephoneNumber = "0012/000010",
+                });
+            context.Persons.Add(
+                new Person
+                {
+                    FirstName = "Mario",
+                    LastName = "Core",
+                    AcademicTitle = AcademicTitle.None,
+                    Email = "mario@pap.de",
+                    UserID = (await userManager.FindByEmailAsync("mario@pap.de")).Id,
+                    LastUpdated = DateTime.Now.AddDays(-3),
+                    TelephoneNumber = "030/123456",
+                });
+
+            await context.SaveChangesAsync();
+        }
+
+        private static async Task SeedProjectRequests(PAPContext context, IServiceProvider serviceProvider)
+        {
+            var tenantManager = serviceProvider.GetService<TenantManager>() ?? throw new Exception("tenantManager null");
+            var bbTenant = await tenantManager.GetByNameAsync(TenantManager.TENANT_BIOBANK);
+
+            context.Projects.Add(
+                new Project
+                {
+                    Name = "Pankreas Research (2012)",
+                    PublicID = "R_0_2012",
+                    Description = "Researching pankreas tumors. 2012",
+                    MaterialRequests = await context.MaterialRequests.Where(d => d.NumSamples == 12).ToListAsync(),
+                    PrimaryCoordinator = await context.Persons.FirstAsync(d => d.FirstName == "Marie"),
+                    SecondaryCoordinator = await context.Persons.FirstAsync(d => d.FirstName == "Mario"),
+                    Requester = await context.Persons.FirstAsync(d => d.FirstName == "Bea"),
+                    Tenant = bbTenant.Id,
+                    CentrumOther = "Institut für Pathologie",
+                    Superior = "Dr. Herrmann Anders",
+                    Position = "Studentischer Mitarbeiter",
+                    Status = ProjectStatus.Rejected
+                });
+            context.Projects.Add(
+                new Project
+                {
+                    Name = "Pankreas Research (2013)",
+                    PublicID = "R_1_2013",
+                    Description = "Researching pankreas tumors. 2013",
+                    MaterialRequests = await context.MaterialRequests.Where(d => d.NumSamples == 13).ToListAsync(),
+                    PrimaryCoordinator = await context.Persons.FirstAsync(d => d.FirstName == "Marie"),
+                    SecondaryCoordinator = await context.Persons.FirstAsync(d => d.FirstName == "Mario"),
+                    Requester = await context.Persons.FirstAsync(d => d.FirstName == "Bea"),
+                    Tenant = bbTenant.Id,
+                    CentrumOther = "Institut für Pathologie",
+                    Superior = "Dr. Herrmann Anders",
+                    Position = "Studentischer Mitarbeiter",
+                    Status = ProjectStatus.Closed
+                });
+            context.Projects.Add(
+                new Project
+                {
+                    Name = "Pankreas Research (2014)",
+                    PublicID = "R_2_2014",
+                    Description = "Researching pankreas tumors. 2014",
+                    MaterialRequests = await context.MaterialRequests.Where(d => d.NumSamples == 14).ToListAsync(),
+                    PrimaryCoordinator = await context.Persons.FirstAsync(d => d.FirstName == "Marie"),
+                    SecondaryCoordinator = await context.Persons.FirstAsync(d => d.FirstName == "Mario"),
+                    Requester = await context.Persons.FirstAsync(d => d.FirstName == "Bea"),
+                    Tenant = bbTenant.Id,
+                    CentrumOther = "Neuologie CBF",
+                    Superior = "Dr. Eik Ehlers",
+                    Position = "MA",
+                    Status = ProjectStatus.Closed
+                });
+            context.Projects.Add(
+                new Project
+                {
+                    Name = "Pankreas Research (2015)",
+                    PublicID = "R_4_2015",
+                    Description = "Researching pankreas tumors. 2015",
+                    MaterialRequests = await context.MaterialRequests.Where(d => d.NumSamples == 200).ToListAsync(),
+                    PrimaryCoordinator = await context.Persons.FirstAsync(d => d.FirstName == "Mario"),
+                    SecondaryCoordinator = await context.Persons.FirstAsync(d => d.FirstName == "Marie"),
+                    Requester = await context.Persons.FirstAsync(d => d.FirstName == "Bea"),
+                    Tenant = bbTenant.Id,
+                    CentrumOther = "Notfallmedizin",
+                    Superior = "Prof. Klee",
+                    Position = "Postdoc",
+                    Status = ProjectStatus.Closed
+                });
+            context.Projects.Add(
+                new Project
+                {
+                    Name = "Lymphknoten und Hals Forschung #1",
+                    PublicID = "R_5_2016",
+                    Description = "Forschung zu Projekt zu Hals und Lymphknoten Karzinomen.",
+                    MaterialRequests = await context.MaterialRequests.Where(d => d.NumCases == 50).ToListAsync(),
+                    PrimaryCoordinator = await context.Persons.FirstAsync(d => d.FirstName == "Mario"),
+                    SecondaryCoordinator = await context.Persons.FirstAsync(d => d.FirstName == "Marie"),
+                    Requester = await context.Persons.FirstAsync(d => d.FirstName == "Bea"),
+                    Tenant = bbTenant.Id,
+                    CentrumOther = "Radiologie CVK",
+                    Superior = "Olmo Radosz",
+                    Position = "MA",
+                    Status = ProjectStatus.Approved
+                });
+            context.Projects.Add(
+                new Project
+                {
+                    Name = "Lungenkrebs, Onkologisches Projekt nach AMG",
+                    PublicID = "AMG_0_2016",
+                    Description = "Lungenkrebs Material. Es ist ein onkologisches Projekt nach AMG.",
+                    MaterialRequests = await context.MaterialRequests.Where(d => d.NumSamples == 100).ToListAsync(),
+                    InternalComment = "Telefonische Absprache. Siehe Anhänge.",
+                    PrimaryCoordinator = await context.Persons.FirstAsync(d => d.FirstName == "Marie"),
+                    SecondaryCoordinator = await context.Persons.FirstAsync(d => d.FirstName == "Mario"),
+                    Requester = await context.Persons.FirstAsync(d => d.FirstName == "Bea"),
+                    Tenant = bbTenant.Id,
+                    CentrumOther = "Innere Medizin CCM",
+                    Superior = "Dr. Theresa Neumann",
+                    Position = "MTA",
+                    Status = ProjectStatus.InCommittee
+                });
+            context.Projects.Add(
+                new Project
+                {
+                    Name = "Pankreas Research (2016)",
+                    PublicID = "R_6_2016",
+                    Description = "Researching pankreas tumors. 2016",
+                    MaterialRequests = await context.MaterialRequests.Where(d => d.NumSamples == 201).ToListAsync(),
+                    PrimaryCoordinator = await context.Persons.FirstAsync(d => d.FirstName == "Marie"),
+                    SecondaryCoordinator = await context.Persons.FirstAsync(d => d.FirstName == "Mario"),
+                    Requester = await context.Persons.FirstAsync(d => d.FirstName == "Bea"),
+                    Tenant = bbTenant.Id,
+                    CentrumOther = "Institut für Neuropathologie",
+                    Superior = "Dr. Anja Kaufmann",
+                    Position = "Mitarbeiter",
+                    Status = ProjectStatus.Closed
+                });
+
+            await context.SaveChangesAsync();
+
+            var project = await context.Projects.FirstAsync(x => x.PublicID.Equals("R_0_2012"));
+            project.Timeline = [
+                new()
+                {
+                    CreationDate = DateTime.Now.AddYears(-4).AddDays(11).AddHours(12).AddMinutes(5),
+                    Status = ProjectStatus.Draft,
+                    Person = project.Requester
+                },
+                new()
+                {
+                    CreationDate = DateTime.Now.AddYears(-4).AddDays(11).AddHours(12).AddMinutes(10),
+                    Status = ProjectStatus.Review,
+                    Person = project.Requester
+                }
+            ];
+
+            project = await context.Projects.FirstAsync(x => x.PublicID.Equals("R_4_2015"));
+            project.Timeline = [
+                new()
+                {
+                    CreationDate = DateTime.Now.AddYears(-1).AddDays(90).AddHours(10).AddMinutes(5),
+                    Status = ProjectStatus.Review,
+                    Comment = "Kommentar",
+                    Person = project.Requester
+                },
+                new()
+                {
+                    CreationDate = DateTime.Now.AddYears(-1).AddDays(90).AddHours(10).AddMinutes(5),
+                    Status = ProjectStatus.Review,
+                    Comment = "Kommentar",
+                    Person = project.Requester
+                },
+                new()
+                {
+                    CreationDate = DateTime.Now.AddYears(-1).AddDays(92).AddHours(10).AddMinutes(5),
+                    Status = ProjectStatus.InCommittee,
+                    Comment = "Kommentar",
+                    Person = project.PrimaryCoordinator
+                },
+                new()
+                {
+                    CreationDate = DateTime.Now.AddYears(-1).AddDays(99).AddHours(-3).AddMinutes(7),
+                    Status = ProjectStatus.Approved,
+                    Comment = "Kommentar",
+                    Person = project.PrimaryCoordinator
+                },
+                new()
+                {
+                    CreationDate = DateTime.Now.AddYears(-1).AddDays(103).AddHours(4).AddMinutes(-4),
+                    Status = ProjectStatus.Completed,
+                    Comment = "Kommentar",
+                    Person = project.PrimaryCoordinator
+                }
+            ];
+
+            project = await context.Projects.FirstAsync(x => x.PublicID.Equals("AMG_0_2016"));
+            project.Timeline = [
+                new()
+                {
+                    CreationDate = DateTime.Now.AddYears(-1).AddDays(-10).AddHours(3).AddMinutes(-10),
+                    Status = ProjectStatus.Draft,
+                    Comment = "Kommentar",
+                    Person = project.Requester
+                }
+            ];
+
+            await context.SaveChangesAsync();
+
+            (await context.Projects.FirstAsync(x => x.PublicID.Equals("AMG_0_2016"))).DateCreated = DateTime.Now.AddDays(-10).AddHours(3).AddMinutes(-10);
+            (await context.Projects.FirstAsync(x => x.PublicID.Equals("R_0_2012"))).DateCreated = DateTime.Now.AddYears(-4).AddDays(11).AddHours(12).AddMinutes(5);
+            (await context.Projects.FirstAsync(x => x.PublicID.Equals("R_1_2013"))).DateCreated = DateTime.Now.AddYears(-3).AddDays(1).AddHours(-2).AddMinutes(-23);
+            (await context.Projects.FirstAsync(x => x.PublicID.Equals("R_2_2014"))).DateCreated = DateTime.Now.AddYears(-2).AddDays(-1).AddHours(-1).AddMinutes(-1);
+            (await context.Projects.FirstAsync(x => x.PublicID.Equals("R_4_2015"))).DateCreated = DateTime.Now.AddYears(-1).AddDays(90).AddHours(10).AddMinutes(5);
+            (await context.Projects.FirstAsync(x => x.PublicID.Equals("R_6_2016"))).DateCreated = DateTime.Now.AddDays(-2).AddHours(-1).AddMinutes(20);
+            (await context.Projects.FirstAsync(x => x.PublicID.Equals("R_5_2016"))).DateCreated = DateTime.Now.AddDays(-10).AddHours(-1).AddMinutes(20);
+
+            await context.SaveChangesAsync();
+        }
+
+        private static async Task SeedMaterialRequests(PAPContext context)
+        {
+            context.MaterialRequests.Add(
+                new MaterialRequest
+                {
+                    Material = await context.Materials.FirstAsync(m => m.Name == "EP"), // "Plasma"),
+                    Disease = await context.Diseases.FirstAsync(m => m.Name == "C46.3"), // "Lymphknoten Karzinom"),
+                    NumCases = 50,
+                    Comment = "",
+                    Project = await context.Projects.SingleAsync(p => p.PublicID == "R_5_2016")
+                });
+            context.MaterialRequests.Add(
+                new MaterialRequest
+                {
+                    Material = await context.Materials.FirstAsync(m => m.Name == "EP"), // "Plasma"),
+                    Disease = await context.Diseases.FirstAsync(m => m.Name == "C47.0"), // "Hals Karzinom"),
+                    NumCases = 50,
+                    Comment = "",
+                    Project = await context.Projects.SingleAsync(p => p.PublicID == "R_5_2016")
+                });
+            context.MaterialRequests.Add(
+                new MaterialRequest
+                {
+                    Material = await context.Materials.FirstAsync(m => m.Name == "LES"), // "Kryomaterial"),
+                    Disease = await context.Diseases.FirstAsync(m => m.Name == "C78.0"), // "Lungen Karzinom"),
+                    NumSamples = 100,
+                    Comment = "",
+                    Project = await context.Projects.SingleAsync(p => p.PublicID == "AMG_0_2016")
+                });
+            context.MaterialRequests.Add(
+                new MaterialRequest
+                {
+                    Material = await context.Materials.FirstAsync(m => m.Name == "RNA"),
+                    Disease = await context.Diseases.FirstAsync(m => m.Name == "D13.6"), // "Pankreas Karzinom"),
+                    NumSamples = 200,
+                    Comment = "",
+                    Status = RequestStatus.NotAvailable,
+                    Project = await context.Projects.SingleAsync(p => p.PublicID == "R_4_2015")
+                });
+            context.MaterialRequests.Add(
+                new MaterialRequest
+                {
+                    Material = await context.Materials.FirstAsync(m => m.Name == "GEW"), // "Paraffinmaterial (FFPE)"),
+                    Disease = await context.Diseases.FirstAsync(m => m.Name == "D13.6"), // "Pankreas Karzinom"),
+                    NumSamples = 201,
+                    Comment = "",
+                    Project = await context.Projects.SingleAsync(p => p.PublicID == "R_6_2016")
+                });
+            context.MaterialRequests.Add(
+                new MaterialRequest
+                {
+                    Material = await context.Materials.FirstAsync(m => m.Name == "SER"), // "Serum"),
+                    Disease = await context.Diseases.FirstAsync(m => m.Name == "D13.6"), // "Pankreas Karzinom"),
+                    NumSamples = 12,
+                    Comment = "",
+                    Status = RequestStatus.NotAvailable,
+                    Project = await context.Projects.SingleAsync(p => p.PublicID == "R_0_2012")
+                });
+            context.MaterialRequests.Add(
+                new MaterialRequest
+                {
+                    Material = await context.Materials.FirstAsync(m => m.Name == "SER"), // "Serum"),
+                    Disease = await context.Diseases.FirstAsync(m => m.Name == "D13.6"), // "Pankreas Karzinom"),
+                    NumSamples = 13,
+                    Comment = "",
+                    Status = RequestStatus.NotAvailable,
+                    Project = await context.Projects.SingleAsync(p => p.PublicID == "R_1_2013")
+                });
+            context.MaterialRequests.Add(
+                new MaterialRequest
+                {
+                    Material = await context.Materials.FirstAsync(m => m.Name == "SER"), // "Serum"),
+                    Disease = await context.Diseases.FirstAsync(m => m.Name == "D13.6"), // "Pankreas Karzinom"),
+                    NumSamples = 14,
+                    Comment = "",
+                    Status = RequestStatus.NotAvailable,
+                    Project = await context.Projects.SingleAsync(p => p.PublicID == "R_2_2014")
+                });
+            await context.SaveChangesAsync();
+        }
+
+
+        public static IReadOnlyList<string> Requester { get; } = new ReadOnlyCollection<string>(
+        [
+            PAPPermissions.AllPermissions.Single(r => PAPPermissions.NameFor(PAPResource.Status, PAPAction.View).Equals(r)),
+            PAPPermissions.AllPermissions.Single(r => PAPPermissions.NameFor(PAPResource.Status, PAPAction.Update).Equals(r)),
+            PAPPermissions.AllPermissions.Single(r => PAPPermissions.NameFor(PAPResource.Projects, PAPAction.View).Equals(r)),
+            PAPPermissions.AllPermissions.Single(r => PAPPermissions.NameFor(PAPResource.Requests, PAPAction.View).Equals(r)),
+            PAPPermissions.AllPermissions.Single(r => PAPPermissions.NameFor(PAPResource.Requests, PAPAction.Create).Equals(r)),
+            PAPPermissions.AllPermissions.Single(r => PAPPermissions.NameFor(PAPResource.Requests, PAPAction.Update).Equals(r)),
+            PAPPermissions.AllPermissions.Single(r => PAPPermissions.NameFor(PAPResource.Files, PAPAction.View).Equals(r)),
+            PAPPermissions.AllPermissions.Single(r => PAPPermissions.NameFor(PAPResource.Files, PAPAction.Create).Equals(r)),
+            PAPPermissions.AllPermissions.Single(r => PAPPermissions.NameFor(PAPResource.Files, PAPAction.Delete).Equals(r)),
+        ]
+        );
+
+        public static IReadOnlyList<string> Coordinator { get; } = new ReadOnlyCollection<string>(
+        [
+            PAPPermissions.AllPermissions.Single(r => PAPPermissions.NameFor(PAPResource.Projects, PAPAction.View).Equals(r)),
+            PAPPermissions.AllPermissions.Single(r => PAPPermissions.NameFor(PAPResource.Projects, PAPAction.Create).Equals(r)),
+            PAPPermissions.AllPermissions.Single(r => PAPPermissions.NameFor(PAPResource.Projects, PAPAction.Update).Equals(r)),
+            PAPPermissions.AllPermissions.Single(r => PAPPermissions.NameFor(PAPResource.Projects, PAPAction.ViewAll).Equals(r)),
+            PAPPermissions.AllPermissions.Single(r => PAPPermissions.NameFor(PAPResource.Projects, PAPAction.UpdateAll).Equals(r)),
+
+            PAPPermissions.AllPermissions.Single(r => PAPPermissions.NameFor(PAPResource.Actors, PAPAction.Assign).Equals(r)),
+
+            PAPPermissions.AllPermissions.Single(r => PAPPermissions.NameFor(PAPResource.Abstractions, PAPAction.Create).Equals(r)),
+            PAPPermissions.AllPermissions.Single(r => PAPPermissions.NameFor(PAPResource.Abstractions, PAPAction.Delete).Equals(r)),
+            PAPPermissions.AllPermissions.Single(r => PAPPermissions.NameFor(PAPResource.Abstractions, PAPAction.View).Equals(r)),
+
+            PAPPermissions.AllPermissions.Single(r => PAPPermissions.NameFor(PAPResource.Status, PAPAction.UpdateAll).Equals(r)),
+            PAPPermissions.AllPermissions.Single(r => PAPPermissions.NameFor(PAPResource.Status, PAPAction.Update).Equals(r)),
+            PAPPermissions.AllPermissions.Single(r => PAPPermissions.NameFor(PAPResource.Status, PAPAction.View).Equals(r)),
+
+            PAPPermissions.AllPermissions.Single(r => PAPPermissions.NameFor(PAPResource.Files, PAPAction.Delete).Equals(r)),
+            PAPPermissions.AllPermissions.Single(r => PAPPermissions.NameFor(PAPResource.Files, PAPAction.Create).Equals(r)),
+            PAPPermissions.AllPermissions.Single(r => PAPPermissions.NameFor(PAPResource.Files, PAPAction.View).Equals(r)),
+
+            PAPPermissions.AllPermissions.Single(r => PAPPermissions.NameFor(PAPResource.TimeLineComment, PAPAction.Create).Equals(r)),
+            PAPPermissions.AllPermissions.Single(r => PAPPermissions.NameFor(PAPResource.TimeLineComment, PAPAction.View).Equals(r)),
+
+            PAPPermissions.AllPermissions.Single(r => PAPPermissions.NameFor(PAPResource.TimeLine, PAPAction.View).Equals(r)),
+
+            PAPPermissions.AllPermissions.Single(r => PAPPermissions.NameFor(PAPResource.Users, PAPAction.Approve).Equals(r)),
+            PAPPermissions.AllPermissions.Single(r => PAPPermissions.NameFor(PAPResource.Users, PAPAction.Create).Equals(r)),
+            PAPPermissions.AllPermissions.Single(r => PAPPermissions.NameFor(PAPResource.Users, PAPAction.View).Equals(r)),
+            PAPPermissions.AllPermissions.Single(r => PAPPermissions.NameFor(PAPResource.Users, PAPAction.ViewAll).Equals(r)),
+
+            PAPPermissions.AllPermissions.Single(r => PAPPermissions.NameFor(PAPResource.UserRoles, PAPAction.View).Equals(r)),
+            PAPPermissions.AllPermissions.Single(r => PAPPermissions.NameFor(PAPResource.UserRoles, PAPAction.Update).Equals(r)),
+            PAPPermissions.AllPermissions.Single(r => PAPPermissions.NameFor(PAPResource.Tenants, PAPAction.View).Equals(r)),
+            PAPPermissions.AllPermissions.Single(r => PAPPermissions.NameFor(PAPResource.Tenants, PAPAction.Update).Equals(r)),
+            PAPPermissions.AllPermissions.Single(r => PAPPermissions.NameFor(PAPResource.Votes, PAPAction.ViewAll).Equals(r)),
+            PAPPermissions.AllPermissions.Single(r => PAPPermissions.NameFor(PAPResource.Votes, PAPAction.View).Equals(r)),
+        ]
+        );
+
+        public static IReadOnlyList<string> Administrator { get; } = new ReadOnlyCollection<string>(
+            [
+            PAPPermissions.AllPermissions.Single(r => PAPPermissions.NameFor(PAPResource.Permissions, PAPAction.Update).Equals(r)),
+            PAPPermissions.AllPermissions.Single(r => PAPPermissions.NameFor(PAPResource.Permissions, PAPAction.View).Equals(r)),
+            PAPPermissions.AllPermissions.Single(r => PAPPermissions.NameFor(PAPResource.Roles, PAPAction.Update).Equals(r)),
+            PAPPermissions.AllPermissions.Single(r => PAPPermissions.NameFor(PAPResource.Roles, PAPAction.Create).Equals(r)),
+            PAPPermissions.AllPermissions.Single(r => PAPPermissions.NameFor(PAPResource.Roles, PAPAction.Delete).Equals(r)),
+            PAPPermissions.AllPermissions.Single(r => PAPPermissions.NameFor(PAPResource.Roles, PAPAction.View).Equals(r)),
+            PAPPermissions.AllPermissions.Single(r => PAPPermissions.NameFor(PAPResource.Tenants, PAPAction.Update).Equals(r)),
+            PAPPermissions.AllPermissions.Single(r => PAPPermissions.NameFor(PAPResource.Tenants, PAPAction.UpdateAll).Equals(r)),
+            PAPPermissions.AllPermissions.Single(r => PAPPermissions.NameFor(PAPResource.Tenants, PAPAction.View).Equals(r)),
+            PAPPermissions.AllPermissions.Single(r => PAPPermissions.NameFor(PAPResource.UserRoles, PAPAction.UpdateAll).Equals(r)),
+            PAPPermissions.AllPermissions.Single(r => PAPPermissions.NameFor(PAPResource.UserRoles, PAPAction.Update).Equals(r)),
+            PAPPermissions.AllPermissions.Single(r => PAPPermissions.NameFor(PAPResource.UserRoles, PAPAction.View).Equals(r)),
+            PAPPermissions.AllPermissions.Single(r => PAPPermissions.NameFor(PAPResource.Users, PAPAction.Update).Equals(r)),
+            PAPPermissions.AllPermissions.Single(r => PAPPermissions.NameFor(PAPResource.Users, PAPAction.Approve).Equals(r)),
+            PAPPermissions.AllPermissions.Single(r => PAPPermissions.NameFor(PAPResource.Users, PAPAction.Create).Equals(r)),
+            PAPPermissions.AllPermissions.Single(r => PAPPermissions.NameFor(PAPResource.Users, PAPAction.View).Equals(r)),
+            PAPPermissions.AllPermissions.Single(r => PAPPermissions.NameFor(PAPResource.Users, PAPAction.ViewAll).Equals(r)),
+            ]
+        );
+
+        public static IReadOnlyList<string> Voter { get; } = new ReadOnlyCollection<string>(
+        [
+            PAPPermissions.AllPermissions.Single(r => PAPPermissions.NameFor(PAPResource.Projects, PAPAction.View).Equals(r)),
+            PAPPermissions.AllPermissions.Single(r => PAPPermissions.NameFor(PAPResource.Votes, PAPAction.Create).Equals(r)),
+            PAPPermissions.AllPermissions.Single(r => PAPPermissions.NameFor(PAPResource.Votes, PAPAction.Update).Equals(r)),
+            PAPPermissions.AllPermissions.Single(r => PAPPermissions.NameFor(PAPResource.Votes, PAPAction.View).Equals(r)),
+            PAPPermissions.AllPermissions.Single(r => PAPPermissions.NameFor(PAPResource.Files, PAPAction.View).Equals(r)),
+        ]
+        );
+    }
+}

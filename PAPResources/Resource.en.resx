@@ -1,0 +1,1993 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AboutMessage" xml:space="preserve">
+    <value>Text about this site</value>
+  </data>
+  <data name="AccessDenied" xml:space="preserve">
+    <value>Access denied!</value>
+  </data>
+  <data name="Active" xml:space="preserve">
+    <value>Active</value>
+  </data>
+  <data name="ChangePasswordButton" xml:space="preserve">
+    <value>Change password</value>
+  </data>
+  <data name="ChangePasswordForm" xml:space="preserve">
+    <value>Form to change your password</value>
+  </data>
+  <data name="ColorScheme" xml:space="preserve">
+    <value>Color scheme</value>
+  </data>
+  <data name="Committee" xml:space="preserve">
+    <value>Committee</value>
+  </data>
+  <data name="Completed" xml:space="preserve">
+    <value>Completed</value>
+  </data>
+  <data name="ConfirmNewPassword" xml:space="preserve">
+    <value>Confirm new password</value>
+  </data>
+  <data name="ConfirmPassword" xml:space="preserve">
+    <value>Confirm password</value>
+  </data>
+  <data name="Contact" xml:space="preserve">
+    <value>Contact</value>
+  </data>
+  <data name="Email" xml:space="preserve">
+    <value>Email</value>
+  </data>
+  <data name="EmailInvalid" xml:space="preserve">
+    <value>Email address is not valid</value>
+  </data>
+  <data name="Error" xml:space="preserve">
+    <value>Error</value>
+  </data>
+  <data name="Greeting" xml:space="preserve">
+    <value>Hello</value>
+  </data>
+  <data name="Inbox" xml:space="preserve">
+    <value>Inbox</value>
+  </data>
+  <data name="InCommittee" xml:space="preserve">
+    <value>In committee</value>
+  </data>
+  <data name="Index" xml:space="preserve">
+    <value>Home</value>
+  </data>
+  <data name="Language" xml:space="preserve">
+    <value>Language</value>
+  </data>
+  <data name="Login" xml:space="preserve">
+    <value>Login</value>
+  </data>
+  <data name="Logout" xml:space="preserve">
+    <value>Logout</value>
+  </data>
+  <data name="Manage" xml:space="preserve">
+    <value>Manage</value>
+  </data>
+  <data name="Message" xml:space="preserve">
+    <value>Message</value>
+  </data>
+  <data name="Name" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="NewPassword" xml:space="preserve">
+    <value>New Password</value>
+  </data>
+  <data name="NewPasswordCompare" xml:space="preserve">
+    <value>The new password doesn't match the confirmation password.</value>
+  </data>
+  <data name="NewRequest" xml:space="preserve">
+    <value>New Request</value>
+  </data>
+  <data name="OldPassword" xml:space="preserve">
+    <value>Current password</value>
+  </data>
+  <data name="Open" xml:space="preserve">
+    <value>Open</value>
+  </data>
+  <data name="Password" xml:space="preserve">
+    <value>Password</value>
+  </data>
+  <data name="PasswordCompare" xml:space="preserve">
+    <value>The Password doesn't match the confirmation password.</value>
+  </data>
+  <data name="Profile" xml:space="preserve">
+    <value>Profile</value>
+  </data>
+  <data name="Projects" xml:space="preserve">
+    <value>Projects</value>
+  </data>
+  <data name="Register" xml:space="preserve">
+    <value>Register</value>
+  </data>
+  <data name="RememberMe" xml:space="preserve">
+    <value>Remember me?</value>
+  </data>
+  <data name="Send" xml:space="preserve">
+    <value>Submit</value>
+  </data>
+  <data name="Settings" xml:space="preserve">
+    <value>Settings</value>
+  </data>
+  <data name="Statistics" xml:space="preserve">
+    <value>Statistics</value>
+  </data>
+  <data name="Title" xml:space="preserve">
+    <value>Project Request Portal II</value>
+  </data>
+  <data name="UserName" xml:space="preserve">
+    <value>Username</value>
+  </data>
+  <data name="Voted" xml:space="preserve">
+    <value>Voted</value>
+  </data>
+  <data name="AnswersOpen" xml:space="preserve">
+    <value>answers open</value>
+  </data>
+  <data name="Approval" xml:space="preserve">
+    <value>Vote</value>
+  </data>
+  <data name="CommitteeMember" xml:space="preserve">
+    <value>Committee member</value>
+  </data>
+  <data name="CommitteeVote" xml:space="preserve">
+    <value>Committee voting</value>
+  </data>
+  <data name="CreationDate" xml:space="preserve">
+    <value>Creation Date</value>
+  </data>
+  <data name="DoVote" xml:space="preserve">
+    <value>Vote now</value>
+  </data>
+  <data name="MoreProjectInfos" xml:space="preserve">
+    <value>more project information</value>
+  </data>
+  <data name="Note" xml:space="preserve">
+    <value>Note</value>
+  </data>
+  <data name="ProjectName" xml:space="preserve">
+    <value>Project title</value>
+  </data>
+  <data name="RejectedTag" xml:space="preserve">
+    <value>rejected</value>
+  </data>
+  <data name="Rejection" xml:space="preserve">
+    <value>Rejection</value>
+  </data>
+  <data name="WithConditions" xml:space="preserve">
+    <value>With conditions</value>
+  </data>
+  <data name="WithReservations" xml:space="preserve">
+    <value>With reservations</value>
+  </data>
+  <data name="ProjectDescription" xml:space="preserve">
+    <value>Project description</value>
+  </data>
+  <data name="General" xml:space="preserve">
+    <value>General</value>
+  </data>
+  <data name="Requester" xml:space="preserve">
+    <value>Requester</value>
+  </data>
+  <data name="ProjectType" xml:space="preserve">
+    <value>Project type</value>
+  </data>
+  <data name="Status" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="ID" xml:space="preserve">
+    <value>ID</value>
+  </data>
+  <data name="IsOncological" xml:space="preserve">
+    <value>Oncological</value>
+  </data>
+  <data name="ProjectCreate" xml:space="preserve">
+    <value>Create project request</value>
+  </data>
+  <data name="Description" xml:space="preserve">
+    <value>Description</value>
+  </data>
+  <data name="Address" xml:space="preserve">
+    <value>Address</value>
+  </data>
+  <data name="Created" xml:space="preserve">
+    <value>Created</value>
+  </data>
+  <data name="FaxNumber" xml:space="preserve">
+    <value>Fax number</value>
+  </data>
+  <data name="PhoneNumber" xml:space="preserve">
+    <value>Phone number</value>
+  </data>
+  <data name="RequestData" xml:space="preserve">
+    <value>Request Data</value>
+  </data>
+  <data name="MaterialsAndServices" xml:space="preserve">
+    <value>Materials and Services</value>
+  </data>
+  <data name="BackToList" xml:space="preserve">
+    <value>Back to List</value>
+  </data>
+  <data name="Create" xml:space="preserve">
+    <value>Create</value>
+  </data>
+  <data name="Disease" xml:space="preserve">
+    <value>Disease</value>
+  </data>
+  <data name="Material" xml:space="preserve">
+    <value>Material</value>
+  </data>
+  <data name="MaterialAdd" xml:space="preserve">
+    <value>Add Materials</value>
+  </data>
+  <data name="Service" xml:space="preserve">
+    <value>Service</value>
+  </data>
+  <data name="Materials" xml:space="preserve">
+    <value>Materials</value>
+  </data>
+  <data name="Project" xml:space="preserve">
+    <value>Project</value>
+  </data>
+  <data name="Quantity" xml:space="preserve">
+    <value>Quantity</value>
+  </data>
+  <data name="QuantityType" xml:space="preserve">
+    <value>Quantity type</value>
+  </data>
+  <data name="ProjectID" xml:space="preserve">
+    <value>Project ID</value>
+  </data>
+  <data name="NumCases" xml:space="preserve">
+    <value>Case number</value>
+  </data>
+  <data name="NumSamples" xml:space="preserve">
+    <value>Sample number</value>
+  </data>
+  <data name="Add" xml:space="preserve">
+    <value>Add</value>
+  </data>
+  <data name="Cases" xml:space="preserve">
+    <value>Cases</value>
+  </data>
+  <data name="Samples" xml:space="preserve">
+    <value>Samples</value>
+  </data>
+  <data name="Specification" xml:space="preserve">
+    <value>Spezification</value>
+  </data>
+  <data name="Position" xml:space="preserve">
+    <value>Position</value>
+  </data>
+  <data name="Review" xml:space="preserve">
+    <value>Requested</value>
+  </data>
+  <data name="All" xml:space="preserve">
+    <value>All</value>
+  </data>
+  <data name="Services" xml:space="preserve">
+    <value>Services</value>
+  </data>
+  <data name="AddAll" xml:space="preserve">
+    <value>Add All</value>
+  </data>
+  <data name="Remove" xml:space="preserve">
+    <value>Remove</value>
+  </data>
+  <data name="TelNumber" xml:space="preserve">
+    <value>Telephone Number</value>
+  </data>
+  <data name="Comment" xml:space="preserve">
+    <value>Comment</value>
+  </data>
+  <data name="ApprovalDate" xml:space="preserve">
+    <value>Approval date</value>
+  </data>
+  <data name="Committees" xml:space="preserve">
+    <value>Committees</value>
+  </data>
+  <data name="OpenAnswers" xml:space="preserve">
+    <value>Open answers</value>
+  </data>
+  <data name="Opened" xml:space="preserve">
+    <value>Opened</value>
+  </data>
+  <data name="AnswerOpen" xml:space="preserve">
+    <value>answer open</value>
+  </data>
+  <data name="Rejected" xml:space="preserve">
+    <value>Rejected</value>
+  </data>
+  <data name="NoComment" xml:space="preserve">
+    <value>No comment</value>
+  </data>
+  <data name="Vote" xml:space="preserve">
+    <value>Vote</value>
+  </data>
+  <data name="Alert" xml:space="preserve">
+    <value>Alert</value>
+  </data>
+  <data name="Info" xml:space="preserve">
+    <value>Info</value>
+  </data>
+  <data name="Success" xml:space="preserve">
+    <value>Success</value>
+  </data>
+  <data name="Warning" xml:space="preserve">
+    <value>Warning</value>
+  </data>
+  <data name="MessageCommitteeNotFound" xml:space="preserve">
+    <value>Committee was not found.</value>
+  </data>
+  <data name="MessageProjectNotFound" xml:space="preserve">
+    <value>Project was not found.</value>
+  </data>
+  <data name="MessageMaterialsCreated" xml:space="preserve">
+    <value>Materials successfully created.</value>
+  </data>
+  <data name="MessageProjectCreate" xml:space="preserve">
+    <value>Project  successfully created.</value>
+  </data>
+  <data name="MessageVoted" xml:space="preserve">
+    <value>Your vote has been registered.</value>
+  </data>
+  <data name="MessageMaterialsNotCreated" xml:space="preserve">
+    <value>Materials could not be created.</value>
+  </data>
+  <data name="MessageInvalidVote" xml:space="preserve">
+    <value>Invalid Vote!</value>
+  </data>
+  <data name="FileName" xml:space="preserve">
+    <value>Filename</value>
+  </data>
+  <data name="UploadError" xml:space="preserve">
+    <value>Only PDF and Word documents allowed.</value>
+  </data>
+  <data name="PatientConsentFile" xml:space="preserve">
+    <value>Patient consent file</value>
+  </data>
+  <data name="DescriptionFileOptional" xml:space="preserve">
+    <value>Description file (optional)</value>
+  </data>
+  <data name="EthicsCommitteeFile" xml:space="preserve">
+    <value>Ethics committee file</value>
+  </data>
+  <data name="DescriptionFile" xml:space="preserve">
+    <value>Description file</value>
+  </data>
+  <data name="MessageFileNotFound" xml:space="preserve">
+    <value>File not found.</value>
+  </data>
+  <data name="EthicsCommittee" xml:space="preserve">
+    <value>Ethics committee</value>
+  </data>
+  <data name="PatientConsent" xml:space="preserve">
+    <value>Patient consent</value>
+  </data>
+  <data name="MessageNoMaterials" xml:space="preserve">
+    <value>No Materials Added.</value>
+  </data>
+  <data name="PlaceHolderServices" xml:space="preserve">
+    <value>Select services...</value>
+  </data>
+  <data name="NoProjects" xml:space="preserve">
+    <value>No projects meet the requirements.</value>
+  </data>
+  <data name="CommitteeSliceAndTotalFormat" xml:space="preserve">
+    <value>Showing committee votings {0} through {1} of {2}</value>
+  </data>
+  <data name="NoCommittees" xml:space="preserve">
+    <value>No committee votings meet the requirements.</value>
+  </data>
+  <data name="ProjectSliceAndTotalFormat" xml:space="preserve">
+    <value>Showing projects {0} through {1} of {2}</value>
+  </data>
+  <data name="VoteDate" xml:space="preserve">
+    <value>Date</value>
+  </data>
+  <data name="VoteHistory" xml:space="preserve">
+    <value>Voting History</value>
+  </data>
+  <data name="MessageNoChangeOfVote" xml:space="preserve">
+    <value>Your vote was discarded as no changes were found.</value>
+  </data>
+  <data name="DateFrom" xml:space="preserve">
+    <value>Date: from</value>
+  </data>
+  <data name="DateTo" xml:space="preserve">
+    <value>Date: to</value>
+  </data>
+  <data name="Search" xml:space="preserve">
+    <value>Search</value>
+  </data>
+  <data name="Filter" xml:space="preserve">
+    <value>Filter</value>
+  </data>
+  <data name="Emails" xml:space="preserve">
+    <value>Emails</value>
+  </data>
+  <data name="AttachmentFiles" xml:space="preserve">
+    <value>File attachments</value>
+  </data>
+  <data name="UploadMessages" xml:space="preserve">
+    <value>Upload Messages</value>
+  </data>
+  <data name="MessageNoFilesUploaded" xml:space="preserve">
+    <value>No files selected for upload.</value>
+  </data>
+  <data name="NoMessagesUploaded" xml:space="preserve">
+    <value>No messages uploaded yet</value>
+  </data>
+  <data name="QuestionDeleteFile" xml:space="preserve">
+    <value>Are you sure you want to delete file "{0}"?</value>
+  </data>
+  <data name="BackToDetails" xml:space="preserve">
+    <value>Back to details</value>
+  </data>
+  <data name="Messages" xml:space="preserve">
+    <value>Messages</value>
+  </data>
+  <data name="UploadEmails" xml:space="preserve">
+    <value>Upload Emails</value>
+  </data>
+  <data name="NoEmailsUploaded" xml:space="preserve">
+    <value>No emails uploaded yet.</value>
+  </data>
+  <data name="SelectVote" xml:space="preserve">
+    <value>- Select to vote -</value>
+  </data>
+  <data name="MessageNoVoteSelected" xml:space="preserve">
+    <value>No opinion selected for your vote!</value>
+  </data>
+  <data name="ProjectTimeline" xml:space="preserve">
+    <value>Project timeline</value>
+  </data>
+  <data name="CommitteeDate" xml:space="preserve">
+    <value>In committee date</value>
+  </data>
+  <data name="ApprovedDate" xml:space="preserve">
+    <value>Approval date</value>
+  </data>
+  <data name="Date" xml:space="preserve">
+    <value>Date</value>
+  </data>
+  <data name="ProjectDetails" xml:space="preserve">
+    <value>Project details</value>
+  </data>
+  <data name="CommitteeMembers" xml:space="preserve">
+    <value>Committee members</value>
+  </data>
+  <data name="InvalidInput" xml:space="preserve">
+    <value>Invalid Input</value>
+  </data>
+  <data name="MessageCommitteeCannotBeOpened" xml:space="preserve">
+    <value>Committee can no longer be opened.</value>
+  </data>
+  <data name="SelectVoters" xml:space="preserve">
+    <value>Select the committee members.</value>
+  </data>
+  <data name="WriteCommitteeComment" xml:space="preserve">
+    <value>Add a comment for the committee members.</value>
+  </data>
+  <data name="OpenCommitteeVote" xml:space="preserve">
+    <value>Open committee</value>
+  </data>
+  <data name="RejectionComment" xml:space="preserve">
+    <value>Rejection comment</value>
+  </data>
+  <data name="RejectProject" xml:space="preserve">
+    <value>Reject project request</value>
+  </data>
+  <data name="InfoRejectProject" xml:space="preserve">
+    <value>This will reject the project request. If necessary leave a comment for the message requester.</value>
+  </data>
+  <data name="CommitteeComment" xml:space="preserve">
+    <value>Committee comment</value>
+  </data>
+  <data name="MessageProjectCantBeRejectedAcceptedAnymore" xml:space="preserve">
+    <value>The project request can no longer be accepted or rejected now.</value>
+  </data>
+  <data name="AcceptProject" xml:space="preserve">
+    <value>Accept project request</value>
+  </data>
+  <data name="InfoAcceptProject" xml:space="preserve">
+    <value>This will skip the committee and will automatically accept the project request.</value>
+  </data>
+  <data name="MessageCommitteeClosed" xml:space="preserve">
+    <value>Committee is closed.</value>
+  </data>
+  <data name="Receiver" xml:space="preserve">
+    <value>Receiver</value>
+  </data>
+  <data name="Sender" xml:space="preserve">
+    <value>Sender</value>
+  </data>
+  <data name="Read" xml:space="preserve">
+    <value>Read</value>
+  </data>
+  <data name="PrivateMessages" xml:space="preserve">
+    <value>Private messages</value>
+  </data>
+  <data name="Text" xml:space="preserve">
+    <value>Text</value>
+  </data>
+  <data name="Subject" xml:space="preserve">
+    <value>Subject</value>
+  </data>
+  <data name="Details" xml:space="preserve">
+    <value>Details</value>
+  </data>
+  <data name="Delete" xml:space="preserve">
+    <value>Delete</value>
+  </data>
+  <data name="NoPrivateMessages" xml:space="preserve">
+    <value>You have no private messages.</value>
+  </data>
+  <data name="NoSubject" xml:space="preserve">
+    <value>[No subject]</value>
+  </data>
+  <data name="NotRead" xml:space="preserve">
+    <value>[Not Read]</value>
+  </data>
+  <data name="Outbox" xml:space="preserve">
+    <value>Sent</value>
+  </data>
+  <data name="ParentMessage" xml:space="preserve">
+    <value>Previous message</value>
+  </data>
+  <data name="Reply" xml:space="preserve">
+    <value>Reply</value>
+  </data>
+  <data name="CommitteeChat" xml:space="preserve">
+    <value>Committee chat</value>
+  </data>
+  <data name="MessageNotAllowed" xml:space="preserve">
+    <value>Access Denied!</value>
+  </data>
+  <data name="MessageMessageNotFound" xml:space="preserve">
+    <value>Message was not found.</value>
+  </data>
+  <data name="MessageReplyMessageNotFound" xml:space="preserve">
+    <value>Message you want to reply to was not found</value>
+  </data>
+  <data name="MessageReceiverNotFound" xml:space="preserve">
+    <value>Receiver not found.</value>
+  </data>
+  <data name="Abstractions" xml:space="preserve">
+    <value>Deliveries</value>
+  </data>
+  <data name="MessageProjectCantBeCompleted" xml:space="preserve">
+    <value>This project can currently not be completed as it is not active.</value>
+  </data>
+  <data name="CompleteProject" xml:space="preserve">
+    <value>Complete project request</value>
+  </data>
+  <data name="InfoCompleteProject" xml:space="preserve">
+    <value>This will complete the project request. Further abstractions will not be possible.</value>
+  </data>
+  <data name="Report" xml:space="preserve">
+    <value>Report</value>
+  </data>
+  <data name="NoFile" xml:space="preserve">
+    <value>[no file uploaded]</value>
+  </data>
+  <data name="Abstractor" xml:space="preserve">
+    <value>Abstractor</value>
+  </data>
+  <data name="MessageProjectCompleteNotAuthorized" xml:space="preserve">
+    <value>You are not authorized to complete this project.</value>
+  </data>
+  <data name="NoAbstractions" xml:space="preserve">
+    <value>[no abstractions]</value>
+  </data>
+  <data name="PrimaryCoordinator" xml:space="preserve">
+    <value>Primary coordinator</value>
+  </data>
+  <data name="SecondaryCoordinator" xml:space="preserve">
+    <value>Secondary coordinator</value>
+  </data>
+  <data name="MessageProjectAcceptNotAuthorized" xml:space="preserve">
+    <value>You are not authorized to accept the project.</value>
+  </data>
+  <data name="MessageProjectCommitteeOpenNotAuthorized" xml:space="preserve">
+    <value>You are not authorized to open the committee for this project.</value>
+  </data>
+  <data name="MessageProjectRejectNotAuthorized" xml:space="preserve">
+    <value>You are not authorized to reject the project.</value>
+  </data>
+  <data name="AssignAbstractor" xml:space="preserve">
+    <value>Assign abstractor</value>
+  </data>
+  <data name="SelectAbstractor" xml:space="preserve">
+    <value>Select the abstractor.</value>
+  </data>
+  <data name="Assign" xml:space="preserve">
+    <value>Assign</value>
+  </data>
+  <data name="MessageProjectAssignNotAuthorized" xml:space="preserve">
+    <value>You are not authorized to assign the project to an abstractor.</value>
+  </data>
+  <data name="AssignCoordinators" xml:space="preserve">
+    <value>Assign coordinators</value>
+  </data>
+  <data name="SelectCoordinators" xml:space="preserve">
+    <value>Select the coordinators.</value>
+  </data>
+  <data name="CloseProject" xml:space="preserve">
+    <value>Close project request</value>
+  </data>
+  <data name="InfoCloseProject" xml:space="preserve">
+    <value>This will close this project. It may be reopened by the requester.</value>
+  </data>
+  <data name="MessageProjectCantBeClosed" xml:space="preserve">
+    <value>This project can currently not be closed as it is not completed.</value>
+  </data>
+  <data name="MessageProjectCloseNotAuthorized" xml:space="preserve">
+    <value>You are not authorized to close this project.</value>
+  </data>
+  <data name="Votes" xml:space="preserve">
+    <value>Votes</value>
+  </data>
+  <data name="CloseCommittee" xml:space="preserve">
+    <value>Close committee</value>
+  </data>
+  <data name="MessageProjectCommitteeCloseNotAuthorized" xml:space="preserve">
+    <value>You are not authorized to close the committee for this project.</value>
+  </data>
+  <data name="MessageCommitteeCannotBeClosed" xml:space="preserve">
+    <value>Committee can not be closed as it is not open.</value>
+  </data>
+  <data name="CloseCommitteeAccept" xml:space="preserve">
+    <value>Close committee and accept</value>
+  </data>
+  <data name="CloseCommitteeReject" xml:space="preserve">
+    <value>Close committee and reject</value>
+  </data>
+  <data name="InfoCloseCommitteeAccept" xml:space="preserve">
+    <value>This will close this committee and accept the project.</value>
+  </data>
+  <data name="InfoCloseCommitteeReject" xml:space="preserve">
+    <value>This will close this committee and reject the project.</value>
+  </data>
+  <data name="MessageProjectStatus" xml:space="preserve">
+    <value>The project must be in state "{0}".</value>
+  </data>
+  <data name="MessageProjectNotAssignedCoordinator" xml:space="preserve">
+    <value>This project is not assigned to you as coordinator.</value>
+  </data>
+  <data name="MessageProjectNotAssignedAbstratcor" xml:space="preserve">
+    <value>This project is not assigned to you as abstractor.</value>
+  </data>
+  <data name="MessageProjectNoRequester" xml:space="preserve">
+    <value>You are not the requester of this project.</value>
+  </data>
+  <data name="Firstname" xml:space="preserve">
+    <value>First name</value>
+  </data>
+  <data name="Lastname" xml:space="preserve">
+    <value>Last Name</value>
+  </data>
+  <data name="SuperiorCreate" xml:space="preserve">
+    <value>Create principal investigator</value>
+  </data>
+  <data name="NoSuperiors" xml:space="preserve">
+    <value>No superiors</value>
+  </data>
+  <data name="Superiors" xml:space="preserve">
+    <value>Superiors</value>
+  </data>
+  <data name="MessageSuperiorNotFound" xml:space="preserve">
+    <value>Superior not found.</value>
+  </data>
+  <data name="MessageSuperiorNotSubordinate" xml:space="preserve">
+    <value>This superior is not assigned to you.</value>
+  </data>
+  <data name="Edit" xml:space="preserve">
+    <value>edit</value>
+  </data>
+  <data name="SuperiorEdit" xml:space="preserve">
+    <value>Edit principal investigator</value>
+  </data>
+  <data name="RequesterComment" xml:space="preserve">
+    <value>Requester's comment</value>
+  </data>
+  <data name="QuestionDeleteSuperior" xml:space="preserve">
+    <value>Are you sure you want to delete the superior "{0}"?</value>
+  </data>
+  <data name="Administrator" xml:space="preserve">
+    <value>Administrator</value>
+  </data>
+  <data name="Coordinator" xml:space="preserve">
+    <value>Coordinator</value>
+  </data>
+  <data name="Masterdata" xml:space="preserve">
+    <value>Masterdata</value>
+  </data>
+  <data name="Roles" xml:space="preserve">
+    <value>Roles</value>
+  </data>
+  <data name="Users" xml:space="preserve">
+    <value>Users</value>
+  </data>
+  <data name="PleaseLogInMessage" xml:space="preserve">
+    <value>Please log in</value>
+  </data>
+  <data name="WelcomeMessage" xml:space="preserve">
+    <value>Welcome to the Projectrequest Portal 2.0</value>
+  </data>
+  <data name="Accepted" xml:space="preserve">
+    <value>Accepted</value>
+  </data>
+  <data name="ReminderMultipleSelect" xml:space="preserve">
+    <value>Multiple select allowed</value>
+  </data>
+  <data name="Superior" xml:space="preserve">
+    <value>Principal Investigator</value>
+  </data>
+  <data name="DontSpecify" xml:space="preserve">
+    <value>Not specified</value>
+  </data>
+  <data name="CommitteeMembershipCount" xml:space="preserve">
+    <value>Committee count</value>
+  </data>
+  <data name="EthicsCommitteeLater" xml:space="preserve">
+    <value>Hand in ethics committee file later or not neeed</value>
+  </data>
+  <data name="MessageInstituteNotFound" xml:space="preserve">
+    <value>Institute not found</value>
+  </data>
+  <data name="City" xml:space="preserve">
+    <value>City</value>
+  </data>
+  <data name="Complements" xml:space="preserve">
+    <value>Complements</value>
+  </data>
+  <data name="Country" xml:space="preserve">
+    <value>Country</value>
+  </data>
+  <data name="MessageInstituteDeleted" xml:space="preserve">
+    <value>Institute successfully deleted.</value>
+  </data>
+  <data name="MessageInstituteDeleteIllegal" xml:space="preserve">
+    <value>Institute can't be deleted.</value>
+  </data>
+  <data name="Number" xml:space="preserve">
+    <value>Number</value>
+  </data>
+  <data name="PostalCode" xml:space="preserve">
+    <value>Postal code</value>
+  </data>
+  <data name="Requesters" xml:space="preserve">
+    <value>Requesters</value>
+  </data>
+  <data name="State" xml:space="preserve">
+    <value>State</value>
+  </data>
+  <data name="Street" xml:space="preserve">
+    <value>Street</value>
+  </data>
+  <data name="Checked" xml:space="preserve">
+    <value>Checked</value>
+  </data>
+  <data name="DeleteAndReplace" xml:space="preserve">
+    <value>Replace and delete</value>
+  </data>
+  <data name="MessageInstituteChecked" xml:space="preserve">
+    <value>The institute was successfully checked.</value>
+  </data>
+  <data name="Replace" xml:space="preserve">
+    <value>Replace</value>
+  </data>
+  <data name="RequesterCount" xml:space="preserve">
+    <value>Number of requests</value>
+  </data>
+  <data name="MyAssignedProjects" xml:space="preserve">
+    <value>Projects assigned to me</value>
+  </data>
+  <data name="UnassignedProjects" xml:space="preserve">
+    <value>Unassigned Projects</value>
+  </data>
+  <data name="Reset" xml:space="preserve">
+    <value>Reset</value>
+  </data>
+  <data name="MessageReminderSent" xml:space="preserve">
+    <value>Email reminder has been sent.</value>
+  </data>
+  <data name="Selected" xml:space="preserve">
+    <value>Selected</value>
+  </data>
+  <data name="SendReminder" xml:space="preserve">
+    <value>Send reminder emails</value>
+  </data>
+  <data name="LastReminder" xml:space="preserve">
+    <value>Last Email Reminder</value>
+  </data>
+  <data name="ApprovedTag" xml:space="preserve">
+    <value>approved</value>
+  </data>
+  <data name="InfoReopenProject" xml:space="preserve">
+    <value>This will reopen the project request. You can then add new material requests. You do not need to provide any additional information or documents.</value>
+  </data>
+  <data name="ReopenProject" xml:space="preserve">
+    <value>Reopen project request</value>
+  </data>
+  <data name="SelectCoordinator" xml:space="preserve">
+    <value>Select the coordinator</value>
+  </data>
+  <data name="Role" xml:space="preserve">
+    <value>Role</value>
+  </data>
+  <data name="ProjectStatus_Approved" xml:space="preserve">
+    <value>Active</value>
+  </data>
+  <data name="ProjectStatus_Closed" xml:space="preserve">
+    <value>Closed</value>
+  </data>
+  <data name="ProjectStatus_Completed" xml:space="preserve">
+    <value>Completed</value>
+  </data>
+  <data name="ProjectStatus_Draft" xml:space="preserve">
+    <value>Draft</value>
+  </data>
+  <data name="ProjectStatus_InCommittee" xml:space="preserve">
+    <value>In Committee</value>
+  </data>
+  <data name="ProjectStatus_Rejected" xml:space="preserve">
+    <value>Rejected</value>
+  </data>
+  <data name="ProjectStatus_Requested" xml:space="preserve">
+    <value>Requested</value>
+  </data>
+  <data name="ProjectStatus_Surveyed" xml:space="preserve">
+    <value>Surveyed</value>
+  </data>
+  <data name="RoleCreated" xml:space="preserve">
+    <value>Role successfully created.</value>
+  </data>
+  <data name="RoleCreationError" xml:space="preserve">
+    <value>Error creating role!</value>
+  </data>
+  <data name="RoleEdited" xml:space="preserve">
+    <value>Role successfully edited.</value>
+  </data>
+  <data name="TenantCreated" xml:space="preserve">
+    <value>Tenant created.</value>
+  </data>
+  <data name="TenantCreationError" xml:space="preserve">
+    <value>Error creating tenant</value>
+  </data>
+  <data name="Tenants" xml:space="preserve">
+    <value>Tenants</value>
+  </data>
+  <data name="InternalComment" xml:space="preserve">
+    <value>Internal Comment</value>
+  </data>
+  <data name="DataDescription" xml:space="preserve">
+    <value>Description of the required data</value>
+  </data>
+  <data name="Tenant" xml:space="preserve">
+    <value>Tenant</value>
+  </data>
+  <data name="DataRequest" xml:space="preserve">
+    <value>Data Request</value>
+  </data>
+  <data name="MessageErrorUploadFile" xml:space="preserve">
+    <value>Error uploading file</value>
+  </data>
+  <data name="RequestCreate" xml:space="preserve">
+    <value>Create request</value>
+  </data>
+  <data name="Accept" xml:space="preserve">
+    <value>Approve project</value>
+  </data>
+  <data name="BeginReview" xml:space="preserve">
+    <value>Submit request</value>
+  </data>
+  <data name="ChangedNeeded" xml:space="preserve">
+    <value>Request correction</value>
+  </data>
+  <data name="Complete" xml:space="preserve">
+    <value>Complete</value>
+  </data>
+  <data name="Reject" xml:space="preserve">
+    <value>Reject project</value>
+  </data>
+  <data name="Reopen" xml:space="preserve">
+    <value>Reopen</value>
+  </data>
+  <data name="StatusChangeInvalid" xml:space="preserve">
+    <value>The status change is not valid</value>
+  </data>
+  <data name="StatusChanged" xml:space="preserve">
+    <value>The status has been successfully changed.</value>
+  </data>
+  <data name="Attachments" xml:space="preserve">
+    <value>Attachments</value>
+  </data>
+  <data name="UploadDate" xml:space="preserve">
+    <value>Upload-date</value>
+  </data>
+  <data name="GremiumAssigned" xml:space="preserve">
+    <value>Gremim assigned</value>
+  </data>
+  <data name="MessageDataCreated" xml:space="preserve">
+    <value>Data request created</value>
+  </data>
+  <data name="AbstractionsCreate" xml:space="preserve">
+    <value>Document delivery</value>
+  </data>
+  <data name="Added" xml:space="preserve">
+    <value>added</value>
+  </data>
+  <data name="Back" xml:space="preserve">
+    <value>Back</value>
+  </data>
+  <data name="MessageFileUploaded" xml:space="preserve">
+    <value>The file was uploaded</value>
+  </data>
+  <data name="Save" xml:space="preserve">
+    <value>Save</value>
+  </data>
+  <data name="RequiredField" xml:space="preserve">
+    <value>That's a required field</value>
+  </data>
+  <data name="MessageDataAbstractionCreated" xml:space="preserve">
+    <value>Data request successfully documented</value>
+  </data>
+  <data name="DataAbstraction" xml:space="preserve">
+    <value>Data abstraction</value>
+  </data>
+  <data name="PublicId" xml:space="preserve">
+    <value>Projectnumber</value>
+  </data>
+  <data name="Actions" xml:space="preserve">
+    <value>Actions</value>
+  </data>
+  <data name="My" xml:space="preserve">
+    <value>Mine</value>
+  </data>
+  <data name="New" xml:space="preserve">
+    <value>new</value>
+  </data>
+  <data name="hello" xml:space="preserve">
+    <value>Hello</value>
+  </data>
+  <data name="Data" xml:space="preserve">
+    <value>Data</value>
+  </data>
+  <data name="ModalStatusHeader" xml:space="preserve">
+    <value>The requests changes the status</value>
+  </data>
+  <data name="ModalStatusQuestion" xml:space="preserve">
+    <value>Would you like to comment that?</value>
+  </data>
+  <data name="PossibleActions" xml:space="preserve">
+    <value>Possible actions</value>
+  </data>
+  <data name="ProjectProgress" xml:space="preserve">
+    <value>Project progress</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>Close</value>
+  </data>
+  <data name="OneofTwoChoose" xml:space="preserve">
+    <value>Choose samples or cases</value>
+  </data>
+  <data name="ADUserName" xml:space="preserve">
+    <value>AD-Username</value>
+  </data>
+  <data name="CreateAccount" xml:space="preserve">
+    <value>Create account</value>
+  </data>
+  <data name="EmailOrUsername" xml:space="preserve">
+    <value>E-mail (no organisational account) / user name (with organisational account)</value>
+  </data>
+  <data name="EnterEmail" xml:space="preserve">
+    <value>Please enter your email address.</value>
+  </data>
+  <data name="ForgotPassword" xml:space="preserve">
+    <value>Forgot pasword?</value>
+  </data>
+  <data name="NoAccount" xml:space="preserve">
+    <value>Not a member yet?</value>
+  </data>
+  <data name="PasswordLength" xml:space="preserve">
+    <value>The {0} must be at least {2} characters long.</value>
+  </data>
+  <data name="PasswordRepeatNotMatch" xml:space="preserve">
+    <value>The password and confirmation password do not match.</value>
+  </data>
+  <data name="possiblynoadaccount" xml:space="preserve">
+    <value>It seems that you don't have an organisational account.</value>
+  </data>
+  <data name="RegisterHere" xml:space="preserve">
+    <value>Register here</value>
+  </data>
+  <data name="RequiredEmailUsername" xml:space="preserve">
+    <value>E-mail or username ist required!</value>
+  </data>
+  <data name="Submit" xml:space="preserve">
+    <value>Submit</value>
+  </data>
+  <data name="AccountAppoved" xml:space="preserve">
+    <value>Your account has been approved.</value>
+  </data>
+  <data name="AccountApproval" xml:space="preserve">
+    <value>Account approval</value>
+  </data>
+  <data name="RegisterStatus" xml:space="preserve">
+    <value>Status of registration</value>
+  </data>
+  <data name="Registration" xml:space="preserve">
+    <value>Registration</value>
+  </data>
+  <data name="RegistrationReview" xml:space="preserve">
+    <value>Your identity will be reviewed.</value>
+  </data>
+  <data name="RegistrationStarted" xml:space="preserve">
+    <value>You have been registered in the portal.</value>
+  </data>
+  <data name="AdditionalDemand" xml:space="preserve">
+    <value>Additional demand</value>
+  </data>
+  <data name="AddRequest" xml:space="preserve">
+    <value>Add request</value>
+  </data>
+  <data name="AssignGremium" xml:space="preserve">
+    <value>Assign gremium members</value>
+  </data>
+  <data name="Gotologinpage" xml:space="preserve">
+    <value>Go to login page</value>
+  </data>
+  <data name="Leavesite" xml:space="preserve">
+    <value>Leave site</value>
+  </data>
+  <data name="RequestEdit" xml:space="preserve">
+    <value>Edit request</value>
+  </data>
+  <data name="ChooseRequestKind" xml:space="preserve">
+    <value>Please choose a request kind</value>
+  </data>
+  <data name="Account" xml:space="preserve">
+    <value>Account</value>
+  </data>
+  <data name="Authentication" xml:space="preserve">
+    <value>Authentication</value>
+  </data>
+  <data name="ConfirmEmail" xml:space="preserve">
+    <value>Confirm email</value>
+  </data>
+  <data name="ConfirmEmailConfirmed" xml:space="preserve">
+    <value>Thank you for confirming your email adress.</value>
+  </data>
+  <data name="EmailChanged" xml:space="preserve">
+    <value>Email changed</value>
+  </data>
+  <data name="PasswordChanged" xml:space="preserve">
+    <value>Password changed</value>
+  </data>
+  <data name="TwoFactorAuthentication" xml:space="preserve">
+    <value>Two-Factor authentication</value>
+  </data>
+  <data name="TwoFactorChanged" xml:space="preserve">
+    <value>Two factor authentication changed.</value>
+  </data>
+  <data name="DataNotValid" xml:space="preserve">
+    <value>Data not valid</value>
+  </data>
+  <data name="NameChanged" xml:space="preserve">
+    <value>The name was changed</value>
+  </data>
+  <data name="NoChanges" xml:space="preserve">
+    <value>There were not changes done</value>
+  </data>
+  <data name="TelephoneChanged" xml:space="preserve">
+    <value>The phone number changed</value>
+  </data>
+  <data name="EmailConfirm" xml:space="preserve">
+    <value>An email was sent to confirm the new email adress.</value>
+  </data>
+  <data name="MainPage" xml:space="preserve">
+    <value>Main page</value>
+  </data>
+  <data name="RememberBrowser" xml:space="preserve">
+    <value>Remember browser</value>
+  </data>
+  <data name="SendCode" xml:space="preserve">
+    <value>Send code</value>
+  </data>
+  <data name="VerifyCode" xml:space="preserve">
+    <value>Code verification</value>
+  </data>
+  <data name="InvalidCode" xml:space="preserve">
+    <value>The code given is not valid</value>
+  </data>
+  <data name="LockedOut" xml:space="preserve">
+    <value>Locked out</value>
+  </data>
+  <data name="LockedOutText" xml:space="preserve">
+    <value>The account is locked out. Please try again later.</value>
+  </data>
+  <data name="MessageProjectEdit" xml:space="preserve">
+    <value>The project has been edited</value>
+  </data>
+  <data name="ProjectEdit" xml:space="preserve">
+    <value>Edit project request</value>
+  </data>
+  <data name="UploadedFileName" xml:space="preserve">
+    <value>Uploaded file</value>
+  </data>
+  <data name="ForgotPasswordConfirmationText" xml:space="preserve">
+    <value>Please check your email to reset your password.</value>
+  </data>
+  <data name="PasswordResetConfirmation" xml:space="preserve">
+    <value>Your password has been successfully reset.</value>
+  </data>
+  <data name="PasswordResetConfirmationText" xml:space="preserve">
+    <value>Your password has been reset.</value>
+  </data>
+  <data name="MessageProjectNotAssignedAbstractor" xml:space="preserve">
+    <value>You are not the abstractor of this project.</value>
+  </data>
+  <data name="MessageProjectNotRequester" xml:space="preserve">
+    <value>You are not the requester of this project.</value>
+  </data>
+  <data name="NotificationExtension_GetNotificationKeyByType_Key_is_invalid" xml:space="preserve">
+    <value>Key is invalid.</value>
+  </data>
+  <data name="AcademicTitle" xml:space="preserve">
+    <value>Academic title</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>cancel</value>
+  </data>
+  <data name="IdentityCheck" xml:space="preserve">
+    <value>Identity check</value>
+  </data>
+  <data name="PasswordAnswer" xml:space="preserve">
+    <value>Password answer</value>
+  </data>
+  <data name="PasswordQuestion" xml:space="preserve">
+    <value>Password question</value>
+  </data>
+  <data name="Reports" xml:space="preserve">
+    <value>Reports</value>
+  </data>
+  <data name="SelectCoordinator1" xml:space="preserve">
+    <value>Select the coordinator</value>
+  </data>
+  <data name="RightsManagement" xml:space="preserve">
+    <value>Rights management</value>
+  </data>
+  <data name="startDataRequest" xml:space="preserve">
+    <value>Start data request</value>
+  </data>
+  <data name="startBiobankRequest" xml:space="preserve">
+    <value>Start sample request</value>
+  </data>
+  <data name="startBiobankDIZRequest" xml:space="preserve">
+    <value>Start data and sample request</value>
+  </data>
+  <data name="DataAndSamples" xml:space="preserve">
+    <value>Data and samples</value>
+  </data>
+  <data name="startBiobankDIZText" xml:space="preserve">
+    <value>This option allows you to request samples from the biobank and associated routine or research data from the Medical Data Integration Centre for shared use.</value>
+  </data>
+  <data name="startBiobankText" xml:space="preserve">
+    <value>With this option, you can request access to human liquid or tissue samples from the biobank.</value>
+  </data>
+  <data name="startDIZText" xml:space="preserve">
+    <value>This option allows you to request access to routine and research data from the Medical Data Integration Centre.</value>
+  </data>
+  <data name="RolesManagement" xml:space="preserve">
+    <value>Roles management</value>
+  </data>
+  <data name="TenantManagement" xml:space="preserve">
+    <value>Tenant management</value>
+  </data>
+  <data name="UserManagement" xml:space="preserve">
+    <value>User management</value>
+  </data>
+  <data name="SuretoDelete" xml:space="preserve">
+    <value>Are you sure you want to delete {0}?</value>
+  </data>
+  <data name="SuretoDeleteAttachment" xml:space="preserve">
+    <value>Are you sure to delete the attachment?</value>
+  </data>
+  <data name="Attachment" xml:space="preserve">
+    <value>Attachment</value>
+  </data>
+  <data name="Approve" xml:space="preserve">
+    <value>Approve</value>
+  </data>
+  <data name="MessageUserApproved" xml:space="preserve">
+    <value>The user was approved successfully.</value>
+  </data>
+  <data name="CreateRequest" xml:space="preserve">
+    <value>Create request</value>
+  </data>
+  <data name="CreateRequestText" xml:space="preserve">
+    <value>You can create a new request here.</value>
+  </data>
+  <data name="OverviewRequests" xml:space="preserve">
+    <value>Requests overview</value>
+  </data>
+  <data name="Rights" xml:space="preserve">
+    <value>Rights</value>
+  </data>
+  <data name="OverviewVotes" xml:space="preserve">
+    <value>Current votes</value>
+  </data>
+  <data name="OverviewVotesText" xml:space="preserve">
+    <value>Your can here go to the votes overview.</value>
+  </data>
+  <data name="MessageProjectNotEdited" xml:space="preserve">
+    <value>The project has not been edited.</value>
+  </data>
+  <data name="Administration" xml:space="preserve">
+    <value>Administration</value>
+  </data>
+  <data name="Approved" xml:space="preserve">
+    <value>Approved</value>
+  </data>
+  <data name="BeginVote" xml:space="preserve">
+    <value>Begin vote</value>
+  </data>
+  <data name="Coordination" xml:space="preserve">
+    <value>Coordination</value>
+  </data>
+  <data name="Requests" xml:space="preserve">
+    <value>Requests</value>
+  </data>
+  <data name="Votings" xml:space="preserve">
+    <value>Votings</value>
+  </data>
+  <data name="MessageMaterialDeleted" xml:space="preserve">
+    <value>Material deleted</value>
+  </data>
+  <data name="delivered" xml:space="preserve">
+    <value>delivered</value>
+  </data>
+  <data name="MessageNoDataRequest" xml:space="preserve">
+    <value>No data request found</value>
+  </data>
+  <data name="LegalBasis" xml:space="preserve">
+    <value>Legal basis</value>
+  </data>
+  <data name="DataProtection" xml:space="preserve">
+    <value>Data protection</value>
+  </data>
+  <data name="Pseudonymization" xml:space="preserve">
+    <value>Pseudonymisation</value>
+  </data>
+  <data name="EthicsApplication" xml:space="preserve">
+    <value>Ethics application</value>
+  </data>
+  <data name="MessageDataUpdated" xml:space="preserve">
+    <value>Data request updated</value>
+  </data>
+  <data name="AccessFailedCount" xml:space="preserve">
+    <value>Access failed count</value>
+  </data>
+  <data name="EmailConfirmed" xml:space="preserve">
+    <value>Email confirmed</value>
+  </data>
+  <data name="LockoutEnabled" xml:space="preserve">
+    <value>Lockout enabled</value>
+  </data>
+  <data name="LockoutEnd" xml:space="preserve">
+    <value>Lockout end</value>
+  </data>
+  <data name="UpdateDate" xml:space="preserve">
+    <value>Update date</value>
+  </data>
+  <data name="LastActivityDate" xml:space="preserve">
+    <value>Last activity date</value>
+  </data>
+  <data name="LastLoginDate" xml:space="preserve">
+    <value>Last login date</value>
+  </data>
+  <data name="TwoFactorEmailInfo" xml:space="preserve">
+    <value>An access code will be sent to you by email</value>
+  </data>
+  <data name="NoAccessRights" xml:space="preserve">
+    <value>You do not have the required rights to view this page.</value>
+  </data>
+  <data name="AccessNotPermitted" xml:space="preserve">
+    <value>Access not permitted</value>
+  </data>
+  <data name="And" xml:space="preserve">
+    <value>and</value>
+  </data>
+  <data name="IdentityCheckAndApproval" xml:space="preserve">
+    <value>Identity check and approval</value>
+  </data>
+  <data name="EmailVerification" xml:space="preserve">
+    <value>Verification of your email address</value>
+  </data>
+  <data name="NewUsers" xml:space="preserve">
+    <value>New users</value>
+  </data>
+  <data name="EmailChangeNotForAD" xml:space="preserve">
+    <value>You have an organisational-account. The password cannot be changed at this point.</value>
+  </data>
+  <data name="YourPI" xml:space="preserve">
+    <value>Your principle investigator</value>
+  </data>
+  <data name="YourCentrum" xml:space="preserve">
+    <value>Your centrum</value>
+  </data>
+  <data name="YourPosition" xml:space="preserve">
+    <value>Your position</value>
+  </data>
+  <data name="ProjectNameAndDescription" xml:space="preserve">
+    <value>Project title and description</value>
+  </data>
+  <data name="Action" xml:space="preserve">
+    <value>Action</value>
+  </data>
+  <data name="DeleteProjectConfirmText" xml:space="preserve">
+    <value>Do you really want to delete this project?</value>
+  </data>
+  <data name="DeleteProject" xml:space="preserve">
+    <value>Delete project</value>
+  </data>
+  <data name="AddSamples" xml:space="preserve">
+    <value>Add samples</value>
+  </data>
+  <data name="LastChangeDate" xml:space="preserve">
+    <value>Last change date</value>
+  </data>
+  <data name="LastStatusChangeDate" xml:space="preserve">
+    <value>Last status update</value>
+  </data>
+  <data name="Tasks" xml:space="preserve">
+    <value>Tasks</value>
+  </data>
+  <data name="NewTaskReceived" xml:space="preserve">
+    <value>You have been assigned a new task.</value>
+  </data>
+  <data name="CorrectionRequired" xml:space="preserve">
+    <value>Correction required</value>
+  </data>
+  <data name="YourMessage" xml:space="preserve">
+    <value>Your message (use @ for mentions)</value>
+  </data>
+  <data name="MessageProjectAccessNotAuthorized" xml:space="preserve">
+    <value>You are not authorized to access this project.</value>
+  </data>
+  <data name="MessageProjectCommitteeViewNotAuthorized" xml:space="preserve">
+    <value>You are not authorized to see the committee for this project.</value>
+  </data>
+  <data name="funding" xml:space="preserve">
+    <value>Funding</value>
+  </data>
+  <data name="scope" xml:space="preserve">
+    <value>Scope of application</value>
+  </data>
+  <data name="participation" xml:space="preserve">
+    <value>Type of participation</value>
+  </data>
+  <data name="dataCategories" xml:space="preserve">
+    <value>Data categories</value>
+  </data>
+  <data name="hpc_description" xml:space="preserve">
+    <value>Are analyses planned that place high demands on computing power or memory requirements, e.g. for artificial intelligence (machine learning, deep learning) or distributed/parallel computing?</value>
+  </data>
+  <data name="chooseUser" xml:space="preserve">
+    <value>Choose an user</value>
+  </data>
+  <data name="BeginCommitteeDate" xml:space="preserve">
+    <value>In committee since</value>
+  </data>
+  <data name="chooseSampleType" xml:space="preserve">
+    <value>Choose a sample type</value>
+  </data>
+  <data name="chooseDiagnosis" xml:space="preserve">
+    <value>Please choose a diagnosis</value>
+  </data>
+  <data name="requestRejected" xml:space="preserve">
+    <value>Your request was rejected</value>
+  </data>
+  <data name="ConfirmAccount" xml:space="preserve">
+    <value>Confirm account</value>
+  </data>
+  <data name="LoginError" xml:space="preserve">
+    <value>Error during login.</value>
+  </data>
+  <data name="EmailOrUsernameShort" xml:space="preserve">
+    <value>Email or organisational-username</value>
+  </data>
+  <data name="Biobank" xml:space="preserve">
+    <value>Samples</value>
+  </data>
+  <data name="DIZ" xml:space="preserve">
+    <value>Data</value>
+  </data>
+  <data name="BiobankDIZ" xml:space="preserve">
+    <value>Data &amp; Samples</value>
+  </data>
+  <data name="TitleChanged" xml:space="preserve">
+    <value>The title was changed successfully</value>
+  </data>
+  <data name="ProjectRequests" xml:space="preserve">
+    <value>Project requests</value>
+  </data>
+  <data name="ProjectManagement" xml:space="preserve">
+    <value>Project management</value>
+  </data>
+  <data name="OwnProjects" xml:space="preserve">
+    <value>Own projects</value>
+  </data>
+  <data name="changenamerequired" xml:space="preserve">
+    <value>Please set your first and last name.</value>
+  </data>
+  <data name="changenamerequiredtext" xml:space="preserve">
+    <value>Use the editing function in your profile. To do this, click on your name to the left of the logout.</value>
+  </data>
+  <data name="TheLogin" xml:space="preserve">
+    <value>Login</value>
+  </data>
+  <data name="InternalCommentInfo" xml:space="preserve">
+    <value>You can leave an internal comment here. This can only be read by the committee members.</value>
+  </data>
+  <data name="Permissions" xml:space="preserve">
+    <value>Permissions</value>
+  </data>
+  <data name="InfoDevelopment" xml:space="preserve">
+    <value>This is the Development System</value>
+  </data>
+  <data name="ToMyAssignedVotes" xml:space="preserve">
+    <value>Projects assigned to me in committee vote</value>
+  </data>
+  <data name="ToAllVotes" xml:space="preserve">
+    <value>All active committee votes</value>
+  </data>
+  <data name="ApproveUser" xml:space="preserve">
+    <value>Approve user</value>
+  </data>
+  <data name="MessageUserHasToHaveMinOneRole" xml:space="preserve">
+    <value>A user must be assigned to at least one role in a tenant!</value>
+  </data>
+  <data name="MessageUserHasToHaveMinOneTenant" xml:space="preserve">
+    <value>A user must be assigned to at least one tenant!</value>
+  </data>
+  <data name="GeneralInformation" xml:space="preserve">
+    <value>General Information</value>
+  </data>
+  <data name="MyRequests" xml:space="preserve">
+    <value>My requests</value>
+  </data>
+  <data name="MyRequestsText" xml:space="preserve">
+    <value>You can find an overview over all your requests here.</value>
+  </data>
+  <data name="DescriptionFiles" xml:space="preserve">
+    <value>Description files</value>
+  </data>
+  <data name="EthicsCommitteeFiles" xml:space="preserve">
+    <value>Ethics committee files</value>
+  </data>
+  <data name="SuperiorEmail" xml:space="preserve">
+    <value>Email principal investigator</value>
+  </data>
+  <data name="CentrumOther" xml:space="preserve">
+    <value>Other institution</value>
+  </data>
+  <data name="Internal" xml:space="preserve">
+    <value>internal</value>
+  </data>
+  <data name="ContributingInstitution" xml:space="preserve">
+    <value>Contributing institution (principle investigator is from the institution that submitted the data or samples)</value>
+  </data>
+  <data name="RequesterIsPI" xml:space="preserve">
+    <value>I'm the principle investigator</value>
+  </data>
+  <data name="ResearchPartner" xml:space="preserve">
+    <value>Research partner</value>
+  </data>
+  <data name="ConsentDetails" xml:space="preserve">
+    <value>Consent details</value>
+  </data>
+  <data name="Centrum" xml:space="preserve">
+    <value>Institution</value>
+  </data>
+  <data name="EmailPI" xml:space="preserve">
+    <value>Email of principle investigator</value>
+  </data>
+  <data name="EmailPIConfirm" xml:space="preserve">
+    <value>Email of principle investigator confirmation</value>
+  </data>
+  <data name="Other" xml:space="preserve">
+    <value>other</value>
+  </data>
+  <data name="FundingOther" xml:space="preserve">
+    <value>other funding</value>
+  </data>
+  <data name="LegalBasisOther" xml:space="preserve">
+    <value>other legal basis</value>
+  </data>
+  <data name="ProjectKindOther" xml:space="preserve">
+    <value>other kind of project</value>
+  </data>
+  <data name="ScopeOther" xml:space="preserve">
+    <value>other scope</value>
+  </data>
+  <data name="ProjectSpecification" xml:space="preserve">
+    <value>Further project specification</value>
+  </data>
+  <data name="chooseLegalBasis" xml:space="preserve">
+    <value>Choose legal basis</value>
+  </data>
+  <data name="chooseFinanciation" xml:space="preserve">
+    <value>Choose financiation</value>
+  </data>
+  <data name="chooseScope" xml:space="preserve">
+    <value>Choose scope</value>
+  </data>
+  <data name="chooseProjectKind" xml:space="preserve">
+    <value>Choose kind of project</value>
+  </data>
+  <data name="chooseCentrum" xml:space="preserve">
+    <value>Choose institution</value>
+  </data>
+  <data name="DescriptionFilesOptional" xml:space="preserve">
+    <value>Description files (optional)</value>
+  </data>
+  <data name="EditGeneralInformation" xml:space="preserve">
+    <value>Edit general information</value>
+  </data>
+  <data name="StudyCode" xml:space="preserve">
+    <value>Study code (e.g. EPa no., if available)</value>
+  </data>
+  <data name="CTONo" xml:space="preserve">
+    <value>CTO number</value>
+  </data>
+  <data name="chooseDataCategory" xml:space="preserve">
+    <value>Choose data categories</value>
+  </data>
+  <data name="ChooseDataProtection" xml:space="preserve">
+    <value>Choose dataprotection option</value>
+  </data>
+  <data name="ChoosePseudonymisation" xml:space="preserve">
+    <value>Choose the pseudonymisation</value>
+  </data>
+  <data name="ChooseCTONo" xml:space="preserve">
+    <value>Enter the corresponding CTO number (e. g. "23-0449").</value>
+  </data>
+  <data name="ResetPassword" xml:space="preserve">
+    <value>Reset password</value>
+  </data>
+  <data name="ConfirmAccountText" xml:space="preserve">
+    <value>Confirm your user account by using the link in the registration e-mail.</value>
+  </data>
+  <data name="OverviewYourRequestsText" xml:space="preserve">
+    <value>An overview of requests in which you have been assigned as coordinator can be found here.</value>
+  </data>
+  <data name="ErrorDeletingFile" xml:space="preserve">
+    <value>Error deleting file!</value>
+  </data>
+  <data name="SuccesDeletingFile" xml:space="preserve">
+    <value>File deleted successful.</value>
+  </data>
+  <data name="SuccessAddingFile" xml:space="preserve">
+    <value>Sucessfule added file.</value>
+  </data>
+  <data name="SuccessStatusChanged" xml:space="preserve">
+    <value>The status changed successful.</value>
+  </data>
+  <data name="justification" xml:space="preserve">
+    <value>Reason</value>
+  </data>
+  <data name="OverviewVotesTextAsignedProjects" xml:space="preserve">
+    <value>Here you can go directly to the votes of the projects in which you have been assigned as coordinator.</value>
+  </data>
+  <data name="ErrorDuringRequest" xml:space="preserve">
+    <value>An error occurred while processing your request.</value>
+  </data>
+  <data name="ErrorDuringRequestMessage" xml:space="preserve">
+    <value>If the error occurs frequently, please contact the administrator stating the error code.</value>
+  </data>
+  <data name="AuthenticatorApp" xml:space="preserve">
+    <value>Authenticator App</value>
+  </data>
+  <data name="UseRecoveryCode" xml:space="preserve">
+    <value>Use recovery code</value>
+  </data>
+  <data name="VerifyAuthenticatorCode" xml:space="preserve">
+    <value>Verify authenticator code</value>
+  </data>
+  <data name="LostAuthenticator" xml:space="preserve">
+    <value>Lost your authenticator?</value>
+  </data>
+  <data name="Verify" xml:space="preserve">
+    <value>verify</value>
+  </data>
+  <data name="SetupAuthenticatorApp" xml:space="preserve">
+    <value>Setup authenticator app</value>
+  </data>
+  <data name="AddAuthenticatorApp" xml:space="preserve">
+    <value>Add authenticator app</value>
+  </data>
+  <data name="SetupAuthenticatorHeader" xml:space="preserve">
+    <value>Setting up authentication with an app</value>
+  </data>
+  <data name="Or" xml:space="preserve">
+    <value>or</value>
+  </data>
+  <data name="SetupAuthenticatorAppText1" xml:space="preserve">
+    <value>Download a two-factor authentication app, e. g.</value>
+  </data>
+  <data name="SetupAuthenticatorAppText21" xml:space="preserve">
+    <value>Scan the QR code or enter this key in the app:</value>
+  </data>
+  <data name="SetupAuthenticatorAppText22" xml:space="preserve">
+    <value>Spaces and capitalisation are not important.</value>
+  </data>
+  <data name="VerificationCode" xml:space="preserve">
+    <value>Verification code</value>
+  </data>
+  <data name="SetupAuthenticatorAppText3" xml:space="preserve">
+    <value>After you have scanned the QR code or entered the key, the app displays a unique code. Enter this code in the confirmation field below and confirm it by clicking the ‘Verify code’ button.</value>
+  </data>
+  <data name="For" xml:space="preserve">
+    <value>for</value>
+  </data>
+  <data name="AddAuthenticatorAppError" xml:space="preserve">
+    <value>Error when activating the Authenticator app</value>
+  </data>
+  <data name="AddAuthenticatorAppSuccessful" xml:space="preserve">
+    <value>Authenticator app successfully activated</value>
+  </data>
+  <data name="RecoveryCodesLeft" xml:space="preserve">
+    <value>{0} recovery codes left</value>
+  </data>
+  <data name="LockoutPermanent" xml:space="preserve">
+    <value>Lockout permanent</value>
+  </data>
+  <data name="Authorisation" xml:space="preserve">
+    <value>Authorisation</value>
+  </data>
+  <data name="YourAuthorisations" xml:space="preserve">
+    <value>Your authorisations</value>
+  </data>
+  <data name="ProjectManagementByStatus" xml:space="preserve">
+    <value>Projects by status</value>
+  </data>
+  <data name="AllProjects" xml:space="preserve">
+    <value>All projects</value>
+  </data>
+  <data name="AllVotes" xml:space="preserve">
+    <value>All votes</value>
+  </data>
+  <data name="OverviewVotesAsignedProjects" xml:space="preserve">
+    <value>Voting coordination of your projects</value>
+  </data>
+  <data name="OverviewVotesButton" xml:space="preserve">
+    <value>to the votes</value>
+  </data>
+  <data name="MessageNoVoteExists" xml:space="preserve">
+    <value>There has been no vote on this project.</value>
+  </data>
+  <data name="MessageEqualUsersChoosen" xml:space="preserve">
+    <value>You have selected the same user for both selections. If you did not intend this, please correct your selection.</value>
+  </data>
+  <data name="CurrentVotes" xml:space="preserve">
+    <value>Current votes</value>
+  </data>
+  <data name="VoteDeadline" xml:space="preserve">
+    <value>Vote deadline</value>
+  </data>
+  <data name="MessageProjectCommitteeCreateVoteNotAuthorized" xml:space="preserve">
+    <value>You are not authorised to cast a vote for this vote.</value>
+  </data>
+  <data name="SecVoteForGremium" xml:space="preserve">
+    <value>Vote for a committee member</value>
+  </data>
+  <data name="MainRequest" xml:space="preserve">
+    <value>Main request</value>
+  </data>
+  <data name="AdditionalClaim" xml:space="preserve">
+    <value>Additional claim</value>
+  </data>
+  <data name="NoVotesAvailable" xml:space="preserve">
+    <value>No votes available</value>
+  </data>
+  <data name="VoteForUser" xml:space="preserve">
+    <value>Vote for user</value>
+  </data>
+  <data name="PageInfoCommitteeAssign" xml:space="preserve">
+    <value>Please select from the list of “committee members” below those who should take part in the vote on this request. You can also set a deadline for the survey, but this is currently only for guidance. You also have the option of entering an internal comment, which will only be visible to the committee members of this vote. The list of committee members can be edited until the status is set to “In vote” in the project view using the “Start vote” button.</value>
+  </data>
+  <data name="CoordinatorsView" xml:space="preserve">
+    <value>Coordination view</value>
+  </data>
+  <data name="AssignedToMe" xml:space="preserve">
+    <value>Assigned to me</value>
+  </data>
+  <data name="ProjectView" xml:space="preserve">
+    <value>Project view</value>
+  </data>
+  <data name="ManageAttachments" xml:space="preserve">
+    <value>Manage attachments</value>
+  </data>
+  <data name="PageInfoProjectDetails" xml:space="preserve">
+    <value>This page provides an overview of the current project status and all relevant data. As a requester, you can submit requests for review, correct data and make additional requests here. In a coordination role, you can accept or reject projects or request corrections based on the result of the vote. These actions are not available in the ‘read-only’ view.</value>
+  </data>
+  <data name="PageInfoHeader" xml:space="preserve">
+    <value>Information about this page</value>
+  </data>
+  <data name="PageInfoUserDetails" xml:space="preserve">
+    <value>On this page, user information can be displayed and managed. During the sharing process, users can be assigned to specific tenants and one or more roles. This allows for precise control over the users' permissions and access rights within the system.</value>
+  </data>
+  <data name="PageInfoNewUsers" xml:space="preserve">
+    <value>This page displays only newly registered users. After selecting a user, their details can be viewed, and during the sharing process, a tenant and one or more roles can be assigned.</value>
+  </data>
+  <data name="PageInfoCommitteeVote" xml:space="preserve">
+    <value>On this page, you can view the votes already cast on the project, cast your vote and communicate with the committee members via chat in order to vote on the current voting round. All project information is available to you via a link. These actions are not available in the ‘read-only’ view.</value>
+  </data>
+  <data name="VotersView" xml:space="preserve">
+    <value>Voters view</value>
+  </data>
+  <data name="MyOpenVotes" xml:space="preserve">
+    <value>My active votes</value>
+  </data>
+  <data name="AllAssignedToMe" xml:space="preserve">
+    <value>All votes assigned to me</value>
+  </data>
+  <data name="AutmomaticLogoutIn" xml:space="preserve">
+    <value>logout in</value>
+  </data>
+  <data name="HiddenColumns" xml:space="preserve">
+    <value>Hidden columns</value>
+  </data>
+  <data name="DialogInfoCreateMaterial" xml:space="preserve">
+    <value>Select the number of samples, cases and specify the material.</value>
+  </data>
+  <data name="Copy" xml:space="preserve">
+    <value>copy</value>
+  </data>
+  <data name="Print" xml:space="preserve">
+    <value>print</value>
+  </data>
+  <data name="Overview" xml:space="preserve">
+    <value>overview</value>
+  </data>
+  <data name="UsedBrowsersButton" xml:space="preserve">
+    <value>You have used the browser's navigation buttons. Please note that you will create a new enquiry if you make a new entry. Please use the menu to navigate to the previous request or use the available buttons on the page.</value>
+  </data>
+  <data name="NoPossibleActions" xml:space="preserve">
+    <value>Currently, no actions can be performed.</value>
+  </data>
+  <data name="GoGitLab" xml:space="preserve">
+    <value>View GitLab project details</value>
+  </data>
+  <data name="AliquotAmount" xml:space="preserve">
+    <value>Aliquotamount</value>
+  </data>
+  <data name="PageInfoBiobankCreate" xml:space="preserve">
+    <value>&lt;p&gt;On this page, you can compile the biological samples required for your request. Use the &lt;i&gt;‘Add samples’&lt;/i&gt; function to expand your personal sample list step by step. In a dialogue box, you can specify the number of cases or samples and specify the desired material and the associated disease entity based on the ICD-10 catalogue. Once your table is complete, click on &lt;i&gt;‘Save’&lt;/i&gt; to confirm your selection. This clearly specifies the desired material for the request. It is also possible to upload a sample list as a file that already contains all the relevant information about the biomaterial. This allows even more extensive requests to be recorded efficiently.&lt;/p&gt;</value>
+  </data>
+  <data name="AliquotUnit" xml:space="preserve">
+    <value>Unit</value>
+  </data>
+  <data name="MainBanner" xml:space="preserve">
+    <value>Welcome to the Project Request Portal – a joint service provided by the Biobank and the Medical Data Integration Centre.</value>
+  </data>
+  <data name="AuthenticationFailure" xml:space="preserve">
+    <value>The authentication failed.</value>
+  </data>
+  <data name="HomeBanner" xml:space="preserve">
+    <value>Welcome to the Project Request Portal – a joint service provided by the Biobank and the Medical Data Integration Centre. You can use the portal to submit requests to use data and/or biological samples.</value>
+  </data>
+  <data name="MessageRolesAssigned" xml:space="preserve">
+    <value>The roles have been successfully assigned.</value>
+  </data>
+  <data name="UserRoleTenant" xml:space="preserve">
+    <value>Roles in tenants</value>
+  </data>
+  <data name="MessageUserHasNotTenant" xml:space="preserve">
+    <value>They are not assigned to the client required to display the project.</value>
+  </data>
+  <data name="TenantsAndRoles" xml:space="preserve">
+    <value>Tenants and roles</value>
+  </data>
+  <data name="EditTenantsAndRoles" xml:space="preserve">
+    <value>Edit roles and tenants</value>
+  </data>
+  <data name="CommitteeList" xml:space="preserve">
+    <value>Committee list</value>
+  </data>
+  <data name="chooseUserOrList" xml:space="preserve">
+    <value>Choose user or list</value>
+  </data>
+  <data name="SelectGroup" xml:space="preserve">
+    <value>Select group</value>
+  </data>
+  <data name="EditGroup" xml:space="preserve">
+    <value>Edit group</value>
+  </data>
+  <data name="DeleteGroup" xml:space="preserve">
+    <value>Delete group</value>
+  </data>
+  <data name="UserAlreadyExists" xml:space="preserve">
+    <value>The user already exists.</value>
+  </data>
+  <data name="UserCreated" xml:space="preserve">
+    <value>The user was successfully registered.</value>
+  </data>
+  <data name="CreateNewUser" xml:space="preserve">
+    <value>Create new user</value>
+  </data>
+  <data name="MaterialOther" xml:space="preserve">
+    <value>Other material</value>
+  </data>
+  <data name="SampleFile" xml:space="preserve">
+    <value>Samplelist</value>
+  </data>
+  <data name="UploadSampleFile" xml:space="preserve">
+    <value>Upload samplelist</value>
+  </data>
+  <data name="SampleFiles" xml:space="preserve">
+    <value>Sample lists</value>
+  </data>
+  <data name="ReadMore" xml:space="preserve">
+    <value>read more</value>
+  </data>
+  <data name="WarningUserNotCreated" xml:space="preserve">
+    <value>The user could not be created with the specified data.</value>
+  </data>
+  <data name="SuccessUserCreated" xml:space="preserve">
+    <value>The user was successfully created.</value>
+  </data>
+  <data name="ErrorServerErrorSave" xml:space="preserve">
+    <value>Server error while saving!</value>
+  </data>
+  <data name="WarningListSave" xml:space="preserve">
+    <value>List could not be saved!</value>
+  </data>
+  <data name="WarningListName" xml:space="preserve">
+    <value>Please enter a name for the new list!</value>
+  </data>
+  <data name="WarningMinimumOneMemberRequired" xml:space="preserve">
+    <value>Please select at least one member!</value>
+  </data>
+  <data name="Unknown" xml:space="preserve">
+    <value>Unknown</value>
+  </data>
+  <data name="ErrorDeleteList" xml:space="preserve">
+    <value>Error while deleting the list.</value>
+  </data>
+  <data name="PersonOrProjectNotFound" xml:space="preserve">
+    <value>Peron or project not found.</value>
+  </data>
+  <data name="ErrorCreatingPersonLabel" xml:space="preserve">
+    <value>Error while creating the label.</value>
+  </data>
+  <data name="AddSubstitution" xml:space="preserve">
+    <value>Add substitution</value>
+  </data>
+  <data name="ErrorDeletingPersonLabel" xml:space="preserve">
+    <value>Error deleting the person label.</value>
+  </data>
+  <data name="SubstituteLabelDeleted" xml:space="preserve">
+    <value>The label of the representation has been successfully deleted.</value>
+  </data>
+  <data name="SubstituteLabelCreated" xml:space="preserve">
+    <value>The label for the representation has been successfully created.</value>
+  </data>
+  <data name="SubstituteOf" xml:space="preserve">
+    <value>Substitute of</value>
+  </data>
+  <data name="Substitutes" xml:space="preserve">
+    <value>substitutes</value>
+  </data>
+  <data name="GoRedCap" xml:space="preserve">
+    <value>Go to REDCap project</value>
+  </data>
+  <data name="PageInfoDIZCreate" xml:space="preserve">
+    <value>In this section, you can enter the required data. In addition or as an alternative, you can also store a structured data record description using a REDCap form. This usually makes project processing easier and reduces the workload for everyone involved. After submitting your request, you will find the link to the REDCap form on the project details page under the "Data" tab. Please use this to access the system directly.</value>
+  </data>
+  <data name="GoGitLabText" xml:space="preserve">
+    <value>A GitLab project area has been set up for you. Use the link to view the area.</value>
+  </data>
+  <data name="GoRedCapText" xml:space="preserve">
+    <value>Use this link to view the project data or submit a new service request in REDCap.</value>
+  </data>
+  <data name="GoRedCapServiceRequest" xml:space="preserve">
+    <value>Apply a new service request</value>
+  </data>
+  <data name="NoCommitteeCommentsAvailable" xml:space="preserve">
+    <value>There are no posts at the moment.</value>
+  </data>
+  <data name="AssignFailedUserPermission" xml:space="preserve">
+    <value>There is a user that doesn't have the right permission.</value>
+  </data>
+  <data name="AssignFailedUserTenant" xml:space="preserve">
+    <value>There is a user that doesn't have the right tenant.</value>
+  </data>
+  <data name="ChooseDifferentCoordinator" xml:space="preserve">
+    <value>Select different coordinators.</value>
+  </data>
+  <data name="UploadTotalMsg" xml:space="preserve">
+    <value>Currently selected: {0} file(s), total {1} MB (limit {2} MB).</value>
+  </data>
+  <data name="XRequest_Message" xml:space="preserve">
+    <value>You have performed this action more than {x} times in the last {n} seconds.</value>
+  </data>
+  <data name="ReadLess" xml:space="preserve">
+    <value>read less</value>
+  </data>
+  <data name="ActionsExtraText" xml:space="preserve">
+    <value>Please note that this action refers to the overall project and not to a vote.</value>
+  </data>
+  <data name="Unit" xml:space="preserve">
+    <value>Unit</value>
+  </data>
+  <data name="PossibleActionsAsCoordinator" xml:space="preserve">
+    <value>Possible action as coordinator</value>
+  </data>
+  <data name="ViewProjectDetails" xml:space="preserve">
+    <value>View project details</value>
+  </data>
+</root>

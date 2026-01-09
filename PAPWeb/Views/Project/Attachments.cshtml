@@ -1,0 +1,167 @@
+﻿@* Licensed under the Apache License, Version 2.0 (the "License"); *@
+@* you may not use this file except in compliance with the License. *@
+@* You may obtain a copy of the License at *@
+@* http://www.apache.org/licenses/LICENSE-2.0 *@
+@* Unless required by applicable law or agreed to in writing, *@
+@* software distributed under the License is distributed on an *@
+@* "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, *@
+@* either express or implied. See the License for the specific *@
+@* language governing permissions and limitations under the License. *@
+
+@using PAP.Web.Models.ViewModels.Project
+@using PAP.Web.Shared.Projects
+@inject IAuthorizationService _authService
+@inject ProjectManager _projectManager
+@model DetailsProjectAttachmentViewModel
+
+@{
+    ViewData["Title"] = Localizer["Attachments"];
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container py-4 ">
+        <partial name="_HeadingBanner" model="@(Localizer["AttachmentFiles"] + " - " + Model.PublicID)">
+        @Html.AntiForgeryToken()
+        
+        @if ((await _projectManager.GetAsync(Model.ID)).Assigned && (await _projectManager.GetAsync(Model.ID)).Coordinators.Select(c => c.Email).Contains(User.Identity.Name)) {
+            <label for="file1">
+                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="currentColor" class="bi bi-file-plus file-plus-icon" style="cursor: pointer;" viewBox="0 0 16 16">
+                    <path d="M8.5 6a.5.5 0 0 0-1 0v1.5H6a.5.5 0 0 0 0 1h1.5V10a.5.5 0 0 0 1 0V8.5H10a.5.5 0 0 0 0-1H8.5z" />
+                    <path d="M2 2a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2zm10-1H4a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V2a1 1 0 0 0-1-1" />
+                </svg>
+                @Localizer["Add"]
+            </label>
+            <input type="file" name="file1" id="file1" style="display:none" accept='.pdf,.docx,.doc,.xls,.xlsx,.eml' />
+        }
+       
+    <div class="row row-cols-1">
+            <table id="filetable" class="table">
+                <thead>
+                    <tr>
+                        <th scope="col"></th>
+                        <th scope="col">@Html.DisplayNameForInnerType((AttachmentViewModel m) => m.FileName)</th>
+                        <th scope="col">@Html.DisplayNameForInnerType((AttachmentViewModel m) => m.UploadDate)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var attachment in Model.Attachments)
+                    {
+                        <partial name="~/Views/File/Shared/_attachmentRow.cshtml" for="@attachment"></partial>
+                    }
+                </tbody>
+            </table>
+    </div>
+
+</div>
+<div><a class="btn btn-secondary" asp-action="Details" asp-route-id=@Model.ID>@Localizer["Back"]</a></div>
+
+<div id="dialog" class="modal fade" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">@Localizer["Attachment"] @Localizer["Delete"]</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="@Localizer["Close"]"></button>
+            </div>
+            <div class="modal-body">
+                <p>@Localizer["SuretoDeleteAttachment"].</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">@Localizer["Close"]</button>
+                <button type="button" id="" class="btn btn-primary savebtn">@Localizer["Delete"]</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+
+    <script type="text/javascript">
+        $(document).on("click", ".savebtn", function () {
+            var actionUrl = '@Url.Action("Delete", "File")/';
+            actionUrl += this.id;
+
+            $.ajax({
+                type: "POST",
+                url: actionUrl,
+                beforeSend: function (xhr) {
+                    xhr.setRequestHeader("X-CSRF-TOKEN-HEADERNAME", $("input[name='AntiforgeryFieldname']").val());
+                },
+                xhrFields: {
+                    withCredentials: true
+                },
+                async: true,
+                success: function (result) {
+                    // remove row
+                    $('table#filetable tr#' + result).remove();
+                    $("#dialog").modal("hide");
+                    $.fn.Inform('@Localizer["Success"]', '@Localizer["SuccesDeletingFile"]', "success");
+                },
+                error: function (request, status, error) {
+                    $.fn.Inform('@Localizer["ErrorDeletingFile"]', request.responseText, "alert");
+                }
+            });
+        });
+        
+        $(document).on("click", ".deleterow", function () {
+            var id = $(this).closest("tr").attr('id');
+            // set id in modal action
+            $(".savebtn").attr("id", id);
+            // open modal
+            $("#dialog").modal("show");
+        });
+
+
+        // auslagern und global nutzen
+        $.fn.uploadFn = function () {
+            $(this).bind("change", function (e) {
+            if ($(this).val().length) {
+
+                // Checking whether FormData is available in browser
+                if (window.FormData !== undefined) {
+
+                    var files = $(this)[0].files;
+
+                    // Create FormData object
+                    var fileData = new FormData();
+
+                    fileData.append("UploadedFile", files[0]);
+
+                    // Adding one more key to FormData object
+                    fileData.append('FileType', "ProjectAttachment");
+
+                    var url = "@Url.Action("Create", "File", new {id = Model.ID})"
+                    
+                    $.ajax({
+                        url: url,
+                        type: "POST",
+                        contentType: false, // Not to set any content header
+                        processData: false, // Not to process data
+                        data: fileData,
+                        beforeSend: function (xhr) {
+                                xhr.setRequestHeader("X-CSRF-TOKEN-HEADERNAME", $("input[name='AntiforgeryFieldname']").val());
+                        },
+                        xhrFields: {
+                            withCredentials: true
+                        },
+                        async: true,
+                        success: function (result) {
+                            if (result) {
+                            $("#filetable > tbody:last-child").append($(result));
+                                $.fn.Inform('@Localizer["Success"]', '@Localizer["SuccessAddingFile"]', "success");
+                            }
+                        },
+                        error: function (request, status, error) {
+                            $.fn.Inform('@Localizer["Error"]', request.responseText, "alert");
+                        }
+                    });
+                } else {
+                    $.fn.Inform('@Localizer["Error"]', 'formdata not suported', "warning");
+                }
+            }
+        });
+        }
+
+        $("#file1").uploadFn();
+    </script>
+}

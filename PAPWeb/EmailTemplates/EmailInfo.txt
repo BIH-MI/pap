@@ -1,0 +1,9 @@
+﻿Projektanfrageportal
+
+@Model.Header
+
+@Model.Salutation @Model.Fullname
+@Model.Message
+
+@Model.Year @Model.Organisation | @Model.BaseUrl
+@Model.FinalFooter

@@ -1,0 +1,413 @@
+﻿// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+// 
+//     http://www.apache.org/licenses/LICENSE-2.0
+// 
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+using Microsoft.EntityFrameworkCore;
+using PAP.Domain.DAL;
+using PAP.Domain.Models.Identity;
+using PAP.Domain.Models.PAP.Committee;
+using PAP.Domain.Models.PAP.Files;
+using PAP.Domain.Models.PAP.Request;
+using PAP.Web.Shared.Common;
+using UserModels = PAP.Domain.Models.PAP.User;
+
+namespace PAP.Web.Shared.Projects
+{
+    public class ProjectManager(IServiceScopeFactory scopeFactory) : ManagerBase<PAPContext, ProjectStore>(scopeFactory)
+    {
+        public async Task<int> DeleteProjectByIdAsync(int projectId)
+        {
+            return await Store.DeleteProjectByIdAsync(projectId);
+        }
+
+        public Project Get(int projectId)
+        {
+            return Store.Get(projectId);
+        }
+
+        public IQueryable<Project> Get(IList<ProjectStatus>? excludeStatuses = null)
+        {
+            return Store.Get(excludeStatuses);
+        }
+
+        public async Task<Project?> GetAsync(int projectId)
+        {
+            return await Store.GetAsync(projectId);
+        }
+
+        public IQueryable<Project> GetOwn(ApplicationUser user)
+        {
+            return Store.GetOwn(user);
+        }
+
+        public async Task<IEnumerable<UserModels.Person>> GetCommitteeMembersAsync(Project project)
+        {
+            return await Store.GetCommitteeMembersAsync(project);
+        }   
+
+        public IQueryable<Project> GetCoordinated(ApplicationUser user)
+        {
+            return Store.GetCoordinated(user);
+        }
+
+        public async Task<List<Centrum>> GetCentrumsAsync()
+        {
+            return await Store.GetCentrumsAsync();
+        }
+
+        public IQueryable<Project> GetNotCoordinated(string[]? tenantIds = null, params ProjectStatus[] excluded)
+        {
+            var projects = Store.GetNotCoordinated(excluded: excluded);
+
+            if (tenantIds is { Length: > 0 })
+                projects = projects.Where(p => tenantIds.Contains(p.Tenant));
+
+            return projects;
+        }
+
+        public IQueryable<Project> GetVoted(ApplicationUser user)
+        {
+            return Store.GetVoted(user);
+        }
+
+        public IQueryable<Project> GetVotedForStatus(ApplicationUser user, ProjectStatus status)
+        {
+            return Store.GetVotedForStatus(user, status);
+        }
+
+        public async Task<PAPFile> GetFileAsync(int id)
+        {
+            return await Store.GetFileAsync(id);
+        }
+
+        public async Task<bool> DeleteFileAsync(int id)
+        {
+            return await Store.DeleteFileAsync(id);
+        }
+
+        public IQueryable<Project> GetAll()
+        {
+            return Store.GetAll();
+        }
+        public IQueryable<Project> GetAllForTenantId(string tenantId)
+        {
+            return Store.GetAll().Where(p => p.Tenant.Equals(tenantId));
+        }
+
+        public IQueryable<Project> GetAllForTenantId(IEnumerable<string> tenantIds)
+        {
+            return Store.GetAll().Where(p => tenantIds.Contains(p.Tenant));
+        }
+
+        public Task<Project> UpdateAsync(Project project)
+        {
+            ThrowIfDisposed();
+            var dbProject = Get(project.ID);
+
+            dbProject.Name = project.Name;
+            dbProject.Description = project.Description;
+
+            return Store.UpdateAsync(dbProject);
+        }
+
+        public async Task AddTimeLineEntry(int projectId, ProjectStatus status, string username, string comment)
+        {
+            ThrowIfDisposed();
+            await Store.AddTimeLineEntry(projectId, status, username, comment);
+        }
+
+        public async Task<int> SetStatus(int projectId, ProjectStatus status)
+        {
+            ThrowIfDisposed();
+            return await Store.SetStatus(projectId, status);
+        }
+
+        public async Task<bool> AddCoordinatorAsync(int projectId, int personId, bool isPrimary)
+        {
+            ThrowIfDisposed();
+            return await Store.AddCoordinatorAsync(projectId, personId, isPrimary);
+        }
+
+        public Task<Project> Create(Project project, int requesterId)
+        {
+            ThrowIfDisposed();
+            return Store.Create(project, requesterId);
+        }
+
+        public Task<Project> Create(Project project, UserModels.Person person)
+        {
+            ThrowIfDisposed();
+            return Store.Create(project, person);
+        }
+
+        public async Task<Project> EditAsync(int projectId, Project newproject)
+        {
+            ThrowIfDisposed();
+            return await Store.EditAsync(projectId, newproject);
+        }
+
+        /// <summary>
+        /// Creates a tentative projectnumber as reference in draft status.
+        /// </summary>
+        /// <param name="userId"></param>
+        /// <param name="tenantId"></param>
+        /// <returns></returns>
+        public async Task<string> CreateDraftIdAsync(string userId, string tenantId)
+        {
+            ThrowIfDisposed();
+            var user = Store.Context.Persons.Where(u => u.UserID == userId).FirstOrDefault();
+            if (user is null) return await Task.FromResult(string.Empty);
+
+            var number = user.RequestedProjects.Count(r => r.Tenant == tenantId);
+            number += 1;
+            var year = DateTime.Now.Year.ToString();
+
+            return await Task.FromResult($"{string.Join(string.Empty, new[] { tenantId.First(), tenantId.Last() }).ToUpper()}_{user.ID}{number:D4}_{year}");
+        }
+
+        /// <summary>
+        /// Creates a unique project id in format TT_DDDDDDYYYY.
+        /// </summary>
+        /// <param name="tenantName"></param>
+        /// <returns></returns>
+        /// <exception cref="ArgumentNullException"></exception>
+        public async Task<string> CreatePublicIdAsync(string tenantName, string tenantId)
+        {
+            ThrowIfDisposed();
+            if (string.IsNullOrEmpty(tenantName)) throw new ArgumentNullException(nameof(tenantName));
+
+            var year = DateTime.Now.Year.ToString();
+            var upper = tenantName.ToUpper();
+            var prefix = $"{upper[..1]}{upper[^1]}";
+
+            // get all from a tenant and not deletable
+            var projects = await GetAllForTenantId(tenantId).Where(p => p.PublicID.StartsWith(prefix)).ToListAsync();
+
+            // check existing numbers
+            var numbers = projects
+                .Select(p =>
+                {
+                    // id = "XX_000001_2025"
+                    var middle = p.PublicID.Substring(prefix.Length + 1, p.PublicID.Length - prefix.Length - 1 - year.Length - 1);
+                    return int.TryParse(middle, out var n) ? n : 0;
+                })
+                .ToList();
+
+            var nextNumber = numbers.Count != 0 ? numbers.Max() + 1 : 1;
+            var newId = $"{prefix}_{nextNumber:D6}_{year}";
+
+            return await Task.FromResult(newId);
+        }
+
+        public async Task SetPublicIdAsync(int projectId, string publicId)
+        {
+            ThrowIfDisposed();
+            await Store.SetPublicIdAsync(projectId, publicId);
+        }
+
+        public async Task<int> AddFile(Project project, int personId, FileType fileType, IFormFile file)
+        {
+            ThrowIfDisposed();
+            return await Store.AddFile(project, personId, fileType, file);
+        }
+
+        public async Task<bool> AddProjectDescription(Project project, int personId, IFormFile file)
+        {
+            ThrowIfDisposed();
+            return await Store.AddFile(project, personId, FileType.ProjectDescription, file) != 0;
+        }
+
+        public async Task<bool> AddEthicsVote(Project project, int personId, IFormFile file)
+        {
+            ThrowIfDisposed();
+            return await Store.AddFile(project, personId, FileType.EthicsCommittee, file) != 0;
+        }
+
+        public async Task<bool> AddAbstractionReport(Project project, int personId, IFormFile file)
+        {
+            ThrowIfDisposed();
+            return await Store.AddFile(project, personId, FileType.AbstractionReport, file) != 0;
+        }
+
+        public async Task<int> AddProjectMessage(Project project, int personId, IFormFile file)
+        {
+            ThrowIfDisposed();
+            return await Store.AddFile(project, personId, FileType.ProjectAttachment, file);
+        }
+
+        public async Task<int> AddInitialVoteAsync(int projectId, int personId)
+        {
+            return await Store.AddInitialVoteAsync(projectId, personId);
+        }
+
+        public async Task AddInitialVoteRangeAsync(int projectId, int[] personIds)
+        {
+            await Store.AddInitialVoteRangeAsync(projectId, personIds);
+        }
+
+        public async Task<int> RemoveInitialVoteAsync(int projectId, int personId)
+        {
+            return await Store.RemoveInitialVoteAsync(projectId, personId);
+        }
+
+        public async Task<int> AddInternalCommentAsync(int projectId, string comment)
+        {
+            return await Store.AddInternalCommentAsync(projectId, comment);
+        }
+
+        public async Task<int> SetInternalCommentAsync(int projectId, string comment)
+        {
+            return await Store.SetInternalCommentAsync(projectId, comment);
+        }
+
+        public async Task<int> AddVoteAsync(int projectId, int personId, string comment, VoteStatus status)
+        {
+            return await Store.AddVoteAsync(projectId, personId, comment, status);
+        }
+
+        public async Task SetOpenVoteDatesAsync(int projectId, DateTime date)
+        {
+            await Store.SetOpenVoteDatesAsync(projectId, date);
+        }
+
+        public async Task<int> AddCommitteeCommentAsync(int projectId, int personId, string comment)
+        {
+            return await Store.AddCommitteeCommentAsync(projectId, personId, comment);
+        }
+
+        public async Task<int> SetVoteDeadlineAsync(int projectId, DateTime voteDeadline)
+        {
+            return await Store.SetVoteDeadlineAsync(projectId, voteDeadline);
+        }
+
+        public async Task<int> AddLastReminderAsync(int projectId, int personId)
+        {
+            return await Store.AddLastReminderAsync(projectId, personId);
+        }
+
+        public async Task<List<Vote>> GetVotesForPersonAsync(int projectId, int personId)
+        {
+            return await Store.GetVotesForPersonAsync(projectId, personId);
+        }
+
+        public async Task<Vote?> GetLastVoteByPersonAsync(int projectId, int personId)
+        {
+            return await Store.GetLastVoteByPersonAsync(projectId, personId);
+        }
+
+        public async Task<List<Project>> GetProjectsInCommitteeAsync(params string[] tenantIds)
+        {
+            var projects = await Store.GetProjectsInCommitteeAsync();
+
+            if (tenantIds is { Length: > 0 })
+                projects = [.. projects.Where(p => tenantIds.Contains(p.Tenant))];
+
+            return projects;
+        }
+
+        public async Task<bool> UserIsCoordinatorForProject(string email, int projectId)
+        {
+            return await Store.UserIsCoordinatorForProject(email, projectId);
+        }
+
+        public async Task<List<Project>> GetProjectsInCommitteeForCoordinatorAsync(int personId, params string[] tenantIds)
+        {
+            var projects = await Store.GetProjectsInCommitteeForCoordinatorAsync(personId);
+
+            if (tenantIds is { Length: > 0 })
+                projects = [.. projects.Where(p => tenantIds.Contains(p.Tenant))];
+
+            return projects;
+        }
+
+        public async Task<List<Project>> GetProjectsInCommitteeForMemberAsync(int personId, params string[] tenantIds)
+        {
+            var projects = await Store.GetProjectsInCommitteeForMemberAsync(personId);
+
+            if (tenantIds is { Length: > 0 })
+                projects = [.. projects.Where(p => tenantIds.Contains(p.Tenant))];
+
+            return projects;
+        }
+
+        public async Task<List<Project>> GetProjectsWithVotesAsync()
+        {
+            return await Store.GetProjectsWithVotesAsync();
+        }
+
+        public async Task<List<Project>> GetProjectsWithVotesForPersonAsync(int personId)
+        {
+            return await Store.GetProjectsWithVotesForPersonAsync(personId);
+        }
+
+        public async Task<List<Project>> GetProjectsForCommitteeMemberAsync(int personId, params string[] tenantIds)
+        {
+            var projects = await Store.GetProjectsForCommitteeMemberAsync(personId);
+
+            if (tenantIds is { Length: > 0 })
+                projects = [.. projects.Where(p => tenantIds.Contains(p.Tenant))];
+
+            return projects;
+        }
+
+        public async Task<Project?> GetProjectByPublicIdAsync(string publicId)
+        {
+            return await Store.GetProjectByPublicIdAsync(publicId);
+        }
+
+        public async Task<List<Project>> GetProjectsForStatusAsync(ProjectStatus status, string[]? tenantIds = null, params ProjectStatus[] excluded)
+        {
+            var projects = await Store.GetProjectsForStatusAsync(status, excluded: excluded);
+
+            if (tenantIds is { Length: > 0 })
+                projects = [.. projects.Where(p => tenantIds.Contains(p.Tenant))];
+
+            return projects;
+        }
+
+        public async Task<List<Project>> GetProjectsForUserIdAsync(string userId, params string[] tenantIds)
+        {
+            var projects = await Store.GetProjectsForUserIdAsync(userId);
+
+            if (tenantIds is { Length: > 0 })
+                projects = [.. projects.Where(p => tenantIds.Contains(p.Tenant))];
+
+            return projects;
+        }
+
+        public async Task<List<Project>> GetOwnForStatusAsync(
+            ApplicationUser user,
+            ProjectStatus status,
+            string[]? tenantIds = null)
+        {
+            var projects = await Store.GetOwnForStatusAsync(user, status);
+
+            if (tenantIds is { Length: > 0 })
+                projects = [.. projects.Where(p => tenantIds.Contains(p.Tenant))];
+
+            return projects;
+        }
+
+        public async Task<List<Project>> GetCoordinatedForStatusAsync(
+            ApplicationUser user,
+            ProjectStatus status = ProjectStatus.Unknown,
+            string[]? tenantIds = null,
+            params ProjectStatus[] excluded)
+        {
+            var projects = await Store.GetCoordinatedForStatusAsync(user, status, excluded: excluded);
+
+            if (tenantIds is { Length: > 0 })
+                projects = [.. projects.Where(p => tenantIds.Contains(p.Tenant))];
+
+            return projects;
+        }
+    }
+}

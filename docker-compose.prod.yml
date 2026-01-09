@@ -1,0 +1,27 @@
+services:
+  pap2:
+    restart: always
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+
+  backup:
+    image: postgres:15.6
+    container_name: postgres-backup
+    restart: always
+    depends_on:
+      - postgres
+    volumes:
+      - ${DBBACKUPFOLDER}:/backups
+      - ${DBBACKUPFOLDER}/backup:/backup
+      - ${DBBACKUPFOLDER}/wal_archive:/wal_archive:rw
+    command: >
+      sh -lc "while true; do
+        PGPASSWORD=$$POSTGRES_PASSWORD pg_dumpall -h postgres -U $$POSTGRES_USER > /backup/$$(date +%Y-%m-%d-%H-%M-%S).dump;
+        echo \"Backup done at $$(date +%Y-%m-%d_%H:%M:%S)\";
+        find /backup -type f -name \"*.dump\" -mtime +14 -exec rm -f {} \;;
+        find /wal_archive -type f -mtime +14 -exec rm -f {} \;;
+        sleep 86400;
+      done"
+    environment:
+      - POSTGRES_PASSWORD=${DBPWD}
+      - POSTGRES_USER=${DBUSER}

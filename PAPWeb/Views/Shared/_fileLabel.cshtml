@@ -1,0 +1,29 @@
+﻿@* Licensed under the Apache License, Version 2.0 (the "License"); *@
+@* you may not use this file except in compliance with the License. *@
+@* You may obtain a copy of the License at *@
+@* http://www.apache.org/licenses/LICENSE-2.0 *@
+@* Unless required by applicable law or agreed to in writing, *@
+@* software distributed under the License is distributed on an *@
+@* "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, *@
+@* either express or implied. See the License for the specific *@
+@* language governing permissions and limitations under the License. *@
+
+@using PAP.Web.Models.ViewModels.File
+@using PAP.Web.Models.ViewModels.Project
+@model FileViewModel;
+
+@{
+    var id = string.Join("-", [Model.FileType, Model.Id]);
+    var badgeClass = !string.IsNullOrEmpty(Model.LabelColor) ? Model.LabelColor : "text-bg-success";
+}
+
+<h6 class="float-start" id="@id">
+    <span class="badge rounded-pill @badgeClass">
+        <i class="bi bi-file-earmark-check-fill pe-2"></i>
+        <span class="filename">@Model.Name</span>
+        @if (Model.SizeBytes > 0) {
+            <span class="filesize ms-2">(@Model.SizeMbString)</span>
+        }   
+        <i class="bi bi-x ps-2" style="cursor: pointer;"></i>
+    </span>
+</h6>

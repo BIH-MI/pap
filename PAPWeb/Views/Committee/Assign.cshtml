@@ -1,0 +1,603 @@
+﻿@* Licensed under the Apache License, Version 2.0 (the "License"); *@
+@* you may not use this file except in compliance with the License. *@
+@* You may obtain a copy of the License at *@
+@* http://www.apache.org/licenses/LICENSE-2.0 *@
+@* Unless required by applicable law or agreed to in writing, *@
+@* software distributed under the License is distributed on an *@
+@* "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, *@
+@* either express or implied. See the License for the specific *@
+@* language governing permissions and limitations under the License. *@
+
+@using PAP.Web.Models.ViewModels.Committee;
+
+@model OpenCommitteeViewModel
+@{
+    ViewData["Title"] = Localizer["AssignGremium"];
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var lang = Thread.CurrentThread.CurrentUICulture.Name;
+}
+
+@section Styles 
+{
+    <link rel="stylesheet" href="~/lib/select2/css/select2.min.css" />
+    <link rel="stylesheet" href="~/lib/select2-bootstrap-5-theme/select2-bootstrap-5-theme.min.css" />
+    <link rel="stylesheet" href="~/lib/bootstrap-datepicker/css/bootstrap-datepicker.min.css" />
+}
+
+<div class="container py-4 ">
+    <partial name="_HeadingBanner" model="@(Localizer["AssignGremium"] + " - " + Model.PublicID)">
+        <partial name="_Callout" model="@(Localizer["PageInfoCommitteeAssign"]?.ToString())" view-data='@(new ViewDataDictionary(ViewData) { { "calloutType", "info" } })' />
+
+        <div class="row row-cols-1">
+
+            <form asp-action="Assign" asp-controller="Committee" asp-route-id="@Model.ID" method="post">
+                <span asp-validation-for="CommitteeMembers" class="text-danger"></span>
+                <div class="mb-3">
+                    <label class="form-label" asp-for="CommitteeMembers"></label>
+                    <select id="committeeSelect" asp-for="CommitteeMembers" class="form-select" multiple style="width: 100%" data-placeholder="@Localizer["chooseUserOrList"]">
+                        @foreach (var list in Model.GremiumList)
+                        {
+                            <!-- Dummy-Option für Gruppe -->
+                            <option style="cursor:pointer;" class="group-header" value="group-@list.Id" disabled>@list.Name</option>
+
+                            <!-- Mitglieder der Gruppe -->
+                            @foreach (var member in list.Members)
+                            {
+                                <option value="@member.ID" data-parent="group-@list.Id">@member.FullName</option>
+                            }
+                        }
+                        <optgroup label="Einzelne Mitglieder" id="singles-group">
+                            @foreach (var member in Model.Members)
+                            {
+                                <option value="@member.ID">@member.FullName</option>
+                            }
+                        </optgroup>
+                    </select>
+                    <button type="button" class="btn btn-primary mt-2" data-bs-toggle="modal" data-bs-target="#saveListModal">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-person-fill-add" viewBox="0 0 16 16">
+                            <path d="M12.5 16a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7m.5-5v1h1a.5.5 0 0 1 0 1h-1v1a.5.5 0 0 1-1 0v-1h-1a.5.5 0 0 1 0-1h1v-1a.5.5 0 0 1 1 0m-2-6a3 3 0 1 1-6 0 3 3 0 0 1 6 0" />
+                            <path d="M2 13c0 1 1 1 1 1h5.256A4.5 4.5 0 0 1 8 12.5a4.5 4.5 0 0 1 1.544-3.393Q8.844 9.002 8 9c-5 0-6 3-6 4" />
+                        </svg>
+                        Erstelle Liste
+                    </button>
+                </div>
+
+                <div class="form-floating mb-3">
+                    <textarea asp-for="Comment" placeholder="nameof(@Model.Comment)" class="form-control h-25"></textarea>
+                    <label asp-for="Comment"></label>
+                    <span asp-validation-for="Comment" class="text-danger"></span>
+                </div>
+
+                <div class="input-group mb-3" style="width:fit-content;">
+                    <div class="form-floating" id="date-container">
+                        
+                        <input asp-for="VoteDeadline" placeholder="@Localizer["VoteDeadline"]" data-date-start-date="0d" class="form-control dateinput" style="box-shadow: none;" />
+                        <label asp-for="VoteDeadline"></label>
+                    </div>
+                    <span class="input-group-text pb-0"><i class="bi bi-calendar3" style="font-size: 2rem; margin-bottom: -3px; cursor: pointer;"></i></span>
+                </div>
+
+                <div class="mb-3 py-3">
+                    <a class="btn btn-secondary" asp-controller="Project" asp-action="Details" asp-route-id=@Model.ID>@Localizer["Back"]</a>
+                    <button type="submit" class="btn btn-primary">@Localizer["Assign"]</button>
+                </div>
+            </form>
+        </div>
+
+
+        <!-- Modal -->
+        <div class="modal fade" id="saveListModal" tabindex="-1">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title">Neue Mitgliederliste speichern</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+
+                    </div>
+                    <div class="modal-body">
+                        <input type="text" id="listName" class="form-control" placeholder="Listenname" />
+                    </div>
+                    <div class="modal-footer">
+                        <button id="confirmSaveList" data-bs-dismiss="modal" type="button" class="btn btn-primary">Speichern</button>
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Abbrechen</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal: Gruppe löschen -->
+        <div class="modal fade" style="z-index: 100000 !important;" id="deleteGroupModal" tabindex="-1" aria-labelledby="deleteGroupLabel" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="deleteGroupLabel">Gruppe löschen</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Schließen"></button>
+                    </div>
+                    <div class="modal-body">
+                        <input type="hidden" id="deleteGroupId">
+                        <p>Soll diese Gruppe wirklich gelöscht werden?</p>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Abbrechen</button>
+                        <button type="button" class="btn btn-danger" id="confirmDeleteGroupBtn">Löschen</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Edit Modal -->
+        <div class="modal fade" id="editGroupModal" tabindex="-1" aria-labelledby="editGroupModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-lg">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="editGroupModalLabel">Mitgliederliste bearbeiten</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Schließen"></button>
+                    </div>
+                    <div class="modal-body">
+                        <input type="hidden" id="editGroupId" />
+
+                        <div class="mb-3">
+                            <label for="editListName" class="form-label">Listenname</label>
+                            <input type="text" id="editListName" class="form-control" />
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="editMemberSelect" class="form-label">Mitglieder auswählen</label>
+                            <select id="editMemberSelect" multiple="multiple" style="width:100%">
+                                @foreach (var member in Model.Members)
+                                {
+                                    <option value="@member.ID">@member.FullName</option>
+                                }
+                            </select>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Abbrechen</button>
+                        <button type="button" class="btn btn-primary" id="confirmEditGroupBtn">Speichern</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+</div>
+
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+    <script src="~/lib/select2/js/select2.full.min.js"></script>
+
+    <script src="~/lib/bootstrap-datepicker/js/bootstrap-datepicker.min.js"></script>
+    <script src="~/lib/bootstrap-datepicker/locales/bootstrap-datepicker.de.min.js"></script>
+    <script src="~/lib/bootstrap-datepicker/locales/bootstrap-datepicker.en-gb.min.js"></script>
+
+    <script type="text/javascript">
+        // Falls bereits ein Datum vorhanden ist, korrekt formatieren
+        let inputField = $('#VoteDeadline');
+        let inputVal = inputField.val();
+        if (inputVal) {
+            let dateOnly = inputVal.split(' ')[0];
+            inputField.val(dateOnly); //$('#date-container .dateinput').datepicker('update', dateOnly);
+        }
+
+        $(function () {
+            const $editSelect = $('#editMemberSelect');
+
+            // Init Select2
+            $editSelect.select2({
+                closeOnSelect: false,
+                allowClear: true,
+                theme: 'bootstrap-5',
+                placeholder: 'Mitglieder auswählen'
+            });
+
+            // Speichern der Änderungen
+            $('#confirmEditGroupBtn').on('click', function () {
+                const groupIdRaw = $("#editGroupId").val();
+                const groupId = groupIdRaw.replace(/^group-/, ''); // "123"
+
+                const listName = $('#editListName').val().trim();
+                const selectedIds = $editSelect.val() || [];
+
+                if (selectedIds.length === 0) {
+                    $.fn.Inform('@Localizer["Warning"]', "@Localizer["WarningMinimumOneMemberRequired"]", "warning");
+                    return;
+                }
+                if (!listName) {
+                    $.fn.Inform('@Localizer["Warning"]', "@Localizer["WarningListName"]", "warning");
+                    return;
+                }
+
+                $.ajax({
+                    url: '@Url.Action("EditCommitteeList", "Committee")',
+                    method: 'POST',
+                    contentType: 'application/json',
+                    beforeSend: function (xhr) {
+                    xhr.setRequestHeader("X-CSRF-TOKEN-HEADERNAME", $("input[name='AntiforgeryFieldname']").val());
+                    },
+                    xhrFields: {
+                        withCredentials: true
+                    },
+                    async: true,
+                    data: JSON.stringify({
+                        listId: groupId,
+                        listName: listName,
+                        memberIds: selectedIds
+                    }),
+                    success: function (res) {
+                        // console.log(res);
+                        if (res.success) {
+                            $('#editGroupModal').modal('hide');
+
+                            const $mainSelect = $('#committeeSelect');
+                            const groupIdSelector = `group-${groupId}`;
+
+                            // 1. Alte Gruppe + Kinder entfernen
+                            $mainSelect.find(`option[value="${groupIdSelector}"]`).remove();
+                            $mainSelect.find(`option[data-parent="${groupIdSelector}"]`).remove();
+
+                            // 2. Neuen Gruppen-Header erstellen
+                            const $groupHeader = new Option(listName, groupIdSelector, false, false);
+                            $($groupHeader).addClass('group-header'); // falls dein Template nach dieser Klasse sucht
+                            $mainSelect.prepend($groupHeader);
+
+                            // 3. Neue Mitglieder hinzufügen
+                            res.members.forEach(m => {
+                                const $opt = new Option(m.text, m.id, false, false);
+                                $($opt).attr('data-parent', groupIdSelector);
+                                $groupHeader.after($opt); // direkt nach dem Gruppenheader einfügen
+                            });
+
+                            // 4. Select2 neu rendern
+                                    //$mainSelect.trigger('change.select2');
+
+                            // Optional: ausgewählte IDs wieder setzen
+                            const selectedIdsNow = $mainSelect.find('option:selected').map(function () { return $(this).val(); }).get();
+
+                            $mainSelect.val(selectedIdsNow).trigger('change.select2');
+
+                        } else {
+                            $.fn.Inform('Fehler', '@Localizer["WarningListSave"]', 'warning');
+                        }
+                    },
+                    error: function () {
+                        $.fn.Inform('Fehler', '@Localizer["WarningListSave"]', 'warning');
+                    }
+                });
+            });
+        });
+
+
+
+        $.when($.ready).then(function () {
+
+            $('#date-container .dateinput').datepicker({
+                clearBtn: false,
+                todayBtn: true,
+                clearBtn: true,
+                todayHighlight: true,
+                assumeNearbyYear : true,
+                autoclose: true,
+                language: ('@lang' !== 'de') ? "en_GB" : "de",
+                calendarWeeks: true
+            });
+
+            $('.bi-calendar3').click(function() {
+              $(".dateinput").focus();
+            });
+        });
+        
+
+        $.when($.ready).then(function () {
+
+            const $select = $('#committeeSelect');
+            $select.select2({
+                closeOnSelect: false,
+                allowClear: true,
+                theme: 'bootstrap-5',
+                placeholder: $(this).data('placeholder'),
+                templateResult: function(data) {
+                    if (!data.id) return data.text;
+                    const $el = $(data.element);
+                    if ($el.hasClass('group-header')) {
+                        var back = `<button type="button" title="@Localizer["SelectGroup"]"
+                            class="btn btn-success btn-sm p-0"
+                            style="line-height:1;"
+                                     data-action="add-group"><svg class="bi bi-plus-circle-dotted" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-layer-backward" viewBox="0 0 16 16">
+                                      <path d="M8.354 15.854a.5.5 0 0 1-.708 0l-3-3a.5.5 0 0 1 0-.708l1-1a.5.5 0 0 1 .708 0l.646.647V4H1a1 1 0 0 1-1-1V1a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1H9v7.793l.646-.647a.5.5 0 0 1 .708 0l1 1a.5.5 0 0 1 0 .708z"/>
+                                      <path d="M1 9a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h4.5a.5.5 0 0 1 0 1H1v2h4.5a.5.5 0 0 1 0 1zm9.5 0a.5.5 0 0 1 0-1H15V6h-4.5a.5.5 0 0 1 0-1H15a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1z"/>
+                                    </svg></button>`;
+                        var front = `<svg class="pe-1" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-person-lines-fill" viewBox="0 0 16 16">
+                                <path d="M6 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6m-5 6s-1 0-1-1 1-4 6-4 6 3 6 4-1 1-1 1zM11 3.5a.5.5 0 0 1 .5-.5h4a.5.5 0 0 1 0 1h-4a.5.5 0 0 1-.5-.5m.5 2.5a.5.5 0 0 0 0 1h4a.5.5 0 0 0 0-1zm2 3a.5.5 0 0 0 0 1h2a.5.5 0 0 0 0-1zm0 3a.5.5 0 0 0 0 1h2a.5.5 0 0 0 0-1z"/>
+                            </svg>`;
+
+                        var edit = `<button type="button" title="@Localizer["EditGroup"]"
+                                    class="btn btn-warning btn-sm p-0"
+                                    style="line-height:1;"
+                                    data-action="edit-group"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-pencil" viewBox="0 0 16 16">
+                                    <path d="M12.146.146a.5.5 0 0 1 .708 0l3 3a.5.5 0 0 1 0 .708l-10 10a.5.5 0 0 1-.168.11l-5 2a.5.5 0 0 1-.65-.65l2-5a.5.5 0 0 1 .11-.168zM11.207 2.5 13.5 4.793 14.793 3.5 12.5 1.207zm1.586 3L10.5 3.207 4 9.707V10h.5a.5.5 0 0 1 .5.5v.5h.5a.5.5 0 0 1 .5.5v.5h.293zm-9.761 5.175-.106.106-1.528 3.821 3.821-1.528.106-.106A.5.5 0 0 1 5 12.5V12h-.5a.5.5 0 0 1-.5-.5V11h-.5a.5.5 0 0 1-.468-.325"/>
+                                    </svg></button>`;
+
+                        var del = `<button type="button" title="@Localizer["DeleteGroup"]"
+                                    class="btn btn-danger btn-sm p-0"
+                                    style="line-height:1;"
+                                    data-action="delete-group"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-person-fill-x" viewBox="0 0 16 16">
+                                    <path d="M11 5a3 3 0 1 1-6 0 3 3 0 0 1 6 0m-9 8c0 1 1 1 1 1h5.256A4.5 4.5 0 0 1 8 12.5a4.5 4.5 0 0 1 1.544-3.393Q8.844 9.002 8 9c-5 0-6 3-6 4"/>
+                                    <path d="M12.5 16a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7m-.646-4.854.646.647.646-.647a.5.5 0 0 1 .708.708l-.647.646.647.646a.5.5 0 0 1-.708.708l-.646-.647-.646.647a.5.5 0 0 1-.708-.708l.647-.646-.647-.646a.5.5 0 0 1 .708-.708"/>
+                                    </svg></button>`;
+
+                        let html = `${front}${data.text} ${back} ${edit} ${del}</span>`;
+                        return $('<span>')
+                        .attr('data-group-id', data.id)
+                        .css('font-weight', 'bold')
+                        .append(html);
+                    }
+                     return $('<span style="padding-left:1rem;">' + data.text + '</span>');
+                },
+                templateSelection: function(data) {
+                    const $el = $(data.element);
+                    if ($el.hasClass('group-header')) return null; // Gruppe erscheint nicht als Tag
+                    return data.text;
+                }
+            }).on('select2:selecting', function(e) {
+                const selectedIds = $(this).val() || []; // aktuelle Auswahl
+                if (selectedIds.includes(e.params.args.data.id)) {
+                    e.preventDefault(); // verhindert das Hinzufügen, still
+                }
+            }).on('change', function (e) { 
+                $(this).valid(); 
+            });
+
+
+        $(document).on('click', 'button[data-action="edit-group"]', function(e) {
+
+            e.stopPropagation(); // verhindert, dass Select2 schließt
+            const groupId = $(this).closest('.select2-results__option')
+                                    .find('[data-group-id]').data('group-id');
+
+            // console.log("Button edit in Gruppe", groupId, "geklickt");
+            // Mitglieder aus dem Hauptselect auslesen
+            const $select = $('#committeeSelect');
+                    const groupName = $select.find('option[value="' + groupId + '"]').text();
+            // Array der Member-IDs
+            const members = $select.find('option[data-parent="' + groupId + '"]')
+                                    .map(function() { return $(this).val(); })
+                                    .get();
+
+            // console.log("Mitglieder der Gruppe: ", members);
+
+            // Modal vorbelegen
+            $('#editGroupId').val(groupId);
+            $('#editListName').val(groupName);
+
+            // Vorbelegen im Select2
+            const $editSelect = $('#editMemberSelect');
+                    $editSelect.val(members.map(String)).trigger('change.select2');
+
+            $('#editGroupModal').modal('show');
+        });
+
+
+        $(document).on('click', 'button[data-action="delete-group"]', function(e) {
+            e.stopPropagation(); // verhindert, dass Select2 schließt
+            const groupId = $(this).closest('.select2-results__option')
+                                    .find('[data-group-id]').data('group-id');
+            console.log("Button delete in Gruppe", groupId, "geklickt");
+
+                    $("#deleteGroupId").val(groupId);
+            $("#deleteGroupModal").modal('show');
+        });
+
+
+        $(document).on('click', 'button[data-action="add-group"]', function(e) {
+            // console.log("Add group");
+                    
+
+            const $select = $('#committeeSelect');
+            console.log($select.val()); // (group-20 ist hier schon drin!)
+
+            var span = $(this).closest('span[data-group-id]');
+            var value = span.attr('data-group-id');
+                            if (!value) return;  // Sicherheit
+                            
+
+            const $groupMembers = $select.find('option').filter(function() {
+                const prevGroup = $(this).prevAll('option.group-header').first();
+                return prevGroup.val() === value && !$(this).hasClass('group-header');
+                });
+
+            // console.log($groupMembers);
+
+            const allSelected = $groupMembers.filter(':selected').length === $groupMembers.length;
+
+            // console.log("3" + allSelected);
+
+            $select.val(null);
+
+            $groupMembers.each(function() {
+                const val = $(this).val();
+                // console.log(val);
+
+                const currentlySelected = $select.val() || [];
+
+                console.log(currentlySelected);
+
+                if (!allSelected) {
+                    // Hinzufügen nur, wenn noch nicht ausgewählt
+                    if (!currentlySelected.includes(val)) {
+                        $(this).prop('selected', true);
+                    }
+                } else {
+                    // Alle abwählen
+                    $(this).prop('selected', false);
+                }
+            });
+
+            $select.trigger('change.select2');
+    });
+
+
+
+    $('#confirmSaveList').click(function () {
+
+            const $input = $("#listName");
+            const listName = $input.val() ? $input.val().trim() : "";
+
+            if (!listName) {
+                $.fn.Inform('@Localizer["Warning"]', "@Localizer["WarningListName"]", "warning");
+                return;
+            }
+            const selectedData = $select.select2('data');
+            const selectedIds = selectedData.map(d => parseInt(d.id)).filter(id => !isNaN(id));
+
+            var url = "@Url.Action("CreateCommitteeList", "Committee", new { id = Model.ID })"
+
+            if (selectedIds.length === 0) {
+                $.fn.Inform('@Localizer["Warning"]', "@Localizer["WarningMinimumOneMemberRequired"]", "warning");
+                return;
+            }
+
+            var url = "@Url.Action("CreateCommitteeList", "Committee")";
+
+            // 2. AJAX Request
+            $.ajax({
+                url: url,
+                method: 'POST',
+                contentType: 'application/json',
+                data: JSON.stringify({
+                    listName: listName,
+                    memberIds: selectedIds,
+                    tenantId: '@(Model.Tenant)'
+                }),
+                beforeSend: function (xhr) {
+                xhr.setRequestHeader("X-CSRF-TOKEN-HEADERNAME", $("input[name='AntiforgeryFieldname']").val());
+                },
+                xhrFields: {
+                    withCredentials: true
+                },
+                async: true,
+                success: function(response) {
+                    // response: Array von Objekten {id, text}
+                    const groupId = 'group-' + response.listId;
+                    const groupLabel = response.listName;
+
+                    // Prüfen, ob die Option bereits existiert
+                    if ($select.find("option[value='" + groupId + "']").length === 0) {
+
+                        // Mitglieder-Optionen hinzufügen
+                        response.members.forEach(m => {
+                            const $memberOption = $('<option></option>')
+                                .val(m.id)
+                                .text('  ' + m.fullName) // Einrückung für Mitglieder
+                                .attr('data-group-id', groupId);
+                                    $select.prepend($memberOption);
+                        });
+
+                        // Option als "Gruppenüberschrift" hinzufügen
+                        const $groupOption = $('<option></option>')
+                            .addClass('group-header')
+                            .attr('value', groupId)
+                            .text(groupLabel)
+                            .prop('disabled', true); // Überschrift selbst nicht wählbar
+                        $select.prepend($groupOption);
+
+                        // Select2 aktualisieren
+                                $select.trigger('change.select2');
+                        $('#newListName').val(''); // Eingabefeld zurücksetzen
+
+                    } else  {
+                        $.fn.Inform('@Localizer["Error"]', "@Localizer["Error"]: " + (response.message || "@Localizer["Unknown"]"), "warning");
+                    }
+                },
+                error: function(err) {
+                    console.error('Fehler beim Laden der Optionen:', err);
+                }
+            });
+        });
+
+
+        $("#confirmDeleteGroupBtn").on("click", function () {
+                const groupIdRaw = $("#deleteGroupId").val();
+                const groupId = groupIdRaw.replace(/^group-/, ''); // "123"
+
+                        console.log('raw ' + groupIdRaw);
+                console.log(groupId);
+                var url = `@Url.Action("DeleteCommitteeList", "Committee")/${groupId}`;
+
+                $.ajax({
+                    url: url,
+                    method: 'POST',
+                    contentType: 'application/json',
+                    beforeSend: function (xhr) {
+                    xhr.setRequestHeader("X-CSRF-TOKEN-HEADERNAME", $("input[name='AntiforgeryFieldname']").val());
+                    },
+                    xhrFields: {
+                        withCredentials: true
+                    },
+                    async: true,
+                    success: function (res) {
+                        if (res.success) {
+                        
+                            $("#deleteGroupModal").modal('hide');
+
+                            const $select = $('#committeeSelect');
+
+                            // Unterelemente mit data-parent löschen
+                            $select.find(`option[data-parent="${groupIdRaw}"]`).remove();
+
+                            // Gruppe selbst löschen
+                            $select.find(`option[value="${groupIdRaw}"]`).remove();
+
+                            // IDs der verbleibenden Auswahl neu sammeln
+                            const remainingSelectedIds = $select.find('option:selected').map(function() {
+                                return $(this).val();
+                            }).get();
+
+                            // Select2 aktualisieren
+                            $select.val(remainingSelectedIds);
+                                    $select.trigger('change.select2');
+
+                        } else {
+                            $("#deleteGroupModal").modal('hide');
+                            $.fn.Inform('@Localizer["Error"]', '@Localizer["ErrorDeleteList"]', "warning");
+                        }
+                    },
+                    error: function () {
+                    $.fn.Inform('@Localizer["Error"]', '@Localizer["ErrorDeleteList"]' + ' - transport', "warning");
+                    }
+                });
+            });
+
+    });
+
+
+        // https://select2.org/programmatic-control/add-select-clear-items
+    // more here: https://select2.org/tagging
+
+// und ans ende setzen
+    // $('select').select2({
+    //   insertTag: function (data, tag) {
+    //     // Insert the tag at the end of the results
+    //     data.push(tag);
+    //   }
+    // });
+
+        //     .on('select2-selecting', function (e) {
+        //         var $select = $(this);
+        //         var pid = e.choice.element[0].attributes[0].value;
+        //         if (e.val == '') {
+        //             e.preventDefault();
+        //             var childIds = $.grep(e.target.options, function (option) {
+        //                 return $(option).data('pid') == pid;
+        //             });
+        //             childIds = $.map( childIds, function(option) {
+        //                         return option.value;
+        //                         });
+        //             $select.select2('val', $select.select2('val').concat(childIds));
+        //             $select.select2('close');
+        //         }
+        //     });
+        // });
+
+    </script>
+}

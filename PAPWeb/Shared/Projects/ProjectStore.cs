@@ -1,0 +1,815 @@
+﻿// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+// 
+//     http://www.apache.org/licenses/LICENSE-2.0
+// 
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+using Microsoft.EntityFrameworkCore;
+using PAP.Domain.DAL;
+using PAP.Domain.Models.Identity;
+using PAP.Domain.Models.PAP.Committee;
+using PAP.Domain.Models.PAP.Files;
+using PAP.Domain.Models.PAP.Request;
+using PAP.Domain.Models.PAP.User;
+using PAP.Web.Shared.Common;
+using System;
+using UserModels = PAP.Domain.Models.PAP.User;
+
+namespace PAP.Web.Shared.Projects
+{
+    public class ProjectStore : StoreBase<PAPContext>
+    {
+        private DbSet<UserModels.Person> Persons => Context.Set<UserModels.Person>();
+        private DbSet<Project> Projects => Context.Set<Project>();
+        private DbSet<PAPFile> Files => Context.Set<PAPFile>();
+        private DbSet<Centrum> Centrums => Context.Set<Centrum>();
+
+        public Project Get(
+            int projectId,
+            CancellationToken cancellationToken = default)
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+            ThrowIfDisposed();
+
+            return GetInternalAsync(projectId, cancellationToken).Result;
+        }
+
+        public IQueryable<Project> Get(IList<ProjectStatus>? excludeStatuses = null, CancellationToken cancellationToken = default)
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+            ThrowIfDisposed();
+
+            var query =
+                from project in Projects
+                select project;
+
+            if (excludeStatuses != null)
+            {
+                query = from project in query
+                        where !excludeStatuses.Contains(project.Status)
+                        select project;
+            }
+
+            return query;
+        }
+
+        public async Task<Project?> GetAsync(
+            int projectId,
+            CancellationToken cancellationToken = default)
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+            ThrowIfDisposed();
+
+            return await GetInternalAsync(projectId, cancellationToken);
+        }
+
+        public async Task<int> DeleteProjectByIdAsync(
+            int projectId,
+            CancellationToken cancellationToken = default)
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+            ThrowIfDisposed();
+
+            var p = await GetInternalAsync(projectId, cancellationToken);
+            if (p != null)
+            {
+                p.MaterialRequests.Clear();
+                p.DataRequests.Clear();
+                p.Timeline.Clear();
+                p.Files.Clear();
+
+                Projects.Remove(p);
+            }
+
+            return await SaveChangesAsync(cancellationToken);
+        }
+
+        private async Task<Project?> GetInternalAsync(
+            int projectId,
+            CancellationToken cancellationToken = default)
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+            ThrowIfDisposed();
+
+            return await Projects.FindAsync([projectId], cancellationToken: cancellationToken);
+        }
+
+        public IQueryable<Project> GetCoordinated(
+            ApplicationUser user,
+            CancellationToken cancellationToken = default)
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+            ThrowIfDisposed();
+
+            ArgumentNullException.ThrowIfNull(user);
+
+            var query =
+                from person in Persons
+                where person.UserID.Equals(user.Id)
+                from project in Projects
+                where (project.PrimaryCoordinator == person) || (project.SecondaryCoordinator == person)
+                select project;
+
+            return query;
+        }
+
+        public async Task<List<Centrum>> GetCentrumsAsync(CancellationToken cancellationToken = default)
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+            ThrowIfDisposed();
+
+            return await Centrums.ToListAsync(cancellationToken);
+        }
+
+        public IQueryable<Project> GetNotCoordinated(CancellationToken cancellationToken = default, params ProjectStatus[] excluded)
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+            ThrowIfDisposed();
+
+            var query =
+                from project in Projects
+                where (project.PrimaryCoordinator == null) && (project.SecondaryCoordinator == null)
+                select project;
+
+            return query.Where(q => !excluded.Any(e => q.Status == e));
+        }
+
+        public IQueryable<Project> GetVoted(
+            ApplicationUser user,
+            CancellationToken cancellationToken = default)
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+            ThrowIfDisposed();
+
+            ArgumentNullException.ThrowIfNull(user);
+
+            var query =
+                from person in Persons
+                where person.UserID.Equals(user.Id)
+                from project in Projects
+                where project.Votes.Any(v => v.PersonID.Equals(person.ID))
+
+                // TODO: the condition has to be more exact to identify if a status change was directly after members assigned (initial votes created)
+                && project.Timeline.Any(t => t.Status.Equals(ProjectStatus.InCommittee))
+                select project;
+
+            return query;
+        }
+
+        public IQueryable<Project> GetVotedForStatus(
+            ApplicationUser user,
+            ProjectStatus status,
+            CancellationToken cancellationToken = default)
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+            ThrowIfDisposed();
+
+            var query =
+                from person in Persons
+                where person.UserID.Equals(user.Id)
+                from project in Projects
+                where project.Votes.Any(v => v.PersonID.Equals(person.ID))
+                select project;
+
+            query = from project in query
+                    where project.Status == status
+                    select project;
+
+            return query;
+        }
+
+        public IQueryable<Project> GetOwn(
+            ApplicationUser user,
+            CancellationToken cancellationToken = default)
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+            ThrowIfDisposed();
+
+            ArgumentNullException.ThrowIfNull(user);
+
+            var query =
+                from person in Persons
+                where person.UserID.Equals(user.Id)
+                from requester in person.Projects
+                select requester;
+
+            return query;
+        }
+
+
+        public async Task<IEnumerable<UserModels.Person>> GetCommitteeMembersAsync(Project project)
+        {
+            ArgumentNullException.ThrowIfNull(nameof(project));
+
+            // Load votes including person
+            await Context.Entry(project)
+                .Collection(p => p.Votes)
+                .Query()
+                .Include(v => v.Person)
+                .LoadAsync();
+
+            // Load timeline
+            await Context.Entry(project)
+                .Collection(p => p.Timeline)
+                .LoadAsync();
+            return await Task.FromResult(project.CommitteeMembers);
+        }
+
+
+        public async Task<PAPFile> GetFileAsync(int id, CancellationToken cancellationToken = default)
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+            ThrowIfDisposed();
+            var file = await Files.FindAsync([id], cancellationToken: cancellationToken);
+            ArgumentNullException.ThrowIfNull(file);
+
+            return file;
+        }
+
+        public async Task<bool> DeleteFileAsync(int id, CancellationToken cancellationToken = default)
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+            ThrowIfDisposed();
+            var file = await Files.FindAsync([id], cancellationToken: cancellationToken);
+            ArgumentNullException.ThrowIfNull(file);
+
+            var result = Files.Remove(file);
+            await SaveChangesAsync(cancellationToken);
+
+            return result.State == EntityState.Deleted;
+        }
+
+        public IQueryable<Project> GetAll(CancellationToken cancellationToken = default)
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+            ThrowIfDisposed();
+
+            var query =
+               from project in Projects
+               select project;
+
+            return query;
+        }
+
+        public async Task<Project> Create(
+            Project project,
+            int personId,
+            CancellationToken cancellationToken = default)
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+            ThrowIfDisposed();
+
+            ArgumentNullException.ThrowIfNull(project);
+            var requester = await Persons.FindAsync([personId], cancellationToken: cancellationToken);
+            return requester is null ? throw new ArgumentNullException(nameof(personId)) : await Create(project, requester, cancellationToken);
+        }
+
+        public async Task<Project> Create(
+            Project project,
+            UserModels.Person person,
+            CancellationToken cancellationToken = default)
+        {
+            ArgumentNullException.ThrowIfNull(project);
+            ArgumentNullException.ThrowIfNull(person);
+
+            project.Requester = person;
+
+            const ProjectStatus status = ProjectStatus.Draft;
+
+            project.DateCreated = DateTime.Now;
+            project.Status = status;
+
+            var result = await Projects.AddAsync(project, cancellationToken);
+            await SaveChangesAsync(cancellationToken);
+
+            await AddTimelineEntry(result.Entity, status, person, cancellationToken);
+
+            return result.Entity;
+        }
+
+        public async Task<Project> EditAsync(int projectId, Project newProject, CancellationToken cancellationToken = default)
+        {
+            ArgumentNullException.ThrowIfNull(newProject);
+
+            var project = await Projects.FindAsync([projectId], cancellationToken: cancellationToken) ?? throw new ArgumentNullException(nameof(projectId));
+
+            project.Name = newProject.Name;
+            project.Description = newProject.Description;
+            project.EthicsCommitteeLater = newProject.EthicsCommitteeLater;
+
+            project.StudyCode = newProject.StudyCode;
+            project.CentrumId = newProject.CentrumId;
+            project.CentrumOther = newProject.CentrumOther;
+            project.Position = newProject.Position;
+
+            project.ContributingInstitution = newProject.ContributingInstitution;
+            project.Superior = newProject.Superior;
+            project.SuperiorEmail = newProject.SuperiorEmail;
+            project.RequesterIsPI = newProject.RequesterIsPI;
+            project.ResearchPartner = newProject.ResearchPartner;
+            project.ConsentDetails = newProject.ConsentDetails;
+
+            project.LegalBasis.Clear();
+            project.LegalBasis = newProject.LegalBasis;
+
+            project.Financiation.Clear();
+            project.Financiation = newProject.Financiation;
+
+            project.Scope.Clear();
+            project.Scope = newProject.Scope;
+
+            project.ProjectKind.Clear();
+            project.ProjectKind = newProject.ProjectKind;
+
+            project.LegalBasisOther = newProject.LegalBasisOther;
+            project.FinanciationOther = newProject.FinanciationOther;
+            project.ScopeOther = newProject.ScopeOther;
+            project.ProjectKindOther = newProject.ProjectKindOther;
+
+            await SaveChangesAsync(cancellationToken);
+
+            return project;
+        }
+
+        public async Task SetPublicIdAsync(
+            int projectId,
+            string publicId,
+            CancellationToken cancellationToken = default)
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+            ThrowIfDisposed();
+
+            var project = await GetInternalAsync(projectId, cancellationToken);
+            ArgumentNullException.ThrowIfNull(project);
+
+            project.PublicID = publicId;
+            await UpdateInternalAsync(project, cancellationToken);
+        }
+
+        public async Task<Project> UpdateAsync(
+            Project project,
+            CancellationToken cancellationToken = default)
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+            ThrowIfDisposed();
+
+            return await UpdateInternalAsync(project, cancellationToken);
+        }
+
+        private async Task<Project> UpdateInternalAsync(
+            Project project,
+            CancellationToken cancellationToken = default)
+        {
+            ArgumentNullException.ThrowIfNull(project);
+
+            var entry = Projects.Update(project);
+            await SaveChangesAsync(cancellationToken);
+
+            return entry.Entity;
+        }
+
+        public async Task AddTimeLineEntry(
+            int projectId,
+            ProjectStatus status,
+            string username,
+            string comment,
+            CancellationToken cancellationToken = default)
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+            ThrowIfDisposed();
+
+            var person = await Persons.FirstOrDefaultAsync(p => p.Email.Equals(username), cancellationToken: cancellationToken);
+            ArgumentNullException.ThrowIfNull(person);
+
+            var project = await GetInternalAsync(projectId, cancellationToken);
+            ArgumentNullException.ThrowIfNull(project);
+
+            await AddTimelineEntry(project, status, person, comment, cancellationToken);
+        }
+
+        public async Task<int> SetStatus(int projectId, ProjectStatus status)
+        {
+            var project = await GetInternalAsync(projectId);
+            ArgumentNullException.ThrowIfNull(project);
+            project.Status = status;
+
+            return await SaveChangesAsync();
+        }
+
+        public async Task<bool> AddCoordinatorAsync(
+            int projectId,
+            int personId,
+            bool isPrimary,
+            CancellationToken cancellationToken = default)
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+            ThrowIfDisposed();
+
+            var project = await GetInternalAsync(projectId, cancellationToken);
+            ArgumentNullException.ThrowIfNull(project);
+
+            var person = await Persons.FindAsync([personId], cancellationToken: cancellationToken);
+            ArgumentNullException.ThrowIfNull(person);
+
+            if (isPrimary) project.PrimaryCoordinator = person;
+            else project.SecondaryCoordinator = person;
+
+            project = await UpdateInternalAsync(project, cancellationToken);
+
+            return project != null;
+        }
+
+        private async Task AddTimelineEntry(
+            Project project,
+            ProjectStatus status,
+            UserModels.Person person,
+            CancellationToken cancellationToken = default)
+        {
+            project.Timeline.Add(new ProjectTimeline
+            {
+                CreationDate = DateTime.Now,
+                Status = status,
+                Person = person
+            });
+            await SaveChangesAsync(cancellationToken);
+        }
+
+        private async Task AddTimelineEntry(
+            Project project,
+            ProjectStatus status,
+            UserModels.Person person,
+            string comment,
+            CancellationToken cancellationToken = default)
+        {
+            project.Timeline.Add(new ProjectTimeline
+            {
+                CreationDate = DateTime.Now,
+                Status = status,
+                Comment = comment,
+                Person = person
+            });
+            await SaveChangesAsync(cancellationToken);
+        }
+
+        public async Task<int> AddFile(
+            Project project,
+            int personId,
+            FileType fileType,
+            IFormFile formFile,
+            CancellationToken cancellationToken = default)
+        {
+            var person = await Persons.FindAsync([personId], cancellationToken: cancellationToken);
+            ArgumentNullException.ThrowIfNull(person);
+
+            using var memoryStream = new MemoryStream();
+            await formFile.CopyToAsync(memoryStream, cancellationToken);
+
+            // Upload the file if less than 20 MB
+            if (memoryStream.Length < 20L * 1024 * 1024)
+            {
+                var file = new PAPFile()
+                {
+                    Project = project,
+                    UploaderPerson = person,
+                    FileType = fileType,
+                    Content = memoryStream.ToArray(),
+                    ContentType = formFile.ContentType,
+                    FileName = formFile.FileName,
+                    UploadDate = DateTime.Now
+                };
+
+                await Files.AddAsync(file, cancellationToken);
+                await SaveChangesAsync(cancellationToken);
+
+                return file.ID;
+            }
+            else
+            {
+                return 0;
+            }
+        }
+
+        public async Task<int> AddInitialVoteAsync(int projectId, int personId, CancellationToken cancellationToken = default)
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+            ThrowIfDisposed();
+
+            var project = await Projects.FindAsync([projectId, cancellationToken], cancellationToken: cancellationToken) ??
+                throw new ArgumentNullException(nameof(projectId));
+            var person = await Persons.FindAsync([personId, cancellationToken], cancellationToken: cancellationToken) ??
+                throw new ArgumentNullException(nameof(personId));
+
+            project.Votes.Add(
+            new Vote
+            {
+                Person = person,
+                Status = VoteStatus.Open,
+                DateCreated = DateTime.Now
+            });
+
+            return await SaveChangesAsync(cancellationToken);
+        }
+
+        public async Task AddInitialVoteRangeAsync(int projectId, int[] personIds, CancellationToken cancellationToken = default)
+        {
+            foreach (var id in personIds)
+            {
+                await AddInitialVoteAsync(projectId, id, cancellationToken);
+            }
+        }
+
+        public async Task<int> RemoveInitialVoteAsync(int projectId, int personId, CancellationToken cancellationToken = default)
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+            ThrowIfDisposed();
+
+            var project = await Projects.FindAsync([projectId, cancellationToken], cancellationToken: cancellationToken) ??
+                throw new ArgumentNullException(nameof(projectId));
+
+            var vote = project.OpenVotes.FirstOrDefault(v => v.Person.ID == personId);
+            if (vote != null)
+            {
+                project.Votes.Remove(vote);
+            }
+
+            return await SaveChangesAsync(cancellationToken);
+        }
+
+        public async Task<int> AddInternalCommentAsync(int projectId, string comment, CancellationToken cancellationToken = default)
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+            ThrowIfDisposed();
+
+            var project = await Projects.FindAsync([projectId, cancellationToken], cancellationToken: cancellationToken) ??
+                throw new ArgumentNullException(nameof(projectId));
+
+            project.InternalComment = string.IsNullOrEmpty(project.InternalComment) ? comment : project.InternalComment + $"; {comment}";
+
+            return await SaveChangesAsync(cancellationToken);
+        }
+
+        public async Task<int> SetInternalCommentAsync(int projectId, string comment, CancellationToken cancellationToken = default)
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+            ThrowIfDisposed();
+
+            var project = await Projects.FindAsync([projectId, cancellationToken], cancellationToken: cancellationToken) ??
+                throw new ArgumentNullException(nameof(projectId));
+
+            project.InternalComment = comment;
+
+            return await SaveChangesAsync(cancellationToken);
+        }
+
+        public async Task<int> AddVoteAsync(int projectId, int personId, string comment, VoteStatus status, CancellationToken cancellationToken = default)
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+            ThrowIfDisposed();
+
+            var project = await Projects.FindAsync([projectId, cancellationToken], cancellationToken: cancellationToken) ??
+                throw new ArgumentNullException(nameof(projectId));
+            var person = await Persons.FindAsync([personId, cancellationToken], cancellationToken: cancellationToken) ??
+                throw new ArgumentNullException(nameof(personId));
+
+            project.Votes.Add(
+            new Vote
+            {
+                DateVoted = DateTime.Now,
+                Person = person,
+                Status = status,
+                DateCreated = DateTime.Now,
+                Comment = comment,
+            });
+
+            return await SaveChangesAsync(cancellationToken);
+        }
+
+        public async Task SetOpenVoteDatesAsync(int projectId, DateTime date, CancellationToken cancellationToken = default)
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+            ThrowIfDisposed();
+
+            var project = await Projects.FindAsync([projectId, cancellationToken], cancellationToken: cancellationToken) ??
+                throw new ArgumentNullException(nameof(projectId));
+
+            var votes = project.LastVotes.Where(v => v.Status == VoteStatus.Open);
+            foreach (var vote in votes)
+            {
+                vote.DateVoted = date;
+            }
+
+            await SaveChangesAsync(cancellationToken);
+        }
+
+        public async Task<int> AddCommitteeCommentAsync(int projectId, int personId, string comment, CancellationToken cancellationToken = default)
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+            ThrowIfDisposed();
+
+            var project = await Projects.FindAsync([projectId, cancellationToken], cancellationToken: cancellationToken) ??
+                throw new ArgumentNullException(nameof(projectId));
+
+            var person = await Persons.FindAsync([personId, cancellationToken], cancellationToken: cancellationToken) ??
+                throw new ArgumentNullException(nameof(personId));
+
+            project.CommitteeComments.Add(
+                new CommitteeComment
+                {
+                    Author = person,
+                    DateCreated = DateTime.Now,
+                    Text = comment
+                }
+            );
+
+            return await SaveChangesAsync(cancellationToken);
+        }
+        public async Task<int> SetVoteDeadlineAsync(int projectId, DateTime voteDeadline, CancellationToken cancellationToken = default)
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+            ThrowIfDisposed();
+
+            var project = await Projects.FindAsync([projectId, cancellationToken], cancellationToken: cancellationToken) ??
+                throw new ArgumentNullException(nameof(projectId));
+
+            project.VoteDeadline = voteDeadline;
+
+            return await SaveChangesAsync(cancellationToken);
+        }
+
+        public async Task<int> AddLastReminderAsync(int projectId, int personId, CancellationToken cancellationToken = default)
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+            ThrowIfDisposed();
+
+            var project = await Projects.FindAsync([projectId, cancellationToken], cancellationToken: cancellationToken) ??
+                throw new ArgumentNullException(nameof(projectId));
+
+            var person = await Persons.FindAsync([personId, cancellationToken], cancellationToken: cancellationToken) ??
+                throw new ArgumentNullException(nameof(personId));
+
+            project.LastReminder.Add(
+                new Reminder
+                {
+                    DateCreated = DateTime.Now,
+                    Person = person
+                });
+
+            return await SaveChangesAsync(cancellationToken);
+        }
+
+        public async Task<List<Vote>> GetVotesForPersonAsync(int projectId, int personId, CancellationToken cancellationToken = default)
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+            ThrowIfDisposed();
+
+            var project = await Projects.FindAsync([projectId, cancellationToken], cancellationToken: cancellationToken) ??
+                throw new ArgumentNullException(nameof(projectId));
+
+            var person = await Persons.FindAsync([personId, cancellationToken], cancellationToken: cancellationToken) ??
+                throw new ArgumentNullException(nameof(personId));
+
+            return project.Votes.Where(x => x.Person.ID == person.ID).ToList();
+        }
+
+        public async Task<Vote?> GetLastVoteByPersonAsync(int projectId, int personId, CancellationToken cancellationToken = default)
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+            ThrowIfDisposed();
+
+            var project = await Projects.FindAsync([projectId, cancellationToken], cancellationToken: cancellationToken) ??
+                throw new ArgumentNullException(nameof(projectId));
+
+            var person = await Persons.FindAsync([personId, cancellationToken], cancellationToken: cancellationToken) ??
+                throw new ArgumentNullException(nameof(personId));
+
+            return project.Votes.Where(x => x.Person == person).OrderBy(v => v.DateCreated).LastOrDefault();
+        }
+
+        public async Task<List<Project>> GetProjectsInCommitteeAsync(CancellationToken cancellationToken = default)
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+            ThrowIfDisposed();
+
+            return await Projects.Where(p => p.Status == ProjectStatus.InCommittee).ToListAsync(cancellationToken: cancellationToken);
+        }
+
+        public async Task<bool> UserIsCoordinatorForProject(
+            string email,
+            int projectId,
+            CancellationToken cancellationToken = default)
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+            ThrowIfDisposed();
+
+            var project = await Projects.FindAsync([projectId, cancellationToken], cancellationToken: cancellationToken) ??
+                throw new ArgumentNullException(nameof(projectId));
+
+            return await Task.FromResult(project.Coordinators.Any(m => m.Email.Equals(email, StringComparison.Ordinal)));
+        }
+
+        public async Task<List<Project>> GetProjectsInCommitteeForMemberAsync(int personId, CancellationToken cancellationToken = default)
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+            ThrowIfDisposed();
+            var projects = await Projects.Where(p => p.Status == ProjectStatus.InCommittee).ToListAsync(cancellationToken: cancellationToken);
+
+            return projects.Where(p => p.CommitteeMembers.Any(m => m.ID == personId)).ToList();
+        }
+
+        public async Task<List<Project>> GetProjectsInCommitteeForRequesterAsync(int personId, CancellationToken cancellationToken = default)
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+            ThrowIfDisposed();
+
+            return await Projects.Where(p => p.Status == ProjectStatus.InCommittee && p.Requester.ID == personId).ToListAsync(cancellationToken: cancellationToken);
+        }
+
+        public async Task<List<Project>> GetProjectsInCommitteeForCoordinatorAsync(int personId, CancellationToken cancellationToken = default)
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+            ThrowIfDisposed();
+
+            return await Projects.Where(p => p.Status == ProjectStatus.InCommittee && (p.PrimaryCoordinator!.ID == personId || p.SecondaryCoordinator!.ID == personId)).ToListAsync(cancellationToken: cancellationToken);
+        }
+
+        public async Task<List<Project>> GetProjectsWithVotesAsync(CancellationToken cancellationToken = default)
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+            ThrowIfDisposed();
+
+            return await Projects.Where(x => x.Votes.Count != 0).ToListAsync(cancellationToken: cancellationToken);
+        }
+
+        public async Task<List<Project>> GetProjectsWithVotesForPersonAsync(int personId, CancellationToken cancellationToken = default)
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+            ThrowIfDisposed();
+
+            return await Projects.Where(x => x.Votes.Count != 0)
+                .Where(p => p.Coordinators.Any(c => c.ID == personId) || p.CommitteeMembers.Any(m => m.ID == personId))
+                .ToListAsync(cancellationToken: cancellationToken);
+        }
+
+        public async Task<List<Project>> GetProjectsForCommitteeMemberAsync(int personId, CancellationToken cancellationToken = default)
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+            ThrowIfDisposed();
+
+            var person = await Persons.FindAsync([personId], cancellationToken: cancellationToken);
+            ArgumentNullException.ThrowIfNull(person);
+
+            return person.Committees.Where(c => c.Status != ProjectStatus.Draft).ToList();
+        }
+
+        public async Task<Project?> GetProjectByPublicIdAsync(string publicId, CancellationToken cancellationToken = default)
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+            ThrowIfDisposed();
+            ArgumentException.ThrowIfNullOrWhiteSpace(publicId);
+
+            return await Projects.FirstOrDefaultAsync(p => p.PublicID.Equals(publicId), cancellationToken: cancellationToken);
+        }
+
+        public async Task<List<Project>> GetProjectsForStatusAsync(ProjectStatus status, CancellationToken cancellationToken = default, params ProjectStatus[] excluded)
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+            ThrowIfDisposed();
+
+            if (status == ProjectStatus.Unknown) return await Projects.Where(s => !excluded.Any(e => s.Status == e)).ToListAsync(cancellationToken: cancellationToken);
+            else return await Projects.Where(p => p.Status == status).ToListAsync(cancellationToken: cancellationToken);
+        }
+
+        public async Task<List<Project>> GetProjectsForUserIdAsync(string userId, CancellationToken cancellationToken = default)
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+            ThrowIfDisposed();
+
+            if (string.IsNullOrEmpty(userId)) return await Task.FromResult(new List<Project>());
+            else return await Projects.Where(p => p.Requester.UserID == userId).ToListAsync(cancellationToken: cancellationToken);
+        }
+
+        public async Task<List<Project>> GetOwnForStatusAsync(ApplicationUser user, ProjectStatus status, CancellationToken cancellationToken = default)
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+            ThrowIfDisposed();
+
+            if (status == ProjectStatus.Unknown) return await GetOwn(user, cancellationToken).ToListAsync(cancellationToken: cancellationToken);
+            else return await GetOwn(user, cancellationToken).Where(p => p.Status == status).ToListAsync(cancellationToken: cancellationToken);
+        }
+
+        public async Task<List<Project>> GetCoordinatedForStatusAsync(ApplicationUser user, ProjectStatus status, CancellationToken cancellationToken = default, params ProjectStatus[] excluded)
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+            ThrowIfDisposed();
+
+            if (status == ProjectStatus.Unknown) return await GetCoordinated(user, cancellationToken).Where(s => !excluded.Any(e => s.Status == e)).ToListAsync(cancellationToken: cancellationToken);
+            else return await GetCoordinated(user, cancellationToken).Where(p => p.Status == status).Where(s => !excluded.Any(e => s.Status == e)).ToListAsync(cancellationToken: cancellationToken);
+        }
+    }
+}

@@ -1,0 +1,174 @@
+@* Licensed under the Apache License, Version 2.0 (the "License"); *@
+@* you may not use this file except in compliance with the License. *@
+@* You may obtain a copy of the License at *@
+@* http://www.apache.org/licenses/LICENSE-2.0 *@
+@* Unless required by applicable law or agreed to in writing, *@
+@* software distributed under the License is distributed on an *@
+@* "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, *@
+@* either express or implied. See the License for the specific *@
+@* language governing permissions and limitations under the License. *@
+
+@using System.Collections.Generic
+@using Microsoft.AspNetCore.Http
+@using Microsoft.AspNetCore.Authentication
+@using PAP.Web.Shared.Authentication;
+@model LoginViewModel
+@inject ApplicationSignInManager SignInManager
+
+@{
+    ViewData["Title"] = @Localizer["Login"];
+    var isLogin = Model.IsLogin; // bool value from viewmodel
+}
+
+
+
+@section Styles {
+    <style>
+        .form-control:focus {
+            outline: none !important;
+            box-shadow: none !important;
+        }
+    </style>
+}
+
+<section class="vh-90">
+    <div class="container d-flex justify-content-center align-items-center min-vh-100">
+        <div class="row w-100 justify-content-center shadow rounded" style="max-width: 960px;">
+
+            <!-- Linke Spalte: Info -->
+            <div class="col-12 col-md-6 bg-light p-4 rounded-start">
+                <div class="d-flex flex-column h-100 justify-content-between text-center text-md-start">
+                    <img src="@Url.Content("~/images/Logo4.png")" width="100" style="align-self: center;" asp-append-version="true" />
+                    <h3 class="fw-bold text-center text-pap-blue">Projektanfrageportal</h3>
+                    <p class="fs-6 mb-0">
+                        @Html.Raw(Localizer["MainBanner"])
+                    </p>
+                </div>
+            </div>
+
+            <!-- Rechte Spalte: Login -->
+            <div class="col-12 col-md-6 bg-white p-4 rounded-end">
+                <div class="text-center">
+                @if (isLogin || Model.IsRegistration)
+                    {
+                        <a class="page-link" href='@Url.Action("Login", "Account", new { Area = "Identity" })'>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="currentColor" style="float:left;" class="bi bi-arrow-left" viewBox="0 0 16 16">
+                                <path fill-rule="evenodd" d="M15 8a.5.5 0 0 0-.5-.5H2.707l3.147-3.146a.5.5 0 1 0-.708-.708l-4 4a.5.5 0 0 0 0 .708l4 4a.5.5 0 0 0 .708-.708L2.707 8.5H14.5A.5.5 0 0 0 15 8"></path>
+                            </svg>
+                        </a>
+                    }
+                    <h3 class="text-pap-blue">@Localizer[Model.IsLogin ? "Login" : Model.IsRegistration ? "Register" : "Login"]</h3>
+                </div>
+                <form asp-action="Login" asp-route-returnUrl="@ViewData["ReturnUrl"]">
+
+                    <input type="hidden" asp-for="IsLogin" />
+                    <input type="hidden" asp-for="IsRegistration" />
+                    <input type="hidden" asp-for="Organisational" />
+
+                    <!-- E-Mail -->
+                    @if (isLogin || Model.IsRegistration)
+                    {
+                        <input type="hidden" asp-for="Email" />
+                        <div class="mb-1">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="currentColor" class="bi bi-person-circle pe-2" viewBox="0 0 16 16">
+                                <path d="M11 6a3 3 0 1 1-6 0 3 3 0 0 1 6 0" />
+                                <path fill-rule="evenodd" d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8m8-7a7 7 0 0 0-5.468 11.37C3.242 11.226 4.805 10 8 10s4.757 1.225 5.468 2.37A7 7 0 0 0 8 1" />
+                            </svg>@Model.Email
+                        </div>
+                    } else {
+                        <span asp-validation-for="Email" class="text-danger"></span>
+                        <div class="mb-3 input-group">
+                            <span class="input-group-text"><i class="bi bi-envelope-at-fill" style="font-size: x-large; padding-top: 0px; margin-bottom: -12px;"></i></span>
+                            <div class="form-floating flex-grow-1">
+                                <input asp-for="Email" class="form-control" placeholder="@(nameof(Model.Email))" autofocus />
+                                <label asp-for="Email"></label>
+                            </div>
+                        </div>
+                        <span id="EmailLabel" class="form-control-plaintext d-none"></span>
+                    }
+                    <!-- Passwort -->
+                    @if (isLogin || Model.IsRegistration)
+                    {
+                        <span asp-validation-for="Password" class="text-danger"></span>
+                        <div class="mb-3 input-group">
+                            <span class="input-group-text"><i class="bi bi-key-fill" style="font-size: x-large; padding-top: 0px; margin-bottom: -7px;"></i></span>
+                            <div class="form-floating flex-grow-1">
+                                <input asp-for="Password" class="form-control" placeholder="@(nameof(Model.Password))" autofocus />
+                                <label asp-for="Password"></label>
+                            </div>
+                            <span class="input-group-text" onclick="password_show_hide();">
+                                <i class="bi bi-eye" id="eye" style="font-size: x-large; padding-top: 0px; margin-bottom: -7px;"></i>
+                            </span>
+                        </div>
+                    }
+                    <!-- Passwort Wiederholung -->
+                    @if (!Model.Organisational && Model.IsRegistration)
+                    {
+                        <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
+                        <div class="input-group mb-3" id="pwdconfirmation">
+                            <span class="input-group-text"><i class="bi bi-key-fill" style="font-size: x-large; padding-top: 0px; margin-bottom: -7px;"></i></span>
+                            <div class="form-floating">
+                                <input asp-for="ConfirmPassword" class="form-control" placeholder="ConfirmPassword" />
+                                <label asp-for="ConfirmPassword"></label>
+
+                            </div>
+                            <span class="input-group-text" onclick="password_show_hide();"><i class="bi bi-eye" id="eye2" style="font-size: x-large; padding-top: 0px; margin-bottom: -7px;"></i></span>
+                        </div>
+                    }
+
+                    <!-- Remember Me -->
+                    <div class="form-check form-switch mb-3 @(Model.IsLogin ? "" : "d-none")">
+                        <input asp-for="RememberMe" class="form-check-input" />
+                        @Html.LabelFor(m => m.RememberMe, new { @class = "form-check-label" })
+
+                        <!-- Passwort vergessen -->
+                        <p class="text-end @(Model.IsLogin ? "" : "d-none")" style="float: right;">
+                            <a style="color: var(--pap-lightblue)" asp-action="ForgotPassword" asp-route-returnUrl="@ViewData["ReturnUrl"]">@Localizer["ForgotPassword"]</a>
+                        </p>
+                    </div>
+                    
+                    <div>@Html.ValidationSummary(true, "", new { @class = "text-danger" })</div>
+                    <!-- Submit Button -->
+                    <button type="submit" class="btn btn-primary w-100">@Localizer[Model.IsLogin ? "Login" : Model.IsRegistration ? "Register" : "Login"]</button>
+                </form>
+                <div class="text-center mt-3 text-muted">
+                    @Html.GetAssemblyVersion()
+                    @* <environment include="Development"> - Development</environment> *@
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+@section Scripts {
+    @{ await Html.RenderPartialAsync("_ValidationScriptsPartial"); }
+
+        <script src="/js/CustomValidation.js" asp-append-version="true"></script>
+
+        <script>
+                console.log("Login page loaded");
+                console.log($("#IsLogin").val());
+                console.log($("#IsLogin"));
+
+                console.log($("#IsRegistration").val());
+                console.log($("#IsRegistration"));
+        </script>
+        <script>
+            function password_show_hide() {
+                var x = document.getElementById("Password");
+                var eye = document.getElementById("eye");
+
+                eye.classList.remove("d-none");
+                if (x.type === "password") {
+                    x.type = "text";
+                    eye.classList.add("bi-eye-slash");
+                    eye.classList.remove("bi-eye");
+                } else {
+                    x.type = "password";
+                    eye.classList.add("bi-eye");
+                    eye.classList.remove("bi-eye-slash");
+                }
+            }
+        </script>
+
+}

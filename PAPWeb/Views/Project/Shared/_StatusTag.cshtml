@@ -1,0 +1,33 @@
+﻿@* Licensed under the Apache License, Version 2.0 (the "License"); *@
+@* you may not use this file except in compliance with the License. *@
+@* You may obtain a copy of the License at *@
+@* http://www.apache.org/licenses/LICENSE-2.0 *@
+@* Unless required by applicable law or agreed to in writing, *@
+@* software distributed under the License is distributed on an *@
+@* "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, *@
+@* either express or implied. See the License for the specific *@
+@* language governing permissions and limitations under the License. *@
+
+@using PAP.Domain.Models.PAP.Request;
+@model ProjectStatus
+
+@{
+    string tag = "";
+    switch(Model)
+    {
+        case ProjectStatus.Draft: tag = "primary"; break;
+        case ProjectStatus.Review: tag = "info"; break;
+        case ProjectStatus.Approved: tag = "success"; break;
+        case ProjectStatus.Rejected: tag = "danger"; break;
+        case ProjectStatus.InCommittee: tag = "warning"; break;
+        case ProjectStatus.Completed: tag = "light"; break;
+        case ProjectStatus.Closed: tag = "dark"; break;
+
+        default: tag = "primary"; break;
+    }
+}
+
+<span class="badge text-bg-@tag">
+    @Html.DisplayFor(model => model)
+</span>
+

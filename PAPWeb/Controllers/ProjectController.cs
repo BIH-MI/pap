@@ -1,0 +1,452 @@
+﻿// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+// 
+//     http://www.apache.org/licenses/LICENSE-2.0
+// 
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+using AutoMapper;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Localization;
+using PAP.Domain.Models.PAP.Request;
+using PAP.Resources;
+using PAP.Web.Extensions;
+using PAP.Web.Models.Profiles;
+using PAP.Web.Models.ViewModels.Project;
+using PAP.Web.Services.EmailService;
+using PAP.Web.Shared.Authorization;
+using PAP.Web.Shared.Common;
+using PAP.Web.Shared.Filters;
+using PAP.Web.Shared.Permission;
+using PAP.Web.Shared.Person;
+using PAP.Web.Shared.Projects;
+using PAP.Web.Shared.Tenant;
+using PAP.Web.Shared.User;
+
+namespace PAP.Web.Controllers
+{
+#pragma warning disable S6934
+    public class ProjectController(IStringLocalizer<Resource> localizer,
+        ProjectManager projectManager,
+        IMapper mapper,
+        UserManager userManager,
+        PersonManager personManager,
+        IAuthorizationService authService) : BaseController<ProjectController>
+    {
+        // GET: Project/Initiate
+        [Permission(PAPPermissions.CreateRequests)]
+        public IActionResult Initiate([FromServices] TenantManager tenantManager)
+        {
+            var tenantIds = User.GetTenantsWithAnyPermission(PAPPermissions.CreateRequests);
+            if (tenantIds.Count < 1) return RedirectToAction(nameof(HomeController.Index), "Home");
+
+            ViewData["usertenants"] = tenantIds.Select(t => tenantManager.GetByIdAsync(t).Result!.Name).ToList();
+
+            return View();
+        }
+
+
+
+        // GET: Project/Create
+        [HttpGet]
+        [Permission(PAPPermissions.CreateRequests)]
+
+        // [ValidateModelExport]
+        public async Task<IActionResult> Create(string module, [FromServices] TenantManager tenantManager)
+        {
+            var userId = userManager.GetUserId(User);
+            var person = await personManager.GetByUserIdAsync(userId!);
+
+            var tenant = await tenantManager.GetByNameAsync(module);
+
+            var hasAccess = person is not null
+                            && tenant is not null
+                            && await authService.AuthorizePermissionAsync(User, PAPPermissions.CreateRequests, tenant.Id);
+
+            if (!hasAccess)
+            {
+                return View("Initiate");
+            }
+
+            var model = mapper.Map<CreateProjectViewModel>(new Project());
+            model.CentrumsList.InsertRange(0, await projectManager.GetCentrumsAsync());
+            model.Tenant = (await tenantManager.GetByNameAsync(module))!.Id;
+
+            return View(model);
+        }
+
+        [HttpPost]
+
+        // [ValidateModelImport]
+        [Permission(PAPPermissions.CreateRequests)]
+        public async Task<IActionResult> Create(CreateProjectViewModel model, [FromServices] TenantManager tenantManager)
+        {
+            if (!ModelState.IsValid)
+            {
+                var temp = mapper.Map<Project>(model, options => options.SetProjectId());
+                model = mapper.Map<CreateProjectViewModel>(temp);
+                model.CentrumsList.InsertRange(0, await projectManager.GetCentrumsAsync());
+
+                return View(model);
+            }
+
+            var userId = userManager.GetUserId(HttpContext.User);
+            var person = await personManager.GetByUserIdAsync(userId!);
+
+            // check if user has tenant to create this project asssociated tenant
+            var tenant = await tenantManager.GetByIdAsync(model.Tenant);
+
+            if (person is null || tenant is null)
+            {
+                return BadRequest($"User {userId} not found.");
+            }
+
+            if (!await tenantManager.HasTenantAsync(person.UserID, tenant.Name))
+            {
+                return View(nameof(Initiate));
+            }
+
+            var project = mapper.Map<Project>(model, options => options.SetProjectId());
+
+            project.PublicID = await projectManager.CreateDraftIdAsync(userId!, model.Tenant);
+            await projectManager.Create(project, person.ID);
+
+            // description files
+            foreach (var file in model.DescriptionFiles)
+            {
+                await projectManager.AddProjectDescription(project, person.ID, file);
+            }
+
+            // ethics vote files
+            foreach (var file in model.EthicsCommitteeFiles)
+            {
+                await projectManager.AddEthicsVote(project, person.ID, file);
+            }
+
+            this.AddNotification(localizer["MessageProjectCreate"], NotificationType.Success);
+
+            return RedirectToAction(nameof(Create), tenant.Name, new { id = project.ID });
+        }
+
+        // GET: Project/Edit
+        [TypeFilter<ProjectOwnerFilter>(Arguments = [nameof(id)])]
+        [TypeFilter<ProjectFoundFilter>(Arguments = [nameof(id)])]
+        [Permission(PAPPermissions.UpdateRequests)]
+
+        // [ValidateModelImport]
+        public async Task<IActionResult> Edit(int id, string returnUrl = "~/")
+        {
+            ViewData["returnUrl"] = returnUrl;
+
+            var project = await projectManager.GetAsync(id);
+            if (!project!.Requester.Email.Equals(HttpContext?.User?.Identity?.Name))
+            {
+                return BadRequest($"User {project.Requester.Email} not assigned to project.");
+            }
+
+            var model = mapper.Map<EditProjectViewModel>(project);
+            model.CentrumsList.InsertRange(0, await projectManager.GetCentrumsAsync());
+
+            ViewData["id"] = id;
+
+            return View(model);
+        }
+
+        // GET: Project/Edit
+        [HttpPost]
+        [TypeFilter<ProjectOwnerFilter>(Arguments = ["id"])]
+        [Permission(PAPPermissions.UpdateRequests)]
+        // [ValidateModelExport]
+        public async Task<IActionResult> Edit(EditProjectViewModel model, int id, string returnUrl = "~/")
+        {
+            if (!ModelState.IsValid)
+            {
+                ViewData["returnUrl"] = returnUrl;
+                ViewData["id"] = id;
+                return View(model);
+            }
+
+            var userId = userManager.GetUserId(HttpContext.User);
+            var person = await personManager.GetByUserIdAsync(userId!);
+            if (person is null)
+            {
+                return View(model);
+            }
+
+            var p = person.Projects.FirstOrDefault(p => p.ID == id);
+            if (p is null)
+            {
+                return BadRequest($"User {person.Email} not assigned to project.");
+            }
+
+            var newValues = mapper.Map<Project>(model, options => options.SetProjectId(id));
+            var project = await projectManager.EditAsync(id, newValues);
+
+            // add all in file objects, if there is already an equal named file, ignore it
+            // description files
+            foreach (var file in model.DescriptionFiles.Where(d => !project.DescriptionFiles.Any(f => f.FileName.Equals(d.FileName))))
+            {
+                await projectManager.AddProjectDescription(project, person.ID, file);
+                model.DescriptionFileNames.Add(file.FileName); // for further delete handling of deselected files
+            }
+
+            // ethics vote files
+            foreach (var file in model.EthicsCommitteeFiles.Where(d => !project.EthicsFiles.Any(f => f.FileName.Equals(d.FileName))))
+            {
+                await projectManager.AddEthicsVote(project, person.ID, file);
+                model.EthicsCommitteeFileNames.Add(file.FileName);  // for further delete handling of deselected files
+            }
+
+            // remove not needed files
+            var descriptionFilesDelete = project.DescriptionFiles.Where(f => !model.DescriptionFileNames.Exists(d => d.Equals(f.FileName))); // bestand - labels
+            var ethicFilesDelete = project.EthicsFiles.Where(f => !model.EthicsCommitteeFileNames.Exists(d => d.Equals(f.FileName))); // bestand - labels
+
+            foreach (var file in descriptionFilesDelete.ToList())
+            {
+                // delete old file
+                await projectManager.DeleteFileAsync(file.ID);
+            }
+
+            // ethics vote files
+            foreach (var file in ethicFilesDelete.ToList())
+            {
+                // delete old file
+                await projectManager.DeleteFileAsync(file.ID);
+            }
+
+            this.AddNotification(localizer["MessageProjectEdit"], NotificationType.Success);
+
+            return RedirectToLocal(returnUrl);
+        }
+
+        // GET: Project/Index
+        [Permission(PAPPermissions.ViewProjects, PAPPermissions.ViewAllProjects)]
+        public async Task<IActionResult> Index(ProjectStatus status, ProjectViewFilter filter)
+        {
+            var currentUser = await userManager.FindByNameAsync(User?.Identity?.Name!);
+            bool canViewAll = await authService.AuthorizePermissionAsync(User!, PAPPermissions.NameFor(PAPResource.Projects, PAPAction.ViewAll));
+            IEnumerable<Project> rawProjects = [];
+
+            if (canViewAll && filter != ProjectViewFilter.My)
+            {
+                List<string> tenantIdsCoord = User!.GetTenantsWithAnyPermission(PAPPermissions.ViewAllProjects);
+
+                // coordinator - PAPPermissions.ViewAllProjects
+                switch (filter)
+                {
+                    case ProjectViewFilter.All:
+                    case ProjectViewFilter.None:
+                        rawProjects = await projectManager.GetProjectsForStatusAsync(status, tenantIds: [.. tenantIdsCoord], excluded: ProjectStatus.Draft);
+                        break;
+                    case ProjectViewFilter.Assigned:
+                        rawProjects = await projectManager.GetCoordinatedForStatusAsync(currentUser!, ProjectStatus.Unknown, tenantIds: [.. tenantIdsCoord], ProjectStatus.Draft);
+                        break;
+                    case ProjectViewFilter.UnAssigned:
+                        rawProjects = await projectManager.GetNotCoordinated(tenantIds: [.. tenantIdsCoord], excluded: ProjectStatus.Draft).ToListAsync();
+                        break;
+                }
+            }
+            else
+            {
+                List<string> tenantIdsRequester = User!.GetTenantsWithAnyPermission(PAPPermissions.CreateRequests);
+
+                // requester - PAPPermissions.ViewProjects
+                if (filter == ProjectViewFilter.My)
+                {
+                    rawProjects = await projectManager.GetOwnForStatusAsync(currentUser!, status, [.. tenantIdsRequester]);
+                }
+            }
+
+            /** Mapping **/
+            var models = mapper.Map<List<IndexProjectViewModel>>(rawProjects.ToList(), opt => opt.Items[ProjectProfile.CURRENTUSEREMAIL] = User!.Identity!.Name);
+
+            return View(await Task.FromResult(models));
+        }
+
+        // GET: ProjectController/DeleteProject/3
+        [TypeFilter<ProjectFoundFilter>(Arguments = [nameof(id)])]
+        [TypeFilter<ProjectOwnerFilter>(Arguments = [nameof(id)])]
+        public async Task<ActionResult> DeleteProject(int id)
+        {
+            var req = await projectManager.GetAsync(id);
+
+            if (req != null && req.Timeline.Count < 2
+                && req.Status.Equals(ProjectStatus.Draft)
+                && req.Requester.UserID == userManager.GetUserId(HttpContext.User)!) // only the requester can delete the project
+            {
+                return Ok(await projectManager.DeleteProjectByIdAsync(id) > 0);
+            }
+
+            return Ok(false);
+        }
+
+        // GET: Project/Details/publicId
+        [HttpGet("Project/Details/{publicId}")]
+        [Permission(PAPPermissions.ViewProjects, PAPPermissions.ViewAllProjects)]
+        public async Task<IActionResult> Details(string publicId)
+        {
+            var project = await projectManager.GetProjectByPublicIdAsync(publicId);
+            if (project is null)
+            {
+                this.AddNotification(localizer["MessageProjectNotFound"], NotificationType.Warning);
+                return LocalRedirect("~/Project");
+            }
+
+            return RedirectToAction(nameof(Details), new { id = project?.ID });
+        }
+
+        // GET: Project/Details/id
+        [HttpGet("Project/Details/{id:int}")]
+        [TypeFilter<ProjectFoundFilter>(Arguments = [nameof(id)])]
+
+        // See: https://andrewlock.net/using-an-iactionfilter-to-read-action-method-parameter-values-in-asp-net-core-mvc/
+        [TypeFilter<AssignedPermissionOwnedFilter>(Arguments = [nameof(id), new[] { PAPPermissions.UpdateAllProjects }])]
+        [Permission(PAPPermissions.ViewProjects, PAPPermissions.ViewAllProjects)]
+        public async Task<IActionResult> Details(int id, [FromServices] ProjectManager projectManager, string returnUrl = "")
+        {
+            ViewData["returnUrl"] = returnUrl;
+
+            var project = await projectManager.GetAsync(id);
+            var userId = userManager.GetUserId(HttpContext.User);
+            var person = await personManager.GetByUserIdAsync(userId!);
+            if (person is null)
+            {
+                this.AddNotification(localizer["MessageProjectAccessNotAuthorized"], NotificationType.Warning);
+                return RedirectToLocal(returnUrl);
+            }
+
+            var model = mapper.Map<DetailsProjectViewModel>(project);
+            return View(nameof(Details), model);
+        }
+
+        // GET: Project/AssignCoordinators
+        [TypeFilter<ProjectFoundFilter>(Arguments = [nameof(id)])]
+        [Permission(PAPPermissions.AssignActors)]
+        public async Task<ActionResult> AssignCoordinators(int id, [FromServices] PermissionManager permissionManager, [FromServices] TenantManager tenantManager)
+        {
+            var project = await projectManager.GetAsync(id);
+            var tenant = await tenantManager.GetByIdAsync(project.Tenant);
+
+            // all users that have specific rights
+            var coordinators = await permissionManager.GetUsersForPermission(PAPPermissions.UpdateAllStatus, tenant!.Id);
+            coordinators = [.. coordinators.Where(u => !u.IsLockedOutPermanent)];
+
+            var persons = coordinators.Select(c => personManager.GetByUserIdAsync(c.Id).Result).ToList();
+
+            var model = mapper.Map<AssignCoordinatorsProjectViewModel>(project);
+            model.Coordinator = mapper.Map<Dictionary<int, string>>(persons);
+
+            return View(model);
+        }
+
+        [HttpPost]
+        [TypeFilter<ProjectFoundFilter>(Arguments = [nameof(AssignCoordinatorsProjectViewModel.ID)])]
+        [Permission(PAPPermissions.AssignActors)]
+        public async Task<ActionResult> AssignCoordinators(
+            AssignCoordinatorsProjectViewModel model,
+            [FromServices] PermissionManager permissionManager,
+            [FromServices] TenantManager tenantManager,
+            [FromServices] IEmailService emailService)
+        {
+            var project = await projectManager.GetAsync(model.ID);
+
+            if (!ModelState.IsValid)
+            {
+                // all users that have specific rights
+                var coordinators = await permissionManager.GetUsersForPermission(PAPPermissions.UpdateAllStatus, project.Tenant);
+                coordinators = [.. coordinators.Where(u => !u.IsLockedOutPermanent)];
+
+                var persons = coordinators.Select(c => personManager.GetByUserIdAsync(c.Id).Result).ToList();
+                model.Coordinator = mapper.Map<Dictionary<int, string>>(persons);
+
+                model.Tenant = project.Tenant;
+                model.PublicID = project.PublicID;
+                model.Name = project.Name;
+
+                return View(model);
+            }
+
+            var c1 = await personManager.GetByPersonIdAsync(model.SelectedPrimaryCoordinatorID);
+            var c2 = await personManager.GetByPersonIdAsync(model.SelectedSecondaryCoordinatorID);
+            if (c1 is null || c2 is null)
+            {
+                return BadRequest($"Project {project} or persons not found.");
+            }
+
+            var tenant = await tenantManager.GetByIdAsync(project.Tenant);
+            if (tenant is null)
+            {
+                return BadRequest($"Tenant {project.Tenant} not found.");
+            }
+
+            if (await permissionManager.UserHasPermissionAsync(c1.UserID, PAPPermissions.NameFor(PAPResource.Status, PAPAction.Update)) &&
+                await permissionManager.UserHasPermissionAsync(c2.UserID, PAPPermissions.NameFor(PAPResource.Status, PAPAction.Update)) &&
+                await tenantManager.HasTenantAsync(c1.UserID, tenant.Name) && await tenantManager.HasTenantAsync(c2.UserID, tenant.Name))
+            {
+                await projectManager.AddCoordinatorAsync(project.ID, c1.ID, true);
+                await projectManager.AddCoordinatorAsync(project.ID, c2.ID, false);
+            }
+
+            // send email to inform users
+            await emailService.InviteCoordinatorProjectAsync(project.Name, project.PublicID, project.PrimaryCoordinator!.Email);
+            await emailService.InviteCoordinatorProjectAsync(project.Name, project.PublicID, project.SecondaryCoordinator!.Email);
+
+            return RedirectToAction(nameof(Details), new { id = model.ID });
+        }
+
+        // GET and POST
+        [TypeFilter<ProjectFoundFilter>(Arguments = [nameof(id)])]
+        [Permission(PAPPermissions.UpdateStatus, PAPPermissions.UpdateAllStatus)]
+        public async Task<ActionResult> SetStatus(int id, SetProjectStatusViewModel model, [FromServices] ProjectMachine projectMachine)
+        {
+            projectMachine.InitializeMachine(id);
+
+            if (projectMachine.IstriggerAllowed(model.Trigger))
+            {
+                await projectMachine.SetTriggerAsync(model.Trigger);
+
+                // the operation before needs more time internally than only settrigger
+                // that's why we wate a moment to prevent change tracking exceptions,
+                // e. g. see https://github.com/mjrousos/MultiThreadedEFCoreSample
+                await projectManager.AddTimeLineEntry(id, projectMachine.GetStatus(), User.Identity!.Name!, model.Comment!);
+
+                this.AddNotification(localizer["StatusChanged"], NotificationType.Success);
+
+                return RedirectToAction("Details", new { id });
+            }
+
+            this.AddNotification(localizer["StatusChangeInvalid"], NotificationType.Warning);
+            return RedirectToAction(nameof(Details), new { id });
+        }
+
+        // GET: Project/Attachments/id
+        [TypeFilter<ProjectFoundFilter>(Arguments = [nameof(id)])]
+        [Permission(PAPPermissions.CreateFiles)]
+        public async Task<IActionResult> Attachments(int id, [FromServices] ProjectManager projectManager)
+        {
+            var project = await projectManager.GetAsync(id);
+
+            var model = mapper.Map<DetailsProjectAttachmentViewModel>(project);
+            return View(model);
+        }
+
+        private IActionResult RedirectToLocal(string returnUrl)
+        {
+            if (Url.IsLocalUrl(returnUrl))
+            {
+                return Redirect(returnUrl);
+            }
+            else
+            {
+                return RedirectToAction(nameof(Index), nameof(ProjectController), new { area = "" });
+            }
+        }
+    }
+}

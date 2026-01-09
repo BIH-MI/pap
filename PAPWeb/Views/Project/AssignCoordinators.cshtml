@@ -1,0 +1,67 @@
+﻿@* Licensed under the Apache License, Version 2.0 (the "License"); *@
+@* you may not use this file except in compliance with the License. *@
+@* You may obtain a copy of the License at *@
+@* http://www.apache.org/licenses/LICENSE-2.0 *@
+@* Unless required by applicable law or agreed to in writing, *@
+@* software distributed under the License is distributed on an *@
+@* "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, *@
+@* either express or implied. See the License for the specific *@
+@* language governing permissions and limitations under the License. *@
+
+@using PAP.Web.Models.ViewModels.Project;
+@model AssignCoordinatorsProjectViewModel
+
+@{
+    ViewData["Title"] = Localizer["AssignCoordinators"];
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+@section Styles {
+    <link rel="stylesheet" href="~/lib/select2/css/select2.min.css" />
+    <link rel="stylesheet" href="~/lib/select2-bootstrap-5-theme/select2-bootstrap-5-theme.min.css" />
+}
+
+<div class="container py-4 ">
+    <partial name="_HeadingBanner" model=@Localizer["AssignCoordinators"].Value ></partial>
+    <div class="row row-cols-1">
+        <form asp-action="AssignCoordinators" asp-controller="Project" method="post">
+            <div class="mb-3">
+                <label class="form-label" asp-for="SelectedPrimaryCoordinatorID"></label>
+                <select class="form-select" asp-for="SelectedPrimaryCoordinatorID" asp-items="@(new SelectList(Model.Coordinator, "Key", "Value"))" data-placeholder="@Localizer["chooseUser"]"></select>
+                <span asp-validation-for="SelectedPrimaryCoordinatorID" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label class="form-label" asp-for="SelectedSecondaryCoordinatorID"></label>
+                <select class="form-select" asp-for="SelectedSecondaryCoordinatorID" asp-items="@(new SelectList(Model.Coordinator, "Key", "Value"))" data-placeholder="@Localizer["chooseUser"]"></select>
+                <span asp-validation-for="SelectedSecondaryCoordinatorID" class="text-danger"></span>
+            </div>
+            <a class="mb-4 btn btn-secondary" asp-action="@nameof(PAP.Web.Controllers.ProjectController.Details)" asp-route-id="@Model.ID">@Localizer["Back"]</a>
+            <button type="submit" class="mb-4 ps-2 btn btn-primary">@Localizer["Assign"]</button>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    <script src="~/lib/select2/js/select2.full.min.js"></script>
+
+    <script>
+        $('.form-select').prepend('<option selected></option>').select2({
+            theme: 'bootstrap-5',
+            closeOnSelect: true,
+            placeholder: function () { $(this).data('placeholder') },
+            minimumResultsForSearch: -1,
+            width: $(this).data('width') ? $(this).data('width') : $(this).hasClass('w-100') ? '100%' : 'style'
+            }).on('select2:select', function(e) {
+                var list = [];
+                $("select").each(function(index) {
+                    list.push($(this).select2('data')[0].id);
+                });
+                const equal = list.every(val => val === list[0])
+                if (equal) {
+                    $.fn.Inform('@Localizer["Warning"]', '@Localizer["MessageEqualUsersChoosen"]', "warning");
+                }
+            });
+    </script>
+}

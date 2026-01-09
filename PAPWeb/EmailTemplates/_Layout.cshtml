@@ -1,0 +1,180 @@
+﻿@* Licensed under the Apache License, Version 2.0 (the "License"); *@
+@* you may not use this file except in compliance with the License. *@
+@* You may obtain a copy of the License at *@
+@* http://www.apache.org/licenses/LICENSE-2.0 *@
+@* Unless required by applicable law or agreed to in writing, *@
+@* software distributed under the License is distributed on an *@
+@* "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, *@
+@* either express or implied. See the License for the specific *@
+@* language governing permissions and limitations under the License. *@
+
+<!--
+1.  The center tag should normally put all the
+    content in the middle of the email page.
+    I added "table-layout: fixed;" style to force
+    yahoomail which by default put the content left.
+
+2.  For hotmail and yahoomail, the contents of
+    the email starts from this center, so we try to
+    apply necessary styling e.g. background-color.
+-->
+@using Microsoft.Extensions.Configuration
+@using Microsoft.AspNetCore.Http;
+@using Microsoft.Extensions.Localization;
+@using PAP.Resources;
+
+@inject IConfiguration Configuration
+@inject IStringLocalizer<EmailResource> Localizer
+@inject IHttpContextAccessor accessor
+
+@{
+    var request = accessor.HttpContext?.Request;
+    var baseUrl = $"{request?.Scheme}://{request?.Host.Value}";
+}
+<center style="background-color:#E1E1E1;">
+    <table border="0" cellpadding="0" cellspacing="0" id="bodyTable" style="height:100%; width:100%; table-layout: fixed;max-width:100% !important;width: 100% !important;min-width: 100% !important;">
+        <tr>
+            <td align="center" valign="top" id="bodyCell">
+                <!-- EMAIL BODY // -->
+                <!--
+                    The table "emailBody" is the email's container.
+                    Its width can be set to 100% for a color band
+                    that spans the width of the page.
+                -->
+                <table bgcolor="#FFFFFF" border="0" cellpadding="0" cellspacing="0" width="500" id="emailBody">
+
+                    <!-- MODULE ROW // -->
+                    <!--
+                        To move or duplicate any of the design patterns
+                        in this email, simply move or copy the entire
+                        MODULE ROW section for each content block.
+                    -->
+                    <tr>
+                        <td align="center" valign="top">
+                            <!-- CENTERING TABLE // -->
+                            <!--
+                                The centering table keeps the content
+                                tables centered in the emailBody table,
+                                in case its width is set to 100%.
+                            -->
+                            <table border="0" cellpadding="0" cellspacing="0" width="100%" style="color:#FFFFFF;" bgcolor="#3498db">
+                                <tr>
+                                    <td align="center" valign="top">
+                                        <!-- FLEXIBLE CONTAINER // -->
+                                        <!--
+                                            The flexible container has a set width
+                                            that gets overridden by the media query.
+                                            Most content tables within can then be
+                                            given 100% widths.
+                                        -->
+                                        <table border="0" cellpadding="0" cellspacing="0" width="500" class="flexibleContainer">
+                                            <tr>
+                                                <td align="center" valign="top" width="500" class="flexibleContainerCell">
+
+                                                    <!-- CONTENT TABLE // -->
+                                                    <!--
+                                                    The content table is the first element
+                                                        that's entirely separate from the structural
+                                                        framework of the email.
+                                                    -->
+                                                    <table border="0" cellpadding="30" cellspacing="0" width="100%">
+                                                        <tr>
+                                                            <td align="center" valign="top" class="textContent">
+                                                                @RenderSection("Header", false)
+                                                            </td>
+                                                        </tr>
+                                                    </table>
+                                                    <!-- // CONTENT TABLE -->
+
+                                                </td>
+                                            </tr>
+                                        </table>
+                                        <!-- // FLEXIBLE CONTAINER -->
+                                    </td>
+                                </tr>
+                            </table>
+                            <!-- // CENTERING TABLE -->
+                        </td>
+                    </tr>
+                    <!-- // MODULE ROW -->
+                    <!-- MODULE ROW // -->
+                    <tr>
+                        @RenderBody()
+                    </tr>
+                    <!-- // MODULE ROW -->
+                </table>
+                <!-- // END -->
+
+                <!-- EMAIL FOOTER // -->
+                <!--
+                    The table "emailBody" is the email's container.
+                    Its width can be set to 100% for a color band
+                    that spans the width of the page.
+                -->
+                <table bgcolor="#E1E1E1" border="0" cellpadding="0" cellspacing="0" width="500" id="emailFooter">
+                    <!-- FOOTER ROW // -->
+                    <!--
+                        To move or duplicate any of the design patterns
+                        in this email, simply move or copy the entire
+                        MODULE ROW section for each content block.
+                    -->
+                    <tr>
+                        <td align="center" valign="top">
+                            <!-- CENTERING TABLE // -->
+                            <table border="0" cellpadding="0" cellspacing="0" width="100%">
+                                <tr>
+                                    <td align="center" valign="top">
+                                        <!-- FLEXIBLE CONTAINER // -->
+                                        <table border="0" cellpadding="0" cellspacing="0" width="500" class="flexibleContainer">
+                                            <tr>
+                                                <td align="center" valign="top" width="500" class="flexibleContainerCell">
+                                                    <table border="0" cellpadding="30" cellspacing="0" width="100%">
+                                                        <tr>
+                                                            <td valign="top" bgcolor="#E1E1E1">
+                                                                <div style="font-family:Helvetica,Arial,sans-serif;font-size:13px;color:#000000;text-align:center;line-height:120%;">
+                                                                    <div>@DateTime.Now.Year <span style="color:#000000;">@Configuration["Organisation"] | <a href="@baseUrl" target="_blank">Projektanfrageportal</a></span></div>
+                                                                </div>
+                                                            </td>
+                                                        </tr>
+                                                    </table>
+                                                </td>
+                                            </tr>
+                                        </table>
+                                        <!-- // FLEXIBLE CONTAINER -->
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td align="center" valign="top">
+                                        <!-- FLEXIBLE CONTAINER // -->
+                                        <table border="0" cellpadding="0" cellspacing="0" width="500" class="flexibleContainer">
+                                            <tr>
+                                                <td align="center" valign="top" width="500" class="flexibleContainerCell">
+                                                    <table border="0" cellpadding="30" cellspacing="0" width="100%">
+                                                        <tr>
+                                                            <td valign="top" bgcolor="#E1E1E1">
+                                                                <div style="font-family:Helvetica,Arial,sans-serif;font-size:13px;color:#000000;text-align:center;line-height:120%;">
+                                                                    <strong>
+                                                                        <span style="font-family:Helvetica,Arial,sans-serif;font-size:7.5pt;color:#000000;">
+                                                                            @Localizer["general_dont_respond"]
+                                                                        </span>
+                                                                    </strong>
+                                                                </div>
+                                                            </td>
+                                                        </tr>
+                                                    </table>
+                                                </td>
+                                            </tr>
+                                        </table>
+                                        <!-- // FLEXIBLE CONTAINER -->
+                                    </td>
+                                </tr>
+                            </table>
+                            <!-- // CENTERING TABLE -->
+                        </td>
+                    </tr>
+                </table>
+                <!-- // END -->
+            </td>
+        </tr>
+    </table>
+</center>

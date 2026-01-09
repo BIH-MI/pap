@@ -1,0 +1,67 @@
+﻿@* Licensed under the Apache License, Version 2.0 (the "License"); *@
+@* you may not use this file except in compliance with the License. *@
+@* You may obtain a copy of the License at *@
+@* http://www.apache.org/licenses/LICENSE-2.0 *@
+@* Unless required by applicable law or agreed to in writing, *@
+@* software distributed under the License is distributed on an *@
+@* "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, *@
+@* either express or implied. See the License for the specific *@
+@* language governing permissions and limitations under the License. *@
+
+@model bool
+
+@{
+    ViewBag.Title = Localizer["RegisterStatus"];
+}
+@section Styles {
+    <link rel="stylesheet" href="~/css/timeline-vertical.css" />
+}
+
+<div class="container">
+    <div class="grid">
+        <div class="row">
+            <div class="cell text-center">
+                <br/><h1><span class="mif-info mif-3x">@Localizer["RegisterStatus"]</span></h1>
+                
+            </div>
+        </div>
+        <div class="row ">
+            <div class="cell">
+                <ul class="timeline">
+                    <li class="timeline-item">
+                        <div class="timeline-image green">
+                            <span class="mif-pencil mif-2x" aria-hidden="true"></span>
+                        </div>
+                        <div class="timeline-content">
+                            <p class="title text-secondary opacity-25 text-uppercase">@Localizer["Registration"]</p>
+                            <p>@Localizer["RegistrationStarted"]</p>
+                        </div>
+                    </li>
+                    <li class="timeline-item">
+                        <div class="timeline-image @(Model ? "green" : "gray")">
+                            <span class="mif-paw mif-2x" aria-hidden="true"></span>
+                        </div>
+                        <div class="timeline-content">
+                            <p class="title text-secondary opacity-25 text-uppercase">@Localizer["ConfirmAccount"]</p>
+                            <p>@Localizer["ConfirmAccountText"]</p>
+                        </div>
+                    </li>
+                    <li class="timeline-item">
+                        <div class="timeline-image gray">
+                            <span class="mif-checkmark mif-2x" aria-hidden="true"></span>
+                        </div>
+                        <div class="timeline-content">
+                            <p class="title text-secondary opacity-25 text-uppercase">@Localizer["IdentityCheckAndApproval"]</p>
+                            <p>@Localizer["AccountAppoved"]</p>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="row">
+            <a class="btn btn-primary text-center w-100 mt-3" asp-action="Index" asp-controller="Home" asp-area="">
+                    @Localizer["Gotologinpage"]
+            </a>
+        </div>
+    </div>
+</div>

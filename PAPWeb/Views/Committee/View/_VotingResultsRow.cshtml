@@ -1,0 +1,84 @@
+﻿@* Licensed under the Apache License, Version 2.0 (the "License"); *@
+@* you may not use this file except in compliance with the License. *@
+@* You may obtain a copy of the License at *@
+@* http://www.apache.org/licenses/LICENSE-2.0 *@
+@* Unless required by applicable law or agreed to in writing, *@
+@* software distributed under the License is distributed on an *@
+@* "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, *@
+@* either express or implied. See the License for the specific *@
+@* language governing permissions and limitations under the License. *@
+
+@using PAP.Web.Models.ViewModels.Committee;
+@using PAP.Web.Shared.Person;
+@using PAP.Web.Shared.Projects
+@inject PersonManager _personManager;
+@inject ProjectManager _projectManager;
+@inject IAuthorizationService authorizationService
+@model VoteViewModel
+
+@{
+    var members = ViewData["MembersDropdown"] as List<MemberDropdownItem> ?? new List<MemberDropdownItem>();
+
+    var memberId = Model.MemberPersonId;
+    var secVoteAllowed = ViewData["secVoteAllowed"] as bool? ?? false;
+    var currentUser = (await _personManager.GetByEmailAsync(User.Identity!.Name!)) ?? new PAP.Domain.Models.PAP.User.Person();
+
+    var addSubstituteAllowed = await authorizationService.AuthorizePermissionAsync(User, PAPPermissions.UpdateAllProjects, Model.Tenant) 
+        && (await _projectManager.GetAsync(Model.ID))!.Coordinators.Select(c => c.ID).Any(c => c == currentUser.ID);
+}
+
+<tr class="@(!Model.VoteDate.HasValue ? "table-light" : "" )">
+    <td>
+        <span class="committee-member" data-personid="@memberId">@Model.CommitteeMember</span>
+        @if (members.Count > 0 && addSubstituteAllowed)
+        {
+            <button type="button" title="@Localizer["AddSubstitution"]"
+                    class="btn btn-outline-primary btn-sm p-0 hover-plus-btn"
+                    style="line-height:1;@(!string.IsNullOrEmpty(Model.CommitteeLabel) ? "display: none !important;" : "")"
+                    data-action="add-group"
+                    data-id="@memberId"
+                    data-name="@Model.CommitteeMember">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" class="bi bi-person-fill-add" viewBox="0 0 16 16">
+                    <path d="M12.5 16a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7m.5-5v1h1a.5.5 0 0 1 0 1h-1v1a.5.5 0 0 1-1 0v-1h-1a.5.5 0 0 1 0-1h1v-1a.5.5 0 0 1 1 0m-2-6a3 3 0 1 1-6 0 3 3 0 0 1 6 0" />
+                    <path d="M2 13c0 1 1 1 1 1h5.256A4.5 4.5 0 0 1 8 12.5a4.5 4.5 0 0 1 1.544-3.393Q8.844 9.002 8 9c-5 0-6 3-6 4" />
+                </svg>
+            </button>
+            <!-- Hidden select für Select2 -->
+            <select class="select2-member d-none">
+                <option></option>
+                @foreach (var member in members.Where(m => m.Id != memberId))
+                {
+                    <option value="@member.Id">@member.Name</option>
+                }
+            </select>
+            <span class="badge rounded-pill text-bg-info"
+                  style="display:@(string.IsNullOrEmpty(Model.CommitteeLabel) ? "none !important" : "inherit")"
+                  data-id="@memberId">
+
+                <span>@Model.CommitteeLabel</span>
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" style="cursor: pointer;" class="bi bi-x-circle" viewBox="0 0 16 16">
+                    <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14m0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16" />
+                    <path d="M4.646 4.646a.5.5 0 0 1 .708 0L8 7.293l2.646-2.647a.5.5 0 0 1 .708.708L8.707 8l2.647 2.646a.5.5 0 0 1-.708.708L8 8.707l-2.646 2.647a.5.5 0 0 1-.708-.708L7.293 8 4.646 5.354a.5.5 0 0 1 0-.708" />
+                </svg>
+            </span>
+        }
+    </td>
+
+    <td>@Html.DisplayFor(model => model.Status)</td>
+    <td class="comment" data-maxlength="50">
+        <span>@Model.Comment</span>
+    </td>
+    <td>@if(!Model.VoteDate.HasValue) {
+            @Html.DisplayFor(model => model.DateCreated)
+        }
+        else {
+            @Html.DisplayFor(model => model.VoteDate)
+        }
+    </td>
+    <td style="width: 1px; white-space: nowrap;">
+        @if (memberId != 0 && secVoteAllowed && currentUser.ID != memberId)
+        {
+            <button type="button" class="btn btn-info" personId="@Model.MemberPersonId" data-toggle="ajax-modal" data-target="#add-vote">@Localizer["VoteForUser"]</button>
+        }
+    </td>
+</tr>

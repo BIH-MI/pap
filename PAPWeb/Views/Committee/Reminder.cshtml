@@ -1,0 +1,69 @@
+﻿@* Licensed under the Apache License, Version 2.0 (the "License"); *@
+@* you may not use this file except in compliance with the License. *@
+@* You may obtain a copy of the License at *@
+@* http://www.apache.org/licenses/LICENSE-2.0 *@
+@* Unless required by applicable law or agreed to in writing, *@
+@* software distributed under the License is distributed on an *@
+@* "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, *@
+@* either express or implied. See the License for the specific *@
+@* language governing permissions and limitations under the License. *@
+
+@using PAP.Web.Models.ViewModels.Committee;
+@model ReminderCommitteeViewModel
+
+@{
+    ViewData["Title"] = Localizer["SendReminder"] + " - " + Model.Name; 
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container py-4 ">
+    <partial name="_HeadingBanner" model="@(Localizer["SendReminder"] + " - " + Model.PublicID)"></partial>
+
+    <div class="col-md-auto mb-3">
+        <i class="bi bi-calendar3"></i>
+        <b>@Localizer["Opened"]</b> @Html.DisplayFor(model => model.DateInCommittee)
+    </div>
+
+    <form asp-action="Reminder" asp-route-id="@Model.ID" method="post">
+        <div class="voting-results">
+            <table class="table border bordered">
+                <thead>
+                    <tr>
+                        <th class="column"></th>
+                        <th class="column">@Html.DisplayNameForInnerType((ReminderVoteViewModel m) => m.CommitteeMember)</th>
+                        <th class="column">@Html.DisplayNameForInnerType((ReminderVoteViewModel m) => m.Email)</th>
+                        <th class="column">@Html.DisplayNameForInnerType((ReminderVoteViewModel m) => m.Status)</th>
+                        <th class="column">@Html.DisplayNameForInnerType((ReminderVoteViewModel m) => m.LastReminder)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @for (var i = 0; i < Model.LastVotes.Count(); i++)
+                    {
+                        <input type="hidden" asp-for="@Model.LastVotes[i].Email" />
+                        <input type="hidden" asp-for="@Model.LastVotes[i].VoterId" />
+                        <tr>
+                            <td>
+                                <input type="checkbox" asp-for="@Model.LastVotes[i].Selected" />
+                                <span class="check"></span>
+                            </td>
+                            <td>@Html.DisplayFor(model => model.LastVotes[i].CommitteeMember)</td>
+                            <td>@Html.DisplayFor(model => model.LastVotes[i].Email)</td>
+                            <td>@Html.DisplayFor(model => model.LastVotes[i].Status)</td>
+                            <td>
+                                @if (Model.LastVotes[i].LastReminder != DateTime.MinValue)
+                                {
+                                    @Html.DisplayFor(model => model.LastVotes[i].LastReminder)
+                                }
+                            </td>
+                        </tr>
+                    }
+
+                </tbody>
+            </table>
+        </div>
+        <div class="pt-3">
+            <a class="btn btn-secondary" asp-action="Details" asp-controller="Committee" asp-route-id="@Model.ID">@Localizer["Back"]</a>
+            <button type="submit" class="ms-2 btn btn-primary">@Localizer["SendReminder"]</button>
+        </div>
+    </form>
+</div>

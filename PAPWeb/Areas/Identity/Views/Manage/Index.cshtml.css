@@ -1,0 +1,16 @@
+﻿.nav > li, .nav > li > a {
+    font-size: 1.2rem;
+    color: var(--pap-black);
+}
+    .nav > li > a:focus, .nav > li > a:hover {
+        background-color: var(--pap-lightblue);
+        color: var(--pap-white);
+    }
+
+.home {
+    color: var(--pap-blue);
+    font-size: 3rem;
+}
+    .home:hover {
+        color: var(--pap-lightblue);
+    }

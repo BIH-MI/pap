@@ -1,0 +1,9 @@
+{
+  "dependencies": {
+    "postgresql1": {
+      "type": "postgresql",
+      "connectionId": "ConnectionStrings:IdentityContext.Core",
+      "dynamicId": null
+    }
+  }
+}

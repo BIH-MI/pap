@@ -1,0 +1,11 @@
+﻿.accordion {
+    --bs-accordion-active-bg: var(--pap-lightblue);
+    --bs-accordion-active-color: var(--pap-white);
+}
+.accordion-button {
+    outline: none !important;
+    box-shadow: none !important;
+}
+.accordion-button:not(.collapsed)::after {
+    color:none;
+}
