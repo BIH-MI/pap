@@ -47,6 +47,9 @@ COPY ["PAPWeb/PAPWeb.csproj", "PAPWeb/"]
 COPY ["PAPDomain/PAPDomain.csproj", "PAPDomain/"]
 COPY ["PAPResources/PAPResources.csproj", "PAPResources/"]
 
+# Show nuget sourcses for debugging
+RUN dotnet nuget list source
+
 # Restore dependencies and run build
 RUN dotnet restore "PAPWeb/PAPWeb.csproj" /p:PrivateBranding=${PRIVATE_BRANDING}
 COPY . .
