@@ -25,10 +25,12 @@ WORKDIR /src
 ARG PRIVATE_BRANDING=false
 ARG GITLAB_NUGET_URL
 ARG GITLAB_USER
+ARG CACHEBUST=1
 
 # Branding feed only when branding is active
 RUN --mount=type=secret,id=gitlab_token \
     set -e; \
+    echo "cachebust=$CACHEBUST"; \
     echo "PRIVATE_BRANDING=${PRIVATE_BRANDING}"; \
     if [ "${PRIVATE_BRANDING}" = "true" ] && [ -n "${GITLAB_NUGET_URL}" ]; then \
       echo "Adding branding feed: ${GITLAB_NUGET_URL}" ; \
