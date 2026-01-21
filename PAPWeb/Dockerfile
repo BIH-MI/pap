@@ -27,15 +27,17 @@ ARG GITLAB_NUGET_URL
 ARG GITLAB_USER
 
 # Branding feed only when branding is active
-RUN --mount=type=secret,id=gitlab_token && echo "PRIVATE_BRANDING=${PRIVATE_BRANDING}" \
- && if [ "${PRIVATE_BRANDING}" = "true" ] && [ -n "${GITLAB_NUGET_URL}" ]; then \
+RUN --mount=type=secret,id=gitlab_token \
+    set -e; \
+    echo "PRIVATE_BRANDING=${PRIVATE_BRANDING}"; \
+    if [ "${PRIVATE_BRANDING}" = "true" ] && [ -n "${GITLAB_NUGET_URL}" ]; then \
       echo "Adding branding feed: ${GITLAB_NUGET_URL}" ; \
-      TOKEN="$(cat /run/secrets/gitlab_token)" ; \
+      TOKEN="$(cat /run/secrets/gitlab_token)"; \
       dotnet nuget add source "${GITLAB_NUGET_URL}" \
         --name gitlab-branding \
         --username "${GITLAB_USER:-token}" \
         --password "${TOKEN}" \
-        --store-password-in-clear-text ; \
+        --store-password-in-clear-text; \
     else \
       echo "Skipping branding feed (PRIVATE_BRANDING=${PRIVATE_BRANDING}, GITLAB_NUGET_URL=${GITLAB_NUGET_URL})" ; \
     fi
