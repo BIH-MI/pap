@@ -20,5 +20,11 @@ namespace PAP.Web.Models.ViewModels.Committee
         public DateTime? DateApproved { get; set; }
 
         public bool IsAccessable { get; set; }
+
+        public bool CurrentUserVoted { get; set; }
+
+        public bool CurrentUserCoordinator { get; set; }
+
+        public bool CurrentUserComittee { get; set; }
     }
 }

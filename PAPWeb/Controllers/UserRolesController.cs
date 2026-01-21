@@ -62,6 +62,7 @@ namespace PAP.Web.Controllers
                     SelectedRoleIds = [.. userRoleTenantManager.GetRolesForUserInTenantAsync(applicationUser.Id, t.Id).Result.Select(r => r.Id)]
                 })],
                 AvailableRoles = [.. (await roleManager.Roles.ToListAsync()).Select(r => new RoleOption() { RoleId = r.Id, RoleName = r.Name! })]
+
             };
 
             // sensitive roles that can only be assigned by super admin

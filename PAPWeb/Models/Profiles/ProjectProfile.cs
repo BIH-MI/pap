@@ -185,7 +185,7 @@ namespace PAP.Web.Models.Profiles
                 .ForMember(dest => dest.Name, opt => opt.MapFrom(src => src.FileName))
                 .ForMember(dest => dest.Id, opt => opt.MapFrom(src => src.ID.ToString()))
                 .ForMember(dest => dest.LabelColor, opt => opt.Ignore())
-                ;
+                .ForMember(dest => dest.SizeBytes, opt => opt.Ignore());
 
             CreateMap<Project, BaseProjectViewModel>();
 

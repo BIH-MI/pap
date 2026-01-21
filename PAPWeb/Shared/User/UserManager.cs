@@ -219,7 +219,8 @@ namespace PAP.Web.Shared.User
             ThrowIfDisposed();
             if (Store is not UserStore store) throw new InvalidCastException("Store is not of type UserStore");
 
-            var user = await FindByNameAsync(userName) ?? throw new InvalidOperationException($"UserId {userName} not found");
+            var user = await FindByNameAsync(userName) ?? new ApplicationUser(); // langugae will be null if user not found
+
             return await store.GetPrefferredLanguageAsync(user);
         }
 

@@ -1,10 +1,14 @@
 ﻿
 namespace PAP.Web.Services.BackgroundServices
 {
-    public class CommonBackgroundService(ILogger<CommonBackgroundService> logger) : BackgroundService
+    public class CommonBackgroundService : BackgroundService
     {
-        private readonly ILogger<CommonBackgroundService> _logger = logger;
+        private readonly ILogger<CommonBackgroundService> _logger;
 
+        public CommonBackgroundService(ILogger<CommonBackgroundService> logger)
+        {
+            _logger = logger;
+        }
         protected override async Task ExecuteAsync(CancellationToken stoppingToken)
         {
             _logger.LogInformation("Timed Background Service running.");

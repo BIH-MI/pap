@@ -137,7 +137,6 @@ namespace PAP.Web.Controllers
 
         // GET: Project/Edit
         [TypeFilter<ProjectOwnerFilter>(Arguments = [nameof(id)])]
-        [TypeFilter<ProjectFoundFilter>(Arguments = [nameof(id)])]
         [Permission(PAPPermissions.UpdateRequests)]
 
         // [ValidateModelImport]
@@ -146,7 +145,7 @@ namespace PAP.Web.Controllers
             ViewData["returnUrl"] = returnUrl;
 
             var project = await projectManager.GetAsync(id);
-            if (!project!.Requester.Email.Equals(HttpContext?.User?.Identity?.Name))
+            if (!project.Requester.Email.Equals(HttpContext?.User?.Identity?.Name))
             {
                 return BadRequest($"User {project.Requester.Email} not assigned to project.");
             }
@@ -338,6 +337,7 @@ namespace PAP.Web.Controllers
             var coordinators = await permissionManager.GetUsersForPermission(PAPPermissions.UpdateAllStatus, tenant!.Id);
             coordinators = [.. coordinators.Where(u => !u.IsLockedOutPermanent)];
 
+            //var coordinators = usrs.Where(u => tenantManager.HasTenantAsync(u.Id, tenant!.Name).Result).ToList();
             var persons = coordinators.Select(c => personManager.GetByUserIdAsync(c.Id).Result).ToList();
 
             var model = mapper.Map<AssignCoordinatorsProjectViewModel>(project);

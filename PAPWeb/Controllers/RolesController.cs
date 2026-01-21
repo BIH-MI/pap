@@ -181,7 +181,7 @@ namespace PAP.Web.Controllers
                 var users = await userManager.GetUsersInRoleAsync(applicationRole.Name!);
                 if (users.Count > 0)
                 {
-                    return Problem("The role cannot be deleted because it is still in use.");
+                    return Problem("Die Rolle kann nicht gelöscht werden, da diese noch in Verwendung ist.");
                 }
                 else
                 {

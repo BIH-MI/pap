@@ -22,6 +22,7 @@
 
 <thead>
     <tr>
+        <th class="columns"></th>
         <th data-priority="1" class="column">@Html.DisplayNameForInnerType((IndexCommitteeViewModel m) => m.PublicID)</th>
         <th data-priority="4" data-width="10%" class="column">@Html.DisplayNameForInnerType((IndexCommitteeViewModel m) => m.Name)</th>
         <th class="column">@Html.DisplayNameForInnerType((IndexCommitteeViewModel m) => m.OpenAnswers)</th>
@@ -34,6 +35,9 @@
     @foreach (var item in Model)
     {
         <tr class="@(item.IsAccessable ? "clickable-row" : "pale")" data-href="@Url.Action("Details", new { id = item.ID })">
+        
+            <td class="colored-cell @(item.CurrentUserVoted ? "bg-success" : item.CurrentUserCoordinator && !item.CurrentUserComittee ? "" : "bg-warning")"></td>
+
             <td>
                 @if (item.IsAccessable)
                 {
@@ -64,4 +68,23 @@
 
 @section TableOrder {
     data-order="[[ 3, &quot;desc&quot; ]]"
+}
+
+
+@section Scripts {
+    
+    <script type="text/javascript">
+         // reduce width of first column
+         $(document).ready(function() {
+            var table = $('#datatable').DataTable();
+
+            $(table.column(0).header()).text('');
+                table.columns(0).every(function() {
+            $(this.header()).css('width', '5px').css('padding', '0');
+            });
+
+            table.draw();
+        });
+    </script>
+
 }

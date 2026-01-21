@@ -38,6 +38,17 @@ namespace PAP.Web.Models.Profiles
                 .IncludeBase<Project, BaseCommitteeViewModel>()
 
                 .ForMember(dest => dest.DateApproved, opt => opt.Ignore())
+
+                .ForMember(dest => dest.CurrentUserCoordinator, opt => opt.MapFrom((src, dst, _, context)
+                    => src.Coordinators.Any(m => m.Email.Equals(context.Items[CURRENTUSEREMAIL]))))
+
+                .ForMember(dest => dest.CurrentUserComittee, opt => opt.MapFrom((src, dst, _, context)
+                    => src.CommitteeMembers.Any(m => m.Email.Equals(context.Items[CURRENTUSEREMAIL]))))
+
+                .ForMember(dest => dest.CurrentUserVoted, opt => opt.MapFrom((src, dst, _, context)
+                    => src.CommitteeMembers.Any(m => m.Email.Equals(context.Items[CURRENTUSEREMAIL]))
+                    && !src.OpenVotes.Any(v => v.Person.Email.Equals(context.Items[CURRENTUSEREMAIL]))))
+
                 .ForMember(dest => dest.IsAccessable, opt => opt.MapFrom((src, dst, _, context)
                     => src.Status == ProjectStatus.InCommittee && src.CommitteeMembers.Union(src.Coordinators)
                                            .Any(m => m.Email.Equals(context.Items[CURRENTUSEREMAIL]))))

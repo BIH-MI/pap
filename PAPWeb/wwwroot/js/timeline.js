@@ -214,7 +214,12 @@ jQuery(document).ready(function ($) {
 		//	timeSpanNorm = Math.round(timeSpanNorm) + 4,
 		//	totalWidth = timeSpanNorm*width;
 		timelineComponents['eventsWrapper'].css('width', totalWidth + 'px');
-		updateFilling(timelineComponents['timelineEvents'].eq(0), timelineComponents['fillingLine'], totalWidth);
+
+		var selected = timelineComponents['eventsWrapper'].find('a.selected');
+		if (selected.length === 0) selected = timelineComponents['timelineEvents'].eq(0);
+		updateFilling(selected, timelineComponents['fillingLine'], totalWidth);
+
+		//updateFilling(timelineComponents['timelineEvents'].eq(0), timelineComponents['fillingLine'], totalWidth);
 
 		//console.log('min distance width: ' + width);
 		//console.log('timeSpan: ' + timeSpan);

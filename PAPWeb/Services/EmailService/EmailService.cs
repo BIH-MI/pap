@@ -442,8 +442,6 @@ namespace PAP.Web.Services.EmailService
                 {
                     Fullname = $"{person?.FirstName} {person?.LastName}",
                     Subject = _localizer["committeevoted_subject"],
-                    LinkText = _localizer["toProject"],
-                    Link = _linkGenerator.GetUriByAction(_contextAccessor.HttpContext!, nameof(ProjectController.Details), "Committee", new { publicId })!.ToString(),
                     Header = _localizer["committeevoted_header"],
                     Message = _localizer["committeevoted_message", publicId, committeName] + $"<br><br>{_localizer["projectName"]}: <I>{projectName}</I>"
                 };
@@ -519,8 +517,6 @@ namespace PAP.Web.Services.EmailService
                 {
                     Fullname = $"{person?.FirstName} {person?.LastName}",
                     Subject = _localizer["projectchangeneeded_subject", publicId],
-                    LinkText = _localizer["toProject"],
-                    Link = _linkGenerator.GetUriByAction(_contextAccessor.HttpContext!, nameof(ProjectController.Details), "Committee", new { publicId })!.ToString(),
                     Header = _localizer["projectchangeneeded_header"],
                     Message = string.Format("{0}\n{1}: {2}", _localizer["projectchangeneeded_message", publicId], _localizer["justification"], reason)
                 };
@@ -539,8 +535,6 @@ namespace PAP.Web.Services.EmailService
                 {
                     Fullname = $"{person?.FirstName} {person?.LastName}",
                     Subject = _localizer["projectrejected_subject"],
-                    LinkText = _localizer["toProject"],
-                    Link = _linkGenerator.GetUriByAction(_contextAccessor.HttpContext!, nameof(ProjectController.Details), "Committee", new { publicId })!.ToString(),
                     Header = _localizer["projectrejected_header"],
                     Message = string.Format("{0}\n{1}: {2}", _localizer["projectrejected_message", publicId], _localizer["justification"], reason)
                 };

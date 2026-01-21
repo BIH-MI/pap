@@ -86,8 +86,8 @@ namespace PAP.Web.Test.Services
             await Task.FromResult(true);
         }
 
-        //[Fact(Skip = "real test")]
-        [Fact]
+        [Fact(Skip = "real test")]
+        //[Fact]
         public async Task CanMapAndCreateRealProject()
         {
             var project = await _context.Projects.FirstOrDefaultAsync();

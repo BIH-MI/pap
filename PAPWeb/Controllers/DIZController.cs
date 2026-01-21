@@ -76,12 +76,12 @@ namespace PAP.Web.Controllers
             request.Status = RequestStatus.Requested;
             if (request.ID > 0)
             {
-                await _requestManager.UpdateDataRequestAsync(project!.ID, request);
+                await _requestManager.UpdateDataRequestAsync(project.ID, request);
                 this.AddNotification(localizer["MessageDataUpdated"], NotificationType.Success);
             }
             else
             {
-                await _requestManager.AddDataRequestAsync(project!.ID, request);
+                await _requestManager.AddDataRequestAsync(project.ID, request);
                 this.AddNotification(localizer["MessageDataCreated"], NotificationType.Success);
             }
 
@@ -96,7 +96,7 @@ namespace PAP.Web.Controllers
         {
             var project = await _projectManager.GetAsync(id);
 
-            if (project!.DataRequests.Count != 0)
+            if (project.DataRequests.Count != 0)
             {
                 var dataAbstractionModel = _mapper.Map<DataAbstractionViewModel>(project);
                 return View(dataAbstractionModel);

@@ -46,7 +46,7 @@ namespace PAP.Web.Controllers
         [Permission(PAPPermissions.ViewUsers, PAPPermissions.ViewAllUsers)]
         public async Task<IActionResult> Index(string? filter = null)
         {
-            // Apply basic filter
+            // 1. Apply basic filter
             IQueryable<ApplicationUser> query = userManager.Users;
             if (!string.IsNullOrEmpty(filter) && filter == "new")
             {
@@ -56,14 +56,14 @@ namespace PAP.Web.Controllers
 
             var users = await query.ToListAsync();
 
-            // Check whether user is allowed to see all
+            // 2. Check whether user is allowed to see all
             if (!await authService.AuthorizePermissionAsync(User!, PAPPermissions.NameFor(PAPResource.Users, PAPAction.ViewAll)))
             {
                 // Only load users from tenants to which the user has access
                 var tenants = User.GetTenantsWithAnyPermission(PAPPermissions.ViewUsers);
                 var tenantNames = tenants.Select(t => tenantManager.GetByIdAsync(t).Result!.Name);
 
-                // Set only from tenants to which the user has access
+                // New set only from tenants to which the user has access
                 var tenantUsers = new List<ApplicationUser>();
                 foreach (var tenant in tenantNames)
                 {
@@ -90,7 +90,7 @@ namespace PAP.Web.Controllers
                 users = [.. users.Where(u => !u.IsLockedOutPermanent)];
             }
 
-            // Mapping into the ViewModel
+            // 3. Mapping into the ViewModel
             var model = mapper.Map<IEnumerable<ApplicationUser>, IEnumerable<UserViewModel>>(users);
             return model != null ? View(model) : Problem("Entity set 'IdentityContext.Users' is null.");
         }

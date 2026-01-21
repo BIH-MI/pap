@@ -101,6 +101,10 @@ namespace PAP.Web.Shared.Projects
                 .PermitIf(ProjectTriggers.Accept, ProjectStatus.Approved, CommitteeAssigned)
                 .PermitIf(ProjectTriggers.ChangedNeeded, ProjectStatus.Draft, CommitteeAssigned)
                 .OnEntryAsync(OnEntryCommitteeAsync)
+                .OnExitAsync(transition =>
+                    transition.Trigger is ProjectTriggers.ChangedNeeded
+                        ? OnExitFromCommitteeChangeNeeded()
+                        : Task.CompletedTask)
                 ;
 
             machine.Configure(ProjectStatus.Approved)
@@ -116,6 +120,7 @@ namespace PAP.Web.Shared.Projects
             _isInitialized = true;
             return _isInitialized;
         }
+
 
         private async Task OnEntryCompleteAsync()
         {
@@ -138,12 +143,16 @@ namespace PAP.Web.Shared.Projects
             }
         }
 
+
         public bool CoordinatorsAssigned() => projectManager.Get(_projectId).Assigned;
+
 
         public bool CommitteeAssigned() => projectManager.Get(_projectId).CommitteeMembers.Any();
 
+
         public bool AbstractionsExist() => projectManager.Get(_projectId).DataAbstractions.Count != 0
             || projectManager.Get(_projectId).MaterialAbstractions.Count != 0;
+
 
         private async Task OnEntryReviewAsync()
         {
@@ -263,6 +272,7 @@ namespace PAP.Web.Shared.Projects
             }
         }
 
+
         private async Task OnEntryRejectedAsync()
         {
             var p = await projectManager.GetAsync(_projectId);
@@ -271,8 +281,16 @@ namespace PAP.Web.Shared.Projects
 
             await emailService.ProjectRejectedAsync(p.Name, p.PublicID, reason ?? string.Empty, user!.Email);
 
+            
+        }
+
+
+        private async Task OnExitFromCommitteeChangeNeeded()
+        {
+            var p = await projectManager.GetAsync(_projectId);
+
             // inform committee if exists
-            if (p.Timeline.ToList()[p.Timeline.Count - 1].Status == ProjectStatus.InCommittee)
+            if (p!.Timeline.ToList()[p.Timeline.Count - 1].Status == ProjectStatus.InCommittee)
             {
                 foreach (var person in p.CommitteeMembers)
                 {
@@ -280,6 +298,7 @@ namespace PAP.Web.Shared.Projects
                 }
             }
         }
+
 
         private async Task OnEntryFromChangeNeeded()
         {
@@ -289,6 +308,7 @@ namespace PAP.Web.Shared.Projects
 
             await emailService.ProjectChangeNeededAsync(p.Name, p.PublicID, reason ?? string.Empty, user!.Email);
         }
+
 
         private async Task OnEntryFromReopened()
         {
@@ -301,6 +321,7 @@ namespace PAP.Web.Shared.Projects
             }
         }
 
+
         private async Task OnEntryCommitteeAsync()
         {
             // check here if there was any member assigned, if not choose the previous members
@@ -312,6 +333,7 @@ namespace PAP.Web.Shared.Projects
                 await emailService.InviteCommitteeAsync(project.Name, project.PublicID, person.Person.Email);
             }
         }
+
 
         public bool InCommittee() => machine.IsInState(ProjectStatus.InCommittee);
         public bool InReview() => machine.IsInState(ProjectStatus.Review);
@@ -331,10 +353,12 @@ namespace PAP.Web.Shared.Projects
             await machine.FireAsync(trigger);
         }
 
+
         public void SetTrigger(ProjectTriggers trigger)
         {
             machine.Fire(trigger);
         }
+
 
         public List<ProjectTriggers> GetPermittedTriggers() => [.. machine.PermittedTriggers];
 
