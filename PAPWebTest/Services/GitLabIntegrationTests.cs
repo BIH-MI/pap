@@ -13,8 +13,12 @@ namespace PAP.Web.Test.Services
 
         public GitLabIntegrationTests()
         {
+            var basePath = AppContext.BaseDirectory;
+
             var configuration = new ConfigurationBuilder()
-                .AddJsonFile("appsettings.Test.json", optional: false)
+                .SetBasePath(basePath)
+                .AddJsonFile("appsettings.Test.json", optional: false, reloadOnChange: false)
+                .AddEnvironmentVariables()
                 .Build();
 
             var services = new ServiceCollection();
