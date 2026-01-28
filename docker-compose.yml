@@ -52,7 +52,7 @@ services:
           echo "cert-init: done."'
 
   pap2:
-    image: ${IMAGE_REF:-${REGISTRY}${IMAGE_REPO}:latest}
+    image: ${IMAGE_REF:-${REGISTRY:-}${IMAGE_REPO:-pap-dev}:latest}
     pull_policy: always
     container_name: pap2
     ports: [ "${PAP_HTTPS_PORT:-8443}:443" ]
