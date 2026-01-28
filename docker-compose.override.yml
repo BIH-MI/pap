@@ -2,7 +2,7 @@ services:
   pap2:
     # Dev: allow local build from sources
     build:
-      context: ./
+      context: ./pap
       dockerfile: PAPWeb/Dockerfile
       secrets:
         - gitlab_token

@@ -1,0 +1,173 @@
+stages:
+  - build
+  - test
+  - deploy
+
+## General variables (if needed)
+variables:
+  DOTNET_CLI_TELEMETRY_OPTOUT: "true"  # deactivate the collection of telemetry data
+  DOTNET_SKIP_FIRST_TIME_EXPERIENCE: "true" # skip all one-time setup tasks
+  DOTNET_NOLOGO: "true"
+  # Default: OSS without branding; for branding in CI, set variable to true
+  PRIVATE_BRANDING: "false"
+  DOCKER_BUILDKIT: "1"
+  COMPOSE_DOCKER_CLI_BUILD: "1"
+
+# Build job for all branches and defined tags
+build:
+  stage: build
+  variables:
+        GIT_SUBMODULE_STRATEGY: "none" 
+        GIT_SUBMODULE_FORCE_HTTPS: "true"
+        GIT_SUBMODULE_DEPTH: "0"
+        GIT_TERMINAL_PROMPT: "0"
+        HTTP_PROXY: "$HTTPPROXY"
+        HTTPS_PROXY: "$HTTPSPROXY"
+        http_proxy: "$HTTPPROXY"
+        https_proxy: "$HTTPSPROXY"
+        NO_PROXY: "$NO_PROXY,docker,localhost,127.0.0.1"
+        no_proxy: "$NO_PROXY,docker,localhost,127.0.0.1"
+  before_script:
+    # GitLab branding output
+    - echo "PRIVATE_BRANDING=$PRIVATE_BRANDING"
+    - echo "HTTP_PROXY=$HTTP_PROXY"
+    - echo "HTTPS_PROXY=$HTTPS_PROXY"
+    - echo "NO_PROXY=$NO_PROXY"
+    - apk add --no-cache curl
+    - apk add --no-cache git ca-certificates
+    - update-ca-certificates
+    - git config --global http.proxy "$HTTPPROXY"
+    - git config --global https.proxy "$HTTPSPROXY"
+    - test -n "$GITHUB_TOKEN" && echo "GITHUB_TOKEN is set" || (echo "GITHUB_TOKEN is MISSING" && exit 1)
+    - git config --global url."https://x-access-token:${GITHUB_TOKEN}@github.com/".insteadOf "https://github.com/"
+    - git submodule deinit -f --all || true
+    - rm -rf pap .git/modules/pap
+    - git submodule update --init --recursive --depth 0 --force
+  script:
+    - |
+        echo "Building the project..."
+        if [ -n "$CI_COMMIT_TAG" ]; then
+          TAG="$CI_COMMIT_TAG"
+        else
+          TAG="$CI_COMMIT_REF_SLUG"
+        fi
+        # cache bust: unique per pipeline
+        export CACHEBUST="${CI_PIPELINE_ID}"
+        export IMAGE_REF="${REGISTRY}/${IMAGE_REPO}:${TAG}"
+        # Debug build config
+        docker builder prune -af || true
+        docker compose -f docker-compose.yml -f docker-compose.prod.yml -f docker-compose.override.yml config
+        docker compose -f docker-compose.yml -f docker-compose.override.yml -f docker-compose.prod.yml build \
+          --build-arg CACHEBUST="${CACHEBUST}" \
+          --build-arg PRIVATE_BRANDING="$PRIVATE_BRANDING" \
+          --build-arg GITLAB_USER="$GITLAB_USER" \
+          --build-arg GITLAB_NUGET_URL="$PACKAGE_URL" \
+          --build-arg http_proxy="${HTTPPROXY}" \
+          --build-arg https_proxy="${HTTPSPROXY}"
+        docker tag "$IMAGE_REF" "${REGISTRY}/${IMAGE_REPO}:latest"
+        echo "Login to docker"
+        echo "$REGISTRY_PASSWORD" | docker login "$REGISTRY" -u "$REGISTRY_USERNAME" --password-stdin
+        docker push "$IMAGE_REF"
+        docker push "${REGISTRY}/${IMAGE_REPO}:latest"
+        echo "Image published"
+        echo "Build completed."
+  rules:
+    - if: '$CI_COMMIT_TAG =~ /^v\d+\.\d+\.\d+$/'
+      when: on_success
+    - if: '$CI_COMMIT_TAG =~ /^v\d+\.\d+\.\d+-rc\d+$/'
+      when: on_success
+    - if: '$CI_COMMIT_BRANCH =~ /^release-\d+\.\d+\.\d+$/'
+      when: on_success
+
+# Test job for all branches and tags except main tags
+test:
+  stage: test
+  variables:
+    HTTP_PROXY: "$HTTPPROXY"
+    HTTPS_PROXY: "$HTTPSPROXY"
+    http_proxy: "$HTTPPROXY"
+    https_proxy: "$HTTPSPROXY"
+    NO_PROXY: "$NO_PROXY,docker,localhost,127.0.0.1"
+    no_proxy: "$NO_PROXY,docker,localhost,127.0.0.1"
+    NUGET_PACKAGES: "$CI_PROJECT_DIR/.nuget/packages"
+    PRIVATE_BRANDING: "false"
+    GIT_SUBMODULE_STRATEGY: "recursive"
+    GIT_SUBMODULE_FORCE_HTTPS: "true"
+    GIT_SUBMODULE_DEPTH: "0"
+    GIT_TERMINAL_PROMPT: "0"
+  image: mcr.microsoft.com/dotnet/sdk:8.0.416
+  cache:
+    key: "nuget"
+    paths:
+      - .nuget/packages/
+  script:
+    - echo "Running tests..."
+    - git status --porcelain || true
+    - dotnet test ./pap/PAPWebTest/PAPWebTest.csproj --verbosity normal /p:PrivateBranding=false
+  rules:
+    - if: '$CI_COMMIT_BRANCH =~ /^release-\d+\.\d+\.\d+$/'
+      when: on_success
+    - if: '$CI_COMMIT_TAG =~ /^v\d+\.\d+\.\d+-rc\d+$/'
+      when: on_success
+    - if: '$CI_COMMIT_TAG =~ /^v\d+\.\d+\.\d+$/'
+      when: on_success
+  needs: ["build"]
+
+# Deployment job for the test system (UAT)
+deploy_uat:
+  stage: deploy
+  tags:
+    - pap_deploy
+  variables:
+    NO_PROXY: "$NO_PROXY,docker,localhost,127.0.0.1"
+    no_proxy: "$NO_PROXY,docker,localhost,127.0.0.1"
+  before_script:
+    - $ErrorActionPreference = 'Stop'
+    - $env:TARGET = "$($env:TEST_USER)@$($env:TEST_HOST)"
+    - $env:Path = "C:\Program Files\OpenSSH;" + $env:Path
+    - where.exe scp
+    - where.exe ssh
+  script:
+    - $ErrorActionPreference = 'Stop'
+    - $target = $env:TARGET
+    - scp deploy_script.sh "$target`:~/"
+    - scp docker-compose.yml "$target`:~/"
+    - scp docker-compose.prod.yml "$target`:~/"
+    - echo "Login to docker"
+    - echo "$REGISTRY_PASSWORD" | docker login "$REGISTRY" -u "$REGISTRY_USERNAME" --password-stdin
+    - ssh "$target" "cd ~/ | OVERLAY_COMPOSE_FILE=docker-compose.prod.yml ENV_FILE=.env.uat bash deploy_script.sh"
+  rules:
+    - if: '$CI_COMMIT_BRANCH =~ /^release-\d+\.\d+\.\d+$/'
+      when: manual
+    - if: '$CI_COMMIT_TAG =~ /^v\d+\.\d+\.\d+-rc\d+$/'
+      when: manual
+  environment:
+    name: test
+  needs: ["test"]
+
+# Deployment job for the production system
+deploy_production:
+  stage: deploy
+  tags:
+    - pap_deploy
+  before_script:
+    - $ErrorActionPreference = 'Stop'
+    - $env:TARGET = "$($env:PROD_USER)@$($env:PROD_HOST)"
+    - $env:Path = "C:\Program Files\OpenSSH;" + $env:Path
+    - where.exe scp
+    - where.exe ssh
+  script:
+    - $ErrorActionPreference = 'Stop'
+    - $target = $env:TARGET
+    - scp deploy_script.sh "$target`:~/"
+    - scp docker-compose.yml "$target`:~/"
+    - scp docker-compose.prod.yml "$target`:~/"
+    - echo "Login to docker"
+    - echo "$REGISTRY_PASSWORD" | docker login "$REGISTRY" -u "$REGISTRY_USERNAME" --password-stdin
+    - ssh "$target" "cd ~/ | OVERLAY_COMPOSE_FILE=docker-compose.prod.yml ENV_FILE=.env.uat bash deploy_script.sh"
+  rules:
+    - if: '$CI_COMMIT_TAG =~ /^v\d+\.\d+\.\d+$/'
+      when: manual
+  environment:
+    name: production
+  needs: ["test"]
