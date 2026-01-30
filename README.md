@@ -1,8 +1,7 @@
 <p align="center">
   <img src="images/logo.png" width="200" alt="logo">
 </p>
-
-# Projektanfrageportal
+<h1 align="center">Projektanfrageportal</h1>
 
 Welcome to the Project Request Portal. 
 
