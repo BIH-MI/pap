@@ -52,24 +52,8 @@ services:
           echo "cert-init: done."'
 
   pap2:
-    # -------------------------------
-    # DEV: build locally by default
-    # -------------------------------
-    # or use 
-    image: ${REGISTRY}pap/pap2:latest
-    #image: pap2:dev
-    #build:
-      ## pap is the child folder where the repo is located
-      #context: ./pap
-      #dockerfile: PAPWeb/Dockerfile
-      #args:
-        #http_proxy: ${HTTPPROXY:-}
-        #https_proxy: ${HTTPSPROXY:-}
-        #PRIVATE_BRANDING: ${PRIVATE_BRANDING:-false}
-        #GITLAB_NUGET_URL: ${GITLAB_NUGET_URL:-}
-        #GITLAB_USER: ${GITLAB_USER:-}
-        #GITLAB_TOKEN: ${GITLAB_TOKEN:-}
-    #pull_policy: never # comment this if you use an image: ${REGISTRY}pap/pap2:latest
+    image: ${IMAGE_REF:-${REGISTRY:-}${IMAGE_REPO:-pap-dev}:latest}
+    pull_policy: always
     container_name: pap2
     ports: [ "${PAP_HTTPS_PORT:-8443}:443" ]
     depends_on:

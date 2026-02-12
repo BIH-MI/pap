@@ -1,4 +1,6 @@
-![logo](images/logo.png){width="200"}
+<p align="center">
+  <img src="images/logo.png" width="200" alt="logo">
+</p>
 
 # Projektanfrageportal
 

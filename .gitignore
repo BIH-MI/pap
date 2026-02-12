@@ -4,7 +4,6 @@
 ## Get latest from https://github.com/github/gitignore/blob/master/VisualStudio.gitignore
 
 # Ignore launchSettings.json with secrets
-/PAPWebTest/appsettings.Test.json
 /PAPWeb/Properties/launchSettings.json
 
 # User-specific files
