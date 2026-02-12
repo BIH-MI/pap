@@ -1,0 +1,267 @@
+﻿@* Licensed under the Apache License, Version 2.0 (the "License"); *@
+@* you may not use this file except in compliance with the License. *@
+@* You may obtain a copy of the License at *@
+@* http://www.apache.org/licenses/LICENSE-2.0 *@
+@* Unless required by applicable law or agreed to in writing, *@
+@* software distributed under the License is distributed on an *@
+@* "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, *@
+@* either express or implied. See the License for the specific *@
+@* language governing permissions and limitations under the License. *@
+
+@using PAP.Web.Models.ViewModels.User;
+@using PAP.Web.Shared.Role
+@using PAP.Web.Shared.Tenant
+@model UserDetailsViewModel
+@inject IAuthorizationService _authService
+@inject TenantManager _tenantManager;
+@inject RoleManager _roleManager;
+
+@{
+    ViewData["Title"] = @Localizer["Details"];
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/lib/select2/css/select2.min.css" />
+    <link rel="stylesheet" href="~/lib/select2-bootstrap-5-theme/select2-bootstrap-5-theme.min.css" />
+}
+<partial name="_HeadingBanner" model="@(Localizer["Details"] + " - " + @Model.UserName)">
+    <partial name="_Callout" model="@(Localizer["PageInfoUserDetails"]?.ToString())" view-data='@(new ViewDataDictionary(ViewData) { { "calloutType", "info" } })' />
+
+    <div>
+        <ul class="list-group list-group-flush w-50">
+            <li class="list-group-item d-flex justify-content-between align-items-center">
+                <small>
+                    @Html.DisplayNameFor(model => model.ADUserName)
+                </small>
+                <small class="text-uppercase">@Model.ADUserName</small>
+            </li>
+            <li class="list-group-item d-flex justify-content-between align-items-center">
+                <small>
+                    @Html.DisplayNameFor(model => model.AcademicTitle)
+                </small>
+                <small>@Html.DisplayFor(m => m.AcademicTitle)</small>
+            </li>
+            <li class="list-group-item d-flex justify-content-between align-items-center">
+                <small>
+                    @Html.DisplayNameFor(model => model.FirstName)
+                </small>
+                <small>@Model.FirstName</small>
+            </li>
+            <li class="list-group-item d-flex justify-content-between align-items-center">
+                <small>
+                    @Html.DisplayNameFor(model => model.LastName)
+                </small>
+                <small>@Model.LastName</small>
+            </li>
+            <li class="list-group-item d-flex justify-content-between align-items-center">
+                <small>
+                    @Html.DisplayNameFor(model => model.Email)
+                </small>
+                <small>@Model.Email</small>
+            </li>
+            <li class="list-group-item d-flex justify-content-between align-items-center">
+                <small>
+                    @Html.DisplayNameFor(model => model.EmailConfirmed)
+                </small>
+                <small><partial name="_CheckmarkTag" for="@Model.EmailConfirmed"></small>
+            </li>
+            <li class="list-group-item d-flex justify-content-between align-items-center">
+                <small>
+                    @Html.DisplayNameFor(model => model.IsApproved)
+                </small>
+                @if (!Model.IsApproved && (await _authService.AuthorizeAsync(User, PAPPermissions.NameFor(PAPResource.Users, PAPAction.Approve))).Succeeded)
+                {
+                    <button type="button" class="btn btn-success ms-3" data-bs-toggle="modal" data-bs-target="#approveuser">
+                        @Localizer["Approve"]
+                    </button>
+                }
+                else
+                {
+                    <small><partial name="_CheckmarkTag" for="@Model.IsApproved"></small>
+                }
+            </li>
+            <li class="list-group-item d-flex justify-content-between align-items-center">
+                <small>
+                    @Html.DisplayNameFor(model => model.LockoutPermanent)
+                </small>
+                <small><partial name="_CheckmarkTag" for="@Model.LockoutPermanent"></small>
+            </li>
+
+            @if (await _authService.AuthorizePermissionAsync(User, PAPPermissions.UpdateUsers))
+            {
+                <li class="list-group-item d-flex justify-content-between align-items-center">
+                    <small>
+                        @Html.DisplayNameFor(model => model.DateCreated)</small>
+                    <small>@Model.DateCreated</small>
+                </li>
+                <li class="list-group-item d-flex justify-content-between align-items-center">
+                    <small>
+                        @Html.DisplayNameFor(model => model.UpdatedAt)
+                    </small>
+                    <small>@Model.UpdatedAt</small>
+                </li>
+                <li class="list-group-item d-flex justify-content-between align-items-center">
+                    <small>
+                        @Html.DisplayNameFor(model => model.LastActivityDate)
+                    </small>
+                    <small>@Model.LastActivityDate</small>
+                </li>
+                <li class="list-group-item d-flex justify-content-between align-items-center">
+                    <small>
+                        @Html.DisplayNameFor(model => model.LastLoginDate)
+                    </small>
+                    <small>@Model.LastLoginDate</small>
+                </li>
+                <li class="list-group-item d-flex justify-content-between align-items-center">
+                    <small>
+                        @Html.DisplayNameFor(model => model.IsActive)
+                    </small>
+                    <small><partial name="_CheckmarkTag" for="@Model.IsActive"></small>
+                </li>
+            
+                <li class="list-group-item d-flex justify-content-between align-items-center">
+                    <small>
+                        @Html.DisplayNameFor(model => model.Language)
+                    </small>
+                    <small>@Model.Language</small>
+                </li>
+            
+                <li class="list-group-item d-flex justify-content-between align-items-center">
+                    <small>
+                        @Html.DisplayNameFor(model => model.TwoFactorEnabled)
+                    </small>
+                    <small><partial name="_CheckmarkTag" for="@Model.TwoFactorEnabled"></small>
+                </li>
+                <li class="list-group-item d-flex justify-content-between align-items-center">
+                    <small>
+                        @Html.DisplayNameFor(model => model.LockoutEnabled)
+                    </small>
+                    <small><partial name="_CheckmarkTag" for="@Model.LockoutEnabled"></small>
+                </li>
+                <li class="list-group-item d-flex justify-content-between align-items-center">
+                    <small>
+                        @Html.DisplayNameFor(model => model.LockoutEnd)
+                    </small>
+                    <small>@Model.LockoutEnd</small>
+                </li>
+                <li class="list-group-item d-flex justify-content-between align-items-center">
+                    <small>
+                        @Html.DisplayNameFor(model => model.AccessFailedCount)
+                    </small>
+                    <small>@Model.AccessFailedCount</small>
+                </li>
+            }
+        </ul>
+</div>
+
+    <div class="modal fade" id="approveuser" tabindex="-1" aria-labelledby="approveModalTitle" style="display: none;" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content rounded-3 shadow">
+
+                <form asp-controller="Users" asp-action="Approve" asp-route-id="@Model.Id" method="post">
+                    <div class="modal-header">
+                        <h1 class="modal-title fs-5" id="approveModalTitle">@Localizer["ApproveUser"]</h1>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <span class="fs-5 mt-2 mb-2">@Html.DisplayNameFor(m => m.Tenants)</span>
+                        <table class="table table-bordered">
+                            <thead>
+                                <tr>
+                                    <th>Mandant</th>
+                                    <th>Rollen</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @for (int i = 0; i < Model.Tenants.Count; i++)
+                                {
+                                    var isChecked = Model.Tenants[i].IsSelected;
+
+                                    <tr>
+                                        <td>
+                                            <input type="hidden" asp-for="Tenants[@i].TenantId" />
+                                            <div class="form-check form-switch">
+                                                <input class="form-check-input tenant-toggle"
+                                                       type="checkbox"
+                                                       name="Tenants[@i].IsSelected"
+                                                       id="tenant-toggle-@i"
+                                                       value="true"
+                                                       data-index="@i"
+                                                       checked="@(isChecked ? "checked" : "")" />
+                                                <label class="form-check-label" for="tenant-toggle-@i">
+                                                    @Model.Tenants[i].TenantName
+                                                </label>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <select asp-for="Tenants[@i].SelectedRoleIds"
+                                                    asp-items="Model.Tenants[@i].AvailableRoles"
+                                                    multiple="multiple"
+                                                    class="form-select select2-roles"
+                                                    data-index="@i" 
+                                                    disabled="@(isChecked ? "" : "disabled")">
+                                            </select>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="modal-footer flex-nowrap p-0">
+                        <button type="button" class="btn btn-secondary col-6 m-0 rounded-0" data-bs-dismiss="modal">@Localizer["Back"]</button>
+                        <button type="submit" class="btn btn-success col-6 m-0 rounded-0"><strong>@Localizer["Approve"]</strong></button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+
+<div class="py-3">
+    <a class="btn btn-secondary" asp-action="Index">@Localizer["Back"]</a>
+        @if (await _authService.AuthorizePermissionAsync(User, PAPPermissions.NameFor(PAPResource.Users, PAPAction.Update)))
+        {
+            <a class="btn btn-primary" asp-action="Edit" asp-route-id="@Model?.Id">@Localizer["Edit"]</a>
+        }
+</div>
+
+
+@section Scripts {
+        <script src="~/lib/select2/js/select2.full.min.js"></script>
+
+        <script>
+            $(document).ready(function () {
+                // initialise select2 elements
+                $('.select2-roles').each(function () {
+                    const $select = $(this);
+                    $select.prop('disabled', false); // be sure not disabled yet
+                    $select.select2({
+                        width: '100%',
+                        theme: 'bootstrap-5',
+                        dropdownParent: $('#approveuser'),
+                        placeholder: 'Rollen auswählen',
+                        allowClear: true
+                    });
+
+                    // after that deactivate
+                    if ($select.data('init-disabled') === true) {
+                        $select.prop('disabled', true);
+                        $select.select2('disable');
+                    }
+                });
+                
+                // checkbox not changed: activate / deactivate select
+                $('.tenant-toggle').on('change', function () {
+                    var index = $(this).data('index');
+                    var select = $('.select2-roles[data-index="' + index + '"]');
+
+                    if ($(this).is(':checked')) {
+                        select.prop('disabled', false).trigger('change.select2');
+                    } else {
+                        select.val(null).prop('disabled', true).trigger('change.select2');
+                    }
+                });
+            });
+        </script>
+}

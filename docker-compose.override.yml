@@ -1,0 +1,18 @@
+services:
+  pap2:
+    # Dev: allow local build from sources
+    build:
+      context: ./pap
+      dockerfile: PAPWeb/Dockerfile
+      secrets:
+        - gitlab_token
+      args:
+        http_proxy: ${HTTPPROXY:-}
+        https_proxy: ${HTTPSPROXY:-}
+        PRIVATE_BRANDING: ${PRIVATE_BRANDING:-false}
+        GITLAB_NUGET_URL: ${GITLAB_NUGET_URL:-}
+        GITLAB_USER: ${GITLAB_USER:-}
+
+secrets:
+  gitlab_token:
+    environment: GITLAB_TOKEN

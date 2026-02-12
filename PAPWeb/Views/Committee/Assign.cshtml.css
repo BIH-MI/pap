@@ -1,0 +1,14 @@
+﻿/* disabled-Optionen sichtbar hoverbar machen */
+.select2-results__option[aria-disabled="true"] {
+    pointer-events: auto; /* falls ein Theme das blockiert */
+    cursor: not-allowed;
+    color: #9aa0a6 !important;
+}
+
+    .select2-results__option[aria-disabled="true"]:hover {
+        background: #f2f4f7 !important;
+    }
+
+.modal {
+    z-index: 9999;
+}

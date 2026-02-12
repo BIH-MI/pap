@@ -1,0 +1,148 @@
+services:
+  cert-init:
+    image: alpine:3.20
+    container_name: cert-init
+    restart: "no"
+    environment:
+      - ENVIRONMENT=${ENVIRONMENT:-Development}
+      - CERTPWD=${CERTPWD:-devcertpassword}
+      - CERTFILE=${CERTFILE:-devcert.pfx}
+    volumes:
+      - ${CERTFOLDER:-./certs}:/out
+    entrypoint: /bin/sh
+    command: >
+      -c 'set -e;
+
+          if [ "$$ENVIRONMENT" != "Development" ]; then
+            echo "cert-init: skipping (ENVIRONMENT != Development)";
+            exit 0;
+          fi;
+
+          if [ -z "$$CERTFILE" ]; then
+            echo "cert-init: ERROR CERTFILE is empty";
+            exit 1;
+          fi;
+
+          if [ -f "/out/$$CERTFILE" ]; then
+            echo "cert-init: cert already exists (/out/$$CERTFILE)";
+            exit 0;
+          fi;
+
+          if [ -z "$$CERTPWD" ]; then
+            echo "cert-init: ERROR CERTPWD is empty";
+            exit 1;
+          fi;
+
+          apk add --no-cache openssl >/dev/null;
+
+          echo "cert-init: generating dev cert...";
+          openssl req -x509 -newkey rsa:2048 -sha256 -nodes -batch \
+            -keyout /tmp/dev.key -out /tmp/dev.crt -days 3650 \
+            -subj "/CN=localhost" \
+            -addext "subjectAltName=DNS:localhost,IP:127.0.0.1";
+
+          TMPPFX="/out/$$CERTFILE.tmp";
+          openssl pkcs12 -export \
+            -out "$$TMPPFX" \
+            -inkey /tmp/dev.key -in /tmp/dev.crt \
+            -passout "pass:$$CERTPWD";
+
+          mv -f "$$TMPPFX" "/out/$$CERTFILE";
+          chmod 644 "/out/$$CERTFILE";
+          echo "cert-init: done."'
+
+  pap2:
+    # -------------------------------
+    # DEV: build locally by default
+    # -------------------------------
+    # or use 
+    image: ${REGISTRY}pap/pap2:latest
+    #image: pap2:dev
+    #build:
+      ## pap is the child folder where the repo is located
+      #context: ./pap
+      #dockerfile: PAPWeb/Dockerfile
+      #args:
+        #http_proxy: ${HTTPPROXY:-}
+        #https_proxy: ${HTTPSPROXY:-}
+        #PRIVATE_BRANDING: ${PRIVATE_BRANDING:-false}
+        #GITLAB_NUGET_URL: ${GITLAB_NUGET_URL:-}
+        #GITLAB_USER: ${GITLAB_USER:-}
+        #GITLAB_TOKEN: ${GITLAB_TOKEN:-}
+    #pull_policy: never # comment this if you use an image: ${REGISTRY}pap/pap2:latest
+    container_name: pap2
+    ports: [ "${PAP_HTTPS_PORT:-8443}:443" ]
+    depends_on:
+      cert-init:
+        condition: service_completed_successfully
+      postgres:
+        condition: service_healthy
+    volumes:
+      - ${CERTFOLDER:-./certs}:/https:ro
+      - /etc/timezone:/etc/timezone:ro
+      - /etc/localtime:/etc/localtime:ro
+      - ${EMAILPICKUPDIR:-./emails}:/tmp/emails
+      - ${LOGDIR:-./logs}:/app/logs
+    environment:
+      - ASPNETCORE_ENVIRONMENT=${ENVIRONMENT:-Development}
+      - ASPNETCORE_URLS=https://+:443
+      - ASPNETCORE_Kestrel__Certificates__Default__Password=${CERTPWD}
+      - ASPNETCORE_Kestrel__Certificates__Default__Path=/https/${CERTFILE:-devcert.pfx}
+
+      - DbPassword=${DBPWD:-postgrespwd}
+      - DbUsername=${DBUSER:-postgres}
+
+      - EMailSettings__Host=${EMAILHOST:-localhost.io}
+      - EMailSettings__From=${EMAILFROM:-dev@localhost.io}
+      - EMailSettings__Port=${EMAILPORT:-25}
+      - EMailSettings__User=${EMAILUSERNAME:-}
+      - EMailSettings__Password=${EMAILPWD:-}
+      - EMailSettings__UsePickupDirectory=${USEEMAILPICKUPDIR:-true}
+
+      - AdminEmailAdress=${ADMINEMAIL:-admin@localhost.io}
+      - InitialAdminPassword=${ADMINPWD:-admin123}
+
+      - LdapSettings__SearchBase=${LDAPSEARCHBASE:-}
+      - LdapSettings__Server=${LDAPSERVER:-}
+      - LdapSettings__Port=${LDAPPORT:-636}
+
+      - Organisation=${ORGANISATION:-PAP}
+      - PreferredCookieTimeout=${PreferredCookieTimeout:-60}
+
+      - ExternalServices__GitLab__BaseUrl=${EXTERNALSERVICESGITLABBASEURL:-}
+      - ExternalServices__GitLab__AccessToken=${EXTERNALSERVICESGITLABACCESSTOKEN:-}
+      - ExternalServices__GitLab__PathSegment=${EXTERNALSERVICESGITLABPATHSEGMENT:-}
+      - ExternalServices__GitLab__TemplateFilePath=${EXTERNALSERVICESGITLABTEMPLATEFILEPATH:-}
+      - ExternalServices__GitLab__NameSpace__ProjectId=${EXTERNALSERVICESGITLABNAMESPACEPROJECTID:-}
+      - ExternalServices__GitLab__NameSpace__Name=${EXTERNALSERVICESGITLABNAMESPACENAME:-}
+
+      - ExternalServices__Redcap__BaseUrl=${EXTERNALSERVICESREDCAPBASEURL:-}
+      - ExternalServices__Redcap__AccessToken=${EXTERNALSERVICESREDCAPACCESSTOKEN:-}
+      - ExternalServices__Redcap__PathSegment=${EXTERNALSERVICESREDCAPPATHSEGMENT:-}
+
+      - Hashing__Salt=${HASHINGSALT:-dev-salt}
+      - StdRole=${STDROLE:-Anfragender}
+      - Umami__BaseUrl=${UMAMIBASEURL:-}
+      - Umami__WebsiteId=${UMAMIWEBSITEID:-}
+
+  postgres:
+    image: postgres:15.6
+    container_name: postgres
+    restart: always
+    ports: [ "5432:5432" ]
+    volumes:
+      - ${DBDATAFOLDER:-./data}:/var/lib/postgresql/data
+      - ${DBBACKUPFOLDER:-./backups}/wal_archive:/var/lib/postgresql/wal_archive
+    environment:
+      - POSTGRES_PASSWORD=${DBPWD:-postgrespwd}
+      - POSTGRES_USER=${DBUSER:-postgres}
+    command: >
+      postgres
+      -c wal_level=replica
+      -c archive_mode=on
+      -c archive_command='test ! -f /var/lib/postgresql/wal_archive/%f && cp %p /var/lib/postgresql/wal_archive/%f'
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U ${DBUSER:-postgres}" ]
+      interval: 5s
+      timeout: 5s
+      retries: 5

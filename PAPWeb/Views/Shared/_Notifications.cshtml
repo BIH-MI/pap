@@ -1,0 +1,84 @@
+﻿@* Licensed under the Apache License, Version 2.0 (the "License"); *@
+@* you may not use this file except in compliance with the License. *@
+@* You may obtain a copy of the License at *@
+@* http://www.apache.org/licenses/LICENSE-2.0 *@
+@* Unless required by applicable law or agreed to in writing, *@
+@* software distributed under the License is distributed on an *@
+@* "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, *@
+@* either express or implied. See the License for the specific *@
+@* language governing permissions and limitations under the License. *@
+
+@using PAP.Resources;
+@using PAP.Web.Extensions;
+
+<script>
+    $(document).ready(function () {
+        Toast.setPlacement(TOAST_PLACEMENT.TOP_RIGHT);
+        // Light Theme
+        Toast.setTheme(TOAST_THEME.LIGHT);
+        Toast.enableTimers(TOAST_TIMERS.DISABLED);
+
+        
+        function ShowMessage(title, message, type) {
+            var status = TOAST_STATUS.INFO;
+            switch (type) {
+                case "success":
+                    status = TOAST_STATUS.SUCCESS;
+                    break;
+                case "alert":
+                    status = TOAST_STATUS.DANGER;
+                    break;
+                case "warning":
+                    status = TOAST_STATUS.WARNING;
+                    break;
+                case "info":
+                    status = TOAST_STATUS.INFO;
+                    break;
+                default:
+                    status = TOAST_STATUS.INFO;
+            }
+            //console.log(status);
+
+            var configs = {
+                title: title,
+                message: message,
+                status: status,
+                timeout: 5000
+            }
+            Toast.create(configs);
+        }
+
+
+        var alertList = @Html.Raw(Json.Serialize(Html.GetNotifications(NotificationType.Alert)));
+        var warningList = @Html.Raw(Json.Serialize(Html.GetNotifications(NotificationType.Warning)));
+        var successList = @Html.Raw(Json.Serialize(Html.GetNotifications(NotificationType.Success)));
+        var infoList = @Html.Raw(Json.Serialize(Html.GetNotifications(NotificationType.Info)));
+
+        if (alertList != null) {
+            alertList.forEach(function (entry) {
+                ShowMessage("@Resource.ResourceManager.GetString("Alert")", entry, "alert");
+            });
+        }
+
+        if (warningList != null) {
+            warningList.forEach(function (entry) {
+                ShowMessage("@Resource.ResourceManager.GetString("Warning")", entry, "warning");
+            });
+        }
+
+        if (successList != null) {
+            successList.forEach(function (entry) {
+                ShowMessage("@Resource.ResourceManager.GetString("Success")", entry, "success");
+            });
+        }
+
+        if (infoList != null) {
+            infoList.forEach(function (entry) {
+                ShowMessage("@Resource.ResourceManager.GetString("Info")", entry, "info");
+            });
+        }
+    });
+</script>
+
+
+

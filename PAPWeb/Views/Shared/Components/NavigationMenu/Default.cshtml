@@ -1,0 +1,109 @@
+﻿@* Licensed under the Apache License, Version 2.0 (the "License"); *@
+@* you may not use this file except in compliance with the License. *@
+@* You may obtain a copy of the License at *@
+@* http://www.apache.org/licenses/LICENSE-2.0 *@
+@* Unless required by applicable law or agreed to in writing, *@
+@* software distributed under the License is distributed on an *@
+@* "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, *@
+@* either express or implied. See the License for the specific *@
+@* language governing permissions and limitations under the License. *@
+
+@using PAP.Web.Components;
+@using PAP.Web.Helper
+@model SortedDictionary<int, MenuModel>
+@inject IAuthorizationService _authService
+
+<!-- partial:index.partial.html -->
+<nav class="menu animated pap-darkblue">
+    <ul>
+        @foreach (var item in Model.Values)
+        {
+            if (item.HasPermisson && !(await _authService.AuthorizeAsync(User, item.GetPermission())).Succeeded)
+            {
+                continue;
+            }
+
+            // also check authorisations here to see if there is at least one child with valid authorisations
+            @if ((await Task.WhenAll(item.Children.Select(c => _authService.AuthorizeAsync(User, c.Value.GetPermission())))).Any(r => r.Succeeded))
+            {
+                <li class="sub-menu">
+                    <a href="#submenu">@item.Name
+                        @*@if (item.Value.BadgeCount > 0)
+                        {
+                            <span class="badge menuBadge text-bg-warning">@item.Value.BadgeCount</span>
+                        }*@
+                        <div class="bi bi-caret-down right"></div></a>
+                    <ul style="@(item.Opened ? "" : "display:none;")">
+                        @foreach (var child in item.Children)
+                        {
+                            if (!(await _authService.AuthorizeAsync(User, child.Value.GetPermission())).Succeeded)
+                            {
+                                continue;
+                            }
+
+                            @* hier die unterscheidung zum weiteren submenu *@
+                            @if (child.Value.Children.Count > 0) 
+                            {
+                                <li class="sub-menu">
+                                    <a href="#submenu">
+                                        @child.Value.Name
+                                        <div class="bi bi-caret-down right"></div>
+                                    </a>
+                                    <ul style="@(child.Value.Opened ? "" : "display:none;")">
+                                        @foreach (var sub in child.Value.Children)
+                                        {
+                                            if (!(await _authService.AuthorizeAsync(User, sub.Value.GetPermission())).Succeeded)
+                                            {
+                                                continue;
+                                            }
+                                            <li>
+                                                <a @Html.Raw(sub.Value.IsDisabled || string.IsNullOrEmpty(sub.Value.Controller) ? "class=\"isDisabled\" aria-disabled=\"true\"" : "")
+                                                   href="@Url.ActionWithArea(sub.Value.Action, sub.Value.Controller, sub.Value.Parameter)">
+                                                    @sub.Value.Name
+                                                    @if (sub.Value.BadgeCount > 0)
+                                                    {
+                                                        <span class="badge menuBadge">@sub.Value.BadgeCount</span>
+                                                    }
+                                                </a>
+                                            </li>
+                                        }
+                                    </ul>
+                                </li>
+                            } else 
+                            {
+                                <li>
+                                <a @Html.Raw(child.Value.IsDisabled || string.IsNullOrEmpty(child.Value.Controller) ? "class=\"isDisabled\" aria-disabled=\"true\"" : "")
+                                    href="@Url.ActionWithArea(child.Value.Action, child.Value.Controller, child.Value.Parameter)">
+                                    @child.Value.Name
+                                    @if (child.Value.BadgeCount > 0)
+                                    {
+                                        <span class="badge menuBadge">@child.Value.BadgeCount</span>
+                                    }
+                                </a>
+                                </li>
+                            }
+                        }
+                    </ul>
+                </li>
+            }
+            else
+            {
+                @* check if it is a link *@
+                if (!(string.IsNullOrEmpty(item.Controller) || string.IsNullOrEmpty(item.Action))) 
+                {
+                <li>
+                    <a @Html.Raw(item.IsDisabled ? "class=\"isDisabled\" aria-disabled=\"true\"" : "")
+                           href="@Url.ActionWithArea(item.Action, item.Controller, item.Parameter)">
+                        @item.Name
+                        @if (item.BadgeCount > 0)
+                        {
+                            <span class="badge menuBadge">@item.BadgeCount</span>
+                        }
+                    </a>
+                </li>
+                }
+            }
+        }
+    </ul>
+</nav>
+<!-- partial -->

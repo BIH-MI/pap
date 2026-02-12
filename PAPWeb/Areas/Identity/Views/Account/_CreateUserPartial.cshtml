@@ -1,0 +1,23 @@
+﻿@model CreateUserViewModel
+
+<form id="createUserForm" method="post" asp-action="CreateUser" asp-controller="Account" asp-area="Identity">
+    <div class="modal-header">
+        <h5 class="modal-title">Neuen Benutzer anlegen</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Schließen"></button>
+    </div>
+
+    <div class="modal-body">
+        <div class="mb-3">
+            <label asp-for="Email" class="form-label"></label>
+            <input asp-for="Email" class="form-control" />
+            <span asp-validation-for="Email" class="text-danger"></span>
+        </div>
+    </div>
+
+    <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Abbrechen</button>
+        <button type="submit" class="btn btn-success">
+            <i class="bi bi-plus-circle"></i> Benutzer anlegen
+        </button>
+    </div>
+</form>

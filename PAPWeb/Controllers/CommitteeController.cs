@@ -1,0 +1,530 @@
+﻿// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+// 
+//     http://www.apache.org/licenses/LICENSE-2.0
+// 
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+using AutoMapper;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Localization;
+using PAP.Domain.Models.PAP.Committee;
+using PAP.Domain.Models.PAP.Request;
+using PAP.Domain.Models.PAP.User;
+using PAP.Resources;
+using PAP.Web.Extensions;
+using PAP.Web.Models.Profiles;
+using PAP.Web.Models.ViewModels.Committee;
+using PAP.Web.Models.ViewModels.Project;
+using PAP.Web.Services.EmailService;
+using PAP.Web.Shared.Authorization;
+using PAP.Web.Shared.Common;
+using PAP.Web.Shared.Filters;
+using PAP.Web.Shared.Permission;
+using PAP.Web.Shared.Person;
+using PAP.Web.Shared.Projects;
+using PAP.Web.Shared.Tenant;
+using PAP.Web.Shared.User;
+using System.Data;
+using System.Text.Json;
+
+namespace PAP.Web.Controllers
+{
+#pragma warning disable S6934
+    public class CommitteeController(IMapper mapper, ProjectManager projectManager, IStringLocalizer<Resource> localizer,
+        IAuthorizationService authService, PersonManager personManager) : BaseController<CommitteeController>
+    {
+        private readonly ProjectManager _projectManager = projectManager;
+        private readonly IStringLocalizer<Resource> _localizer = localizer;
+        private readonly IMapper _mapper = mapper;
+        private readonly IAuthorizationService _authService = authService;
+        private readonly PersonManager _personManager = personManager;
+
+        // GET: /Committee/
+        [Permission(PAPPermissions.ViewVotes, PAPPermissions.ViewAllVotes)]
+        public async Task<ActionResult> Index(
+            ProjectViewFilter filter,
+            [FromServices] UserManager userManager,
+            ProjectStatus status = ProjectStatus.InCommittee)
+        {
+            var currentUser = await userManager.FindByNameAsync(User.Identity!.Name!);
+            var personId = (await _personManager.GetByUserIdAsync(currentUser!.Id))!.ID;
+            bool canViewAll = (await _authService.AuthorizeAsync(User, PAPPermissions.NameFor(PAPResource.Votes, PAPAction.ViewAll))).Succeeded;
+
+            List<Project> projects;
+
+            IEnumerable<Project> rawProjects = [];
+            IEnumerable<string> permittedTenants = [];
+
+            switch (filter)
+            {
+                case ProjectViewFilter.All:
+                case ProjectViewFilter.None:
+                    if (canViewAll)
+                    {
+                        // get all projects that have been in Status inCommittee
+                        rawProjects = await _projectManager.GetProjectsInCommitteeAsync();
+                        permittedTenants = User.GetTenantsWithAnyPermission(PAPPermissions.ViewAllVotes);
+                    }
+                    break;
+
+                case ProjectViewFilter.Assigned when status == ProjectStatus.InCommittee:
+                    if (canViewAll)
+                    {
+                        // get all projects in status inCommittee where current user is coordinator
+                        rawProjects = await _projectManager.GetProjectsInCommitteeForCoordinatorAsync(personId);
+                        permittedTenants = User.GetTenantsWithAnyPermission(PAPPermissions.ViewAllVotes);
+                    }
+                    break;
+
+                case ProjectViewFilter.Assigned when status == ProjectStatus.Unknown:
+                    // get all projects where current user is committee member
+                    rawProjects = await _projectManager.GetProjectsForCommitteeMemberAsync(personId);
+                    permittedTenants = User.GetTenantsWithAnyPermission(PAPPermissions.ViewVotes);
+                    break;
+
+                case ProjectViewFilter.My:
+                    // get all projects where current user is a member of the committee
+                    rawProjects = await _projectManager.GetProjectsInCommitteeForMemberAsync(personId);
+                    permittedTenants = User.GetTenantsWithAnyPermission(PAPPermissions.ViewVotes);
+                    break;
+            }
+
+            projects = [.. rawProjects.Where(p => permittedTenants.Contains(p.Tenant))];
+
+            /** Mapping **/
+            var model = _mapper.Map<IEnumerable<IndexCommitteeViewModel>>(projects.ToList(), opt => opt.Items[CommitteeProfile.CURRENTUSEREMAIL] = User!.Identity!.Name);
+
+            return View(model);
+        }
+
+        //
+        // POST: /Committee/Vote/2
+        [HttpPost]
+        [TypeFilter<ProjectFoundFilter>(Arguments = ["id"])]
+        [TypeFilter<AssignedCommitteeFilter>(Arguments = ["id"])]
+        [TypeFilter<ProjectStatusFilter>(Arguments = ["id", ProjectStatus.InCommittee])]
+        [Permission(PAPPermissions.CreateVotes, PAPPermissions.UpdateAllProjects)]
+        public async Task<ActionResult> Vote(
+            int id,
+            CreateVoteViewModel model,
+            [FromServices] IEmailService emailService,
+            string returnUrl = "")
+        {
+            var project = await _projectManager.GetAsync(id);
+            var person = await _personManager.GetByEmailAsync(User.Identity!.Name!);
+
+            if (model.CommitteePersonId != person!.ID) // is a secondaryVote, set the right pcommitteemeber as the voting peron
+            {
+                person = await _personManager.GetByPersonIdAsync(model.CommitteePersonId);
+            }
+            var actualVote = _mapper.Map<Vote>(model);
+
+            // option chosen?
+            if (actualVote.Status == VoteStatus.Open)
+            {
+                this.AddNotification(_localizer["MessageNoVoteSelected"], NotificationType.Alert);
+                return RedirectToAction("Details", new { id = model.ID });
+            }
+
+            var vote = await _projectManager.GetLastVoteByPersonAsync(project.ID, person!.ID);
+            if (vote != null && vote.Status == actualVote.Status && vote.Comment == actualVote.Comment)
+            {
+                this.AddNotification(_localizer["MessageNoChangeOfVote"], NotificationType.Warning);
+                return RedirectToAction("Details", new { id = model.ID });
+            }
+
+            await _projectManager.AddVoteAsync(project.ID, person.ID, actualVote.Comment!, actualVote.Status);
+
+            // send emails
+            if (project.CommitteeApproved.HasValue && project.CommitteeApproved.Value)
+            {
+                await emailService.AllCommitteeVotedAsync(project.Name, project.PublicID, project.PrimaryCoordinator!.Email);
+                await emailService.AllCommitteeVotedAsync(project.Name, project.PublicID, project.SecondaryCoordinator!.Email);
+            }
+            else
+            {
+                await emailService.CommitteeVotedAsync(project.Name, project.PublicID, person.FullName, project.PrimaryCoordinator!.Email);
+                await emailService.CommitteeVotedAsync(project.Name, project.PublicID, person.FullName, project.SecondaryCoordinator!.Email);
+            }
+
+            if (string.IsNullOrEmpty(TempData["returnUrl"] as string))
+            {
+                TempData["returnUrl"] = returnUrl;
+            }
+            this.AddNotification(_localizer["MessageVoted"], NotificationType.Success);
+
+            return RedirectToAction("Details", new { id });
+        }
+
+        // GET: /Committee/Details/publicId
+        [HttpGet("Committee/Details/{publicId}")]
+        [Permission(PAPPermissions.ViewVotes, PAPPermissions.UpdateAllProjects)]
+        public async Task<IActionResult> Details(string publicId)
+        {
+            var project = await _projectManager.GetProjectByPublicIdAsync(publicId);
+            if (project is null)
+            {
+                this.AddNotification(_localizer["MessageProjectNotFound"], NotificationType.Warning);
+                return LocalRedirect("~/Committee");
+            }
+
+            return RedirectToAction(nameof(Details), new { id = project?.ID });
+        }
+
+        // GET: /Committee/Details/20
+        [HttpGet("Committee/Details/{id:int}")]
+        [TypeFilter<ProjectFoundFilter>(Arguments = [nameof(id)])]
+        [TypeFilter<CommitteeExistsFilterAttribute>(Arguments = [nameof(id)])]
+        [TypeFilter<AssignedPermissionOwnedFilter>(Arguments = [nameof(id), new[] { PAPPermissions.UpdateAllProjects, PAPPermissions.ViewVotes }])]
+        [Permission(PAPPermissions.ViewVotes, PAPPermissions.UpdateAllProjects)]
+        public async Task<ActionResult> Details(
+            int id,
+            [FromServices] UserManager userManager,
+            string returnUrl = "")
+        {
+            if (string.IsNullOrEmpty(TempData["returnUrl"] as string))
+            {
+                TempData["returnUrl"] = returnUrl;
+            }
+
+            var project = await _projectManager.GetAsync(id);
+            var user = await userManager.FindByEmailAsync(User.Identity!.Name!);
+            var person = await _personManager.GetByUserIdAsync(user!.Id);
+
+            var model = _mapper.Map<DetailsCommitteeViewModel>(project);
+            var votes = await _projectManager.GetVotesForPersonAsync(project.ID, person!.ID);
+            var userVote = _mapper.Map<CreateVoteViewModel>(votes.OrderBy(d => d.DateCreated).LastOrDefault()); // vote of a user
+            var options = _mapper.Map<IDictionary<string, string>>(Enum.GetValues(typeof(VoteStatus)));
+            options.Remove(nameof(VoteStatus.Open));
+
+            if (userVote != null) userVote.VoteOptions = options;
+            model.UserVote = project.Status != ProjectStatus.InCommittee ? null : userVote; // to prevent users edit a wrong status
+
+            return View(model);
+        }
+
+        // Get: /SecondaryVoteForm
+        [TypeFilter<ProjectStatusFilter>(Arguments = ["id", ProjectStatus.InCommittee])]
+        [Permission(PAPPermissions.ViewAllVotes)]
+        public async Task<PartialViewResult> SecondaryVoteForm(
+            int id,
+            int personId)
+        {
+            var project = await _projectManager.GetAsync(id);
+
+            var votes = await _projectManager.GetVotesForPersonAsync(project.ID, personId);
+            var userVote = _mapper.Map<CreateVoteViewModel>(votes.OrderBy(d => d.DateCreated).LastOrDefault()); // last vote of a user
+            var options = _mapper.Map<IDictionary<string, string>>(Enum.GetValues(typeof(VoteStatus)));
+            options.Remove(nameof(VoteStatus.Open));
+
+            if (userVote != null)
+            {
+                userVote.VoteOptions = options;
+                ViewData["isEdit"] = userVote.Status != VoteStatus.Open.ToString();
+            }
+
+            return PartialView("View/_VotingResults", new DetailsCommitteeViewModel() { UserVote = userVote });
+        }
+
+        [HttpPost]
+        [Permission(PAPPermissions.AssignActors)]
+        public async Task<IActionResult> CreateCommitteeList([FromBody] CreateCommitteeListModel model)
+        {
+            if (!ModelState.IsValid)
+                return BadRequest("Liste oder Mitglieder fehlen");
+
+            var list = await _personManager.CreateGremiumListAsync(model.ListName, model.MemberIds, model.TenantId);
+
+            return Ok(new
+            {
+                success = true,
+                listId = list.Id,
+                listName = list.Name,
+                members = list.Members.Select(m => new { id = m.ID, fullName = m.FullName }).ToList()
+            });
+        }
+
+        [HttpPost]
+        [Permission(PAPPermissions.ViewAllVotes)]
+        public async Task<IActionResult> EditCommitteeList([FromBody] EditCommitteeListViewModel model)
+        {
+            if (!ModelState.IsValid)
+                return Json(new { success = false });
+
+            var group = await _personManager.GetGremiumListAsync(model.ListId);
+            if (group == null) return Json(new { success = false });
+
+            var entity = await _personManager.UpdateGremiumListAsync(group.Id, model.ListName, model.MemberIds);
+
+            var resultMembers = entity?.Members.Select(m => new { id = m.ID.ToString(), text = m.FullName }).ToList();
+
+            return Json(new { success = true, members = resultMembers, listName = entity?.Name });
+        }
+
+        [HttpPost]
+        [Permission(PAPPermissions.AssignActors)]
+        public async Task<IActionResult> DeleteCommitteeList(int id)
+        {
+            var group = await _personManager.GetGremiumListAsync(id);
+            if (group == null) return Json(new { success = false });
+
+            var result = await _personManager.DeleteGremiumListAsync(id);
+
+            return Json(new { success = result });
+        }
+
+        // GET: /Committee/Assign
+        [TypeFilter<ProjectFoundFilter>(Arguments = ["id"])]
+        [TypeFilter<AssignedCoordinatorFilter>(Arguments = ["id"])]
+        [Permission(PAPPermissions.AssignActors)]
+        public async Task<ActionResult> Assign(
+            int id,
+            [FromServices] PermissionManager permissionManager,
+            [FromServices] TenantManager tenantManager)
+        {
+            var project = await _projectManager.GetAsync(id);
+            var tenant = await tenantManager.GetByIdAsync(project!.Tenant);
+            var committee = await permissionManager.GetUsersForPermission(PAPPermissions.CreateVotes, tenant!.Id);
+
+            committee = [.. committee.Where(u => !u.IsLockedOutPermanent)];
+
+            var persons = committee.Select(c => _personManager.GetByUserIdAsync(c.Id).Result).ToList();
+
+            var model = _mapper.Map<OpenCommitteeViewModel>(project);
+            var members = new List<CommitteeMemberViewModel>();
+            foreach (var person in persons)
+            {
+                members.Add(_mapper.Map<CommitteeMemberViewModel>(person));
+            }
+
+            model.Members = members.OrderByDescending(x => x.CommitteeCount);
+            model.GremiumList = await _personManager.GetAllGremiumListAsync(project.Tenant);
+
+            return View(model);
+        }
+
+        // POST: /Committee/Assign
+        [HttpPost]
+        [TypeFilter<ProjectFoundFilter>(Arguments = ["id"])]
+        [TypeFilter<AssignedCoordinatorFilter>(Arguments = ["id"])]
+        [Permission(PAPPermissions.AssignActors)]
+        public async Task<ActionResult> Assign(
+            int id,
+            OpenCommitteeViewModel model,
+            [FromServices] PermissionManager permissionManager,
+            [FromServices] TenantManager tenantManager)
+        {
+            if (!ModelState.IsValid)
+            {
+                return View(model);
+            }
+
+            var project = await _projectManager.GetAsync(id);
+
+            var tenant = await tenantManager.GetByIdAsync(project!.Tenant);
+            if (tenant is null) { return BadRequest($"Tenant {project.Tenant} not found."); }
+            var uniqueMembers = new HashSet<int>(model.CommitteeMembers);
+
+            var persons = uniqueMembers.Select(s => _personManager.GetByPersonIdAsync(s).Result);
+            var check = persons.All(p => permissionManager.UserHasPermissionAsync(p!.UserID, PAPPermissions.NameFor(PAPResource.Votes, PAPAction.Create)).Result);
+            if (!check)
+            {
+                this.AddNotification(_localizer["AssignFailedUserPermission"], NotificationType.Alert);
+
+                return RedirectToAction(nameof(Assign), new { id });
+            }
+
+            check = persons.All(p => tenantManager.HasTenantAsync(p!.UserID, tenant.Name).Result);
+            if (!check)
+            {
+                this.AddNotification(_localizer["AssignFailedUserTenant"], NotificationType.Alert);
+
+                return RedirectToAction(nameof(Assign), new { id });
+            }
+
+            var dateOfLastGremium = project.Timeline.Where(t => t.Status == ProjectStatus.InCommittee)
+                .OrderBy(t => t.CreationDate)
+                .LastOrDefault();
+
+            // new entries have to be created after that date if one
+
+            // difference between existing and missing vote round
+            if (!project.LastVotes.Any())
+            {
+                await _projectManager.AddInitialVoteRangeAsync(id, [.. persons.Select(p => p!.ID)]);
+            }
+            else
+            {
+                // the base has to be the date of last gremium if one
+                var previousPersonIds = project.OpenVotes
+                    .Where(v => v.DateCreated > (dateOfLastGremium?.CreationDate ?? DateTime.MinValue))
+                    .Select(v => v.Person.ID)
+                    .ToHashSet();
+
+                var selectedPersonIds = persons
+                    .Where(p => p != null)
+                    .Select(p => p!.ID)
+                    .ToHashSet();
+
+                // we can have removed users here
+                var removedIds = previousPersonIds.Except(selectedPersonIds);
+                foreach (var memberId in removedIds)
+                {
+                    await _projectManager.RemoveInitialVoteAsync(id, memberId);
+                }
+
+                // we can have new users here
+                var newIds = selectedPersonIds.Except(previousPersonIds);
+                await _projectManager.AddInitialVoteRangeAsync(id, [.. newIds]);
+            }
+
+            if (model.VoteDeadline.HasValue) await _projectManager.SetVoteDeadlineAsync(id, model.VoteDeadline.Value);
+
+            await _projectManager.SetInternalCommentAsync(id, model.Comment);
+            this.AddNotification(_localizer["GremiumAssigned"], NotificationType.Success);
+
+            return RedirectToAction("Details", "Project", new { id = model.ID });
+        }
+
+        //
+        // POST: /Committee/Comment
+        [HttpPost]
+        [TypeFilter<ProjectStatusFilter>(Arguments = ["id", ProjectStatus.InCommittee])]
+        [Permission(PAPPermissions.CreateVotes)]
+        public async Task<PartialViewResult> Comment(
+            int id,
+            CreateCommitteeCommentViewModel model,
+            [FromServices] UserManager userManager,
+            [FromServices] IEmailService emailService)
+        {
+            var ids = string.IsNullOrEmpty(model.MentionedUserIds)
+                ? []
+                : JsonSerializer.Deserialize<List<int>>(model.MentionedUserIds);
+
+            var project = await _projectManager.GetAsync(id);
+            ArgumentNullException.ThrowIfNull(nameof(project));
+
+            var user = await userManager.FindByEmailAsync(User.Identity!.Name!);
+            var person = await _personManager.GetByUserIdAsync(user!.Id);
+            ArgumentNullException.ThrowIfNullOrEmpty(nameof(person));
+
+            foreach (var mentioned in ids!)
+            {
+                var men = await _personManager.GetByPersonIdAsync(mentioned);
+                if (men != null)
+                {
+                    await emailService.MentionedCommitteeAsync(project!.Name, project.PublicID, person!.FullName, men.Email);
+                }
+            }
+
+            await _projectManager.AddCommitteeCommentAsync(id, person!.ID, model.Text);
+
+            var m = new CommitteeCommentViewModel()
+            {
+                AuthorFullName = person.FullName,
+                DateCreated = DateTime.Now,
+                Text = model.Text,
+            };
+
+            return PartialView("View/_CommitteeComment", m);
+        }
+
+        // GET: /Committee/Reminder
+        [TypeFilter<ProjectFoundFilter>(Arguments = ["id"])]
+        [Permission(PAPPermissions.AssignActors)]
+        public async Task<ActionResult> Reminder(int id)
+        {
+            var project = await _projectManager.GetAsync(id);
+            var model = _mapper.Map<ReminderCommitteeViewModel>(project);
+
+            return View(model);
+        }
+
+        //
+        // POST: /Committee/Reminder
+        [HttpPost]
+        [TypeFilter<ProjectFoundFilter>(Arguments = ["id"])]
+        [Permission(PAPPermissions.AssignActors)]
+        public async Task<ActionResult> Reminder(int id, ReminderCommitteeViewModel model, [FromServices] IEmailService emailService)
+        {
+            var project = await _projectManager.GetAsync(id);
+
+            foreach (var voterId in model.LastVotes.Where(v => v.Selected).Select(vote => vote.VoterId))
+            {
+                await _projectManager.AddLastReminderAsync(project!.ID, voterId);
+
+                var user = project.CommitteeMembers.FirstOrDefault(p => p.ID == voterId);
+                if (user != null)
+
+                    // send emails
+                    await emailService.RemindCommitteeAsync(project.Name, project.PublicID, user.Email);
+            }
+
+            this.AddNotification(_localizer["MessageReminderSent"], NotificationType.Info);
+
+            return RedirectToAction("Details", new { model.ID });
+        }
+
+        [HttpPost]
+        [Permission(PAPPermissions.ViewAllVotes)]
+        public async Task<IActionResult> CreateSubstituteLabel(int personId, int substituteId, int projectId)
+        {
+            var project = await _projectManager.GetAsync(projectId);
+            var person = await _personManager.GetByPersonIdAsync(personId);
+            var substitute = await _personManager.GetByPersonIdAsync(substituteId);
+
+            if (person is null || project is null || substitute is null)
+            {
+                return NotFound(_localizer["PersonOrProjectNotFound"]);
+            }
+
+            var labelText = $"{_localizer["Substitutes"]} {person.FullName}";
+
+            var success = await _personManager.AddPersonLabelAsync(substituteId, labelText, LabelType.VoteSubstituteLabel, projectId);
+
+            if (!success)
+            {
+                return BadRequest(_localizer["ErrorCreatingPersonLabel"]);
+            }
+
+            return Json(new
+            {
+                memberId = personId,
+                substituteId,
+                substituteName = substitute.FullName,
+                labelText
+            });
+        }
+
+        [HttpPost]
+        [Permission(PAPPermissions.ViewAllVotes)]
+        public async Task<IActionResult> DeleteSubstituteLabel(int personId, int projectId, string labelText)
+        {
+            var project = await _projectManager.GetAsync(projectId);
+            var person = await _personManager.GetByPersonIdAsync(personId);
+
+            if (person is null || project is null || string.IsNullOrEmpty(labelText))
+            {
+                return NotFound(_localizer["PersonOrProjectNotFound"]);
+            }
+
+            var success = await _personManager.DeletePersonLabelAsync(personId, labelText, LabelType.VoteSubstituteLabel, projectId);
+
+            if (!success)
+            {
+                return BadRequest(_localizer["ErrorDeletingPersonLabel"]);
+            }
+
+            return Json(true);
+        }
+
+    }
+}

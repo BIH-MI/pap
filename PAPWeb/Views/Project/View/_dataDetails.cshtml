@@ -1,0 +1,127 @@
+﻿@* Licensed under the Apache License, Version 2.0 (the "License"); *@
+@* you may not use this file except in compliance with the License. *@
+@* You may obtain a copy of the License at *@
+@* http://www.apache.org/licenses/LICENSE-2.0 *@
+@* Unless required by applicable law or agreed to in writing, *@
+@* software distributed under the License is distributed on an *@
+@* "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, *@
+@* either express or implied. See the License for the specific *@
+@* language governing permissions and limitations under the License. *@
+
+@using PAP.Domain.Models.PAP.Request
+@using PAP.Web.Models.GitLab
+@using PAP.Web.Models.RedCap
+@using PAP.Web.Models.ViewModels.Material
+@using PAP.Web.Services.ExternalDataService
+@using PAP.Web.Services.GitLab
+@using PAP.Web.Shared.Projects
+@inject IExternalService<ProjectTemplate, UpdateIssueModel, GitLabIssue> gitlabService
+@inject IExternalService<ProjectRecord, ProjectRecord, ProjectRecord> externalRedCap
+@inject IConfiguration configuration
+@inject IntHasher intHasher
+@inject ProjectManager projectManager
+
+@model List<IndexDataRequestViewModel>
+
+@{
+    string publicId = ViewData["PublicId"]?.ToString() ?? string.Empty;
+    
+    bool isRequester = string.Equals(
+        (await projectManager.GetProjectByPublicIdAsync(publicId))?.Requester?.Email,
+        User.Identity?.Name,
+        StringComparison.OrdinalIgnoreCase
+    );
+}
+
+<div class="row row-cols-1 row-cols-md-2 g-4 mb-3">
+    @if (isRequester && Model.Count > 0 && await gitlabService.FindProjectAsync(intHasher.HashInt(Model[0].ProjectId)) is GitLabIssue issue)
+    {
+            <div class="col">
+            <div class="card h-100">
+                    <img src="~/images/gitlab-logo-100-rgb.png" class="card-img-top p-3" style="width: 36%;" alt="GitLab-Logo">
+                    <div class="card-body">
+                        <h5 class="card-title">GitLab</h5>
+                    <p class="card-text">@Localizer["GoGitLabText"]</p>
+                    <a href="@(issue.WebUrl)" class="btn btn-primary" target="_blank">@Localizer["GoGitLab"]</a>
+                    </div>
+                </div>
+            </div>
+    }
+    @if (isRequester && Model.Count > 0 && await externalRedCap.FindProjectAsync(intHasher.HashInt(Model[0].ProjectId)) is ProjectRecord record)
+    {
+        <div class="col">
+            <div class="card h-100">
+                <img src="~/images/redcap_logo_high_res_white_on_black.svg" class="card-img-top" style="width: 33%;" alt="REDCap-Logo">
+                <div class="card-body">
+                    <h5 class="card-title">REDCap</h5>
+                    <p class="card-text">@Localizer["GoRedCapText"]</p>
+                    <a href="@(externalRedCap.GetProjectUrl(record.record_id))" class="btn btn-primary" target="_blank">@Localizer["GoRedCap"]</a>
+                    <a href="@($"{externalRedCap.GetProjectUrl(record.record_id, string.Empty)}")" class="btn btn-primary" target="_blank">@Localizer["GoRedCapServiceRequest"]</a>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+@for (int i = Model.Count - 1; i >= 0; i--)
+{
+    <div class="card">
+        <div class="card-header text-center">
+            @Html.DisplayNameForInnerType((IndexDataRequestViewModel m) => m.Status)
+            @Html.DisplayFor(m => m[i].Status)
+        </div>
+        <div class="card-body">
+            <h5 class="card-title">@Html.DisplayNameForInnerType((IndexDataRequestViewModel m) => m.DataDescription)</h5>
+            <p class="card-text">
+                @Html.DisplayFor(m => m[i].DataDescription)
+            </p>
+            <div>
+                <h5 class="card-title"><label asp-for="@Model[i].DataCategory"></label></h5>
+                <ul class="list-group w-50 pb-3 list-group-flush">
+                    @foreach (var item in Enum.GetValues<Category>())
+                    {
+                        <li class="list-group-item d-flex justify-content-between align-items-center @((Model[i].DataCategory.Contains(item)) ? "bg-success bg-opacity-10" : "")">
+                            @item.GetDisplayName()
+                                <partial name="_CheckmarkTag" model="@Model[i].DataCategory.Contains(item)">
+                        </li>
+                    }
+                </ul>
+            </div>
+
+            <div style="text-align:left;">
+                <table class="table table-borderless table-sm w-50 pb-3">
+                    <tbody>
+                        <tr>
+                            <td style="width:1px;">
+                                <h5 class="card-title">@Html.DisplayNameForInnerType((IndexDataRequestViewModel m) => m.DataProtection)</h5>
+                            </td>
+                            <td><span class="badge text-bg-info">@Html.DisplayFor(model => model[i].DataProtection)</span></td>
+                        </tr>
+                        <tr>
+                            <td style="width:1px;">
+                                <h5 class="card-title">@Html.DisplayNameForInnerType((IndexDataRequestViewModel m) => m.CTONo)</h5>
+                            </td>
+                            <td><span class="badge text-bg-info">@Html.DisplayFor(model => model[i].CTONo)</span></td>
+                        </tr>
+                        <tr>
+                            <td style="width:1px;"><h5 class="card-title">@Html.DisplayNameForInnerType((IndexDataRequestViewModel m) => m.Pseudonymization)</h5></td>
+                            <td><span class="badge text-bg-info">@Html.DisplayFor(model => model[i].Pseudonymization)</span></td>
+                        </tr>
+                        @* <tr>
+                            <td><h5 class="card-title">@Html.DisplayNameForInnerType((IndexDataRequestViewModel m) => m.EthicsApplication)</h5></td>
+                            <td><span class="badge text-bg-info">@Html.DisplayFor(model => model[0].EthicsApplication)</span></td>
+                        </tr> *@
+                    </tbody>
+                </table>
+            </div>
+            <div class="pb-3 w-50 text-wrap">
+                <h5 class="card-title pe-3" style="float:left;">@Html.DisplayNameForInnerType((IndexDataRequestViewModel m) => m.Comment)</h5>
+                <p style="font-style: italic;">@Model[i].Comment</p>
+            </div>
+        </div>
+        <div class="card-footer text-muted text-center">
+            @Html.DisplayFor(m => m[i].Status) @Html.DisplayFor(model => model[i].DateCreated)
+        </div>
+    </div>
+    @* <hr class="py-3"> *@
+}

@@ -1,0 +1,100 @@
+# Ignore custom files
+/*.gitlab-ci.yml
+deploy_script.sh
+variables.yml
+pap.yml
+*.md
+*.licenseheader
+**/.gitlab
+**/.gitattributes
+
+# Ignore Git and CI/CD files
+.git
+.gitignore
+.gitattributes
+.github/
+.gitlab/
+.gitlab-ci.yml
+
+# Debug-Symbole (wenn du sie nicht brauchst)
+**/*.pdb
+
+# Node / Frontend-stuff (if exists)
+node_modules/
+npm-debug.log
+yarn.lock
+pnpm-lock.yaml
+
+# Ignore local build outputs
+bin/
+obj/
+out/
+dist/
+publish/
+TestResults/
+.vs/
+.vscode/
+**/artifacts/
+
+# Ignore user-specific or IDE configuration
+ResXManager.config.xml
+*.csproj.user
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.swp
+*.tmp
+*.log
+
+# Ignore OS-generated files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Ignore package caches and dependencies
+**/node_modules/
+**/bower_components/
+*.nupkg
+*.snupkg
+*.tar.gz
+*.zip
+
+# Ignore Docker build artifacts
+Dockerfile.*
+docker-compose*.yml
+.dockerignore
+
+# Ignore environment / secrets files
+.env
+.env.*
+appsettings.Development.json
+appsettings.Local.json
+secrets.json
+secrets/
+keys/
+certs/
+
+# Ignore documentation and project metadata (optional)
+README.md
+CHANGELOG.md
+docs/
+*.md
+
+# Ignore test projects if not required in container
+tests/
+test/
+*.Test/
+*.Tests/
+
+# Ignore analysis and reports
+coverage/
+reports/
+*.codecoverage
+*.trx
+*.cov
+*.html
+
+# Ignore temporary build scripts
+scripts/internal/
+tools/local/

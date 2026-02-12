@@ -1,0 +1,86 @@
+﻿@* Licensed under the Apache License, Version 2.0 (the "License"); *@
+@* you may not use this file except in compliance with the License. *@
+@* You may obtain a copy of the License at *@
+@* http://www.apache.org/licenses/LICENSE-2.0 *@
+@* Unless required by applicable law or agreed to in writing, *@
+@* software distributed under the License is distributed on an *@
+@* "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, *@
+@* either express or implied. See the License for the specific *@
+@* language governing permissions and limitations under the License. *@
+
+@model IEnumerable<PAP.Domain.Models.Identity.ApplicationRole>
+@inject IStringLocalizer<ValidationErrorMessageResource> ErrorLocalizer
+
+@{
+    ViewData["Title"] = Localizer["RolesManagement"];
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h1>@Localizer["Roles"]</h1>
+
+<div class="d-inline-flex justify-content-center flex-column w-50">
+    <ul class="list-group">
+        @foreach (var item in Model)
+        {
+            <li class="list-group-item d-flex justify-content-between">
+                <div>
+                    <div class="fw-bold">@Html.DisplayFor(modelItem => item.Name)</div>
+                    <div class="text-muted p-3">@Html.DisplayFor(modelItem => item.Description)</div>
+                </div>
+
+                <div class="dropdown mt-2">
+                    <button type="button" class="btn btn-sm btn-primary dropdown-toggle" id="actionmenubutton" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                        Action
+                        <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill text-bg-warning">
+                            @item.RoleClaims.Count
+                            <span class="visually-hidden">permissions used</span>
+                        </span>
+                    </button>
+                    <ul class="dropdown-menu" aria-labelledby="actionmenubutton">
+                        <li>
+                            <a class="dropdown-item" asp-action="Edit" asp-route-id="@item.Id">
+                                <i class="bi bi-person-fill-gear"></i> @Localizer["Edit"]
+                            </a>
+                        </li>
+                        <li>
+                            <a class="dropdown-item" asp-action="Details" asp-route-id="@item.Id">
+                                <i class="bi bi-person-square"></i> @Localizer["Details"]
+                            </a>
+                        </li>
+                        <li>
+                            <a class="dropdown-item" asp-action="Delete" asp-route-id="@item.Id">
+                                <i class="bi bi-person-fill-dash"></i> @Localizer["Delete"]
+                            </a>
+                        </li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li>
+                            <a class="dropdown-item" asp-controller="Permission" asp-action="Edit" asp-route-roleName="@item.Name">
+                                <i class="bi bi-r-circle"></i> @Localizer["RightsManagement"]
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </li>
+        }
+    </ul>
+
+    <form class="pt-3" method="post" asp-action="Create">
+        <span class="text-danger field-validation-valid" data-valmsg-replace="true"
+              data-valmsg-for="Name"></span>
+
+        <div class="input-group">
+            <input name="Name" class="form-control" data-val="true" data-val-required="@(ErrorLocalizer["RequiredAttribute", "Name"])" />
+
+
+                <span class="input-group-btn">
+                <button class="btn btn-primary">@Localizer["Role"] @Localizer["Add"]</button>
+            </span>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

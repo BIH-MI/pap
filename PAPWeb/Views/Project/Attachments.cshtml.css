@@ -1,0 +1,15 @@
+﻿.file-plus-icon {
+    fill: currentColor; /* Use current text color */
+    transition: fill 0.2s ease-in-out; /* Smooth transition for the color change */
+}
+
+    .file-plus-icon:hover {
+        fill: gray; /* Hover color */
+    }
+
+/* Disable hover effect on touch devices */
+@media (hover: none) {
+    .file-plus-icon:hover {
+        fill: currentColor; /* Revert to the original color */
+    }
+}

@@ -1,0 +1,76 @@
+﻿@* Licensed under the Apache License, Version 2.0 (the "License"); *@
+@* you may not use this file except in compliance with the License. *@
+@* You may obtain a copy of the License at *@
+@* http://www.apache.org/licenses/LICENSE-2.0 *@
+@* Unless required by applicable law or agreed to in writing, *@
+@* software distributed under the License is distributed on an *@
+@* "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, *@
+@* either express or implied. See the License for the specific *@
+@* language governing permissions and limitations under the License. *@
+
+@using PAP.Web.Models.ViewModels.Material;
+@model CreateMateriaListViewModel
+
+@{
+    var internalId = Guid.NewGuid().ToString();
+}
+
+<tr>
+    <input type="hidden" name="AddedMaterials.index" asp-for="@internalId" />
+
+    <th style="width: 20px;">  
+        @if (Model.Status == PAP.Domain.Models.PAP.Request.RequestStatus.Created.GetDisplayName() ||  
+             Model.Status == PAP.Domain.Models.PAP.Request.RequestStatus.Requested.GetDisplayName())  
+        {  
+            <i class="bi-trash deleterow" style="color: red;"></i>  
+        }  
+    </th>
+    <th scope="row">
+        <span class="badge text-bg-info">
+            @Html.DisplayFor(model => model.Status)
+        </span>
+    </th>
+    <td>
+        @Html.DisplayFor(m => m.NumCases)
+    </td>
+    <td>
+        @Html.DisplayFor(m => m.NumSamples)
+    </td>
+    <td>
+        @Html.DisplayFor(m => m.AliquotAmount) @(Model.AliquotAmount > 0 ? Model.AliquotUnitName : "")
+    </td>
+    <td>
+        @Html.DisplayFor(m => m.MaterialDescription)
+        <i>@Html.DisplayFor(m => m.MaterialOther)</i>
+    </td>
+    <td>
+        @Html.DisplayFor(m => m.DiseaseName)
+        <partial name="_Info" model="@Model.DiseaseDescription" />
+    </td>
+    <td>
+        @Html.DisplayFor(m => m.Comment)
+    </td>
+    <input type="hidden" id="AddedMaterials_@(internalId)__SelectedDiseaseID" name="AddedMaterials[@(internalId)].SelectedDiseaseID" asp-for="SelectedDiseaseID" />
+    <input type="hidden" id="AddedMaterials_@(internalId)__SelectedMaterialID" name="AddedMaterials[@(internalId)].SelectedMaterialID" asp-for="SelectedMaterialID" />
+    <input type="hidden" id="AddedMaterials_@(internalId)__MaterialOther" name="AddedMaterials[@(internalId)].MaterialOther" asp-for="MaterialOther" />
+    <input type="hidden" id="AddedMaterials_@(internalId)__NumCases" name="AddedMaterials[@(internalId)].NumCases" asp-for="NumCases" />
+    <input type="hidden" id="AddedMaterials_@(internalId)__NumSamples" name="AddedMaterials[@(internalId)].NumSamples" asp-for="NumSamples" />
+    <input type="hidden" id="AddedMaterials_@(internalId)__AliquotAmount" name="AddedMaterials[@(internalId)].AliquotAmount" asp-for="AliquotAmount" />
+    <input type="hidden" id="AddedMaterials_@(internalId)__SelectedAliquotUnitID" name="AddedMaterials[@(internalId)].SelectedAliquotUnitID" asp-for="SelectedAliquotUnitID" />
+    <input type="hidden" id="AddedMaterials_@(internalId)__Comment" name="AddedMaterials[@(internalId)].Comment" asp-for="Comment" />
+    <input type="hidden" id="AddedMaterials_@(internalId)__Status" name="AddedMaterials[@(internalId)].Status" asp-for="Status" />
+    <input type="hidden" id="AddedMaterials_@(internalId)__Added" name="AddedMaterials[@(internalId)].Added" asp-for="Added" />
+    <input type="hidden" id="AddedMaterials_@(internalId)__DiseaseName" name="AddedMaterials[@(internalId)].DiseaseName" asp-for="DiseaseName" />
+    <input type="hidden" id="AddedMaterials_@(internalId)__MaterialName" name="AddedMaterials[@(internalId)].MaterialName" asp-for="MaterialName" />
+    <input type="hidden" id="AddedMaterials_@(internalId)__RequestId" name="AddedMaterials[@(internalId)].RequestId" asp-for="RequestId" />
+</tr>
+
+
+
+
+
+
+
+
+
+

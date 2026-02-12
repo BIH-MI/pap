@@ -1,0 +1,313 @@
+﻿@* Licensed under the Apache License, Version 2.0 (the "License"); *@
+@* you may not use this file except in compliance with the License. *@
+@* You may obtain a copy of the License at *@
+@* http://www.apache.org/licenses/LICENSE-2.0 *@
+@* Unless required by applicable law or agreed to in writing, *@
+@* software distributed under the License is distributed on an *@
+@* "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, *@
+@* either express or implied. See the License for the specific *@
+@* language governing permissions and limitations under the License. *@
+
+@using PAP.Domain.Models.PAP.User
+@using PAP.Web.Areas.Identity.Models.ManageViewModels;
+@using PAP.Web.Shared.User
+@model IndexViewModel
+@inject UserManager usermananer
+@{
+    ViewData["Title"] = Localizer["Account"] + " " + Localizer["Manage"];
+    bool canChangePassword = string.IsNullOrEmpty((await usermananer.FindByNameAsync(User?.Identity?.Name!))?.ADUserName);
+    bool authenticatorDisabled = !Model.AuthenticatorApp || !Model.TwoFactor;
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container py-4 ">
+    <div class="container">
+        <div class="row">
+            <div class="col-12">
+                <partial name="~/Views/Shared/_HeadingBanner.cshtml" model="@(Localizer["Account"] + " - " + Localizer["Manage"])">
+            </div>
+        </div>
+    </div>
+        
+        <div class="row">
+            <div class="col-4">
+                <!-- Nav pills -->
+                <ul class="nav nav-pills nav-fill nav-justified flex-column aria-orientation=" vertical"">
+                    <li class="nav-item">
+                    <a class="nav-link active" data-bs-toggle="pill" href="#stamm" role="tab" aria-controls="stamm" aria-selected="true">@Localizer["Masterdata"]</a>
+                    </li>
+                @if (canChangePassword)
+                {
+                    <li class="nav-item">
+                        <a class="nav-link" data-bs-toggle="pill" href="#ppwd">@Localizer["Password"] </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" data-bs-toggle="pill" href="#email">@Localizer["Email"]</a>
+                    </li>
+                }
+
+                <li class="nav-item">
+                    <a class="nav-link" data-bs-toggle="pill" href="#authorisation">@Localizer["Authorisation"]</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" data-bs-toggle="pill" href="#auth">@Localizer["Authentication"]</a>
+                </li>
+                </ul>
+            </div>
+            <div class="col-8  border-start border-1">
+                <!-- Tab panes -->
+                <div class="tab-content">
+                    <div id="stamm" class="container tab-pane fade show active">
+                        <h3>@Localizer["Masterdata"] @Localizer["Edit"]</h3>
+                        <form method="post">
+                            <div class="form-floating mt-3 mb-3">
+                                <input asp-for="Masterdata.Firstname" placeholder="@Localizer["Firstname"]" class="form-control" />
+                                <label asp-for="Masterdata.Firstname"></label>
+                                <span asp-validation-for="Masterdata.Firstname" class="text-danger"></span>
+                            </div>
+                            <div class="form-floating mb-3">
+                                <input asp-for="Masterdata.Lastname" placeholder="@Localizer["Lastname"]" class="form-control" />
+                                <label asp-for="Masterdata.Lastname"></label>
+                                <span asp-validation-for="Masterdata.Lastname" class="text-danger"></span>
+                            </div>
+                            <div class="form-floating mb-3">
+                                
+                                <select class="form-select form-select-sm" asp-for="Masterdata.Title" asp-items="Html.GetEnumSelectList<AcademicTitle>()">
+                                </select>
+                                <label asp-for="Masterdata.Title"></label>
+                                <span asp-validation-for="Masterdata.Title" class="text-danger"></span>
+                            </div>
+                            <div class="form-floating">
+                                <input asp-for="Masterdata.PhoneNumber" placeholder="@Localizer["PhoneNumber"]" class="form-control">
+                                <label asp-for="Masterdata.PhoneNumber"></label>
+                                <span asp-validation-for="Masterdata.PhoneNumber" class="text-danger"></span>
+                            </div>
+                            <div class="pt-3">
+                                <button asp-controller="Manage" asp-action="ChangeMasterdata" class="btn btn-primary">@Localizer["Save"]</button>
+                            </div>
+                        </form>
+                    </div>
+                    @if (canChangePassword) {
+                    <div id="ppwd" class="container tab-pane fade">
+                        <form asp-controller="Manage" asp-action="ChangePassword" method="post">
+                            <h3>@Localizer["Password"] @Localizer["Reset"]</h3>
+                            <div class="form-floating mb-3">
+                                <input asp-for="Password.OldPassword" class="form-control" placeholder="@Localizer["OldPassword"]">
+                                <label asp-for="Password.OldPassword">@Localizer["OldPassword"]</label>
+                                <span asp-validation-for="Password.OldPassword" class="text-danger"></span>
+                            </div>
+                            <div class="form-floating mb-3">
+                                <input asp-for="Password.NewPassword" class="form-control" placeholder="@Localizer["NewPassword"]">
+                                <label asp-for="Password.NewPassword">@Localizer["NewPassword"]</label>
+                                <span asp-validation-for="Password.NewPassword" class="text-danger"></span>
+                            </div>
+                            <div class="form-floating">
+                                <input asp-for="Password.ConfirmPassword" class="form-control" placeholder="@Localizer["ConfirmPassword"]">
+                                <label asp-for="Password.ConfirmPassword">@Localizer["ConfirmPassword"]</label>
+                                <span asp-validation-for="Password.ConfirmPassword" class="text-danger"></span>
+                            </div>
+                            <div class="pt-3">
+                                <button class="btn btn-primary" type="submit">@Localizer["Save"]</button>
+                            </div>
+                        </form>
+                    </div>
+                    
+                    <div id="email" class="container tab-pane fade">
+
+                        <form asp-controller="Manage" asp-action="ChangeEmail" method="post">
+                            <h3>@Localizer["Email"] @Localizer["Edit"]</h3>
+                            <div class="form-floating mt-3">
+                                <input asp-for="Email" class="form-control" placeholder="E-Mail">
+                                <label asp-for="Email">@Localizer["Email"] @Localizer["New"]</label>
+                            <span asp-validation-for="Email" class="text-danger"></span>
+                            </div>
+                            <div class="pt-3">
+                                <button class="btn btn-primary" type="submit">@Localizer["Save"]</button>
+                            </div>
+                        </form>
+                    </div>
+                    }
+                    
+                    <div id="authorisation" class="container tab-pane fade">
+                        <h3>@Localizer["YourAuthorisations"]</h3>
+                        <h4>@Localizer["UserRoleTenant"]</h4>
+                        <ul class="list-unstyled">
+                        @foreach(var ten in Model.UserRoleTenants)
+                        {
+                            <li>
+                                <span class="badge bg-primary rounded-0 rounded-top fw-normal pt-2 mb-1">@ten.Key</span>
+                                @foreach (var role in ten.Value)
+                                {
+                                <span class="badge bg-success rounded-0 rounded-top fw-normal pt-2 mb-1">@role</span>
+                                }
+                            </li>
+                        }  
+                        </ul>
+
+                    </div>
+                    <div id="auth" class="container tab-pane fade">
+                        <h3>@Localizer["Authentication"]</h3>
+                        <form asp-controller="Manage" asp-action="TwoFactorAuth" id="authenticationForm" method="post">
+                            <div class="form-check form-switch mt-3">
+                                <input class="form-check-input" asp-for="TwoFactor">
+                                <label class="form-check-label" asp-for="TwoFactor">@Localizer["TwoFactorAuthentication"]</label>
+                            </div>
+
+                            <div class="form-check mt-3">
+                            <input class="form-check-input" type="radio" asp-for="AuthenticatorApp" id="radio1" value="false" disabled="@(!Model.TwoFactor)">
+                                <label class="form-check-label" for="radio1">@Localizer["Email"]</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" asp-for="AuthenticatorApp" id="radio2" value="true" disabled="@(!Model.TwoFactor)">
+                                <label class="form-check-label" for="radio2">@Localizer["AuthenticatorApp"]</label>
+                            </div>
+                            <div class="mt-3">
+                                @if (!Model.HasAuthenticator)
+                                {
+                                <a id="enable-authenticatorBtn" class="btn btn-primary" data-bs-toggle="@(!Model.AuthenticatorApp ? "" : "collapse")" href="#enableAuthenticator" role="button" aria-expanded="false" aria-controls="enableAuthenticator">@Localizer["AddAuthenticatorApp"]
+                                </a>
+                                }
+                                else
+                                {
+                                <a title="@Localizer["RecoveryCodesLeft", @Model.RecoveryCodesLeft]" id="enable-authenticatorBtn" class="btn @(authenticatorDisabled ? "btn-light" : "btn-primary")" data-bs-toggle="@(authenticatorDisabled ? "" : "collapse")" href="#enableAuthenticator" role="button" aria-expanded="false" aria-controls="enableAuthenticator">
+                                    @Localizer["SetupAuthenticatorApp"]
+                                    <span class="badge rounded-pill text-bg-warning">@Model.RecoveryCodesLeft</span>
+                                </a>
+                                    @* <a id="reset-authenticator" class="btn btn-primary">Reset authenticator app</a> *@
+                                }
+                            </div>
+                            <div class="collapse" id="enableAuthenticator">
+                            <h2 class="mt-3">@Localizer["SetupAuthenticatorHeader"]</h2>
+                                <ol class="list">
+                                    <li>
+                                    <p>
+                                        @Localizer["SetupAuthenticatorAppText1"]
+                                            <a href="https://play.google.com/store/apps/details?id=com.twofasapp&hl=de">2FA Authenticator (2FAS)</a>
+                                        , <a href="https://www.microsoft.com/de-de/security/mobile-authenticator-app">Microsoft Authenticator </a> (@Localizer["For"] Windows Phone, Android und iOS)
+                                        @Localizer["Or"] <a href="https://play.google.com/store/apps/details?id=com.google.android.apps.authenticator2&hl=de">Google Authenticator</a> (@Localizer["For"] Android und iOS)
+                                    </p>
+                                    </li>
+                                    <li>
+                                    <p>
+                                        @Localizer["SetupAuthenticatorAppText21"]
+                                        <kbd>@Model.SharedKey</kbd>. 
+                                        @Localizer["SetupAuthenticatorAppText22"]
+                                        </p>
+                                        <div id="qrCode"></div>
+                                        <div class="mb-3" id="qrCodeData" data-url="@Model.AuthenticatorUri"></div>
+                                    </li>
+                                    <li>
+                                        <p>
+                                        @Localizer["SetupAuthenticatorAppText3"]
+                                        </p>
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label asp-for="Code" class="control-label">@Localizer["VerificationCode"]</label>
+                                                <input asp-for="Code" class="form-control" autocomplete="off" />
+                                                <span asp-validation-for="Code" class="text-danger"></span>
+                                            </div>
+                                        <button id="submitCode" type="button" class="btn btn-success mt-3">@Localizer["VerifyCode"]</button>
+                                            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                                        </div>
+                                    </li>
+                                </ol>
+                            </div>
+
+                            <div id="placeholderCodes"></div>
+
+                            <div class="pt-3">
+                                <button class="btn btn-primary" type="submit">@Localizer["Save"]</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+    <script type="text/javascript" src="~/lib/qrcodejs/qrcode.min.js"></script>
+    <script type="text/javascript" src="~/js/qr.js"></script>
+
+    
+<script type ="text/javascript">
+        document.getElementById('submitCode').addEventListener('click', function () {
+            var childFormData = $('#authenticationForm').serialize();
+            // console.log(childFormData);
+
+            var actionUrl = '@Url.Action("EnableAuthenticator", "Manage", new { Area = "Identity" })';
+
+            $.ajax({
+                type: "POST",
+                url: actionUrl,
+                data: childFormData,
+                beforeSend: function (xhr) {
+                    xhr.setRequestHeader("X-CSRF-TOKEN-HEADERNAME", $("input[name='AntiforgeryFieldname']").val());
+                },
+                xhrFields: {
+                    withCredentials: true
+                },
+                async: true,
+                success: function (result) {
+                    // add Codes
+                    $("#placeholderCodes").empty();
+                    $("#placeholderCodes").append(result);
+                    $.fn.Inform('@Localizer["Success"]', '@Localizer["AddAuthenticatorAppSuccessful"]', "success");
+                },
+                error: function (request, status, error) {
+                    $.fn.Inform('@Localizer["AddAuthenticatorAppError"]', request.responseText, "alert");
+                }
+            });
+        });
+
+        $('#TwoFactor').change(function () {
+            if ($(this).is(":checked")) {
+
+                $("#radio1").attr('disabled', false);
+                $("#radio2").attr('disabled', false);
+                if ($("#radio2").is(":checked")) {
+                    $('#enable-authenticatorBtn').attr('data-bs-toggle', "collapse");
+                    $('#enable-authenticatorBtn').addClass("btn-primary");
+                    $('#enable-authenticatorBtn').removeClass("btn-light");
+                }
+            } else {
+
+                $("#radio1").attr('disabled', true);
+                $("#radio2").attr('disabled', true);
+                $('#enable-authenticatorBtn').attr('data-bs-toggle', "");
+                $('#enable-authenticatorBtn').addClass("btn-light");
+                $('#enable-authenticatorBtn').removeClass("btn-primary");
+            }
+        });
+
+        $("#radio1").change(function () {
+            if ($(this).is(":checked")) {
+                
+                $('#enable-authenticator').hide();
+                $('#enable-authenticatorBtn').attr('data-bs-toggle', "");
+                $('#enable-authenticatorBtn').addClass("btn-light");
+                $('#enable-authenticatorBtn').removeClass("btn-primary");
+            }
+        });
+
+        $("#radio2").change(function () {
+            if ($(this).is(":checked")) {
+
+                $('#enable-authenticatorBtn').show();
+                $('#enable-authenticatorBtn').attr('data-bs-toggle', "collapse");
+                $('#enable-authenticatorBtn').addClass("btn-primary");
+                $('#enable-authenticatorBtn').removeClass("btn-light");
+            } 
+        });
+</script>
+
+}
+
+
+
+
+
+

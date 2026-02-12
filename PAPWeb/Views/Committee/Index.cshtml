@@ -1,0 +1,90 @@
+﻿@* Licensed under the Apache License, Version 2.0 (the "License"); *@
+@* you may not use this file except in compliance with the License. *@
+@* You may obtain a copy of the License at *@
+@* http://www.apache.org/licenses/LICENSE-2.0 *@
+@* Unless required by applicable law or agreed to in writing, *@
+@* software distributed under the License is distributed on an *@
+@* "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, *@
+@* either express or implied. See the License for the specific *@
+@* language governing permissions and limitations under the License. *@
+
+@using PAP.Web.Models.ViewModels.Committee;
+@using PAP.Web.Shared.Tenant
+@inject TenantManager tenantManager
+@model List<IndexCommitteeViewModel>
+
+@{
+    ViewData["Title"] = $"{Localizer["CommitteeVote"]} - {Localizer["Overview"]}";
+    Layout = "~/Views/Shared/_Table_Layout.cshtml";
+    var responseUrl = string.IsNullOrEmpty(Context.Request.Path) ? "~/" :
+        $"{Context.Request.Path.Value}{Context.Request.QueryString.Value}";
+}
+
+<thead>
+    <tr>
+        <th class="columns"></th>
+        <th data-priority="1" class="column">@Html.DisplayNameForInnerType((IndexCommitteeViewModel m) => m.PublicID)</th>
+        <th data-priority="4" data-width="10%" class="column">@Html.DisplayNameForInnerType((IndexCommitteeViewModel m) => m.Name)</th>
+        <th class="column">@Html.DisplayNameForInnerType((IndexCommitteeViewModel m) => m.OpenAnswers)</th>
+        <th class="column">@Html.DisplayNameForInnerType((IndexCommitteeViewModel m) => m.DateInCommittee)</th>
+        <th data-priority="3" class="column">@Localizer["Tenant"]</th>
+        <th data-priority="2" class="column">@Html.DisplayNameForInnerType((IndexCommitteeViewModel m) => m.Status)</th>
+    </tr>
+</thead>
+<tbody>
+    @foreach (var item in Model)
+    {
+        <tr class="@(item.IsAccessable ? "clickable-row" : "pale")" data-href="@Url.Action("Details", new { id = item.ID })">
+        
+            <td class="colored-cell @(item.CurrentUserVoted ? "bg-success" : item.CurrentUserCoordinator && !item.CurrentUserComittee ? "" : "bg-warning")"></td>
+
+            <td>
+                @if (item.IsAccessable)
+                {
+                    <a asp-action="Details" asp-route-id="@item.ID" asp-route-returnUrl="@responseUrl" style="text-decoration-line:none;">
+                        @Html.DisplayFor(m => item.PublicID)
+                    </a>
+                }
+                else
+                {
+                    @Html.DisplayFor(m => item.PublicID)
+                }
+                
+            </td>
+             <td>
+                <span class="d-inline-block text-truncate" style="width: 550px;">
+                    @Html.DisplayFor(m => item.Name)
+                </span>
+             </td>
+            @* <td class="text-truncate"><span>@Html.DisplayFor(m => item.Name)</span></td> *@
+            <td>@Html.DisplayFor(m => item.OpenAnswers)</td>
+            <td>@Html.DisplayFor(m => item.DateInCommittee)</td>
+            <td><span>@Localizer[(await tenantManager.GetByIdAsync(item.Tenant))?.Name ?? string.Empty]</span></td>
+            <td>@Html.DisplayFor(m => item.Status)</td>
+        </tr>
+    } 
+</tbody>
+
+
+@section TableOrder {
+    data-order="[[ 3, &quot;desc&quot; ]]"
+}
+
+
+@section Scripts {
+    
+    <script type="text/javascript">
+         // reduce width of first column
+         $(document).ready(function() {
+            var table = $('#datatable').DataTable();
+
+            $(table.column(0).header()).text('');
+                table.columns(0).every(function() {
+            $(this.header()).css('width', '5px').css('padding', '0');
+            });
+
+            table.draw();
+        });
+    </script>
+
+}

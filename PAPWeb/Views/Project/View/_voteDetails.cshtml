@@ -1,0 +1,56 @@
+﻿@* Licensed under the Apache License, Version 2.0 (the "License"); *@
+@* you may not use this file except in compliance with the License. *@
+@* You may obtain a copy of the License at *@
+@* http://www.apache.org/licenses/LICENSE-2.0 *@
+@* Unless required by applicable law or agreed to in writing, *@
+@* software distributed under the License is distributed on an *@
+@* "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, *@
+@* either express or implied. See the License for the specific *@
+@* language governing permissions and limitations under the License. *@
+
+@using PAP.Web.Models.ViewModels.Committee;
+@model List<KeyValuePair<DateTime, List<VoteViewModel>>>
+@{
+    int counter = 0;
+}
+<div class="col-md-auto">
+    <div class="card">
+        <div class="card card-body table-responsive">
+            <table class="table border bordered">
+                <thead>
+                    <tr>
+                        <th class="column">@Html.DisplayNameForInnerType((VoteViewModel m) => m.CommitteeMember)</th>
+                        <th class="column">@Html.DisplayNameForInnerType((VoteViewModel m) => m.Status)</th>
+                        <th class="column">@Html.DisplayNameForInnerType((VoteViewModel m) => m.Comment)</th>
+                        <th class="column">@Html.DisplayNameForInnerType((VoteViewModel m) => m.VoteDate)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @for (int i = 0; i < Model.Count; i++)
+                    {
+                        if (Model[i].Value.First().VoteDate == null)
+                        {
+                            if (i > 0)
+                            {
+                                counter += 1;
+                                <tr>
+                                    <td colspan="5" class="text-center table-warning">@counter. @Localizer["AdditionalClaim"]</td>
+                                </tr>
+                            }
+                            else
+                            {
+                                <tr>
+                                    <td colspan="5" class="text-center table-warning">@Localizer["MainRequest"]</td>
+                                </tr>
+                            }
+                        }
+                        foreach (var vote in Model[i].Value)
+                        {
+                            <partial name="View/_voteDetailsRow" model="@vote"></partial>
+                        }
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

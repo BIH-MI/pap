@@ -1,0 +1,293 @@
+﻿// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+// 
+//     http://www.apache.org/licenses/LICENSE-2.0
+// 
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+using AutoMapper;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Rendering;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Localization;
+using PAP.Domain.Models.Identity;
+using PAP.Domain.Models.PAP.User;
+using PAP.Resources;
+using PAP.Web.Extensions;
+using PAP.Web.Models.ViewModels.User;
+using PAP.Web.Services.EmailService;
+using PAP.Web.Shared.Authentication;
+using PAP.Web.Shared.Authorization;
+using PAP.Web.Shared.Claims;
+using PAP.Web.Shared.Common;
+using PAP.Web.Shared.Person;
+using PAP.Web.Shared.Tenant;
+using PAP.Web.Shared.User;
+
+namespace PAP.Web.Controllers
+{
+    public class UsersController(
+        UserManager userManager,
+        TenantManager tenantManager,
+        PersonManager personManager,
+        RoleManager<ApplicationRole> roleManager,
+        IMapper mapper,
+        IStringLocalizer<Resource> localizer,
+        IAuthorizationService authService) : BaseController<RolesController>
+    {
+        // GET: Users
+        [Permission(PAPPermissions.ViewUsers, PAPPermissions.ViewAllUsers)]
+        public async Task<IActionResult> Index(string? filter = null)
+        {
+            // 1. Apply basic filter
+            IQueryable<ApplicationUser> query = userManager.Users;
+            if (!string.IsNullOrEmpty(filter) && filter == "new")
+            {
+                ViewData[nameof(filter)] = "new";
+                query = query.Where(u => !u.IsApproved);
+            }
+
+            var users = await query.ToListAsync();
+
+            // 2. Check whether user is allowed to see all
+            if (!await authService.AuthorizePermissionAsync(User!, PAPPermissions.NameFor(PAPResource.Users, PAPAction.ViewAll)))
+            {
+                // Only load users from tenants to which the user has access
+                var tenants = User.GetTenantsWithAnyPermission(PAPPermissions.ViewUsers);
+                var tenantNames = tenants.Select(t => tenantManager.GetByIdAsync(t).Result!.Name);
+
+                // New set only from tenants to which the user has access
+                var tenantUsers = new List<ApplicationUser>();
+                foreach (var tenant in tenantNames)
+                {
+                    tenantUsers.AddRange(await userManager.GetUsersForTenantAsync(tenant));
+                }
+
+                users = [.. users.Intersect(tenantUsers)];
+
+                // Remove roles that only super admins are allowed to assign
+                var rolesToRemove = await roleManager.Roles
+                    .Where(r => r.RoleClaims.Any(c =>
+                        c.ClaimType == PAPClaimTypes.Permission &&
+                        c.ClaimValue!.EndsWith(PAPPermissions.ViewAllUsers)))
+                    .Select(r => r.Name)
+                    .ToListAsync();
+
+                if (rolesToRemove.Count > 0)
+                {
+                    var usersRemove = await userManager.GetUsersInRoleAsync([.. rolesToRemove!]);
+                    users = [.. users.Except(usersRemove)];
+                }
+
+                // No permanently blocked users
+                users = [.. users.Where(u => !u.IsLockedOutPermanent)];
+            }
+
+            // 3. Mapping into the ViewModel
+            var model = mapper.Map<IEnumerable<ApplicationUser>, IEnumerable<UserViewModel>>(users);
+            return model != null ? View(model) : Problem("Entity set 'IdentityContext.Users' is null.");
+        }
+
+        // GET: Users/Details/5
+        [Permission(PAPPermissions.ViewUsers, PAPPermissions.ViewAllUsers)]
+        public async Task<IActionResult> Details(string id)
+        {
+            if (id is null || userManager.Users is null)
+            {
+                return NotFound();
+            }
+
+            var applicationUser = await userManager.FindByIdAsync(id);
+            if (applicationUser is null)
+            {
+                return NotFound();
+            }
+
+            var model = mapper.Map<ApplicationUser, UserDetailsViewModel>(applicationUser);
+
+            var availableTenants = await tenantManager.GetAllAsync();
+
+            var availableRoles = await roleManager.Roles
+                .Select(r => new SelectListItem { Text = r.Name, Value = r.Id })
+                .ToListAsync();
+
+            model.Tenants = [.. availableTenants.Select(t =>
+            new TenantRolesViewModel()
+            {
+                TenantId = t.Id,
+                TenantName = t.Name,
+                IsSelected = applicationUser.UserRoleTenants.Any(urt => urt.TenantId == t.Id),
+                AvailableRoles = availableRoles,
+                SelectedRoleIds = [.. userManager.GetRolesAsync(applicationUser, t.Id).Result.Select(r => roleManager.FindByNameAsync(r).Result!.Id)]
+            })];
+
+            return View(mapper.Map<Person, UserDetailsViewModel>((await personManager.GetByUserAsync(applicationUser))!, model));
+        }
+
+        // GET: Users/Approve/5
+        [Permission(PAPPermissions.ApproveUsers)]
+        public async Task<IActionResult> Approve(
+            string id,
+            ApproveModel model,
+            [FromServices] ApplicationSignInManager signInManager,
+            [FromServices] IEmailService emailService,
+            [FromServices] IUserRoleTenantManager userRoleTenantManager)
+        {
+            if (id is null || userManager.Users is null)
+            {
+                return NotFound();
+            }
+
+            var applicationUser = await userManager.FindByIdAsync(id);
+            if (applicationUser == null)
+            {
+                return NotFound();
+            }
+
+            if (model.Tenants.TrueForAll(t => t is null))
+            {
+                this.AddNotification(localizer["MessageUserHasToHaveMinOneTenant"], NotificationType.Warning);
+                return RedirectToAction(nameof(Details), new { id });
+            }
+
+            if (!applicationUser.IsApproved)
+            {
+                // approve user
+                await userManager.ApproveAsync(id);
+
+                // send confirmation email
+                await emailService.AccountApprovedAsync(applicationUser.Email);
+                // add roles and remove tenants
+
+                this.AddNotification(localizer["MessageUserApproved"], NotificationType.Success);
+            }
+
+            if (ModelState.IsValid)
+            {
+                if (model.Tenants.Any(t => t.IsSelected && t.SelectedRoleIds.Count < 1))
+                {
+                    this.AddNotification(localizer["MessageUserHasToHaveMinOneRole"], NotificationType.Warning);
+                    return RedirectToAction(nameof(Details), new { id });
+                }
+
+                // remove unselected tenants
+                var unselectedTenants = model.Tenants.Where(t => !t.IsSelected).Select(t => tenantManager.GetByIdAsync(t.TenantId).Result!.Name).ToList();
+                await tenantManager.RemoveFromTenantsAsync(applicationUser.Id, unselectedTenants);
+
+                // selected tenants handle roles
+                foreach (var item in model.Tenants.Where(t => t.IsSelected))
+                {
+                    var existingRoles = await userRoleTenantManager.GetRolesForUserInTenantAsync(applicationUser.Id, item.TenantId);
+
+                    var selectedRoleIds = item.SelectedRoleIds ?? [];
+
+                    var rolesToRemove = existingRoles
+                        .Where(r => !selectedRoleIds.Contains(r.Id))
+                        .Select(r => r.Name)
+                        .ToList();
+
+                    var roleIdsToAdd = selectedRoleIds
+                        .Except(existingRoles.Select(r => r.Id)).ToList();
+
+                    foreach (var roleId in roleIdsToAdd)
+                    {
+                        await userRoleTenantManager.AssignRoleByIdToUserInTenantAsync(applicationUser.Id, roleId, item.TenantId);
+                    }
+
+                    foreach (var roleName in rolesToRemove)
+                    {
+                        await userRoleTenantManager.RemoveRoleFromUserInTenantAsync(applicationUser.Id, roleName!, item.TenantId);
+                    }
+                }
+
+                this.AddNotification(localizer["MessageRolesAssigned"], NotificationType.Success);
+
+                await userManager.UpdateSecurityStampAsync(applicationUser);
+                await signInManager.RefreshSignInAsync(applicationUser); // immediate reload
+            }
+
+            return RedirectToAction(nameof(Details), new { id });
+        }
+
+        // GET: Users/Edit/5
+        [Permission(PAPPermissions.UpdateUsers)]
+        public async Task<IActionResult> Edit(string id)
+        {
+            if (id is null || userManager.Users is null)
+            {
+                return NotFound();
+            }
+
+            var applicationUser = await userManager.FindByIdAsync(id);
+            if (applicationUser == null)
+            {
+                return NotFound();
+            }
+
+            var model = mapper.Map<ApplicationUser, EditUserViewModel>(applicationUser);
+
+            return View(mapper.Map<Person, EditUserViewModel>((await personManager.GetByUserAsync(applicationUser))!, model));
+        }
+
+        // POST: Users/Edit/5
+        [HttpPost]
+        [Permission(PAPPermissions.UpdateUsers)]
+        public async Task<IActionResult> Edit(string id, EditUserViewModel EditUserViewModel)
+        {
+            if (id != EditUserViewModel.Id)
+            {
+                return NotFound();
+            }
+
+            var applicationUser = await userManager.FindByIdAsync(id);
+            if (applicationUser == null)
+            {
+                return NotFound();
+            }
+
+            var person = await personManager.GetByUserAsync(applicationUser);
+            if (person == null)
+            {
+                return NotFound();
+            }
+
+            if (ModelState.IsValid)
+            {
+                applicationUser = mapper.Map(EditUserViewModel, applicationUser);
+                person = mapper.Map(EditUserViewModel, person);
+                try
+                {
+                    await userManager.UpdateAsync(applicationUser);
+                    await personManager.UpdateAsync(person);
+                }
+                catch (DbUpdateConcurrencyException)
+                {
+                    if (!ApplicationUserExists(applicationUser.Id))
+                    {
+                        return NotFound();
+                    }
+                    else
+                    {
+                        throw;
+                    }
+                }
+
+                return RedirectToAction(nameof(Index));
+            }
+
+            return View(EditUserViewModel);
+        }
+
+        private bool ApplicationUserExists(string id)
+        {
+            return userManager.FindByIdAsync(id) != null;
+        }
+    }
+}

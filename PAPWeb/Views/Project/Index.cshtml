@@ -1,0 +1,134 @@
+﻿@* Licensed under the Apache License, Version 2.0 (the "License"); *@
+@* you may not use this file except in compliance with the License. *@
+@* You may obtain a copy of the License at *@
+@* http://www.apache.org/licenses/LICENSE-2.0 *@
+@* Unless required by applicable law or agreed to in writing, *@
+@* software distributed under the License is distributed on an *@
+@* "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, *@
+@* either express or implied. See the License for the specific *@
+@* language governing permissions and limitations under the License. *@
+
+@using PAP.Web.Models.ViewModels.Project
+@using PAP.Web.Shared.Tenant
+@inject TenantManager tenantManager
+@model IEnumerable<IndexProjectViewModel>
+
+@{
+    ViewData["Title"] = Localizer["Projects"];
+    Layout = "~/Views/Shared/_Table_Layout.cshtml";
+    var responseUrl = string.IsNullOrEmpty(Context.Request.Path) ? "~/" :
+        $"{Context.Request.Path.Value}{Context.Request.QueryString.Value}";
+}
+
+@Html.AntiForgeryToken()
+    <thead>
+        <tr>
+            <th data-priority="1" scope="col">@Html.DisplayNameFor(m => m.PublicID)</th>
+            <th data-priority="4" scope="col">@Html.DisplayNameFor(m => m.Name)</th>
+            <th scope="col">@Html.DisplayNameFor(m => m.LastStatusChangeDate)</th>
+            <th scope="col">@Html.DisplayNameFor(m => m.Centrum)</th>
+            <th scope="col">@Html.DisplayNameFor(m => m.RequesterPersonFullName)</th>
+            <th data-priority="3" scope="col">@Localizer["Tenant"]</th>
+            <th data-priority="2" scope="col">@Html.DisplayNameFor(m => m.Status)</th>
+            <th scope="col">@Localizer["Action"]</th>
+        </tr>
+    </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr class="@(item.IsAccessable ? "clickable-row" : "clickable-row pale")" data-href="@Url.Action("Details", new { id = item.ID })" id="r@(item.ID)">
+
+                    <td>
+                        <a asp-action="Details" asp-route-id="@item.ID" asp-route-returnUrl="@responseUrl" style="text-decoration-line:none;">@Html.DisplayFor(m => item.PublicID)</a>
+                    </td>
+                    <td>
+                        <span class="d-inline-block text-truncate" style="width: 250px;">
+                            @Html.DisplayFor(m => item.Name)
+                        </span>
+                    </td>
+                    <td>@Html.DisplayFor(m => item.LastStatusChangeDate)</td>
+                    <td>
+                        <span class="d-inline-block text-truncate" style="width:250px;">
+                            @if(string.IsNullOrEmpty(item.Centrum)) {
+                                @Html.DisplayFor(m => item.CentrumOther)
+                            } else {
+                                @Html.DisplayFor(m => item.Centrum)
+                            }
+                        </span>
+                    </td>
+                    <td>@Html.DisplayFor(m => item.RequesterPersonFullName)</td>
+                    <td><span>@Localizer[(await tenantManager.GetByIdAsync(item.Tenant))?.Name ?? string.Empty]</span></td>
+                    <td>@Html.DisplayFor(m => item.Status)</td>
+                    <td>
+                        @if (item.Isdeletable)
+                        {
+                            <i class="bi-x deletable-item" data-bs-toggle="modal" data-bs-target="#confirmDelete" style="position: absolute; font-size: 1.5rem; color: red;z-index:1000;"></i>
+                        }
+                    </td>
+                </tr>
+            }
+    </tbody>
+
+<div class="modal" id="confirmDelete">
+    <!-- Vertically centered modal -->
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">@Localizer["DeleteProject"]</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="@Localizer["Close"]"></button>
+            </div>
+            <div class="modal-body">
+                <p>@Localizer["DeleteProjectConfirmText"]</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">@Localizer["Close"]</button>
+                <button type="button" project="0" class="btn btn-primary deleteConfirmedButton">@Localizer["Delete"]</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+@section TableOrder {
+    data-order="[[ 2, &quot;desc&quot; ]]"
+}
+
+
+@section Scripts {
+    <script type="text/javascript">
+        $(function () {
+            var placeholderElement = $('.deleteConfirmedButton');
+                placeholderElement.on('click', function(event) {
+                
+                var id = $(this).attr('project');
+                var itemId = id.substring(1, id.length);
+
+                $.ajax({
+                    beforeSend: function (xhr) {
+                            xhr.setRequestHeader("X-CSRF-TOKEN-HEADERNAME",
+                            $('input:hidden[name="AntiforgeryFieldname"]').val());
+                    },
+                    xhrFields: {
+                        withCredentials: true
+                    },
+                    async: true,
+                });
+
+                $.get('@Url.Action("DeleteProject")/' + itemId)
+                    .done(function (data) {
+                        if(data) {
+                            $('#datatable').DataTable().row('#' + id).remove().draw(false);
+                        }
+                        placeholderElement.closest(".modal").modal('hide');
+                    }).fail(function (data) {
+                        $.fn.Inform('@Localizer["Error"]', 'Error retrieving new row!' + data.responseText, "warning");
+                    });
+            });
+        });
+
+        $(document).on("click", ".deletable-item", function () {
+            // set an attribute in dialog for later deletion id
+            $('.deleteConfirmedButton').attr('project', $(this).closest("tr").attr('id'));
+        });
+    </script>
+}

@@ -1,0 +1,423 @@
+﻿@* Licensed under the Apache License, Version 2.0 (the "License"); *@
+@* you may not use this file except in compliance with the License. *@
+@* You may obtain a copy of the License at *@
+@* http://www.apache.org/licenses/LICENSE-2.0 *@
+@* Unless required by applicable law or agreed to in writing, *@
+@* software distributed under the License is distributed on an *@
+@* "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, *@
+@* either express or implied. See the License for the specific *@
+@* language governing permissions and limitations under the License. *@
+
+@using Microsoft.AspNetCore.Antiforgery
+@using PAP.Domain.Models.PAP.Request
+@using PAP.Web.Models.ViewModels.File
+@using PAP.Web.Models.ViewModels.Project;
+@using PAP.Domain.Models.PAP.Files;
+@using PAP.Web.Controllers;
+@inject IAntiforgery Antiforgery
+
+@model EditProjectViewModel
+
+@{
+    ViewData["Title"] = Localizer["ProjectEdit"];
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+    var anti = Antiforgery.GetAndStoreTokens(Context);
+}
+@section Styles {
+    <link rel="stylesheet" href="~/lib/select2/css/select2.min.css" />
+    <link rel="stylesheet" href="~/lib/select2-bootstrap-5-theme/select2-bootstrap-5-theme.min.css" />
+}
+
+<div class="container py-4 ">
+    <partial name="_HeadingBanner" model="@(Localizer["ProjectEdit"] + " - " + Localizer["GeneralInformation"])">
+        <div class="row row-cols-1">
+            <form id="editform" asp-action="Edit" asp-controller="Project" asp-route-id="@ViewData["id"]" asp-route-returnUrl="@ViewData["returnUrl"]" method="post" enctype="multipart/form-data">
+                <input asp-for="Tenant" type="hidden" />
+                <h4>@Localizer["Requester"]</h4>
+                <div class="form-floating mb-3">
+                    <input asp-for="Position" placeholder="@Localizer["YourPosition"]" class="form-control" />
+                    <label asp-for="Position"></label>
+                    <span asp-validation-for="Position" class="text-danger"></span>
+                </div>
+                <div class="mb-3 form-check form-switch">
+                    <label asp-for="RequesterIsPI" class="form-check-label"></label>
+                    <input asp-for="RequesterIsPI" class="form-check-input" />
+                    <span asp-validation-for="RequesterIsPI" class="text-danger"></span>
+                </div>
+                <div class="form-floating mb-3">
+                    <input asp-for="Superior" placeholder="@Localizer["YourPI"]" class="form-control pigroup" disabled="@(Model.RequesterIsPI)" />
+                    <label asp-for="Superior"></label>
+                    <span asp-validation-for="Superior" class="text-danger"></span>
+                </div>
+
+                <div class="form-floating mb-3">
+                    <input asp-for="SuperiorEmail" placeholder="@Localizer["EmailPI"]" class="form-control pigroup" disabled="@(Model.RequesterIsPI)"  />
+                    <label asp-for="SuperiorEmail"></label>
+                    <span asp-validation-for="SuperiorEmail" class="text-danger"></span>
+                </div>
+                <div class="form-floating mb-3">
+                    <input asp-for="SuperiorEmailComfirm" placeholder="@Localizer["EmailPIConfirm"]" class="form-control pigroup" disabled="@(Model.RequesterIsPI)" />
+                    <label asp-for="SuperiorEmailComfirm"></label>
+                    <span asp-validation-for="SuperiorEmailComfirm" class="text-danger"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="CentrumsId"></label>
+                    <select class="form-select" label-id="@nameof(Model.CentrumOther)" asp-for="CentrumsId" asp-items="@(new SelectList(Model.CentrumsList,"ID","Name", Model.CentrumsId))" data-placeholder="@Localizer["chooseCentrum"]">
+                    </select>
+                    <span asp-validation-for="CentrumsId" class="text-danger"></span>
+                </div>
+
+                <div class="form-floating mb-3" style="display:none;">
+                    <input asp-for="CentrumOther" placeholder="@Localizer["CentrumOther"]" class="form-control" />
+                    <label asp-for="CentrumOther"></label>
+                    <span asp-validation-for="CentrumOther" class="text-danger"></span>
+                </div>
+
+                <h4>@Localizer["ProjectNameAndDescription"]</h4>
+
+                <div class="form-floating mb-3">
+                    <input asp-for="Name" placeholder="@Localizer["ProjectName"]" class="form-control" />
+                    <label asp-for="Name"></label>
+                    <span asp-validation-for="Name" class="text-danger"></span>
+                </div>
+                <div class="form-floating mb-3">
+                    <textarea asp-for="Description" placeholder="@Localizer["ProjectDescription"])" class="form-control" style="height:200px;"></textarea>
+                    <label asp-for="Description"></label>
+                    <span asp-validation-for="Description" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3 filediv">
+                    <label asp-for="DescriptionFiles" class="form-label float-start me-2"></label>
+                    <div class="labelcontainer">
+                        @for (int i = 0; i < Model.DescriptionFileNames.Count; i++)
+                        {
+                            <input type="hidden" name="@(nameof(Model.DescriptionFileNames)).index" value="@i" />
+                            <input type="hidden" asp-for="DescriptionFileNames[i]" />
+                            <partial name="_fileLabel" model='new FileViewModel { 
+                                 FileType = PAP.Domain.Models.PAP.Files.FileType.ProjectDescription,
+                                 Id = i.ToString(),
+                                 Name = Model.DescriptionFileNames[i],
+                                 LabelColor = "text-bg-warning"
+                             }' />
+                        }
+                    </div>
+                    <input asp-for="DescriptionFiles" type="file" class="form-control" accept='.pdf,.docx,.doc,.xls,.xlsx,.eml' multiple>
+                    <span asp-validation-for="DescriptionFiles" class="text-danger"></span>
+                    <input asp-for="DescriptionFileNamesCount" />
+                </div>
+
+                <div class="mb-3 filediv">
+                    <label asp-for="EthicsCommitteeFiles" class="form-label float-start me-2"></label>
+                    <div class="labelcontainer">
+                        @for (int i = 0; i < Model.EthicsCommitteeFileNames.Count; i++)
+                        {
+                            <input type="hidden" name="@(nameof(Model.EthicsCommitteeFileNames)).index" value="@i" />
+                            <input type="hidden" asp-for="EthicsCommitteeFileNames[i]" />
+
+                            <partial name="_fileLabel" model='new FileViewModel { 
+                                 FileType   = PAP.Domain.Models.PAP.Files.FileType.EthicsCommittee,
+                                 Id         = i.ToString(),
+                                 Name       = Model.EthicsCommitteeFileNames[i],
+                                 LabelColor = "text-bg-warning"
+                             }' />
+                        }
+                    </div>
+                    <input asp-for="EthicsCommitteeFiles" type="file" class="form-control" accept='.pdf,.docx,.doc,.xls,.xlsx,.eml' multiple>
+                    <input asp-for="EthicsCommitteeFileNamesCount" />
+                    <span asp-validation-for="EthicsCommitteeFiles" class="text-danger"></span>
+                </div>
+
+                <div class="form-check form-switch">
+                    <label asp-for="EthicsCommitteeLater" class="form-check-label"></label>
+                    <input asp-for="EthicsCommitteeLater" class="form-check-input" />
+                    <span asp-validation-for="EthicsCommitteeLater" class="text-danger"></span>
+                </div>
+
+                <h4 class="mt-4">@Localizer["ProjectSpecification"]</h4>
+
+                <div class="form-floating mb-3">
+                    <input asp-for="StudyCode" placeholder="@Localizer["StudyCode"]" class="form-control" />
+                    <label asp-for="StudyCode"></label>
+                    <span asp-validation-for="StudyCode" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="LegalBasis"></label>
+                    <select class="form-select" label-id="@nameof(Model.LegalBasisOther)" asp-for="LegalBasis" asp-items="Html.GetEnumSelectList<LegalBasis>()" data-placeholder="@Localizer["chooseLegalBasis"]">
+                    </select>
+                </div>
+
+                <div class="form-floating mb-3" style="@(string.IsNullOrEmpty(Model.LegalBasisOther) ? "display:none;": "")">
+                    <input asp-for="LegalBasisOther" placeholder="@Localizer["LegalBasisOther"]" class="form-control" />
+                    <label asp-for="LegalBasisOther"></label>
+                    <span asp-validation-for="LegalBasisOther" class="text-danger"></span>
+                </div>
+
+                <div class="form-floating mb-3" style="@(string.IsNullOrEmpty(Model.ConsentDetails) ? "display:none;": "")">
+                    <input asp-for="ConsentDetails" placeholder="@Localizer["ConsentDetails"]" class="form-control" />
+                    <label asp-for="ConsentDetails"></label>
+                    <span asp-validation-for="ConsentDetails" class="text-danger"></span>
+                </div>
+
+                <div class=" mb-3 form-check form-switch">
+                    <label asp-for="ContributingInstitution" class="form-check-label"></label>
+                    <input asp-for="ContributingInstitution" class="form-check-input" />
+                    <span asp-validation-for="ContributingInstitution" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Financiation"></label>
+                    <select class="form-select" label-id="@nameof(Model.FinanciationOther)" asp-for="Financiation" asp-items="Html.GetEnumSelectList<Financiation>()" data-placeholder="@Localizer["chooseFinanciation"]">
+                    </select>
+                </div>
+                <div class="form-floating mb-3" style="@(string.IsNullOrEmpty(Model.FinanciationOther) ? "display:none;": "")">
+                    <input asp-for="FinanciationOther" placeholder="@Localizer["FundingOther"]" class="form-control" />
+                    <label asp-for="FinanciationOther"></label>
+                    <span asp-validation-for="FinanciationOther" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Scope"></label>
+                    <select class="form-select" label-id="@nameof(Model.ScopeOther)" asp-for="Scope" asp-items="Html.GetEnumSelectList<Scope>()" data-placeholder="@Localizer["chooseScope"]">
+                    </select>
+                </div>
+                <div class="form-floating mb-3" style="@(string.IsNullOrEmpty(Model.ScopeOther) ? "display:none;": "")">
+                    <input asp-for="ScopeOther" placeholder="@Localizer["ScopeOther"]" class="form-control" />
+                    <label asp-for="ScopeOther"></label>
+                    <span asp-validation-for="ScopeOther" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="ProjectKind"></label>
+                    <select class="form-select" label-id="@nameof(Model.ProjectKindOther)" asp-for="ProjectKind" asp-items="@(Html.GetEnumSelectListForTenant<ProjectKind>(Model.Tenant))" data-placeholder="@Localizer["chooseProjectKind"]">
+                    </select>
+                </div>
+                <div class="form-floating mb-3" style="@(string.IsNullOrEmpty(Model.ProjectKindOther) ? "display:none;": "")">
+                    <input asp-for="ProjectKindOther" placeholder="@Localizer["ProjectKindOther"]" class="form-control" />
+                    <label asp-for="ProjectKindOther"></label>
+                    <span asp-validation-for="ProjectKindOther" class="text-danger"></span>
+                </div>
+                <div class="form-floating mb-3">
+                    <input asp-for="ResearchPartner" placeholder="@Localizer["ResearchPartner"]" class="form-control" />
+                    <label asp-for="ResearchPartner"></label>
+                    <span asp-validation-for="ResearchPartner" class="text-danger"></span>
+                </div>
+
+                <div class="pt-3">
+                    <a class="btn btn-secondary" asp-controller="Project" asp-route-id="@ViewData["id"]" asp-action="Details">@Localizer["Back"]</a>
+                    <button type="submit" class="pl-3 btn btn-primary">@Localizer["Save"]</button>
+                </div>
+            </form>
+        </div>
+</div>
+
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+    <script src="/js/CustomValidation.js" asp-append-version="true"></script>
+    <script src="~/lib/select2/js/select2.full.min.js"></script>
+
+    <script>
+        // Set the value
+        var id = @byte.MaxValue;
+
+        $(document).ready(function () {
+
+            $('.form-select[multiple]').prepend('<option></option>').select2({
+                theme: 'bootstrap-5',
+                closeOnSelect: false,
+                allowClear: false,
+                placeholder: $(this).data('placeholder'),
+                width: $(this).data('width') ? $(this).data('width') : $(this).hasClass('w-100') ? '100%' : 'style'
+            }).on('select2:select', function (e) {
+                var dependendInputId = $(e.target).attr('label-id');
+
+                if (e.params.data.id == id) {
+                    $('#' + dependendInputId + '').parent().show('slow', 'swing', null);
+                }
+            }).on("select2:unselect", function (e) {
+                var dependendInputId = $(e.target).attr('label-id');
+                if (e.params.data.id == id) {
+                    $('#' + dependendInputId + '').val('');
+                    $('#' + dependendInputId + '').parent().hide('fast');
+                }
+            });
+
+            // get if label has value, if yes activate the input field and select other in select item
+            $(".form-select[multiple]").each(function () {
+                var dependendInputId = $(this).attr('label-id');
+                if ($('#' + dependendInputId + '').val()) {
+                    var values = $(this).val();
+                    values.push(id);
+                    $(this).val(values).trigger('change');
+                }
+            });
+
+
+            $('.form-select:not([multiple])').prepend('<option selected></option>').select2({
+                theme: 'bootstrap-5',
+                closeOnSelect: true,
+                placeholder: $(this).data('placeholder'),
+                selectionCssClass: "select2--large",
+                minimumResultsForSearch: -1,
+                width: $(this).data('width') ? $(this).data('width') : $(this).hasClass('w-100') ? '100%' : 'style'
+            }).on('select2:select', function (e) {
+                var dependendInputId = $(e.target).attr('label-id');
+                if (e.params.data.id == id) {
+                    $('#' + dependendInputId + '').parent().show('slow', 'swing', null);
+                } else {
+                    $('#' + dependendInputId + '').val('');
+                    $('#' + dependendInputId + '').parent().hide('fast');
+                }
+            });
+
+
+            // Set the value of centrum if exists
+            if ($('#CentrumsId').find("option[value='" + @Model.CentrumsId + "']").length) {
+                $('#CentrumsId').val(@Model.CentrumsId).trigger('change');
+                if ($('#CentrumsId').val() == id) {
+                    var dependendInputId = $('#CentrumsId').attr('label-id');
+                    $('#' + dependendInputId + '').parent().show('slow', 'swing', null);
+                }
+            } 
+        });
+    </script>
+
+    <script>
+        $(function () {
+          // Back/Forward-Navigation erkennen (pageshow) ----
+          globalThis.addEventListener('pageshow', function (event) {
+            // Safari bfcache: event.persisted === true
+            const isBFCache = event.persisted === true;
+            // Navigation Timing Level 2 (falls vorhanden)
+            const navEntries = (performance && performance.getEntriesByType) ? performance.getEntriesByType('navigation') : [];
+            const isBackForward = navEntries.length && navEntries[0].type === 'back_forward';
+
+            if (isBFCache || isBackForward) {
+              $.fn.Inform('@Localizer["Warning"]', '@Localizer["UsedBrowsersButton"]', 'warning', 10000);
+            }
+          });
+
+          // RequesterIsPI -> Activate/deactivate .pigroup + Re-validate ----
+          const $piCheckbox = $('#@nameof(Model.RequesterIsPI)');
+          const $piGroup = $('.pigroup');
+
+          // Initial state when loading
+          $piGroup.prop('disabled', $piCheckbox.is(':checked'));
+
+
+          const $form = $piCheckbox.closest('form');
+          const validator = $form.data('validator') || ($form.validate ? $form.validate() : null);
+                  
+          // Reaction to switching the form switch
+            $piCheckbox.on('change', function () {
+                const isChecked = $(this).is(':checked');
+
+                $piGroup.prop('disabled', isChecked);
+
+                if (isChecked) {
+                  // Remove errors only for these fields (also possible without resetForm)
+                  clearFieldErrors($form, $piGroup);
+                } else {
+                  // Optional: revalidate upon reactivation
+                  if (validator) $piGroup.each((_, el) => validator.element(el));
+                }
+                });
+            });
+
+            function clearFieldErrors($form, $fields) {
+                $fields.each(function () {
+                const $el = $(this);
+
+                // Remove input class
+                $el.removeClass('input-validation-error is-invalid');
+
+                // Clear error message span (data-valmsg-for based on name=...)
+                const name = $el.attr('name');
+                if (name) {
+                    const $msg = $form.find(`[data-valmsg-for="${cssEscape(name)}"]`);
+                    $msg
+                    .removeClass('field-validation-error')
+                    .addClass('field-validation-valid')
+                    .empty();
+                }
+                });
+            }
+
+            // Escape special characters in the name attribute (e.g. Foo.Bar)
+            function cssEscape(s) {
+                return s.replace(/([ #;?%&,.+*~\':"!^$[\]()=>|\/@@])/g, '\\$1');
+            }
+    </script>
+
+    <script>
+        $(function () {
+            const $legalBasis = $('#@nameof(Model.LegalBasis)');
+            const $consentWrapper = $('#@nameof(Model.ConsentDetails)').closest('.form-group, .mb-3, div');
+            const $consentInput = $('#@nameof(Model.ConsentDetails)');
+
+            // IDs der LegalBasis-Werte, bei denen ConsentDetails sichtbar sein soll
+            const consentIds = [
+                @((int)LegalBasis.ResearchBroadConsent),
+                @((int)LegalBasis.ResearchSpecificConsent)
+            ];
+
+            function toggleConsentDetails() {
+                // select2 liefert ggf. mehrere ausgewählte Werte
+                const selected = $legalBasis.val() || [];
+                const hasConsent = selected.some
+                    ? selected.some(v => consentIds.includes(Number(v)))
+                    : consentIds.includes(Number(selected));
+
+                if (hasConsent) {
+                    $consentWrapper.stop(true, true).slideDown(200);
+                } else {
+                    $consentInput.val('');
+                    $consentWrapper.stop(true, true).slideUp(150);
+                }
+            }
+
+            // Initialzustand beim Laden prüfen
+            toggleConsentDetails();
+
+            // select2 Events binden
+            $legalBasis.on('select2:select select2:unselect', toggleConsentDetails);
+        });
+    </script>
+
+    <script>
+        $(function () {
+          UploadUX.init({
+            limitMB: 40,
+            ajax: {
+              url: '@Url.Action("GetFileLabelPartial", "File")',
+              headerName: '@anti.HeaderName',
+              token: '@anti.RequestToken'
+            },
+            groups: [
+              {
+                key: 'DescriptionFiles',
+                inputSelector: "input[name='@nameof(Model.DescriptionFiles)']",
+                containerSelector: '.labelcontainer',
+                single: false,
+                countFieldName: '@nameof(Model.DescriptionFileNamesCount)', // Hidden-Count im Edit
+                nameFieldName: '@nameof(Model.DescriptionFileNames)',         // Hidden-Name steuern
+                fileType: '@FileType.ProjectDescription'
+              },
+              {
+                key: 'EthicsCommitteeFiles',
+                inputSelector: "input[name='@nameof(Model.EthicsCommitteeFiles)']",
+                containerSelector: '.labelcontainer',
+                single: false,
+                countFieldName: '@nameof(Model.EthicsCommitteeFileNamesCount)',
+                nameFieldName: '@nameof(Model.EthicsCommitteeFileNames)',  // Hidden-Name steuern
+                fileType: '@FileType.EthicsCommittee'
+              }
+            ]
+          });
+        });
+    </script>
+}

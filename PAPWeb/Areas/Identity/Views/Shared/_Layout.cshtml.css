@@ -1,0 +1,9 @@
+﻿
+.footer {
+    position: absolute;
+    background-color: var(--pap-blue);
+    color: var(--pap-white);
+    bottom: 0;
+    width: 100%;
+    white-space: nowrap;
+}

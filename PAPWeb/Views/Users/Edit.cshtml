@@ -1,0 +1,109 @@
+﻿@* Licensed under the Apache License, Version 2.0 (the "License"); *@
+@* you may not use this file except in compliance with the License. *@
+@* You may obtain a copy of the License at *@
+@* http://www.apache.org/licenses/LICENSE-2.0 *@
+@* Unless required by applicable law or agreed to in writing, *@
+@* software distributed under the License is distributed on an *@
+@* "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, *@
+@* either express or implied. See the License for the specific *@
+@* language governing permissions and limitations under the License. *@
+
+@using PAP.Domain.Models.PAP.User
+@using PAP.Web.Models.ViewModels.User;
+@model EditUserViewModel
+
+@{
+    ViewData["Title"] = Localizer["UserManagement"];
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<partial name="_HeadingBanner" model="@(Localizer["Users"] + " - " + Localizer["Edit"])">
+
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Edit">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="form-group form-switch">
+                <label class="form-check-label">
+                    <input class="form-check-input" role="switch" asp-for="IsApproved" /> <label asp-for="IsApproved"></label>
+                </label>
+            </div>
+            <div class="form-group">
+                <label asp-for="Language" class="control-label"></label>
+                    <select class="form-select form-select-sm" asp-for="Language" asp-items="@(new SelectList(new List<string>() { "de", "en"}, Model.Language))">
+                    </select>
+
+                @* <input asp-for="Language" class="form-control" /> *@
+                <span asp-validation-for="Language" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="AcademicTitle"></label>
+                <select class="form-select form-select-sm" asp-for="AcademicTitle" asp-items="Html.GetEnumSelectList<AcademicTitle>()">
+                </select>
+                <span asp-validation-for="AcademicTitle" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="FirstName" class="control-label"></label>
+                <input asp-for="FirstName" class="form-control" />
+                <span asp-validation-for="FirstName" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="LastName" class="control-label"></label>
+                <input asp-for="LastName" class="form-control" />
+                <span asp-validation-for="LastName" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="ADUserName" class="control-label"></label>
+                <p class="bg-light bg-gradient border text-uppercase form-control">@Model.ADUserName</p>
+            </div>
+            <input type="hidden" asp-for="Id" />
+            
+            <div class="form-group">
+                <label asp-for="Email" class="control-label"></label>
+                <input asp-for="Email" class="form-control" />
+                <span asp-validation-for="Email" class="text-danger"></span>
+            </div>
+
+                <div class="form-group form-switch">
+                <label class="form-check-label">
+                        <input class="form-check-input" role="switch" asp-for="EmailConfirmed" /> @Html.DisplayNameFor(model => model.EmailConfirmed)
+                </label>
+            </div>
+                <div class="form-group form-switch">
+                <label class="form-check-label">
+                        <input class="form-check-input" role="switch" asp-for="TwoFactorEnabled" /> @Html.DisplayNameFor(model => model.TwoFactorEnabled)
+                </label>
+            </div>
+            <div class="form-group">
+                <label asp-for="LockoutEnd" class="control-label"></label>
+                <input asp-for="LockoutEnd" class="form-control" />
+                <span asp-validation-for="LockoutEnd" class="text-danger"></span>
+            </div>
+            <div class="form-group form-switch">
+                <label class="form-check-label">
+                    <input class="form-check-input" role="switch" asp-for="LockoutEnabled" /> @Html.DisplayNameFor(model => model.LockoutEnabled)
+                </label>
+            </div>
+            <div class="form-group">
+                <label asp-for="AccessFailedCount" class="control-label"></label>
+                <input asp-for="AccessFailedCount" class="form-control" />
+                <span asp-validation-for="AccessFailedCount" class="text-danger"></span>
+            </div>
+            <div class="form-group form-switch">
+                <label class="form-check-label">
+                    <input class="form-check-input" role="switch" asp-for="LockoutPermanent" /> @Html.DisplayNameFor(model => model.LockoutPermanent)
+                </label>
+            </div>
+            <div class="py-3">
+                <a class="btn btn-secondary" asp-action="Index">@Localizer["Back"]</a>
+                <input type="submit" value="@Localizer["Save"]" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+ </div>
+
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+
+}

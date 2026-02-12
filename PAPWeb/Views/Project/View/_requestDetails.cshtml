@@ -1,0 +1,316 @@
+﻿@* Licensed under the Apache License, Version 2.0 (the "License"); *@
+@* you may not use this file except in compliance with the License. *@
+@* You may obtain a copy of the License at *@
+@* http://www.apache.org/licenses/LICENSE-2.0 *@
+@* Unless required by applicable law or agreed to in writing, *@
+@* software distributed under the License is distributed on an *@
+@* "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, *@
+@* either express or implied. See the License for the specific *@
+@* language governing permissions and limitations under the License. *@
+
+@using PAP.Domain.Models.PAP.Request
+@using PAP.Web.Models.ViewModels.Project;
+@using PAP.Web.Shared.Tenant;
+@inject TenantManager tenantManager
+@inject IAuthorizationService _authService
+@model DetailsProjectViewModel
+
+@{
+    var tenantName = (await tenantManager.GetByIdAsync(Model.Tenant))?.Name ?? string.Empty;
+}
+
+<table class="table table-borderless">
+    <thead>
+        
+    </thead>
+    <tbody>
+        <tr>
+            <th style="width: 15%;"><label asp-for="PublicID"></label></th>
+            <td>@Html.DisplayFor(m => m.PublicID)</td>
+        </tr>
+        @if (!string.IsNullOrEmpty(Model.StudyCode))
+            {
+            <tr>
+                <th><label asp-for="StudyCode"></label></th>
+                <td>@Html.DisplayFor(m => m.StudyCode)</td>
+            </tr>
+            }
+        <tr>
+            <th><label asp-for="DateCreated"></label></th>
+            <td>@Html.DisplayFor(m => m.DateCreated)</td>
+        </tr>
+        <tr>
+            <th><label asp-for="Name"></label></th>
+            <td>@Html.DisplayFor(m => m.Name)</td>
+        </tr>
+        
+        <tr>
+            <th><label asp-for="Description"></label></th>
+            <td>@Html.DisplayFor(m => m.Description)</td>
+        </tr>
+        <tr>
+            @if (Model.EthicsCommitteeLater)
+            {
+                <th><strong><label asp-for="EthicsCommitteeLater"></label></strong></th>
+                <td><partial name="_CheckmarkTag" for="EthicsCommitteeLater" /></td>
+            }
+        </tr>
+
+        <tr>
+            <th class="card-title align-top">
+                <label asp-for="LegalBasis" class="form-label mb-0"></label>
+            </th>
+
+            <td class="w-50 pb-3">
+                <div class="list-group list-group66">
+
+                    @foreach (var item in Enum.GetValues<LegalBasis>())
+                    {
+                        if ((byte)item == byte.MaxValue) continue;
+
+                        var isSelected = Model.LegalBasis.Contains(item);
+
+                        <div class="list-group-item
+                                    d-flex justify-content-between
+                                    align-items-start gap-3 py-2
+                                @(isSelected ? "bg-success bg-opacity-10" : "")">
+
+                            <span class="text-break flex-grow-1">
+                                @item.GetDisplayName()
+                            </span>
+
+                            <span class="flex-shrink-0">
+                                <partial name="_CheckmarkTag" model="isSelected" />
+                            </span>
+                        </div>
+                    }
+
+
+                    @if (!string.IsNullOrEmpty(Model.LegalBasisOther))
+                    {
+                        <div class="list-group-item
+                                d-flex justify-content-between align-items-center
+                                gap-3 py-2 flex-wrap bg-success bg-opacity-10">
+
+                            <label asp-for="LegalBasisOther"
+                                   class="mb-0 text-break flex-grow-1"></label>
+
+                            <span class="text-break flex-grow-1">
+                                @Html.DisplayFor(m => m.LegalBasisOther)
+                            </span>
+                        </div>
+                    }
+
+
+                    @if (!string.IsNullOrEmpty(Model.ConsentDetails))
+                    {
+                        <div class="list-group-item
+                                d-flex justify-content-between align-items-center
+                                gap-3 py-2 flex-wrap bg-success bg-opacity-10">
+
+                            <label asp-for="ConsentDetails"
+                                   class="mb-0 text-break flex-grow-1"></label>
+
+                            <span class="text-break flex-grow-1">
+                                @Html.DisplayFor(m => m.ConsentDetails)
+                            </span>
+                        </div>
+                    }
+
+                </div>
+            </td>
+        </tr>
+
+        <tr>
+            <th class="card-title align-top">
+                <label asp-for="Financiation" class="form-label mb-0"></label>
+            </th>
+
+            <td class="w-50 pb-3">
+                <div class="list-group list-group66">
+
+                    @foreach (var item in Enum.GetValues<Financiation>())
+                    {
+                        if ((byte)item == byte.MaxValue) continue;
+
+                        var isSelected = Model.Financiation.Contains(item);
+
+                        <div class="list-group-item
+                                    d-flex justify-content-between
+                                    align-items-start gap-3 py-2
+                                @(isSelected ? "bg-success bg-opacity-10" : "")">
+
+                            <span class="text-break flex-grow-1">
+                                @item.GetDisplayName()
+                            </span>
+
+                            <span class="flex-shrink-0">
+                                <partial name="_CheckmarkTag" model="isSelected" />
+                            </span>
+                        </div>
+                    }
+
+                    @if (!string.IsNullOrEmpty(Model.FinanciationOther))
+                    {
+                        <div class="list-group-item
+                                d-flex justify-content-between align-items-center
+                                gap-3 py-2 flex-wrap bg-success bg-opacity-10">
+
+                            <label asp-for="FinanciationOther"
+                                   class="mb-0 text-break flex-grow-1"></label>
+
+                            <span class="text-break flex-grow-1">
+                                @Html.DisplayFor(m => m.FinanciationOther)
+                            </span>
+                        </div>
+                    }
+
+                </div>
+            </td>
+        </tr>
+
+        <tr>
+            <th class="card-title align-top">
+                <label asp-for="Scope" class="form-label mb-0"></label>
+            </th>
+
+            <td class="w-50 pb-3">
+                <div class="list-group list-group66">
+
+                    @foreach (var item in Enum.GetValues<Scope>())
+                    {
+                        if ((byte)item == byte.MaxValue) continue;
+
+                        var isSelected = Model.Scope.Contains(item);
+
+                        <div class="list-group-item
+                                    d-flex justify-content-between
+                                    align-items-start gap-3 py-2
+                                @(isSelected ? "bg-success bg-opacity-10" : "")">
+
+                            <span class="text-break">
+                                @item.GetDisplayName()
+                            </span>
+
+                            <span class="flex-shrink-0">
+                                <partial name="_CheckmarkTag" model="isSelected" />
+                            </span>
+                        </div>
+                    }
+
+                    @if (!string.IsNullOrEmpty(Model.ScopeOther))
+                    {
+                        <div class="list-group-item
+                            d-flex justify-content-between align-items-end
+                            gap-3 py-2 flex-wrap bg-success bg-opacity-10">
+
+                            <label asp-for="ScopeOther"
+                                   class="mb-0 text-break flex-grow-1"></label>
+
+                            <span class="text-break flex-grow-1">
+                                @Html.DisplayFor(m => m.ScopeOther)
+                            </span>
+                        </div>
+                    }
+
+                </div>
+            </td>
+        </tr>
+
+        <tr>
+            <th class="card-title align-top">
+                <label asp-for="ProjectKind" class="form-label mb-0"></label>
+            </th>
+
+            <td class="w-50 pb-3">
+
+                <div class="list-group list-group66">
+
+                    @foreach (var item in EnumExtensions.GetValuesForTenant<ProjectKind>(tenantName))
+                    {
+                        if ((byte)item == byte.MaxValue) continue;
+
+                        var isSelected = Model.ProjectKind.Contains(item);
+
+                        <div class="list-group-item
+                                    d-flex justify-content-between
+                                    align-items-start gap-3 py-2
+                                @(isSelected ? "bg-success bg-opacity-10" : "")">
+
+                            <span class="text-break flex-grow-1">
+                                @item.GetDisplayName()
+                            </span>
+
+                            <span class="flex-shrink-0">
+                                <partial name="_CheckmarkTag" model="isSelected" />
+                            </span>
+                        </div>
+                    }
+
+                    @if (!string.IsNullOrEmpty(Model.ProjectKindOther))
+                    {
+                        <div class="list-group-item
+                                d-flex justify-content-between align-items-center
+                                gap-3 py-2 flex-wrap bg-success bg-opacity-10">
+
+                            <label asp-for="ProjectKindOther"
+                                   class="me-auto mb-0 text-break flex-grow-1"></label>
+
+                            <span class="text-break flex-grow-1">
+                                @Html.DisplayFor(m => m.ProjectKindOther)
+                            </span>
+                        </div>
+                    }
+
+                </div>
+            </td>
+        </tr>
+
+        <tr>
+            <th class="card-title align-top"></th>
+
+            <td class="w-50 pb-3">
+                <div class="list-group list-group66">
+
+                    <div class="list-group-item
+                        d-flex justify-content-between
+                        align-items-start gap-3 py-2
+                        @(Model.ContributingInstitution ? "bg-success bg-opacity-10" : "")">
+
+                        <label asp-for="ContributingInstitution"
+                               class="mb-0 text-break flex-grow-1"></label>
+
+                        <span class="flex-shrink-0">
+                            <partial name="_CheckmarkTag" model="Model.ContributingInstitution" />
+                        </span>
+                    </div>
+                </div>
+            </td>
+        </tr>
+
+        <tr>
+            <th><label asp-for="ResearchPartner"></label></th>
+            <td>@Html.DisplayFor(m => m.ResearchPartner)</td>
+        </tr>
+
+        
+        @if ((await _authService.AuthorizeAsync(User, PAPPermissions.NameFor(PAPResource.Projects, PAPAction.UpdateAll))).Succeeded)
+        {
+            @if (!string.IsNullOrEmpty(Model.InternalComment))
+            {
+                <tr>
+                    <th><strong><label asp-for="InternalComment"></label></strong></th>
+                    <td class="comment" data-maxlength="200">@Html.DisplayFor(model => model.InternalComment)</td>
+                </tr>
+            }
+            <tr>
+                <th><strong><label asp-for="PrimaryCoordinatorFullname"></label></strong></th>
+                <td>@Html.DisplayFor(model => model.PrimaryCoordinatorFullname)</td>
+            </tr>
+            <tr>
+                <th><strong><label asp-for="SecondaryCoordinatorFullName"></label></strong></th>
+            <td>@Html.DisplayFor(model => model.SecondaryCoordinatorFullName)</td>
+        </tr>
+        }
+    </tbody>
+</table>

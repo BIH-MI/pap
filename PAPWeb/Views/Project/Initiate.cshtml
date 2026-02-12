@@ -1,0 +1,70 @@
+﻿@* Licensed under the Apache License, Version 2.0 (the "License"); *@
+@* you may not use this file except in compliance with the License. *@
+@* You may obtain a copy of the License at *@
+@* http://www.apache.org/licenses/LICENSE-2.0 *@
+@* Unless required by applicable law or agreed to in writing, *@
+@* software distributed under the License is distributed on an *@
+@* "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, *@
+@* either express or implied. See the License for the specific *@
+@* language governing permissions and limitations under the License. *@
+
+@inject IStringLocalizer<Resource> Localizer
+@using PAP.Web.Shared.Tenant
+
+@{
+    ViewData["Title"] = Localizer["Create"];
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var tenants = ViewData["usertenants"] as List<string>;
+}
+
+<div class="container py-4 ">
+    <partial name="_HeadingBanner" model="@(Localizer["ChooseRequestKind"].Value)">
+
+        <div class="row row-cols-1 row-cols-md-3 g-4">
+            @if (tenants!.Any(t => t == TenantManager.TENANT_DIZ))
+            {
+                <div class="col">
+                    <div class="card h-100">
+                        <i class="bi-clipboard-data text-center bg-light pt-3" style="font-size: 5rem; color: var(--pap-lightblue);line-height:normal;"></i>
+                        <div class="card-body">
+                            <h5 class="card-title fw-semibold">@Localizer["Data"]</h5>
+                            <blockquote class="card-text blockquote">@Html.Raw(Localizer["startDIZText", "https://medic.charite.de/", "https://health-data.charite.de/"])</blockquote>
+                        </div>
+                        <div class="d-grid">
+                                <a asp-controller="Project" asp-action="Create" asp-route-module="@TenantManager.TENANT_DIZ" class="btn btn-primary">@Localizer["startDataRequest"]</a>
+                        </div>
+                    </div>
+                </div>
+            }
+            @if (tenants!.Any(t => t == TenantManager.TENANT_BIOBANK))
+            {
+                <div class="col">
+                    <div class="card h-100">
+                        <i class="bi-box2-heart text-center bg-light pt-3" style="font-size: 5rem; color: var(--pap-lightblue);line-height:normal;"></i>
+                        <div class="card-body">
+                            <h5 class="card-title fw-semibold">@Localizer["Samples"]</h5>
+                            <blockquote class="card-text blockquote">@Html.Raw(Localizer["startBiobankText", "https://biobank.charite.de/"])</blockquote>
+                        </div>
+                        <div class="d-grid">
+                                <a asp-controller="Project" asp-action="Create" asp-route-module="@TenantManager.TENANT_BIOBANK" class="btn btn-primary">@Localizer["startBiobankRequest"]</a>
+                        </div>
+                    </div>
+                </div>
+            }
+            @if (tenants!.Any(t => t == TenantManager.TENANT_BIODIZ))
+            {
+                <div class="col">
+                    <div class="card h-100">
+                        <i class="bi-bar-chart-steps text-center bg-light pt-3" style="font-size: 5rem; color: var(--pap-lightblue);line-height:normal;"></i>
+                        <div class="card-body">
+                            <h5 class="card-title fw-semibold">@Localizer["DataAndSamples"]</h5>
+                            <blockquote class="blockquote card-text">@Html.Raw(Localizer["startBiobankDIZText", "https://biobank.charite.de/", "https://medic.charite.de/", "https://health-data.charite.de/"])</blockquote>
+                        </div>
+                        <div class="d-grid">
+                                <a asp-controller="Project" asp-action="Create" asp-route-module="@TenantManager.TENANT_BIODIZ" class="btn btn-primary">@Localizer["startBiobankDIZRequest"]</a>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+</div>

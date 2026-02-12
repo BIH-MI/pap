@@ -1,0 +1,272 @@
+﻿@* Licensed under the Apache License, Version 2.0 (the "License"); *@
+@* you may not use this file except in compliance with the License. *@
+@* You may obtain a copy of the License at *@
+@* http://www.apache.org/licenses/LICENSE-2.0 *@
+@* Unless required by applicable law or agreed to in writing, *@
+@* software distributed under the License is distributed on an *@
+@* "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, *@
+@* either express or implied. See the License for the specific *@
+@* language governing permissions and limitations under the License. *@
+
+@using PAP.Web.Areas.Identity.Models.AccountViewModels
+@using PAP.Web.Models.ViewModels.User;
+@model IEnumerable<UserViewModel>
+@inject IAuthorizationService _authService
+
+@{
+    ViewData["Title"] = Localizer["UserManagement"];
+    Layout = "~/Views/Shared/_Table_Layout.cshtml";
+}
+
+@if (ViewData["filter"]?.ToString() == "new") {
+    <partial name="_Callout" model="@Localizer["PageInfoNewUsers"]?.ToString()" view-data='new ViewDataDictionary(ViewData) { { "calloutType", "info" } }' />
+} else
+{
+    @if (await _authService.AuthorizePermissionAsync(User, PAPPermissions.CreateUsers))
+    {
+    <div class="mb-3">
+        <button type="button" class="btn btn-primary d-flex align-items-center" data-bs-toggle="modal" data-bs-target="#createUserModal">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-plus-circle me-2" viewBox="0 0 16 16">
+                <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14m0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16" />
+                <path d="M8 4a.5.5 0 0 1 .5.5v3h3a.5.5 0 0 1 0 1h-3v3a.5.5 0 0 1-1 0v-3h-3a.5.5 0 0 1 0-1h3v-3A.5.5 0 0 1 8 4" />
+            </svg>
+            @Localizer["CreateNewUser"]
+        </button>
+    </div>
+    }
+}
+
+<thead>
+    <tr>
+        <th id="th-email" data-priority="1" scope="col">@Html.DisplayNameFor(m => m.Email)</th>
+        <th id="th-adusername" scope="col">@Html.DisplayNameFor(m => m.ADUserName)</th>
+        <th id="th-isactive" scope="col">@Html.DisplayNameFor(m => m.IsActive)</th>
+        <th id="th-isapproved" scope="col">@Html.DisplayNameFor(m => m.IsApproved)</th>
+        <th id="th-tenants" data-priority="4" scope="col">@Localizer["Tenants"]</th>
+        <th id="th-userroles" data-priority="3" scope="col">@Html.DisplayNameFor(m => m.UserRoleTenants)</th>
+        <th id="th-actions" data-priority="2" scope="col">@Localizer["Actions"]</th>
+    </tr>
+</thead>
+<tbody>
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>
+                @Html.DisplayFor(m => item.Email)
+                <button type="button" class="btn bi-clipboard-plus float-end" style="cursor:copy;">
+                </button>
+            </td>
+            <td>
+                @if (string.IsNullOrEmpty(item.ADUserName))
+                {
+                    <small class="badge rounded-pill text-bg-light">PAP</small>
+
+                }
+                else
+                {
+                    <small class="badge rounded-pill text-bg-light">AD</small>
+                }
+
+            </td>
+            <td class="text-center">
+                @if (item.IsActive)
+                {
+                    <span class="badge rounded-pill text-bg-success" />
+                }
+                else
+                {
+                    <span class="badge rounded-pill text-bg-warning" />
+                }
+                </td>
+            <td class="text-center">
+                @if (item.IsLockedOutPermanent)
+                {
+                    <span class="badge rounded-pill text-bg-danger" />
+                }
+                else if (item.IsApproved)
+                {
+                    <span class="badge rounded-pill text-bg-success" />
+                }
+                else
+                {
+                    <span class="badge rounded-pill text-bg-warning" />
+                }
+            </td>
+            <td>
+                @if ((await _authService.AuthorizeAsync(User, PAPPermissions.NameFor(PAPResource.Tenants, PAPAction.View))).Succeeded)
+                {
+                    <ul class="list-unstyled">
+                        @foreach (var tenant in item.UserRoleTenants)
+                        {
+                            <li>
+                                <span class="badge text-bg-light">@tenant.Key</span>
+                            </li>
+                        }
+                    </ul>
+                }
+            </td>
+            <td>
+                @if ((await _authService.AuthorizeAsync(User, PAPPermissions.NameFor(PAPResource.UserRoles, PAPAction.View))).Succeeded)
+                {
+                <ul class="list-unstyled">
+                    @foreach (var member in item.UserRoleTenants)
+                    {
+                        <li>
+                            <span class="badge text-bg-light">@string.Join(", ", member.Value)</span>
+                        </li>
+                    }
+                </ul>
+                }
+            </td>
+            <td>
+                <div class="dropdown mt-2 text-center">
+                    <button type="button" class="btn btn-sm btn-primary dropdown-toggle" id="actionmenubutton@(item.Id)" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                        @Localizer["Action"]
+                        @if (item.IsLockedOutPermanent)
+                        {
+                            <span style="cursor: pointer;" class="position-absolute top-0 start-80 translate-middle badge bg-danger" title="@Localizer["LockedOut"]"><i class="bi bi-person-fill-lock"></i></span>
+                        }
+                    </button>
+                    <ul class="dropdown-menu" aria-labelledby="actionmenubutton@(item.Id)">
+                        @if ((await _authService.AuthorizeAsync(User, PAPPermissions.NameFor(PAPResource.Users, PAPAction.Update))).Succeeded)
+                        {
+                            <li>
+                                <a class="dropdown-item" asp-action="Edit" asp-route-id="@item.Id">
+                                    <i class="bi bi-person-fill-gear"></i> @Localizer["Edit"]
+                                </a>
+                            </li>
+                        }
+                        @if ((await _authService.AuthorizeAsync(User, PAPPermissions.NameFor(PAPResource.Users, PAPAction.View))).Succeeded)
+                        {
+                            <li>
+                                <a class="dropdown-item" asp-action="Details" asp-route-id="@item.Id">
+                                    <i class="bi bi-person-square"></i> @Localizer["Details"]
+                                </a>
+                            </li>
+                        }
+                        @* <li><hr class="dropdown-divider"></li> *@
+                        @if (await _authService.AuthorizePermissionAsync(User, PAPPermissions.UpdateUserRoles))
+                        {
+                            <li>
+                                <a class="dropdown-item" asp-controller="UserRoles" asp-action="Edit" asp-route-id="@item.Id">
+                                    <i class="bi bi-r-circle"></i> @Localizer["RolesManagement"]
+                                </a>
+                            </li>
+                        }
+                        @if ((await _authService.AuthorizeAsync(User, PAPPermissions.NameFor(PAPResource.Tenants, PAPAction.Update))).Succeeded)
+                        {
+                            <li>
+                                <a class="dropdown-item" asp-controller="UserTenants" asp-action="Edit" asp-route-id="@item.Id">
+                                    <i class="bi bi-r-circle"></i> @Localizer["TenantManagement"]
+                                </a>
+                            </li>
+                        }
+                    </ul>
+                </div>
+            </td>
+        </tr>
+    }
+</tbody>
+
+
+<!-- Modal für neuen Benutzer -->
+<div class="modal fade" id="createUserModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <partial name="~/Areas/Identity/Views/Account/_CreateUserPartial.cshtml" model="new CreateUserViewModel()" />
+        </div>
+    </div>
+</div>
+
+
+@section Scripts {
+
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+
+    <script type="text/javascript">
+        $(".bi-clipboard").on( "click", function() {
+            // console.log($(this).parent().text().trim());
+            // Copy the text inside the text field
+            navigator.clipboard.writeText($(this).parent().text().trim());
+        } );
+    </script>
+   
+    <script>
+        function password_show_hide() {
+            var x = document.getElementById("Password");
+            var eye = document.getElementById("eye");
+
+            eye.classList.remove("d-none");
+            if (x.type === "password") {
+                x.type = "text";
+                eye.classList.add("bi-eye-slash");
+                eye.classList.remove("bi-eye");
+            } else {
+                x.type = "password";
+                eye.classList.add("bi-eye");
+                eye.classList.remove("bi-eye-slash");
+            }
+        }
+    </script>
+
+    <script>
+
+
+        $(document).ready(function() {
+            $('#createUserForm').submit(function(e) {
+                e.preventDefault();
+
+                var form = $(this);
+
+                // jQuery Validation manuell auslösen
+                if (!form.valid()) {
+                    // Form ist nicht gültig -> nichts tun
+                    return;
+                }
+                
+                $.ajax({
+                    type: "POST",
+                    url: '@Url.Action("CreateUser", "Account", new { area = "Identity" })',
+                    data: form.serialize(),
+                    beforeSend: function (xhr) {
+                    xhr.setRequestHeader("X-CSRF-TOKEN-HEADERNAME", $("input[name='AntiforgeryFieldname']").val());
+                    },
+                    xhrFields: {
+                        withCredentials: true
+                    },
+                    async: true,
+                    success: function (result) {
+                        if (result.success) {
+                            // Erfolg -> Modal schließen
+                            var modalEl = document.getElementById('createUserModal');
+                            var modal = bootstrap.Modal.getInstance(modalEl);
+                            if (modal) modal.hide();
+
+                            $.fn.Inform('@Localizer["Success"]', '@Localizer["SuccessUserCreated"]', "success");
+                            // Optional: Seite neu laden oder Tabelle aktualisieren
+                            location.reload();
+                        } else {
+                            // Kein Erfolg -> Neues Partial in Modal laden
+                            $.fn.Inform('@Localizer["Warning"]', '@Localizer["WarningUserNotCreated"]', "warning");
+                            $('#createUserModal .modal-content').html(result);
+                            $.validator.unobtrusive.parse('#createUserForm');
+                        }
+                    },
+                    error: function (xhr, status, error) {
+                        // Fehler abfangen und in der Konsole anzeigen
+                        console.error("AJAX-Fehler:", status, error);
+                        $.fn.Inform('@Localizer["Error"]', '@Localizer["WarningUserNotCreated"]', "warning");
+                    }
+                });
+            });
+        });
+    </script>
+
+
+}
+
+
+
+

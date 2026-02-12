@@ -1,0 +1,349 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="allcommitteevoted_header" xml:space="preserve">
+    <value>Gremiumsmitglieder vollständig abgestimmt</value>
+  </data>
+  <data name="allcommitteevoted_message" xml:space="preserve">
+    <value>es haben alle Gremiumsmitglieder für die Anfrage {0} abgestimmt.</value>
+  </data>
+  <data name="allcommitteevoted_subject" xml:space="preserve">
+    <value>Gremiumsmitglieder vollständig abgestimmt</value>
+  </data>
+  <data name="committeevoted_header" xml:space="preserve">
+    <value>Neue Abstimmung für eine Anfrage</value>
+  </data>
+  <data name="committeevoted_message" xml:space="preserve">
+    <value>für die Anfrage {0} wurde von dem Gremiumsmitglied {1} abgestimmt.</value>
+  </data>
+  <data name="committeevoted_subject" xml:space="preserve">
+    <value>Neue Abstimmung in PAP</value>
+  </data>
+  <data name="confirmedAccount_header" xml:space="preserve">
+    <value>Zugang bestätigt</value>
+  </data>
+  <data name="confirmedAccount_message" xml:space="preserve">
+    <value>Ihr Zugang zu PAP wurde frei gegeben. Sie können nun die Funktionalitäten in vollem Umfang nutzen.</value>
+  </data>
+  <data name="confirmedAccount_subject" xml:space="preserve">
+    <value>Zugang bestätigt</value>
+  </data>
+  <data name="coordinatorassigned_header" xml:space="preserve">
+    <value>Anfrage {0} zugewiesen</value>
+  </data>
+  <data name="coordinatorassigned_message" xml:space="preserve">
+    <value>es wurde {0} zu einer neuen Anfrage {1} zugewiesen.</value>
+  </data>
+  <data name="coordinatorassigned_subject" xml:space="preserve">
+    <value>Anfrage zugewiesen</value>
+  </data>
+  <data name="emailchange_header" xml:space="preserve">
+    <value>Änderung der E-Mail Adresse</value>
+  </data>
+  <data name="emailchange_message" xml:space="preserve">
+    <value>Sie haben die Änderung Ihrer E-Mail Adresse initiiert.</value>
+  </data>
+  <data name="emailchange_verify_email" xml:space="preserve">
+    <value>Neue E-Mail verifizieren</value>
+  </data>
+  <data name="email_ifnotseen" xml:space="preserve">
+    <value>Wenn Sie diese Nachricht nicht sehen können</value>
+  </data>
+  <data name="email_openinbrowser" xml:space="preserve">
+    <value>im Browser öffnen</value>
+  </data>
+  <data name="email_salutation" xml:space="preserve">
+    <value>Sehr geehrte(r)</value>
+  </data>
+  <data name="email_title" xml:space="preserve">
+    <value>E-Mail vom Projektanfrageportal</value>
+  </data>
+  <data name="forgotpassword_header" xml:space="preserve">
+    <value>Passwort zurücksetzen</value>
+  </data>
+  <data name="forgotpassword_linktext" xml:space="preserve">
+    <value>Passwort zurücksetzen</value>
+  </data>
+  <data name="forgotpassword_message" xml:space="preserve">
+    <value>Sie können hier Ihr Passwort zurücksetzen.</value>
+  </data>
+  <data name="forgotpassword_subject" xml:space="preserve">
+    <value>PAP - Passwort zurücksetzen</value>
+  </data>
+  <data name="invitecommittee_header" xml:space="preserve">
+    <value>PAP Umlaufverfahren für Anfrage</value>
+  </data>
+  <data name="invitecommittee_message" xml:space="preserve">
+    <value>der Governance-Prozess Ihrer Organisation sieht die wissenschaftliche Begutachtung von Anfragen nach Proben und Daten durch ein Gremium vor. Für das Projekt mit der Nummer {0} bitten wir Sie um Stellungnahme, ob dieser Anfrage stattgegeben werden kann.</value>
+  </data>
+  <data name="invitecommittee_subject" xml:space="preserve">
+    <value>PAP - Umlaufverfahren</value>
+  </data>
+  <data name="invitecoordinatorproject_header" xml:space="preserve">
+    <value>Anfrage zugewiesen</value>
+  </data>
+  <data name="invitecoordinatorproject_message" xml:space="preserve">
+    <value>Ihnen wurde die folgende Anfrage mit der Anfragenummer {0} zur Koordination zugewiesen:&lt;br&gt;&lt;br&gt;{1}: &lt;I&gt;{2}&lt;/I&gt;&lt;br&gt;&lt;br&gt;Sie wurden als stellvertretender Koordinatorin für diese Anfrage eingetragen. Bitte überprüfen Sie die Anfrage und übernehmen Sie die weiteren Schritte der Bearbeitung.&lt;br&gt;&lt;br&gt;Über den folgenden Link können Sie das Projekt direkt öffnen:</value>
+  </data>
+  <data name="invitecoordinatorproject_subject" xml:space="preserve">
+    <value>Neue Anfrage zur Prüfung und Bearbeitung zugewiesen: {0}</value>
+  </data>
+  <data name="newuser_header" xml:space="preserve">
+    <value>Nutzerregistrierung</value>
+  </data>
+  <data name="newuser_message" xml:space="preserve">
+    <value>es hat sich ein neuer Nutzer mit dem Benutzernamen {0} registriert.</value>
+  </data>
+  <data name="newuser_subject" xml:space="preserve">
+    <value>Information: Neue Nutzerregistrierung</value>
+  </data>
+  <data name="projectchangeneeded_header" xml:space="preserve">
+    <value>Änderung Ihrer Angaben</value>
+  </data>
+  <data name="projectchangeneeded_message" xml:space="preserve">
+    <value>es sind Änderungen Ihrer Angaben für die Anfrage {0} notwendig.</value>
+  </data>
+  <data name="projectchangeneeded_subject" xml:space="preserve">
+    <value>Änderungen für Anfrage {0}</value>
+  </data>
+  <data name="projectcreated_header" xml:space="preserve">
+    <value>Anfrage erstellt</value>
+  </data>
+  <data name="projectcreated_message" xml:space="preserve">
+    <value>Sie haben eine neue Anfrage mit der Nummer {0} erstellt.</value>
+  </data>
+  <data name="projectcreated_subject" xml:space="preserve">
+    <value>Neue Anfrage wurde erstellt</value>
+  </data>
+  <data name="projectedited_header" xml:space="preserve">
+    <value>Anfrage bearbeitet</value>
+  </data>
+  <data name="projectedited_message" xml:space="preserve">
+    <value>Sie haben die Anfrage {0} erfolgreich bearbeitet.</value>
+  </data>
+  <data name="projectedited_subject" xml:space="preserve">
+    <value>Anfrage bearbeitet</value>
+  </data>
+  <data name="projectrejected_header" xml:space="preserve">
+    <value>Anfrage abgelehnt</value>
+  </data>
+  <data name="projectrejected_message" xml:space="preserve">
+    <value>Ihre Anfrage {0} wurde abgelehnt.</value>
+  </data>
+  <data name="projectrejected_subject" xml:space="preserve">
+    <value>Anfrage abgelehnt</value>
+  </data>
+  <data name="projectreopened_header" xml:space="preserve">
+    <value>Anfrage wiedereröffnet</value>
+  </data>
+  <data name="projectreopened_message" xml:space="preserve">
+    <value>die Anfrage mit der Nummer {0} wurde wiedereröffnet und wird gerade von dem Anfragenden bearbeitet.</value>
+  </data>
+  <data name="projectreopened_subject" xml:space="preserve">
+    <value>Anfrage Wiedereröffnet</value>
+  </data>
+  <data name="projectstatuschanged_header" xml:space="preserve">
+    <value>Anfragestatus geändert</value>
+  </data>
+  <data name="projectstatuschanged_message" xml:space="preserve">
+    <value>die Anfrage {0} hat den neuen Status {1}.</value>
+  </data>
+  <data name="projectstatuschanged_subject" xml:space="preserve">
+    <value>Anfragestatus wurde geändert.</value>
+  </data>
+  <data name="registration_header" xml:space="preserve">
+    <value>Registrierung</value>
+  </data>
+  <data name="registration_subject" xml:space="preserve">
+    <value>Ihre Registrierung im PAP</value>
+  </data>
+  <data name="registration_text" xml:space="preserve">
+    <value>Sie haben sich im Projektanfrageportal registriert. Nutzen Sie den Button unten, um Ihr Benutzerkonto zu bestätigen.</value>
+  </data>
+  <data name="registration_verify_email" xml:space="preserve">
+    <value>Benutzerkonto bestätigen</value>
+  </data>
+  <data name="remindcommittee_header" xml:space="preserve">
+    <value>Unbearbeitet Anfragen</value>
+  </data>
+  <data name="remindcommittee_message" xml:space="preserve">
+    <value>wir möchten Sie höflichst dran erinnern, dass Sie noch unbearbeitete Anfragen in PAP haben.</value>
+  </data>
+  <data name="remindcommittee_subject" xml:space="preserve">
+    <value>Erinnerung zur Abstimmung in PAP</value>
+  </data>
+  <data name="twofactorsignin_header" xml:space="preserve">
+    <value>Zwei-Faktor Authentifizierung</value>
+  </data>
+  <data name="twofactorsignin_message" xml:space="preserve">
+    <value>Ihr Sicherheitscode lautet: {0}</value>
+  </data>
+  <data name="twofactorsignin_subject" xml:space="preserve">
+    <value>Ihr persönlicher Code</value>
+  </data>
+  <data name="projectcreatedcoord_message" xml:space="preserve">
+    <value>es wurde eine neue Anfrage mit der Nummer {0} erstellt.</value>
+  </data>
+  <data name="projecteditedcoord_message" xml:space="preserve">
+    <value>die Anfrage {0} wurde erfolgreich bearbeitet.</value>
+  </data>
+  <data name="general_dont_respond" xml:space="preserve">
+    <value>Bitte antworten Sie nicht auf diese E-Mail, da sie automatisch versendet wurde. Eventuelle Antworten
+können nicht gelesen werden.</value>
+  </data>
+  <data name="projectcreatedpi_message" xml:space="preserve">
+    <value>es wurde eine neue Anfrage, in der Sie als verantwortlicher Wissenschaftler genannt wurden, mit der Nummer {0} erstellt.</value>
+  </data>
+  <data name="justification" xml:space="preserve">
+    <value>Begründung</value>
+  </data>
+  <data name="informcommittee_header" xml:space="preserve">
+    <value>Charité - Umlaufverfahren für Anfrage in Revision</value>
+  </data>
+  <data name="informcommittee_message" xml:space="preserve">
+    <value>es werden an dem Projekt {0} zur Zeit Korrekturen durchgeführt. Sobald ein Votum benötigt wird werden wir Sie per E-Mail informieren.</value>
+  </data>
+  <data name="informcommittee_subject" xml:space="preserve">
+    <value>PAP  - Umlaufverfahren</value>
+  </data>
+  <data name="toProject" xml:space="preserve">
+    <value>Projekt öffnen</value>
+  </data>
+  <data name="projectName" xml:space="preserve">
+    <value>Projekttitel</value>
+  </data>
+  <data name="registration_ad_text" xml:space="preserve">
+    <value>Sie haben sich im Projektanfrageportal registriert.</value>
+  </data>
+  <data name="committeementioned_subject" xml:space="preserve">
+    <value>Neue Erwähnung in einer Abstimmung</value>
+  </data>
+  <data name="committeementioned_header" xml:space="preserve">
+    <value>Sie wurden in einer Abstimmung erwähnt.</value>
+  </data>
+  <data name="committeementioned_message" xml:space="preserve">
+    <value>in der Anfrage mit der Nummer {0} wurden Sie von {1} erwähnt. Bitte besuchen Sie die Anfrage, um darauf zu reagieren.</value>
+  </data>
+  <data name="registration_text_manual" xml:space="preserve">
+    <value>Sie wurden erfolgreich im Projektanfrageportal registriert. Nutzen Sie den Button unten, um Ihr Benutzerkonto zu bestätigen.</value>
+  </data>
+  <data name="registration_ad_manual_text" xml:space="preserve">
+    <value>Sie wurden erfolgreich im Projektanfrageportal registriert.</value>
+  </data>
+</root>

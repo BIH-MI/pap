@@ -1,0 +1,220 @@
+﻿:root {
+    --pap-darkgrey: #7E898F;
+    --pap-lightgrey: #CBCFD2;
+    --pap-blue: #004D9B;
+    --pap-textgrey: #5E676C;
+    --pap-textblack: #000000;
+    --pap-darkblue: #002552;
+    --pap-lightblue: #007BC3;
+    --pap-white: #FFFFFF;
+    --pap-black: #000000;
+    --pap-blue-rgb: 0, 30, 61;
+}
+
+
+/** fonts **/
+@font-face {
+    font-family: 'pap-text-office';
+    src: url('../font/paptextoffice-regular.ttf') format('truetype');
+}
+
+@font-face {
+    font-family: 'pap-text-office-light';
+    src: url('../font/paptextoffice-light.ttf') format('truetype');
+}
+
+@font-face {
+    font-family: 'pap-headline-office-regular';
+    src: url('../font/papheadlineoffice-regular.ttf') format('truetype');
+}
+
+
+
+html {
+    font-size: 14px;
+    scroll-behavior: smooth;
+    position: relative;
+    min-height: 100%;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+
+body {
+    margin-bottom: 60px;
+    background-color: #FFFFFF;
+    font-family: pap-text-office-light;
+}
+
+
+.vh-90 {
+    height: 90vh !important;
+}
+
+.min-vh-90 {
+    min-height: 90vh !important;
+}
+
+div.dataTables_wrapper div.dataTables_info {
+    padding-left: 2em;
+}
+
+table.dataTable.dtr-inline.collapsed > tbody > tr > td:first-child:before {
+    content: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%23212529'%3e%3cpath fill-rule='evenodd' d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z'/%3e%3c/svg%3e");
+    font-size: 16px;
+    background-color: white; 
+    font-weight: bold;
+    transition: transform 0.3s ease-in-out;
+    /*box-shadow: 0 0 .3em white;*/
+}
+
+table.dataTable.dtr-inline.collapsed > tbody > tr.parent > td:first-child:before {
+    content: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%23212529'%3e%3cpath fill-rule='evenodd' d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z'/%3e%3c/svg%3e");
+    transform: rotate(180deg);
+    font-size: 16px;
+    background-color: white;
+    transition: transform 0.3s ease-in-out;
+}
+
+.validation-summary-errors ul {
+    padding-left: 0;
+    list-style: none;
+}
+
+.form-select {
+    --form-select-font-family: pap-text-office-light;
+    --input-font-family: pap-text-office-light;
+}
+
+.border-pap {
+    border-bottom: 2px solid var(--pap-blue)
+}
+
+
+/**bd-callout component**/
+
+.bd-callout {
+    padding: 1.25rem;
+    margin-top: 1.25rem;
+    margin-bottom: 1.25rem;
+    background-color: var(--bd-callout-bg, var(--bs-gray-100));
+    border-left: 0.25rem solid var(--bd-callout-border, var(--bs-gray-300));
+    border-left-width: .25rem;
+    border-radius: .25rem;
+}
+
+    .bd-callout h4 {
+        margin-bottom: .25rem
+    }
+
+    .bd-callout > :last-child {
+        margin-bottom: 0
+    }
+
+    .bd-callout + .bd-callout {
+        margin-top: -.25rem
+    }
+
+    .bd-callout .highlight {
+        background-color: rgba(0,0,0,0.05)
+    }
+
+.bd-callout-info {
+    --bd-callout-bg: rgba(var(--bs-info-rgb), .075);
+    --bd-callout-border: rgba(var(--bs-info-rgb), .5)
+}
+
+.bd-callout-warning {
+    --bd-callout-bg: rgba(var(--bs-warning-rgb), .075);
+    --bd-callout-border: rgba(var(--bs-warning-rgb), .5)
+}
+
+.bd-callout-danger {
+    --bd-callout-bg: rgba(var(--bs-danger-rgb), .075);
+    --bd-callout-border: rgba(var(--bs-danger-rgb), .5)
+}
+
+.header-callout {
+    position: relative; /* ensrues that the button is positioned relativ to callout */
+}
+
+.close-callout {
+    position: relative;
+    top: 3px;
+    right: 3px;
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    color: #4a4a4a;
+    cursor: pointer;
+    z-index:1000;
+}
+
+    .close-callout:hover {
+        color: #000;
+    }
+
+    .close-callout i {
+        float: right;
+        color: #4a4a4a;
+        font-size: 1.5rem; /* size of symbol */
+    }
+
+    .close-callout:hover i {
+        color: #000; /* color of symbol on hover */
+    }
+
+::-ms-reveal {
+    display: none;
+}
+
+.start-80 {
+    left: 80% !important;
+}
+
+.white-links a {
+    color: var(--pap-white) !important;
+}
+
+    .white-links a:hover {
+        color: whitesmoke !important;
+    }
+
+.black-links a {
+    color: black !important;
+}
+
+    .black-links a:hover {
+        color: var(--pap-lightblue) !important;
+    }
+
+/**bootstrap-suggest**/
+/* Dropdown Styling kompatibel zu Bootstrap 5 */
+.bs-suggest {
+    position: absolute;
+    z-index: 1050; /* über Modal/Dialog, falls nötig */
+}
+
+.bs-suggest ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    background-color: #fff;
+    border: 1px solid rgba(0,0,0,.15);
+    border-radius: .375rem;
+    box-shadow: 0 .5rem 1rem rgba(0,0,0,.15);
+}
+
+    .bs-suggest ul li {
+        padding: .5rem .75rem;
+        cursor: pointer;
+    }
+
+        .bs-suggest ul li:hover,
+        .bs-suggest ul li.active {
+            background-color: #e9ecef;
+        }

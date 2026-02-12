@@ -1,0 +1,54 @@
+﻿@* Licensed under the Apache License, Version 2.0 (the "License"); *@
+@* you may not use this file except in compliance with the License. *@
+@* You may obtain a copy of the License at *@
+@* http://www.apache.org/licenses/LICENSE-2.0 *@
+@* Unless required by applicable law or agreed to in writing, *@
+@* software distributed under the License is distributed on an *@
+@* "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, *@
+@* either express or implied. See the License for the specific *@
+@* language governing permissions and limitations under the License. *@
+
+@using PAP.Web.Models.ViewModels.Committee;
+@model DetailsCommitteeViewModel
+
+@{
+    var usersLastVote = Model.LastVotes.FirstOrDefault(lv => lv.MemberPersonId == Model.UserVote?.CommitteePersonId);
+    
+    ViewData["isEdit"] = usersLastVote != null
+        ? usersLastVote.Status != PAP.Domain.Models.PAP.Committee.VoteStatus.Open.GetDisplayName()
+        : (Model.UserVote != null && Model.UserVote.Status != PAP.Domain.Models.PAP.Committee.VoteStatus.Open.ToString());
+
+    ViewData["MembersDropdown"] = Model.LastVotes.Select(m => new MemberDropdownItem()
+    {
+        Id = m.MemberPersonId,
+        Name = m.CommitteeMember,
+        Label = m.CommitteeLabel
+    }).ToList();
+}
+<div class="col-md-auto table-responsive">
+    <div class="card">
+        <div class="card card-body table-responsive">
+            <table class="table border bordered">
+                <thead>
+                    <tr>
+                        <th class="column">@Html.DisplayNameForInnerType((VoteViewModel m) => m.CommitteeMember)</th>
+                        <th class="column">@Html.DisplayNameForInnerType((VoteViewModel m) => m.Status)</th>
+                        <th class="column">@Html.DisplayNameForInnerType((VoteViewModel m) => m.Comment)</th>
+                        <th class="column">@Html.DisplayNameForInnerType((VoteViewModel m) => m.VoteDate)</th>
+                        <th class="column"></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model.LastVotes)
+                    {
+                        <partial name="View/_VotingResultsRow" model="@item" view-data="ViewData"></partial>
+                    }
+                    @if (Model.UserVote != null)
+                    {
+                        <partial name="View/_VoteForm" model="@Model.UserVote" view-data="ViewData"></partial>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

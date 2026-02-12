@@ -1,0 +1,75 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<TargetFramework>net8.0</TargetFramework>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<Nullable>enable</Nullable>
+		<IncrementVersionOnBuild>2.yyyy.Mdd.Hmm</IncrementVersionOnBuild>
+		<Version>2.2026.121.1549</Version>
+		<RootNamespace>PAP.Resources</RootNamespace>
+	</PropertyGroup>
+
+	<!-- ===========================================================
+       Standard-Ressources (OSS / generic version)
+       =========================================================== -->
+	<ItemGroup>
+		<Compile Update="EmailResource.Designer.cs">
+			<DesignTime>true</DesignTime>
+			<AutoGen>true</AutoGen>
+			<DependentUpon>EmailResource.resx</DependentUpon>
+		</Compile>
+
+		<Compile Update="EnumResource.Designer.cs">
+			<DesignTime>true</DesignTime>
+			<AutoGen>true</AutoGen>
+			<DependentUpon>EnumResource.resx</DependentUpon>
+		</Compile>
+
+		<Compile Update="Resource.Designer.cs">
+			<DesignTime>true</DesignTime>
+			<AutoGen>true</AutoGen>
+			<DependentUpon>Resource.resx</DependentUpon>
+		</Compile>
+
+		<Compile Update="ValidationErrorMessageResource.Designer.cs">
+			<DesignTime>true</DesignTime>
+			<AutoGen>true</AutoGen>
+			<DependentUpon>ValidationErrorMessageResource.resx</DependentUpon>
+		</Compile>
+
+		<EmbeddedResource Update="EmailResource.resx">
+			<Generator>PublicResXFileCodeGenerator</Generator>
+			<LastGenOutput>EmailResource.Designer.cs</LastGenOutput>
+		</EmbeddedResource>
+
+		<EmbeddedResource Update="EnumResource.resx">
+			<Generator>PublicResXFileCodeGenerator</Generator>
+			<LastGenOutput>EnumResource.Designer.cs</LastGenOutput>
+		</EmbeddedResource>
+
+		<EmbeddedResource Update="Resource.resx">
+			<Generator>PublicResXFileCodeGenerator</Generator>
+			<LastGenOutput>Resource.Designer.cs</LastGenOutput>
+		</EmbeddedResource>
+
+		<EmbeddedResource Update="ValidationErrorMessageResource.resx">
+			<Generator>PublicResXFileCodeGenerator</Generator>
+			<LastGenOutput>ValidationErrorMessageResource.Designer.cs</LastGenOutput>
+		</EmbeddedResource>
+	</ItemGroup>
+
+	<!-- ===========================================================
+       Branding by NuGet (PAPBranding.Package)
+       =========================================================== -->
+	<PropertyGroup>
+		<!-- If in CI only ENV PRIVATE_BRANDING exists -->
+		<PrivateBranding Condition="'$(PrivateBranding)'=='' and '$(PRIVATE_BRANDING)'!=''">
+			$(PRIVATE_BRANDING)
+		</PrivateBranding>
+	</PropertyGroup>
+
+	<ItemGroup Condition="'$(PrivateBranding)'=='true'">
+		<PackageReference Include="pap-branding" Version="1.0.31" />
+	</ItemGroup>
+
+</Project>
