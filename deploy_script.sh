@@ -1,20 +1,20 @@
-#!/usr/bin/env bash
+﻿#!/usr/bin/env bash
 set -euo pipefail
 
 # Simple deploy script for Docker Compose (profiles supported)
 #
 # Defaults:
-#   ENV_FILE=.env.dev
+#   ENV_FILE=.env
 #   BASE_COMPOSE_FILE=docker-compose.yml
 #   OVERLAY_COMPOSE_FILE=docker-compose.prod.yml  (optional)
 
 # Examples:
 #   ./deploy.sh
 #   ENV_FILE=.env.uat OVERLAY_COMPOSE_FILE=docker-compose.uat.yml ./deploy.sh
-#   OVERLAY_COMPOSE_FILE= ./deploy.sh
+#   PROD_COMPOSE_FILE= ./deploy.sh
 #   PRUNE_IMAGES=false ./deploy.sh
 
-ENV_FILE="${ENV_FILE:-.env.dev}"
+ENV_FILE="${ENV_FILE:-.env}"
 BASE_COMPOSE_FILE="${BASE_COMPOSE_FILE:-docker-compose.yml}"
 OVERLAY_COMPOSE_FILE="${OVERLAY_COMPOSE_FILE:-docker-compose.prod.yml}"
 

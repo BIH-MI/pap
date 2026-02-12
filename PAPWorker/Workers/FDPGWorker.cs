@@ -5,7 +5,6 @@ using PAP.Domain.Models.PAP.Files;
 using PAP.Domain.Models.PAP.Request;
 using PAPWorker.Dtos;
 using PAPWorker.Services;
-using System;
 
 namespace PAPWorker.Workers
 {
@@ -51,8 +50,8 @@ namespace PAPWorker.Workers
                     var _dbContext = scope.ServiceProvider.GetRequiredService<PAPContext>();
                     var _idContext = scope.ServiceProvider.GetRequiredService<IdentityContext>();
 
-                    var requester = await _dbContext.Persons.FirstOrDefaultAsync(p => p.Email.Equals("terrence.hill@pap.de"), stoppingToken);
-                    var tenant = await _idContext.Tenants.FirstOrDefaultAsync(t => t.Name.Equals("DIZ"), stoppingToken);
+                    var requester = await _dbContext.Persons.FirstOrDefaultAsync(p => p.Email.Equals("email@pap.de"), stoppingToken);
+                    var tenant = await _idContext.Tenants.FirstOrDefaultAsync(t => t.Id.Equals("tenantId"), stoppingToken);
 
                     ArgumentNullException.ThrowIfNull(nameof(tenant));
                     ArgumentNullException.ThrowIfNull(nameof(requester));
@@ -61,9 +60,10 @@ namespace PAPWorker.Workers
                     // DIZ
                     // Requested   Active DIZ Check FDPG_CHECK  LOCATION_CHECK + OPEN - DIZ - CHECK
 
-                    var proposalsDto = await _apiClient.GetAllAsync(PanelQuery.DIZ_FINISHED, stoppingToken);
+                    var proposalsDto = await _apiClient.GetAllAsync(PanelQuery.DIZ_REQUESTED, stoppingToken);
+                    var importProjects = proposalsDto.Where(p => p.LocationState == ProposalDto.LocationStateEnum.DIZCHECK);
 
-                    foreach (var proposal in proposalsDto.Where(p => p.LocationState == ProposalDto.LocationStateEnum.DIZCHECK))
+                    foreach (var proposal in importProjects)
                     {
                         var proposalDeatilsDto = await _apiClient.GetByIdAsync(proposal.Id, stoppingToken);
 
