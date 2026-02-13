@@ -1,11 +1,11 @@
-<Project Sdk="Microsoft.NET.Sdk">
+﻿<Project Sdk="Microsoft.NET.Sdk">
 
 	<PropertyGroup>
 		<TargetFramework>net8.0</TargetFramework>
 		<ImplicitUsings>enable</ImplicitUsings>
 		<Nullable>enable</Nullable>
 		<IncrementVersionOnBuild>2.yyyy.Mdd.Hmm</IncrementVersionOnBuild>
-		<Version>2.2026.213.1606</Version>
+		<Version>2.2026.213.1720</Version>
 		<RootNamespace>PAP.Resources</RootNamespace>
 	</PropertyGroup>
 
@@ -69,7 +69,7 @@
 	</PropertyGroup>
 
 	<ItemGroup Condition="'$(PrivateBranding)'=='true'">
-		<PackageReference Include="pap-branding" Version="1.0.31" />
+		<PackageReference Include="pap-branding" Version="1.0.32" />
 	</ItemGroup>
 
 </Project>

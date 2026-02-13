@@ -2446,6 +2446,15 @@ namespace PAP.Resources {
         }
         
         /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Dieses Portal befindet sich derzeit im Pilotbetrieb. Nutzen Sie für Datenanfragen im Zweifel das REDCap-Formular  (&lt;a href=&quot;https://redcap.charite.de/ttp-hdp/surveys/?s=88RCP7EDKTY4TC3P&quot; target=&quot;_blank&quot;&gt;LINK&lt;/a&gt;). ähnelt.
+        /// </summary>
+        public static string LoginInfo {
+            get {
+                return ResourceManager.GetString("LoginInfo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Abmelden ähnelt.
         /// </summary>
         public static string Logout {

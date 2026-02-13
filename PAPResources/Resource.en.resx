@@ -2061,4 +2061,7 @@
   <data name="OwnVote" xml:space="preserve">
     <value>Own vote</value>
   </data>
+  <data name="LoginInfo" xml:space="preserve">
+    <value>This portal is currently in pilot operation. If in doubt, please use the REDCap form (&lt;a href="https://redcap.charite.de/ttp-hdp/surveys/?s=88RCP7EDKTY4TC3P" target="_blank"&gt;LINK&lt;/a&gt;) for data requests.</value>
+  </data>
 </root>
