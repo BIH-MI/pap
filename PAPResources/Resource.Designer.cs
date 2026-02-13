@@ -3274,6 +3274,15 @@ namespace PAP.Resources {
         }
         
         /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Nein ähnelt.
+        /// </summary>
+        public static string No {
+            get {
+                return ResourceManager.GetString("No", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die [keine Abgaben] ähnelt.
         /// </summary>
         public static string NoAbstractions {
@@ -3405,6 +3414,15 @@ namespace PAP.Resources {
         public static string NoSuperiors {
             get {
                 return ResourceManager.GetString("NoSuperiors", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Nicht zutreffend ähnelt.
+        /// </summary>
+        public static string NotApplicable {
+            get {
+                return ResourceManager.GetString("NotApplicable", resourceCulture);
             }
         }
         
@@ -3630,6 +3648,15 @@ namespace PAP.Resources {
         public static string OwnProjects {
             get {
                 return ResourceManager.GetString("OwnProjects", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Eigene Abstimmung ähnelt.
+        /// </summary>
+        public static string OwnVote {
+            get {
+                return ResourceManager.GetString("OwnVote", resourceCulture);
             }
         }
         
@@ -5808,6 +5835,15 @@ namespace PAP.Resources {
         public static string XRequest_Message {
             get {
                 return ResourceManager.GetString("XRequest_Message", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Ja ähnelt.
+        /// </summary>
+        public static string Yes {
+            get {
+                return ResourceManager.GetString("Yes", resourceCulture);
             }
         }
         

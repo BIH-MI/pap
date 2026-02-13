@@ -2049,4 +2049,16 @@
   <data name="ViewProjectDetails" xml:space="preserve">
     <value>Projektdetails anzeigen</value>
   </data>
+  <data name="Yes" xml:space="preserve">
+    <value>Ja</value>
+  </data>
+  <data name="No" xml:space="preserve">
+    <value>Nein</value>
+  </data>
+  <data name="NotApplicable" xml:space="preserve">
+    <value>Nicht zutreffend</value>
+  </data>
+  <data name="OwnVote" xml:space="preserve">
+    <value>Eigene Abstimmung</value>
+  </data>
 </root>

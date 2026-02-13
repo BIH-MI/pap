@@ -84,7 +84,13 @@
             console.log(moment.locale());
 
             var table = $('#datatable').DataTable({
-                dom: 'Bfrtip',
+                dom:
+                    // Top: Buttons on the left, filter on the right
+                    "<'row align-items-center'<'col-md-6'B><'col-md-6 d-flex justify-content-end'f>>" +
+                    // Table
+                    "<'row'<'col-12'tr>>" +
+                    // Bottom: Length on the left, information in the middle/left, pagination on the right (one line)
+                    "<'row align-items-center mt-2'<'col-md-4 d-flex justify-content-start'i><'col-md-8 d-flex justify-content-end'p>>",
                 paging: true,
                 ordering: true,
                 // order: [[2, 'desc']],
