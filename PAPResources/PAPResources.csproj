@@ -5,7 +5,7 @@
 		<ImplicitUsings>enable</ImplicitUsings>
 		<Nullable>enable</Nullable>
 		<IncrementVersionOnBuild>2.yyyy.Mdd.Hmm</IncrementVersionOnBuild>
-		<Version>2.2026.121.1549</Version>
+		<Version>2.2026.213.1249</Version>
 		<RootNamespace>PAP.Resources</RootNamespace>
 	</PropertyGroup>
 

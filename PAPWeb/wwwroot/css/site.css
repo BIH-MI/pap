@@ -28,8 +28,6 @@
     src: url('../font/papheadlineoffice-regular.ttf') format('truetype');
 }
 
-
-
 html {
     font-size: 14px;
     scroll-behavior: smooth;
@@ -69,7 +67,6 @@ table.dataTable.dtr-inline.collapsed > tbody > tr > td:first-child:before {
     background-color: white; 
     font-weight: bold;
     transition: transform 0.3s ease-in-out;
-    /*box-shadow: 0 0 .3em white;*/
 }
 
 table.dataTable.dtr-inline.collapsed > tbody > tr.parent > td:first-child:before {
@@ -193,10 +190,9 @@ table.dataTable.dtr-inline.collapsed > tbody > tr.parent > td:first-child:before
     }
 
 /**bootstrap-suggest**/
-/* Dropdown Styling kompatibel zu Bootstrap 5 */
 .bs-suggest {
     position: absolute;
-    z-index: 1050; /* über Modal/Dialog, falls nötig */
+    z-index: 1050; 
 }
 
 .bs-suggest ul {
@@ -218,3 +214,48 @@ table.dataTable.dtr-inline.collapsed > tbody > tr.parent > td:first-child:before
         .bs-suggest ul li.active {
             background-color: #e9ecef;
         }
+
+
+
+.language-switch {
+    gap: .20rem;
+}
+
+    .language-switch .lang-link {
+        color: #000;
+        text-decoration: none;
+        font-size: .95rem;
+        font-weight: 400;
+        display: inline-flex;
+        align-items: center;
+        line-height: 1;
+        height: 1.4rem;
+        padding: 0 .10rem;
+
+        transition: transform .12s ease-in-out;
+        will-change: transform;
+    }
+
+        .language-switch .lang-link:hover {
+            transform: scale(1.08);
+        }
+
+        .language-switch .lang-link:focus {
+            color: #000;
+            text-decoration: none;
+            outline: none;
+        }
+
+        .language-switch .lang-link.active {
+            font-weight: 700;
+            font-size: 1.25rem;
+        }
+
+    .language-switch .lang-sep {
+        color: var(--pap-darkgrey);
+        margin: 0 .15rem;
+        height: 1.4rem;
+        line-height: 1;
+        display: inline-flex;
+        align-items: center;
+    }

@@ -92,47 +92,47 @@
                             </ul>
                         </li>
                     </ul>
-                    <ul class="mb-0 text-muted" style="list-style-type:none;justify-content:space-around;display:flex;">
+                    <ul class="mb-0 me-3 text-muted" style="list-style-type:none;justify-content:space-around;display:flex;">
                         
-                        @foreach (var rol in await usermananer.GetRolesByEmailAsync(User.Identity.Name))
+                        @foreach (var rol in await usermananer.GetRolesByEmailAsync(User.Identity?.Name ?? string.Empty ))
                         {
                             <li class="pe-1">
                                 [@rol]
                             </li>
                         }
                     </ul>
-                    <ul style="list-style-type:none;justify-content:space-around;display:flex;" class="m-0">
+                    <ul class="list-unstyled m-0">
                         <li>
-                            <ul style="list-style-type:none;justify-content:space-around;display:flex;" class="ps-0">
-                                <li>
-                                    <form id="selectLanguage" asp-controller="Home" asp-action="SetCulture" asp-area="" asp-route-culture="de" asp-route-returnUrl="@responseUrl" method="post" role="form">
-                                        <button class="bg-transparent border-0 align-text-top">
-                                            @if (lang == "de") {
-                                                <span class="fi fi-de px-3" style="font-size: 25px;"></span>
-                                            } else
-                                            {
-                                                <span class="fi fi-de px-3 flag"></span>
-                                            }
-                                        </button>
-                                    </form>
-                                </li>
-                                <li>
-                                    <form id="selectLanguage" asp-controller="Home" asp-action="SetCulture" asp-area="" asp-route-culture="en" asp-route-returnUrl="@responseUrl" method="post" role="form">
-                                        <button class="bg-transparent border-0 align-text-top">
-                                            @if (lang == "en")
-                                            {
-                                                <span class="fi fi-gb px-3" style="font-size: 25px;"></span>
-                                            }
-                                            else
-                                            {
-                                                <span class="fi fi-gb px-3 flag"></span>
-                                            }
-                                        </button>
-                                    </form>
-                                </li>
-                            </ul>
+                            <div class="d-flex align-items-center language-switch">
+
+                                <a href="#" class="lang-link @(lang == "de" ? "active" : "")"
+                                   onmousedown="event.preventDefault();"
+                                   onclick="this.blur(); return @(lang == "de" ? "false" : "document.getElementById('setCultureDe').submit(), false");">
+                                    DE
+                                </a>
+
+                                <span class="lang-sep">|</span>
+
+                                <a href="#" class="lang-link @(lang == "en" ? "active" : "")"
+                                   onmousedown="event.preventDefault();"
+                                   onclick="this.blur(); return @(lang == "en" ? "false" : "document.getElementById('setCultureEn').submit(), false");">
+                                    EN
+                                </a>
+
+                                <form id="setCultureDe" asp-controller="Home" asp-action="SetCulture" asp-area=""
+                                      asp-route-culture="de" asp-route-returnUrl="@responseUrl" method="post" class="d-none">
+                                    @Html.AntiForgeryToken()
+                                </form>
+
+                                <form id="setCultureEn" asp-controller="Home" asp-action="SetCulture" asp-area=""
+                                      asp-route-culture="en" asp-route-returnUrl="@responseUrl" method="post" class="d-none">
+                                    @Html.AntiForgeryToken()
+                                </form>
+
+                            </div>
                         </li>
                     </ul>
+
                     <partial name="_LoginPartial" for="@responseUrl" />
                 </div>
             </div>
@@ -159,8 +159,6 @@
         </div>
         @RenderBody()
     </div>
-@*     <footer class="border-top footer pos-fixed pos-bottom-center w-100 text-center" style="height:13px;">
-    </footer> *@
 
     <!-- scripts -->
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
@@ -171,7 +169,7 @@
     @* @Html.DisableBackButton() *@
 
     <script>
-        // Internationale Texte für das Upload-Plugin
+        // Internationale Texts for Upload-Plugin
         globalThis.i18n = {
           warnTitle: '@Localizer["Warning"]',
           uploadTotalMsg: '@Localizer["UploadTotalMsg", "{0}", "{1}", "{2}"]'
