@@ -2062,6 +2062,6 @@
     <value>Eigene Abstimmung</value>
   </data>
   <data name="LoginInfo" xml:space="preserve">
-    <value>Dieses Portal befindet sich derzeit im Pilotbetrieb. Nutzen Sie für Datenanfragen im Zweifel das REDCap-Formular  (&lt;a href="https://redcap.charite.de/ttp-hdp/surveys/?s=88RCP7EDKTY4TC3P" target="_blank"&gt;LINK&lt;/a&gt;).</value>
+    <value></value>
   </data>
 </root>
