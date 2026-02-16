@@ -68,9 +68,8 @@
                     @Html.DisplayFor(m => item.Name)
                 </span>
              </td>
-            @* <td class="text-truncate"><span>@Html.DisplayFor(m => item.Name)</span></td> *@
             <td>@Html.DisplayFor(m => item.OpenAnswers)</td>
-            <td>@Html.DisplayFor(m => item.DateInCommittee)</td>
+            <td style="white-space: nowrap;">@Html.DisplayFor(m => item.DateInCommittee)</td>
             <td><span>@Localizer[(await tenantManager.GetByIdAsync(item.Tenant))?.Name ?? string.Empty]</span></td>
             <td>@Html.DisplayFor(m => item.Status)</td>
         </tr>
