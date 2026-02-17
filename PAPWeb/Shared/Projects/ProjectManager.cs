@@ -168,7 +168,7 @@ namespace PAP.Web.Shared.Projects
 
             var number = user.RequestedProjects.Count(r => r.Tenant == tenantId);
             number += 1;
-            var year = DateTime.Now.Year.ToString();
+            var year = DateTime.UtcNow.Year.ToString();
 
             return await Task.FromResult($"{string.Join(string.Empty, new[] { tenantId.First(), tenantId.Last() }).ToUpper()}_{user.ID}{number:D4}_{year}");
         }
@@ -184,7 +184,7 @@ namespace PAP.Web.Shared.Projects
             ThrowIfDisposed();
             if (string.IsNullOrEmpty(tenantName)) throw new ArgumentNullException(nameof(tenantName));
 
-            var year = DateTime.Now.Year.ToString();
+            var year = DateTime.UtcNow.Year.ToString();
             var upper = tenantName.ToUpper();
             var prefix = $"{upper[..1]}{upper[^1]}";
 

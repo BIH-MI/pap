@@ -34,7 +34,7 @@
 <tbody>
     @foreach (var item in Model)
     {
-        <tr class="@(item.IsAccessable ? "clickable-row" : "pale")" data-href="@Url.Action("Details", new { id = item.ID })">
+        <tr class="@(item.IsAccessable ? "clickable-row" : "clickable-row pale")" data-href="@Url.Action("Details", new { id = item.ID })">
         
             <td>
                 @if (item.CurrentUserVoted)

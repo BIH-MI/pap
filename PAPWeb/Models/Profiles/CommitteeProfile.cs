@@ -52,6 +52,7 @@ namespace PAP.Web.Models.Profiles
                 .ForMember(dest => dest.IsAccessable, opt => opt.MapFrom((src, dst, _, context)
                     => src.Status == ProjectStatus.InCommittee && src.CommitteeMembers.Union(src.Coordinators)
                                            .Any(m => m.Email.Equals(context.Items[CURRENTUSEREMAIL]))))
+                
                 ;
 
             CreateMap<Project, CreateCommitteeCommentViewModel>()

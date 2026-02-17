@@ -1,7 +1,7 @@
 # ========================
 # Base-Stage (Runtime)
 # ========================
-FROM mcr.microsoft.com/dotnet/aspnet:8.0.22 AS base
+FROM mcr.microsoft.com/dotnet/aspnet:8.0.24 AS base
 WORKDIR /app
 # USER $APP_UID  # Optional, only if you have a special user
 EXPOSE 80
@@ -9,7 +9,7 @@ EXPOSE 80
 # ========================
 # Build-Stage
 # ========================
-FROM mcr.microsoft.com/dotnet/sdk:8.0.416 AS build
+FROM mcr.microsoft.com/dotnet/sdk:8.0.418 AS build
 ARG BUILD_CONFIGURATION=Release
 WORKDIR /src
 

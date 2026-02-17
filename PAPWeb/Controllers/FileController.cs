@@ -69,7 +69,7 @@ namespace PAP.Web.Controllers
             if (model.FileType == Domain.Models.PAP.Files.FileType.ProjectAttachment)
             {
                 model.FileName = model.UploadedFile.FileName;
-                model.UploadDate = DateTime.Now;
+                model.UploadDate = DateTime.UtcNow;
                 model.ID = fileId;
 
                 return PartialView("Shared/_attachmentRow", model);

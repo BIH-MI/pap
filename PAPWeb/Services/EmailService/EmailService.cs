@@ -86,7 +86,7 @@ namespace PAP.Web.Services.EmailService
 
             model.Organisation = _configuration["Organisation"]!;
 
-            model.Year = DateTime.Now.Year.ToString(CultureInfo.CurrentCulture);
+            model.Year = DateTime.UtcNow.Year.ToString(CultureInfo.CurrentCulture);
 
             string prefix = (Environment.GetEnvironmentVariable("ASPNETCORE_ENVIRONMENT")!.ToLower(CultureInfo.CurrentCulture)).Equals("Development", StringComparison.CurrentCultureIgnoreCase) ? "[PAP-TEST]" : "";
             var emailMessage = FluentEmailFactory

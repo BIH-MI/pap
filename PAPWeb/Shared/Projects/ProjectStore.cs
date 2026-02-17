@@ -282,7 +282,7 @@ namespace PAP.Web.Shared.Projects
 
             const ProjectStatus status = ProjectStatus.Draft;
 
-            project.DateCreated = DateTime.Now;
+            project.DateCreated = DateTime.UtcNow;
             project.Status = status;
 
             var result = await Projects.AddAsync(project, cancellationToken);
@@ -433,7 +433,7 @@ namespace PAP.Web.Shared.Projects
         {
             project.Timeline.Add(new ProjectTimeline
             {
-                CreationDate = DateTime.Now,
+                CreationDate = DateTime.UtcNow,
                 Status = status,
                 Person = person
             });
@@ -449,7 +449,7 @@ namespace PAP.Web.Shared.Projects
         {
             project.Timeline.Add(new ProjectTimeline
             {
-                CreationDate = DateTime.Now,
+                CreationDate = DateTime.UtcNow,
                 Status = status,
                 Comment = comment,
                 Person = person
@@ -481,7 +481,7 @@ namespace PAP.Web.Shared.Projects
                     Content = memoryStream.ToArray(),
                     ContentType = formFile.ContentType,
                     FileName = formFile.FileName,
-                    UploadDate = DateTime.Now
+                    UploadDate = DateTime.UtcNow
                 };
 
                 await Files.AddAsync(file, cancellationToken);
@@ -510,7 +510,7 @@ namespace PAP.Web.Shared.Projects
             {
                 Person = person,
                 Status = VoteStatus.Open,
-                DateCreated = DateTime.Now
+                DateCreated = DateTime.UtcNow
             });
 
             return await SaveChangesAsync(cancellationToken);
@@ -580,10 +580,10 @@ namespace PAP.Web.Shared.Projects
             project.Votes.Add(
             new Vote
             {
-                DateVoted = DateTime.Now,
+                DateVoted = DateTime.UtcNow,
                 Person = person,
                 Status = status,
-                DateCreated = DateTime.Now,
+                DateCreated = DateTime.UtcNow,
                 Comment = comment,
             });
 
@@ -622,7 +622,7 @@ namespace PAP.Web.Shared.Projects
                 new CommitteeComment
                 {
                     Author = person,
-                    DateCreated = DateTime.Now,
+                    DateCreated = DateTime.UtcNow,
                     Text = comment
                 }
             );
@@ -656,7 +656,7 @@ namespace PAP.Web.Shared.Projects
             project.LastReminder.Add(
                 new Reminder
                 {
-                    DateCreated = DateTime.Now,
+                    DateCreated = DateTime.UtcNow,
                     Person = person
                 });
 

@@ -14,74 +14,16 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
 using PAP.Web.Models;
-using PAP.Web.Services.EmailService;
 using PAP.Web.Shared.Common;
-using PAP.Web.Shared.Permission;
-using PAP.Web.Shared.Role;
 using PAP.Web.Shared.User;
 
 namespace PAP.Web.Controllers
 {
     public class HomeController(UserManager userManager) : BaseController<HomeController>
     {
-        public async Task<IActionResult> Index(
-            [FromServices] PermissionManager permissionManager,
-            [FromServices] RoleManager roleManager,
-            [FromServices] IEmailService emailService
-            )
+        public async Task<IActionResult> Index()
         {
             Logger.LogInformation("Index called");
-
-            //Assembly asm = Assembly.GetExecutingAssembly();
-
-            //var t = asm.GetTypes()
-            //        .Where(type => typeof(Controller).IsAssignableFrom(type))
-            //        .SelectMany(type => type.GetMethods(BindingFlags.Instance | BindingFlags.DeclaredOnly | BindingFlags.Public))
-            //        .Where(m => m.GetCustomAttributes(typeof(System.Runtime.CompilerServices.CompilerGeneratedAttribute), true).Length == 0)
-            //        .Select(x => new { c = x.DeclaringType!.Name, a = x.Name, att = (x.GetCustomAttributes().FirstOrDefault(a => a.GetType() == typeof(PermissionAttribute))) is PermissionAttribute m ? m  :null })
-            //        .Where(a => a.att != null)
-            //        ;
-            //var permissionlist = t.Select(s => string.Join(separator: ";", [s.c, s.a, s.att]));
-            //await System.IO.File.WriteAllLinesAsync(@"C:\Users\domhardm\Downloads\permissions.csv", permissionlist);
-
-
-            //var controlleractionlist = asm.GetTypes()
-            //        .Where(type => typeof(Controller).IsAssignableFrom(type))
-            //        .SelectMany(type => type.GetMethods(BindingFlags.Instance | BindingFlags.DeclaredOnly | BindingFlags.Public))
-            //        .Where(m => m.GetCustomAttributes(typeof(System.Runtime.CompilerServices.CompilerGeneratedAttribute), true).Length == 0)
-            //        .Select(x => new { Controller = x.DeclaringType!.Name, Action = x.Name, ReturnType = x.ReturnType.Name, Attributes = string.Join(",", x.GetCustomAttributes().Select(a => a.GetType().Name.Replace("Attribute", ""))) })
-            //        .OrderBy(x => x.Controller).ThenBy(x => x.Action).ToList();
-
-            //var newlist = controlleractionlist.Select(s => string.Join(";", [s.Controller, s.Action, s.ReturnType, string.Join(";", s.Attributes.Split(","))])).ToList();
-            //await System.IO.File.WriteAllLinesAsync(@"C:\Users\domhardm\Downloads\c.csv", newlist);
-
-            //var roles = roleManager.Roles.ToList();
-            //var allPermissions = permissionManager.GetPermissions();
-            //var list = new List<string>
-            //{
-            //    "role;" + string.Join(";", allPermissions) // header
-            //};
-
-            //foreach (var role in roles)
-            //{
-            //    List<string> temp = [];
-
-            //    temp.Add(role.Name!);
-            //    var rolePerm = await permissionManager.GetPermissionsAsync(role);
-
-            //    foreach (var perm in allPermissions)
-            //    {
-            //        if (rolePerm.Contains(perm))
-            //        {
-            //            temp.Add("x");
-            //        } else
-            //        {
-            //            temp.Add("");
-            //        }
-            //    }
-            //    list.Add(string.Join(";", temp));
-            //}
-            //await System.IO.File.WriteAllLinesAsync(@"C:\Users\domhardm\Downloads\rolepermissions.csv", list, encoding: System.Text.Encoding.UTF8);
 
             return View(await Task.FromResult(0));
         }

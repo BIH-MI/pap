@@ -18,7 +18,7 @@ namespace PAP.Domain.Migrations
 #pragma warning disable 612, 618
             modelBuilder
                 .HasDefaultSchema("PAP")
-                .HasAnnotation("ProductVersion", "9.0.0")
+                .HasAnnotation("ProductVersion", "9.0.1")
                 .HasAnnotation("Proxies:ChangeTracking", false)
                 .HasAnnotation("Proxies:CheckEquality", false)
                 .HasAnnotation("Proxies:LazyLoading", true)
@@ -38,7 +38,7 @@ namespace PAP.Domain.Migrations
                         .HasColumnType("integer");
 
                     b.Property<DateTime>("DateCreated")
-                        .HasColumnType("timestamp without time zone");
+                        .HasColumnType("timestamp with time zone");
 
                     b.Property<int>("ProjectID")
                         .HasColumnType("integer");
@@ -65,7 +65,7 @@ namespace PAP.Domain.Migrations
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("ID"));
 
                     b.Property<DateTime>("DateCreated")
-                        .HasColumnType("timestamp without time zone")
+                        .HasColumnType("timestamp with time zone")
                         .HasColumnName("DateCreated")
                         .HasColumnOrder(2);
 
@@ -101,7 +101,7 @@ namespace PAP.Domain.Migrations
                         .HasColumnOrder(1);
 
                     b.Property<DateTime>("DateCreated")
-                        .HasColumnType("timestamp without time zone")
+                        .HasColumnType("timestamp with time zone")
                         .HasColumnName("DateCreated")
                         .HasColumnOrder(2);
 
@@ -109,7 +109,7 @@ namespace PAP.Domain.Migrations
                         .HasColumnType("text");
 
                     b.Property<DateTime?>("DateVoted")
-                        .HasColumnType("timestamp without time zone");
+                        .HasColumnType("timestamp with time zone");
 
                     b.Property<byte>("Status")
                         .HasColumnType("smallint");
@@ -150,7 +150,7 @@ namespace PAP.Domain.Migrations
                         .HasColumnType("integer");
 
                     b.Property<DateTime>("UploadDate")
-                        .HasColumnType("timestamp without time zone");
+                        .HasColumnType("timestamp with time zone");
 
                     b.Property<int>("UploaderPersonID")
                         .HasColumnType("integer");
@@ -200,7 +200,7 @@ namespace PAP.Domain.Migrations
                         .HasColumnType("text");
 
                     b.Property<DateTime>("DateCreated")
-                        .HasColumnType("timestamp without time zone");
+                        .HasColumnType("timestamp with time zone");
 
                     b.Property<int>("ProjectID")
                         .HasColumnType("integer");
@@ -247,7 +247,7 @@ namespace PAP.Domain.Migrations
                         .HasColumnType("smallint");
 
                     b.Property<DateTime>("DateCreated")
-                        .HasColumnType("timestamp without time zone");
+                        .HasColumnType("timestamp with time zone");
 
                     b.Property<bool>("HpcRequired")
                         .HasColumnType("boolean");
@@ -330,7 +330,7 @@ namespace PAP.Domain.Migrations
                         .HasColumnType("text");
 
                     b.Property<DateTime>("DateCreated")
-                        .HasColumnType("timestamp without time zone");
+                        .HasColumnType("timestamp with time zone");
 
                     b.Property<int?>("DiseaseID")
                         .HasColumnType("integer");
@@ -370,7 +370,7 @@ namespace PAP.Domain.Migrations
                         .HasColumnType("text");
 
                     b.Property<DateTime>("DateCreated")
-                        .HasColumnType("timestamp without time zone");
+                        .HasColumnType("timestamp with time zone");
 
                     b.Property<int>("FileId")
                         .HasColumnType("integer");
@@ -406,7 +406,7 @@ namespace PAP.Domain.Migrations
                         .HasColumnType("text");
 
                     b.Property<DateTime>("DateCreated")
-                        .HasColumnType("timestamp without time zone");
+                        .HasColumnType("timestamp with time zone");
 
                     b.Property<int?>("DiseaseID")
                         .HasColumnType("integer");
@@ -479,7 +479,7 @@ namespace PAP.Domain.Migrations
                         .HasColumnType("boolean");
 
                     b.Property<DateTime>("DateCreated")
-                        .HasColumnType("timestamp without time zone");
+                        .HasColumnType("timestamp with time zone");
 
                     b.Property<string>("Description")
                         .HasColumnType("text");
@@ -545,7 +545,7 @@ namespace PAP.Domain.Migrations
                         .HasColumnType("text");
 
                     b.Property<DateTime?>("VoteDeadline")
-                        .HasColumnType("timestamp without time zone");
+                        .HasColumnType("timestamp with time zone");
 
                     b.HasKey("ID");
 
@@ -614,7 +614,7 @@ namespace PAP.Domain.Migrations
                         .HasColumnType("text");
 
                     b.Property<DateTime>("CreationDate")
-                        .HasColumnType("timestamp without time zone");
+                        .HasColumnType("timestamp with time zone");
 
                     b.Property<int?>("PersonID")
                         .HasColumnType("integer");
@@ -675,7 +675,7 @@ namespace PAP.Domain.Migrations
                         .HasColumnType("text");
 
                     b.Property<DateTime>("LastUpdated")
-                        .HasColumnType("timestamp without time zone");
+                        .HasColumnType("timestamp with time zone");
 
                     b.Property<string>("TelephoneNumber")
                         .HasColumnType("text");

@@ -148,6 +148,14 @@ namespace PAP.Domain.DAL
         //.EnableDetailedErrors()
         //.EnableSensitiveDataLogging();
 
+
+        protected override void ConfigureConventions(ModelConfigurationBuilder configurationBuilder)
+        {
+            // Konfiguriert alle DateTime-Properties global als 'timestamp with time zone'
+            configurationBuilder.Properties<DateTime>().HaveColumnType("timestamp with time zone");
+        }
+
+
         public override async Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)
         {
             if (!ChangeTracker.AutoDetectChangesEnabled) ChangeTracker.DetectChanges();
@@ -191,7 +199,7 @@ namespace PAP.Domain.DAL
             .Entries<Vote>()
             .Where(e => e.State == EntityState.Modified).Select(e => e.Entity))
             {
-                if (!entry.DateVoted.HasValue) entry.DateVoted = DateTime.Now;
+                if (!entry.DateVoted.HasValue) entry.DateVoted = DateTime.UtcNow;
             }
         }
 
@@ -201,7 +209,7 @@ namespace PAP.Domain.DAL
             .Entries<PAPFile>()
             .Where(e => e.State == EntityState.Added))
             {
-                entry.Entity.UploadDate = DateTime.Now;
+                entry.Entity.UploadDate = DateTime.UtcNow;
             }
         }
 
@@ -211,7 +219,7 @@ namespace PAP.Domain.DAL
             .Entries<Person>()
             .Where(e => e.State == EntityState.Modified || e.State == EntityState.Added))
             {
-                entry.Entity.LastUpdated = DateTime.Now;
+                entry.Entity.LastUpdated = DateTime.UtcNow;
             }
         }
 
@@ -221,7 +229,7 @@ namespace PAP.Domain.DAL
             .Entries<Project>()
             .Where(e => e.State == EntityState.Added))
             {
-                entry.Entity.DateCreated = DateTime.Now;
+                entry.Entity.DateCreated = DateTime.UtcNow;
             }
         }
 
@@ -231,7 +239,7 @@ namespace PAP.Domain.DAL
             .Entries<MaterialAbstraction>()
             .Where(e => e.State == EntityState.Added))
             {
-                entry.Entity.DateCreated = DateTime.Now;
+                entry.Entity.DateCreated = DateTime.UtcNow;
             }
         }
 
@@ -241,7 +249,7 @@ namespace PAP.Domain.DAL
             .Entries<MaterialRequest>()
             .Where(e => e.State == EntityState.Added).Select(e => e.Entity))
             {
-                entry.DateCreated = DateTime.Now;
+                entry.DateCreated = DateTime.UtcNow;
                 entry.Status = RequestStatus.Requested;
             }
         }
@@ -252,7 +260,7 @@ namespace PAP.Domain.DAL
             .Entries<MaterialListRequest>()
             .Where(e => e.State == EntityState.Added).Select(e => e.Entity))
             {
-                entry.DateCreated = DateTime.Now;
+                entry.DateCreated = DateTime.UtcNow;
                 entry.Status = RequestStatus.Requested;
             }
         }
@@ -263,7 +271,7 @@ namespace PAP.Domain.DAL
             .Entries<DataAbstraction>()
             .Where(e => e.State == EntityState.Added).Select(e => e.Entity))
             {
-                entry.DateCreated = DateTime.Now;
+                entry.DateCreated = DateTime.UtcNow;
             }
         }
 
@@ -273,7 +281,7 @@ namespace PAP.Domain.DAL
             .Entries<DataRequest>()
             .Where(e => e.State == EntityState.Added).Select(e => e.Entity))
             {
-                entry.DateCreated = DateTime.Now;
+                entry.DateCreated = DateTime.UtcNow;
                 entry.Status = RequestStatus.Requested;
             }
         }

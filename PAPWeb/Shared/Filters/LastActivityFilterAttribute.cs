@@ -19,16 +19,20 @@ namespace PAP.Web.Shared.Filters
     {
         private readonly UserManager _userManager = usermanager;
 
-        public override void OnActionExecuting(ActionExecutingContext context)
+        public override async Task OnActionExecutionAsync(ActionExecutingContext context, ActionExecutionDelegate next)
         {
-            bool isAuthenticated = context.HttpContext.User.Identity!.IsAuthenticated;
-            if (isAuthenticated)
+            var user = context.HttpContext.User;
+
+            if (user?.Identity?.IsAuthenticated == true)
             {
-                string? name = context.HttpContext?.User?.Identity?.Name;
-                if (name != null) _userManager.SetLastActivityDate(name, DateTime.Now);
+                var name = user.Identity?.Name;
+                if (!string.IsNullOrWhiteSpace(name))
+                {
+                    await _userManager.SetLastActivityDateAsync(name, DateTime.UtcNow);
+                }
             }
 
-            base.OnActionExecuting(context);
+            await next();
         }
     }
 }

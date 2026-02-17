@@ -79,7 +79,7 @@ namespace PAPWorker.Workers
 
                         prop.Timeline.Add(new ProjectTimeline
                         {
-                            CreationDate = DateTime.Now,
+                            CreationDate = DateTime.UtcNow,
                             Status = prop.Status,
                             Person = prop.Requester,
                             Comment = "Projekt durch Fdpg-Schnittstelle angelegt"

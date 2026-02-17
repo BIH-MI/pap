@@ -26,33 +26,49 @@ namespace PAP.Web.Shared.Filters
             IdentyfierName = identifier;
         }
 
-        public override void OnActionExecuting(ActionExecutingContext context)
+        public override async Task OnActionExecutionAsync(ActionExecutingContext context, ActionExecutionDelegate next)
         {
             var project = GetProject(context);
+
             if (context.Controller is Controller controller)
             {
                 if (project == null)
                 {
                     controller.AddNotification(Resource.MessageProjectNotFound, NotificationType.Info);
+
                     context.Result = new RedirectToRouteResult(
                         new RouteValueDictionary(new { controller = "Committee", action = "Index" })
                     );
+
+                    return; // interrupt pipeline if projet wasn't found
                 }
-                else
+
+                // members of an active committee round
+                var members = await GetCommitteeMembers(project);
+
+                if (!members.Any())
                 {
-                    var members = GetCommitteeMembers(project).Result;
-                    // actual members of committee round
-                    if (!members.Any())
+                    var hasVotes = project.Votes?.Count != 0;
+
+                    if (!hasVotes)
                     {
                         controller.AddNotification(Resource.MessageNoVoteExists, NotificationType.Warning);
+
                         context.Result = new RedirectToRouteResult(
                             new RouteValueDictionary(new { controller = "Committee", action = "Index" })
                         );
+
+                        return; // interrupt pipeline here
                     }
                 }
             }
 
-            base.OnActionExecuting(context);
+            await base.OnActionExecutionAsync(context, next);
+
+            if (context.Result == null)
+            {
+                await next();
+            }
         }
     }
 }

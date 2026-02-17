@@ -22,6 +22,7 @@ namespace PAP.Web.Shared.Filters
     public class AssignedOrOwnedFilter : ProjectFilterAttribute
     {
         private readonly IStringLocalizer<Resource> _localizer;
+
         public AssignedOrOwnedFilter(ProjectManager projectManager, string identifier, IStringLocalizer<Resource> localizer) : base(projectManager)
         {
             IdentyfierName = identifier;
@@ -31,27 +32,57 @@ namespace PAP.Web.Shared.Filters
         public override void OnActionExecuting(ActionExecutingContext context)
         {
             var project = GetProject(context);
-            var username = context?.HttpContext?.User?.Identity?.Name;
 
-            if (context != null && context.Controller is Controller controller)
+            var username = context.HttpContext.User?.Identity?.Name;
+            if (string.IsNullOrWhiteSpace(username))
             {
-                if (project == null)
+                if (context.Controller is Controller c0)
                 {
-                    controller.AddNotification(_localizer["MessageProjectNotFound"], NotificationType.Info);
-                    context.Result = new RedirectToRouteResult(new { controller = context.RouteData.Values["controller"], action = "Index" });
-                }
-                else
-                {
-                    if (!project.CommitteeMembers.Any(m => m.Email == username)
-                        && project.Requester?.Email != username
-                        && project.PrimaryCoordinator != null && project.PrimaryCoordinator?.Email != username &&
-                            project.SecondaryCoordinator?.Email != username)
+                    c0.AddNotification(_localizer["MessageProjectAccessNotAuthorized"], NotificationType.Warning);
+                    context.Result = new RedirectToRouteResult(new
                     {
-                        controller.AddNotification(_localizer["MessageProjectAccessNotAuthorized"], NotificationType.Warning);
-                        context.Result = new RedirectToRouteResult(new { controller = context.RouteData.Values["controller"], action = "Index" });
-                    }
+                        controller = context.RouteData.Values["controller"]?.ToString(),
+                        action = "Index"
+                    });
                 }
+                return;
             }
+
+            if (context.Controller is not Controller controller)
+                return;
+
+            if (project is null)
+            {
+                controller.AddNotification(_localizer["MessageProjectNotFound"], NotificationType.Info);
+                context.Result = new RedirectToRouteResult(new
+                {
+                    controller = context.RouteData.Values["controller"]?.ToString(),
+                    action = "Index"
+                });
+                return;
+            }
+
+            static bool EqEmail(string? a, string b) => !string.IsNullOrWhiteSpace(a) && string.Equals(a, b, StringComparison.OrdinalIgnoreCase);
+
+            var isMember = project.CommitteeMembers?.Any(m => EqEmail(m?.Email, username)) == true;
+            var isRequester = EqEmail(project.Requester?.Email, username);
+            var isPrimary = EqEmail(project.PrimaryCoordinator?.Email, username);
+            var isSecondary = EqEmail(project.SecondaryCoordinator?.Email, username);
+
+            var authorized = isMember || isRequester || isPrimary || isSecondary;
+
+            if (!authorized)
+            {
+                controller.AddNotification(_localizer["MessageProjectAccessNotAuthorized"], NotificationType.Warning);
+                context.Result = new RedirectToRouteResult(new
+                {
+                    controller = context.RouteData.Values["controller"]?.ToString(),
+                    action = "Index"
+                });
+                return;
+            }
+
+            base.OnActionExecuting(context);
         }
     }
 }

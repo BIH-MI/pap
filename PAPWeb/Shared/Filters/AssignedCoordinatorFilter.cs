@@ -36,6 +36,8 @@ namespace PAP.Web.Shared.Filters
                     context.Result = new RedirectToRouteResult(
                         new RouteValueDictionary(new { controller = "Project", action = "Index" })
                     );
+
+                    return;
                 }
                 else
                 {
@@ -48,6 +50,8 @@ namespace PAP.Web.Shared.Filters
                         context.Result = new RedirectToRouteResult(
                             new RouteValueDictionary(new { controller = "Project", action = "Index" })
                         );
+
+                        return;
                     }
                 }
             }

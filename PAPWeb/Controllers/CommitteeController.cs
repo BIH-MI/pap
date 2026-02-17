@@ -200,7 +200,7 @@ namespace PAP.Web.Controllers
             var person = await _personManager.GetByUserIdAsync(user!.Id);
 
             var model = _mapper.Map<DetailsCommitteeViewModel>(project);
-            var votes = await _projectManager.GetVotesForPersonAsync(project.ID, person!.ID);
+            var votes = await _projectManager.GetVotesForPersonAsync(project!.ID, person!.ID);
             var userVote = _mapper.Map<CreateVoteViewModel>(votes.OrderBy(d => d.DateCreated).LastOrDefault()); // vote of a user
             var options = _mapper.Map<IDictionary<string, string>>(Enum.GetValues(typeof(VoteStatus)));
             options.Remove(nameof(VoteStatus.Open));
@@ -430,7 +430,7 @@ namespace PAP.Web.Controllers
             var m = new CommitteeCommentViewModel()
             {
                 AuthorFullName = person.FullName,
-                DateCreated = DateTime.Now,
+                DateCreated = DateTime.UtcNow,
                 Text = model.Text,
             };
 

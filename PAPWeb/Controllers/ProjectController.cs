@@ -32,7 +32,6 @@ using PAP.Web.Shared.User;
 
 namespace PAP.Web.Controllers
 {
-#pragma warning disable S6934
     public class ProjectController(IStringLocalizer<Resource> localizer,
         ProjectManager projectManager,
         IMapper mapper,
@@ -52,13 +51,9 @@ namespace PAP.Web.Controllers
             return View();
         }
 
-
-
         // GET: Project/Create
         [HttpGet]
         [Permission(PAPPermissions.CreateRequests)]
-
-        // [ValidateModelExport]
         public async Task<IActionResult> Create(string module, [FromServices] TenantManager tenantManager)
         {
             var userId = userManager.GetUserId(User);
@@ -83,8 +78,6 @@ namespace PAP.Web.Controllers
         }
 
         [HttpPost]
-
-        // [ValidateModelImport]
         [Permission(PAPPermissions.CreateRequests)]
         public async Task<IActionResult> Create(CreateProjectViewModel model, [FromServices] TenantManager tenantManager)
         {
@@ -138,8 +131,6 @@ namespace PAP.Web.Controllers
         // GET: Project/Edit
         [TypeFilter<ProjectOwnerFilter>(Arguments = [nameof(id)])]
         [Permission(PAPPermissions.UpdateRequests)]
-
-        // [ValidateModelImport]
         public async Task<IActionResult> Edit(int id, string returnUrl = "~/")
         {
             ViewData["returnUrl"] = returnUrl;
@@ -162,7 +153,6 @@ namespace PAP.Web.Controllers
         [HttpPost]
         [TypeFilter<ProjectOwnerFilter>(Arguments = ["id"])]
         [Permission(PAPPermissions.UpdateRequests)]
-        // [ValidateModelExport]
         public async Task<IActionResult> Edit(EditProjectViewModel model, int id, string returnUrl = "~/")
         {
             if (!ModelState.IsValid)

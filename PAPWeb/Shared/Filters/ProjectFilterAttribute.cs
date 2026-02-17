@@ -22,17 +22,51 @@ namespace PAP.Web.Shared.Filters
         private readonly ProjectManager _projectManager = projectManager;
         public string? IdentyfierName { get; set; }
 
-        public Project? GetProject(ActionExecutingContext filterContext)
+        public Project? GetProject(ActionExecutingContext context)
         {
-            Project? project = null;
-            if (IdentyfierName != null && filterContext.ModelState.TryGetValue(IdentyfierName, out var modelState)
-                && modelState.RawValue is string id && !string.IsNullOrEmpty(id))
+            if (string.IsNullOrWhiteSpace(IdentyfierName))
+                return null;
+
+            if (context.ActionArguments.TryGetValue(IdentyfierName, out var arg))
             {
-                project = _projectManager.Get(int.Parse(id));
-                return project;
+                if (TryToInt(arg, out var id))
+                    return _projectManager.Get(id);
             }
 
-            return project;
+            if (context.RouteData.Values.TryGetValue(IdentyfierName, out var routeValue))
+            {
+                if (TryToInt(routeValue, out var id))
+                    return _projectManager.Get(id);
+            }
+
+            var q = context.HttpContext.Request.Query[IdentyfierName];
+            if (!string.IsNullOrEmpty(q) && int.TryParse(q.ToString(), out var qid))
+                return _projectManager.Get(qid);
+
+            if (context.ModelState.TryGetValue(IdentyfierName, out var modelState))
+            {
+                if (TryToInt(modelState.RawValue, out var mid))
+                    return _projectManager.Get(mid);
+            }
+
+            return null;
+        }
+
+        private static bool TryToInt(object? value, out int id)
+        {
+            id = default;
+            if (value is null) return false;
+
+            if (value is int i) { id = i; return true; }
+            if (value is long l && l is >= int.MinValue and <= int.MaxValue) { id = (int)l; return true; }
+
+            if (value is string s)
+                return int.TryParse(s, out id);
+
+            if (value is string[] arr && arr.Length > 0)
+                return int.TryParse(arr[0], out id);
+
+            return int.TryParse(value.ToString(), out id);
         }
 
         public async Task<IEnumerable<Domain.Models.PAP.User.Person>> GetCommitteeMembers(Project project)

@@ -60,7 +60,7 @@ namespace PAP.Web.Data
                     AcademicTitle = AcademicTitle.None,
                     Email = initialUserEmail,
                     UserID = adminId,
-                    LastUpdated = DateTime.Now,
+                    LastUpdated = DateTime.UtcNow,
                 });
         }
 
@@ -201,14 +201,14 @@ namespace PAP.Web.Data
         {
             /*AMG_0_2016*/
             var project = await context.Projects.FirstAsync(x => x.PublicID.Equals("AMG_0_2016"));
-            project.VoteDeadline = DateTime.Now.AddDays(10);
+            project.VoteDeadline = DateTime.UtcNow.AddDays(10);
 
             context.Votes.Add(
                 new Vote
                 {
                     Status = VoteStatus.Open,
                     Project = project,
-                    DateCreated = DateTime.Now.AddDays(-2),
+                    DateCreated = DateTime.UtcNow.AddDays(-2),
                     Person = await context.Persons.FirstAsync(x => x.FirstName == "Max"),
                 });
 
@@ -217,7 +217,7 @@ namespace PAP.Web.Data
                 {
                     Status = VoteStatus.Open,
                     Project = project,
-                    DateCreated = DateTime.Now.AddDays(-2).AddHours(-1),
+                    DateCreated = DateTime.UtcNow.AddDays(-2).AddHours(-1),
                     Person = await context.Persons.FirstAsync(x => x.FirstName == "Moritz"),
                 });
 
@@ -226,8 +226,8 @@ namespace PAP.Web.Data
                 {
                     Status = VoteStatus.Approved,
                     Project = project,
-                    DateCreated = DateTime.Now.AddDays(-1),
-                    DateVoted = DateTime.Now.AddDays(-1),
+                    DateCreated = DateTime.UtcNow.AddDays(-1),
+                    DateVoted = DateTime.UtcNow.AddDays(-1),
                     Person = await context.Persons.FirstAsync(x => x.FirstName == "Moritz"),
                     Comment = "Alles Klar."
                 });
@@ -236,21 +236,21 @@ namespace PAP.Web.Data
                new CommitteeComment
                {
                    Author = await context.Persons.FirstAsync(x => x.FirstName == "Moritz"),
-                   DateCreated = DateTime.Now.AddDays(-1).AddMinutes(10),
+                   DateCreated = DateTime.UtcNow.AddDays(-1).AddMinutes(10),
                    Project = project,
                    Text = "Stimm mal ab, Max!"
                });
 
             /*R_4_2015*/
             project = await context.Projects.FirstAsync(x => x.PublicID.Equals("R_4_2015"));
-            project.VoteDeadline = DateTime.Now.AddDays(30);
+            project.VoteDeadline = DateTime.UtcNow.AddDays(30);
 
             context.Votes.Add(
                 new Vote
                 {
                     Status = VoteStatus.Open,
                     Project = project,
-                    DateCreated = DateTime.Now.AddYears(-3).AddHours(-1).AddMinutes(-23),
+                    DateCreated = DateTime.UtcNow.AddYears(-3).AddHours(-1).AddMinutes(-23),
                     Person = await context.Persons.FirstAsync(x => x.FirstName == "Max"),
                 });
 
@@ -259,8 +259,8 @@ namespace PAP.Web.Data
                 {
                     Status = VoteStatus.Approved,
                     Project = project,
-                    DateCreated = DateTime.Now.AddYears(-3).AddDays(10).AddHours(-2).AddMinutes(10),
-                    DateVoted = DateTime.Now.AddYears(-3).AddDays(10).AddHours(-2).AddMinutes(-23),
+                    DateCreated = DateTime.UtcNow.AddYears(-3).AddDays(10).AddHours(-2).AddMinutes(10),
+                    DateVoted = DateTime.UtcNow.AddYears(-3).AddDays(10).AddHours(-2).AddMinutes(-23),
                     Person = await context.Persons.FirstAsync(x => x.FirstName == "Max"),
                     Comment = "Okay."
                 });
@@ -270,7 +270,7 @@ namespace PAP.Web.Data
                 {
                     Status = VoteStatus.Open,
                     Project = project,
-                    DateCreated = DateTime.Now.AddYears(-3).AddHours(-1).AddMinutes(33),
+                    DateCreated = DateTime.UtcNow.AddYears(-3).AddHours(-1).AddMinutes(33),
                     Person = await context.Persons.FirstAsync(x => x.FirstName == "Moritz")
                 });
 
@@ -279,8 +279,8 @@ namespace PAP.Web.Data
                 {
                     Status = VoteStatus.Approved,
                     Project = project,
-                    DateCreated = DateTime.Now.AddYears(-3).AddDays(9).AddHours(-1).AddMinutes(33),
-                    DateVoted = DateTime.Now.AddYears(-3).AddDays(9).AddHours(-1).AddMinutes(33),
+                    DateCreated = DateTime.UtcNow.AddYears(-3).AddDays(9).AddHours(-1).AddMinutes(33),
+                    DateVoted = DateTime.UtcNow.AddYears(-3).AddDays(9).AddHours(-1).AddMinutes(33),
                     Person = await context.Persons.FirstAsync(x => x.FirstName == "Moritz")
                 });
 
@@ -299,7 +299,7 @@ namespace PAP.Web.Data
                     AcademicTitle = AcademicTitle.None,
                     Email = "michael@mustermann.de",
                     UserID = (await userManager.FindByEmailAsync("michael@mustermann.de")).Id,
-                    LastUpdated = DateTime.Now,
+                    LastUpdated = DateTime.UtcNow,
                     TelephoneNumber = "0012/110220",
                 });
             context.Persons.Add(
@@ -310,7 +310,7 @@ namespace PAP.Web.Data
                     AcademicTitle = AcademicTitle.None,
                     Email = "demo@user.de",
                     UserID = (await userManager.FindByEmailAsync("demo@user.de")).Id,
-                    LastUpdated = DateTime.Now,
+                    LastUpdated = DateTime.UtcNow,
                     TelephoneNumber = "4567/456789",
                 });
             context.Persons.Add(
@@ -321,7 +321,7 @@ namespace PAP.Web.Data
                     AcademicTitle = AcademicTitle.None,
                     Email = "marie@mustermann.de",
                     UserID = (await userManager.FindByEmailAsync("marie@mustermann.de")).Id,
-                    LastUpdated = DateTime.Now,
+                    LastUpdated = DateTime.UtcNow,
                     TelephoneNumber = "4567/456789",
                 });
             context.Persons.Add(
@@ -332,7 +332,7 @@ namespace PAP.Web.Data
                     AcademicTitle = AcademicTitle.ProfDr,
                     Email = "max@mustermann.de",
                     UserID = (await userManager.FindByEmailAsync("max@mustermann.de")).Id,
-                    LastUpdated = DateTime.Now,
+                    LastUpdated = DateTime.UtcNow,
                     TelephoneNumber = "0123/456789",
                 });
             context.Persons.Add(
@@ -353,7 +353,7 @@ namespace PAP.Web.Data
                     AcademicTitle = AcademicTitle.None,
                     Email = "moritz@mueller.de",
                     UserID = (await userManager.FindByEmailAsync("moritz@mueller.de")).Id,
-                    LastUpdated = DateTime.Now.AddDays(-1),
+                    LastUpdated = DateTime.UtcNow.AddDays(-1),
                     TelephoneNumber = "0012/000010",
                 });
             context.Persons.Add(
@@ -364,7 +364,7 @@ namespace PAP.Web.Data
                     AcademicTitle = AcademicTitle.None,
                     Email = "mario@pap.de",
                     UserID = (await userManager.FindByEmailAsync("mario@pap.de")).Id,
-                    LastUpdated = DateTime.Now.AddDays(-3),
+                    LastUpdated = DateTime.UtcNow.AddDays(-3),
                     TelephoneNumber = "030/123456",
                 });
 
@@ -496,13 +496,13 @@ namespace PAP.Web.Data
             project.Timeline = [
                 new()
                 {
-                    CreationDate = DateTime.Now.AddYears(-4).AddDays(11).AddHours(12).AddMinutes(5),
+                    CreationDate = DateTime.UtcNow.AddYears(-4).AddDays(11).AddHours(12).AddMinutes(5),
                     Status = ProjectStatus.Draft,
                     Person = project.Requester
                 },
                 new()
                 {
-                    CreationDate = DateTime.Now.AddYears(-4).AddDays(11).AddHours(12).AddMinutes(10),
+                    CreationDate = DateTime.UtcNow.AddYears(-4).AddDays(11).AddHours(12).AddMinutes(10),
                     Status = ProjectStatus.Review,
                     Person = project.Requester
                 }
@@ -512,35 +512,35 @@ namespace PAP.Web.Data
             project.Timeline = [
                 new()
                 {
-                    CreationDate = DateTime.Now.AddYears(-1).AddDays(90).AddHours(10).AddMinutes(5),
+                    CreationDate = DateTime.UtcNow.AddYears(-1).AddDays(90).AddHours(10).AddMinutes(5),
                     Status = ProjectStatus.Review,
                     Comment = "Kommentar",
                     Person = project.Requester
                 },
                 new()
                 {
-                    CreationDate = DateTime.Now.AddYears(-1).AddDays(90).AddHours(10).AddMinutes(5),
+                    CreationDate = DateTime.UtcNow.AddYears(-1).AddDays(90).AddHours(10).AddMinutes(5),
                     Status = ProjectStatus.Review,
                     Comment = "Kommentar",
                     Person = project.Requester
                 },
                 new()
                 {
-                    CreationDate = DateTime.Now.AddYears(-1).AddDays(92).AddHours(10).AddMinutes(5),
+                    CreationDate = DateTime.UtcNow.AddYears(-1).AddDays(92).AddHours(10).AddMinutes(5),
                     Status = ProjectStatus.InCommittee,
                     Comment = "Kommentar",
                     Person = project.PrimaryCoordinator
                 },
                 new()
                 {
-                    CreationDate = DateTime.Now.AddYears(-1).AddDays(99).AddHours(-3).AddMinutes(7),
+                    CreationDate = DateTime.UtcNow.AddYears(-1).AddDays(99).AddHours(-3).AddMinutes(7),
                     Status = ProjectStatus.Approved,
                     Comment = "Kommentar",
                     Person = project.PrimaryCoordinator
                 },
                 new()
                 {
-                    CreationDate = DateTime.Now.AddYears(-1).AddDays(103).AddHours(4).AddMinutes(-4),
+                    CreationDate = DateTime.UtcNow.AddYears(-1).AddDays(103).AddHours(4).AddMinutes(-4),
                     Status = ProjectStatus.Completed,
                     Comment = "Kommentar",
                     Person = project.PrimaryCoordinator
@@ -551,7 +551,7 @@ namespace PAP.Web.Data
             project.Timeline = [
                 new()
                 {
-                    CreationDate = DateTime.Now.AddYears(-1).AddDays(-10).AddHours(3).AddMinutes(-10),
+                    CreationDate = DateTime.UtcNow.AddYears(-1).AddDays(-10).AddHours(3).AddMinutes(-10),
                     Status = ProjectStatus.Draft,
                     Comment = "Kommentar",
                     Person = project.Requester
@@ -560,13 +560,13 @@ namespace PAP.Web.Data
 
             await context.SaveChangesAsync();
 
-            (await context.Projects.FirstAsync(x => x.PublicID.Equals("AMG_0_2016"))).DateCreated = DateTime.Now.AddDays(-10).AddHours(3).AddMinutes(-10);
-            (await context.Projects.FirstAsync(x => x.PublicID.Equals("R_0_2012"))).DateCreated = DateTime.Now.AddYears(-4).AddDays(11).AddHours(12).AddMinutes(5);
-            (await context.Projects.FirstAsync(x => x.PublicID.Equals("R_1_2013"))).DateCreated = DateTime.Now.AddYears(-3).AddDays(1).AddHours(-2).AddMinutes(-23);
-            (await context.Projects.FirstAsync(x => x.PublicID.Equals("R_2_2014"))).DateCreated = DateTime.Now.AddYears(-2).AddDays(-1).AddHours(-1).AddMinutes(-1);
-            (await context.Projects.FirstAsync(x => x.PublicID.Equals("R_4_2015"))).DateCreated = DateTime.Now.AddYears(-1).AddDays(90).AddHours(10).AddMinutes(5);
-            (await context.Projects.FirstAsync(x => x.PublicID.Equals("R_6_2016"))).DateCreated = DateTime.Now.AddDays(-2).AddHours(-1).AddMinutes(20);
-            (await context.Projects.FirstAsync(x => x.PublicID.Equals("R_5_2016"))).DateCreated = DateTime.Now.AddDays(-10).AddHours(-1).AddMinutes(20);
+            (await context.Projects.FirstAsync(x => x.PublicID.Equals("AMG_0_2016"))).DateCreated = DateTime.UtcNow.AddDays(-10).AddHours(3).AddMinutes(-10);
+            (await context.Projects.FirstAsync(x => x.PublicID.Equals("R_0_2012"))).DateCreated = DateTime.UtcNow.AddYears(-4).AddDays(11).AddHours(12).AddMinutes(5);
+            (await context.Projects.FirstAsync(x => x.PublicID.Equals("R_1_2013"))).DateCreated = DateTime.UtcNow.AddYears(-3).AddDays(1).AddHours(-2).AddMinutes(-23);
+            (await context.Projects.FirstAsync(x => x.PublicID.Equals("R_2_2014"))).DateCreated = DateTime.UtcNow.AddYears(-2).AddDays(-1).AddHours(-1).AddMinutes(-1);
+            (await context.Projects.FirstAsync(x => x.PublicID.Equals("R_4_2015"))).DateCreated = DateTime.UtcNow.AddYears(-1).AddDays(90).AddHours(10).AddMinutes(5);
+            (await context.Projects.FirstAsync(x => x.PublicID.Equals("R_6_2016"))).DateCreated = DateTime.UtcNow.AddDays(-2).AddHours(-1).AddMinutes(20);
+            (await context.Projects.FirstAsync(x => x.PublicID.Equals("R_5_2016"))).DateCreated = DateTime.UtcNow.AddDays(-10).AddHours(-1).AddMinutes(20);
 
             await context.SaveChangesAsync();
         }

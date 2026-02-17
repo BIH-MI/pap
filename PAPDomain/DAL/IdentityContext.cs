@@ -55,6 +55,12 @@ namespace PAP.Domain.DAL
         //.EnableDetailedErrors()
         //.EnableSensitiveDataLogging();
 
+        protected override void ConfigureConventions(ModelConfigurationBuilder configurationBuilder)
+        {
+            // Konfiguriert alle DateTime-Properties global als 'timestamp with time zone'
+            configurationBuilder.Properties<DateTime>().HaveColumnType("timestamp with time zone");
+        }
+
         /// <summary>
         ///
         /// </summary>
@@ -199,7 +205,7 @@ namespace PAP.Domain.DAL
             foreach (var entity in entities)
             {
                 var user = entity;
-                user.DateCreated = DateTime.Now;
+                user.DateCreated = DateTime.UtcNow;
             }
         }
 
@@ -214,7 +220,7 @@ namespace PAP.Domain.DAL
                     == entity.CurrentValues[nameof(ApplicationUser.LastActivityDate)])
                 {
                     var user = entity.Entity;
-                    user.UpdatedAt = DateTime.Now;
+                    user.UpdatedAt = DateTime.UtcNow;
                 }
             }
         }

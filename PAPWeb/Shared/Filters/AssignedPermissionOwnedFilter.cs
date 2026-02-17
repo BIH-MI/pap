@@ -18,7 +18,6 @@ using PAP.Resources;
 using PAP.Web.Extensions;
 using PAP.Web.Shared.Authorization;
 using PAP.Web.Shared.Projects;
-using PAP.Web.Shared.Tenant;
 
 namespace PAP.Web.Shared.Filters
 {
@@ -42,33 +41,62 @@ namespace PAP.Web.Shared.Filters
             _authService = authService;
         }
 
-        public override void OnActionExecuting(ActionExecutingContext context)
+        public override async Task OnActionExecutionAsync(ActionExecutingContext context, ActionExecutionDelegate next)
         {
             var project = GetProject(context);
-            var username = context?.HttpContext?.User?.Identity?.Name;
+            var username = context.HttpContext.User?.Identity?.Name;
 
-            if (context != null && context.Controller is Controller controller)
+            if (context.Controller is not Controller controller)
             {
-                if (project == null)
-                {
-                    controller.AddNotification(_localizer["MessageProjectNotFound"], NotificationType.Info);
-                    context.Result = new RedirectToRouteResult(new { controller = context.RouteData.Values["controller"], action = "Index" });
-                }
-                else
-                {
-                    if (
-                            !project.CommitteeMembers.Any(m => m.Email == username)
-                            && project.Requester?.Email != username
-                            && project.PrimaryCoordinator?.Email != username
-                            && project.SecondaryCoordinator?.Email != username
-                            && !_authService.AuthorizePermissionsAsync(context.HttpContext.User, project.Tenant, _permissions).Result
-                        )
-                    {
-                        controller.AddNotification(_localizer["MessageProjectAccessNotAuthorized"], NotificationType.Warning);
-                        context.Result = new RedirectToRouteResult(new { controller = context.RouteData.Values["controller"], action = "Index" });
-                    }
-                }
+                await next();
+                return;
             }
+
+            if (project is null)
+            {
+                controller.AddNotification(_localizer["MessageProjectNotFound"], NotificationType.Info);
+                context.Result = new RedirectToRouteResult(new
+                {
+                    controller = context.RouteData.Values["controller"]?.ToString(),
+                    action = "Index"
+                });
+                return;
+            }
+
+            if (string.IsNullOrWhiteSpace(username))
+            {
+                controller.AddNotification(_localizer["MessageProjectAccessNotAuthorized"], NotificationType.Warning);
+                context.Result = new RedirectToRouteResult(new
+                {
+                    controller = context.RouteData.Values["controller"]?.ToString(),
+                    action = "Index"
+                });
+                return;
+            }
+
+            static bool EqEmail(string? a, string b) => !string.IsNullOrWhiteSpace(a) && string.Equals(a, b, StringComparison.OrdinalIgnoreCase);
+
+            var hasVoted = project.Votes?.Any(v => EqEmail(v?.Person?.Email, username)) == true;
+            var isRequester = EqEmail(project.Requester?.Email, username);
+            var isPrimary = EqEmail(project.PrimaryCoordinator?.Email, username);
+            var isSecondary = EqEmail(project.SecondaryCoordinator?.Email, username);
+
+            var hasPermission = await _authService.AuthorizePermissionsAsync(context.HttpContext.User!, project.Tenant, _permissions);
+
+            var authorized = hasVoted || isRequester || isPrimary || isSecondary || hasPermission;
+
+            if (!authorized)
+            {
+                controller.AddNotification(_localizer["MessageProjectAccessNotAuthorized"], NotificationType.Warning);
+                context.Result = new RedirectToRouteResult(new
+                {
+                    controller = context.RouteData.Values["controller"]?.ToString(),
+                    action = "Index"
+                });
+                return;
+            }
+
+            await next();
         }
     }
 }
