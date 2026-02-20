@@ -18,7 +18,7 @@ namespace PAP.Domain.Migrations.Identity
 #pragma warning disable 612, 618
             modelBuilder
                 .HasDefaultSchema("PAP")
-                .HasAnnotation("ProductVersion", "9.0.1")
+                .HasAnnotation("ProductVersion", "9.0.13")
                 .HasAnnotation("Proxies:ChangeTracking", false)
                 .HasAnnotation("Proxies:CheckEquality", false)
                 .HasAnnotation("Proxies:LazyLoading", true)
@@ -47,6 +47,9 @@ namespace PAP.Domain.Migrations.Identity
                         .HasColumnType("character varying(256)");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("Name")
+                        .IsUnique();
 
                     b.HasIndex("NormalizedName")
                         .IsUnique()
@@ -261,9 +264,11 @@ namespace PAP.Domain.Migrations.Identity
 
                     b.HasKey("RoleId", "UserId", "TenantId");
 
-                    b.HasIndex("TenantId");
+                    b.HasIndex("TenantId")
+                        .HasDatabaseName("IX_UserRoleTenants_TenantId");
 
-                    b.HasIndex("UserId");
+                    b.HasIndex("UserId", "TenantId")
+                        .HasDatabaseName("IX_UserRoleTenants_User_Tenant");
 
                     b.ToTable("UserRoleTenant", "PAP");
                 });
@@ -297,10 +302,15 @@ namespace PAP.Domain.Migrations.Identity
                         .HasColumnType("text")
                         .HasColumnOrder(1);
 
+                    b.Property<string>("ApplicationUserId")
+                        .HasColumnType("text");
+
                     b.Property<DateTimeOffset>("CreateDate")
                         .HasColumnType("timestamp with time zone");
 
                     b.HasKey("PasswordHash", "UserId");
+
+                    b.HasIndex("ApplicationUserId");
 
                     b.HasIndex("UserId");
 
@@ -389,8 +399,12 @@ namespace PAP.Domain.Migrations.Identity
 
             modelBuilder.Entity("PAP.Domain.Models.Identity.PreviousPassword", b =>
                 {
-                    b.HasOne("PAP.Domain.Models.Identity.ApplicationUser", "User")
+                    b.HasOne("PAP.Domain.Models.Identity.ApplicationUser", null)
                         .WithMany("PreviousUserPasswords")
+                        .HasForeignKey("ApplicationUserId");
+
+                    b.HasOne("PAP.Domain.Models.Identity.ApplicationUser", "User")
+                        .WithMany()
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();

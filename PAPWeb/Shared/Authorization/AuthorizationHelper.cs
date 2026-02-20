@@ -44,23 +44,6 @@ namespace PAP.Web.Shared.Authorization
             }
         }
 
-        //public static bool ContextHasTenantPermission(HttpContext context, string tenantId, string permission)
-        //{
-        //    if (context == null) return false;
-
-        //    return ContextHasTenantPermission(context.User, tenantId, permission);
-        //}
-
-
-
-        //public static bool ContextHasTenantPermission(ClaimsPrincipal user, string tenantId, string permission)
-        //{
-        //    var expected = $"{tenantId}:{permission}";
-        //    var claimPermissions = GetPermissions(user); 
-
-        //    return claimPermissions.Contains(expected);
-        //}
-
         public static IEnumerable<string> GetPermissions(HttpContext context)
         {
             ArgumentNullException.ThrowIfNull(context);

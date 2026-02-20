@@ -65,6 +65,7 @@ namespace PAP.Web.Areas.Identity.Controllers
         // POST: /Account/Login
         [HttpPost]
         [AllowAnonymous]
+        [IgnoreAntiforgeryToken]
         [AllowXRequestsEveryXSeconds(Name = "Login", Message = "XRequest_Message", Requests = 20, Seconds = 60)]
         public async Task<IActionResult> Login(
             LoginViewModel model,
@@ -843,7 +844,8 @@ namespace PAP.Web.Areas.Identity.Controllers
                 {
                     UserName = username,
                     Email = username,
-                    Language = lang
+                    Language = lang,
+                    IsApproved = manually
                 };
 
                 var result = await userManager.CreateAsync(user, password);

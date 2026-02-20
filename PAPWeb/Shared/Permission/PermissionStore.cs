@@ -78,17 +78,6 @@ namespace PAP.Web.Shared.Permission
             return await result.ToListAsync(cancellationToken: cancellationToken);
         }
 
-        //public List<ApplicationUser> GetUsersForPermission(string permission)
-        //{
-        //    ThrowIfDisposed();
-        //    ArgumentNullException.ThrowIfNull(permission);
-
-        //    var roles = RoleClaims.Where(c => c.ClaimType == PAPClaimTypes.Permission && c.ClaimValue == permission).Select(s => s.Role);
-        //    var users = roles.SelectMany(r => r.UserRoleTenants.Select(o => o.User)).Distinct().ToList();
-
-        //    return users;
-        //}
-
         public async Task<IList<ApplicationUser>> GetUsersForPermission(string permission, string tenantId = null)
         {
             ThrowIfDisposed();

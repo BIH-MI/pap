@@ -27,7 +27,6 @@ namespace PAP.Web.Services.Ldap
 
         private LdapConnection _connection;
 
-
         public LdapService(IOptions<LdapOptions> ldapOptions, ILogger<LdapService> logger)
         {
             _ldapOptions = ldapOptions.Value;
@@ -166,10 +165,11 @@ namespace PAP.Web.Services.Ldap
         }
 
         private static string GetAttributeValue(SearchResultEntry entry, string attributeName) =>
-        entry.Attributes.Contains(attributeName) && entry.Attributes[attributeName].Count > 0
-            ? entry.Attributes[attributeName][0]?.ToString()
-            : string.Empty;
-
+            entry?.Attributes != null
+            && entry.Attributes.Contains(attributeName)
+            && entry.Attributes[attributeName] is { Count: > 0 } a
+                ? a[0]?.ToString() ?? string.Empty
+                : string.Empty;
 
         public bool IsEmailFromLdapDomainOrSubdomain(string email)
         {

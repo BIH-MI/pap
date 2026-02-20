@@ -23,14 +23,12 @@ namespace PAP.Web.Shared.Person
         public async Task<UserModels.Person> AddAsync(UserModels.Person person)
         {
             ThrowIfDisposed();
-            person.LastUpdated = DateTime.UtcNow;
             return await Store.AddAsync(person);
         }
 
         public async Task<UserModels.Person> UpdateAsync(UserModels.Person person)
         {
             ThrowIfDisposed();
-            person.LastUpdated = DateTime.UtcNow;
             return await Store.UpdateAsync(person);
         }
 

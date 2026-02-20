@@ -16,6 +16,6 @@ namespace PAP.Web.Shared.Tenant
     {
         private readonly IHttpContextAccessor _httpContextAccessor = httpContextAccessor;
 
-        public List<string>? Tenants => _httpContextAccessor.HttpContext!.GetTenants();
+        public List<string>? Tenants => _httpContextAccessor.HttpContext?.GetTenants();
     }
 }

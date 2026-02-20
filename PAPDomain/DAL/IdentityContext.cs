@@ -14,6 +14,8 @@ using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 using PAP.Domain.Models.Identity;
 using PAP.Domain.Tenant;
+using System.Linq.Expressions;
+using System.Reflection.Emit;
 
 namespace PAP.Domain.DAL
 {
@@ -22,42 +24,30 @@ namespace PAP.Domain.DAL
         ApplicationUserClaim, ApplicationUserRoleTenant, ApplicationUserLogin,
         ApplicationRoleClaim, ApplicationUserToken>
     {
-        private ITenantAccessor<string>? TenantAccessor { get; set; }
+        public bool DisableTenantFilter { get; set; } = false;
+        public IReadOnlyList<string> CurrentTenants { get; }
 
         /// <summary>
         /// Initializes a new instance of the identity context
         /// </summary>
         /// <param name="options">DbContext options</param>
         /// <param name="tenantAccessor">Tenent accessor</param>
-        public IdentityContext(DbContextOptions<IdentityContext> options, ITenantAccessor<string>? tenantAccessor)
+        public IdentityContext(DbContextOptions<IdentityContext> options, ITenantAccessor<string> tenantAccessor)
             : base(options)
         {
-            AppContext.SetSwitch("Npgsql.EnableLegacyTimestampBehavior", true);
-            TenantAccessor = tenantAccessor;
+            CurrentTenants = tenantAccessor?.Tenants ?? [];
         }
 
         public DbSet<ApplicationTenant> Tenants { get; set; }
         public DbSet<ApplicationUserRoleTenant> UserRoleTenants { get; set; }
 
-        /// <summary>
-        /// Creates a new instance of the identity context.
-        /// </summary>
-        /// <param name="options">DbContext options</param>
-        /// <returns>The identity context.</returns>
-        public static IdentityContext Create(DbContextOptions<IdentityContext> options)
-        {
-            return new IdentityContext(options, tenantAccessor: null);
-        }
-
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         => optionsBuilder
             .UseLazyLoadingProxies();
-        //.EnableDetailedErrors()
-        //.EnableSensitiveDataLogging();
 
         protected override void ConfigureConventions(ModelConfigurationBuilder configurationBuilder)
         {
-            // Konfiguriert alle DateTime-Properties global als 'timestamp with time zone'
+            // Configures all DateTime-Properties as 'timestamp with time zone'
             configurationBuilder.Properties<DateTime>().HaveColumnType("timestamp with time zone");
         }
 
@@ -85,6 +75,8 @@ namespace PAP.Domain.DAL
                     .WithOne(e => e.Role)
                     .HasForeignKey(rc => rc.RoleId)
                     .IsRequired();
+
+                b.HasIndex(e => e.Name).IsUnique();
             });
 
             // Mapping for ApplicationUser
@@ -107,40 +99,68 @@ namespace PAP.Domain.DAL
                     .WithOne(e => e.User)
                     .HasForeignKey(ut => ut.UserId)
                     .IsRequired();
+
+                b.HasIndex(u => u.NormalizedUserName).HasDatabaseName("UserNameIndex");
             });
 
             // Mapping for ApplicationUserRoleTenant
             builder.Entity<ApplicationUserRoleTenant>().HasKey(r => new { r.RoleId, r.UserId, r.TenantId });
 
-            builder.Entity<ApplicationUserRoleTenant>()
-                .HasOne(r => r.User)
-                .WithMany(r => r.UserRoleTenants)
-                .HasForeignKey(r => r.UserId)
-                .OnDelete(DeleteBehavior.Cascade);
+            builder.Entity<ApplicationUserRoleTenant>(b =>
+            {
+                b.HasKey(r => new { r.RoleId, r.UserId, r.TenantId });
 
-            builder.Entity<ApplicationUserRoleTenant>()
-            .HasOne(r => r.Role)
-            .WithMany(r => r.UserRoleTenants)
-            .HasForeignKey(r => r.RoleId)
-            .OnDelete(DeleteBehavior.Cascade);
+                b.HasIndex(r => r.TenantId)
+                    .HasDatabaseName("IX_UserRoleTenants_TenantId");
+                b.HasIndex(r => new { r.UserId, r.TenantId })
+                    .HasDatabaseName("IX_UserRoleTenants_User_Tenant");
 
-            builder.Entity<ApplicationUserRoleTenant>()
-                .HasOne(r => r.Tenant)
-                .WithMany(r => r.UserRoleTenants)
-                .HasForeignKey(r => r.TenantId)
-                .OnDelete(DeleteBehavior.Cascade);
+                b.HasOne(r => r.User).WithMany(r => r.UserRoleTenants).HasForeignKey(r => r.UserId).OnDelete(DeleteBehavior.Cascade);
+                b.HasOne(r => r.Role).WithMany(r => r.UserRoleTenants).HasForeignKey(r => r.RoleId).OnDelete(DeleteBehavior.Cascade);
+                b.HasOne(r => r.Tenant).WithMany(r => r.UserRoleTenants).HasForeignKey(r => r.TenantId).OnDelete(DeleteBehavior.Cascade);
+            });
 
             // Mapping for PreviousPassword
-            builder.Entity<PreviousPassword>().HasKey(p => new { p.PasswordHash, p.UserId });
+            builder.Entity<PreviousPassword>(b =>
+            {
+                b.HasKey(p => new { p.PasswordHash, p.UserId });
+                
+                b.HasOne(p => p.User).WithMany().HasForeignKey(p => p.UserId);
 
-            /* Query Filters */
-            builder.Entity<ApplicationUser>()
-                .HasQueryFilter(user =>
-                    TenantAccessor == null
-                    || TenantAccessor.Tenants == null
-                    || TenantAccessor.Tenants.Count == 0
-                    || user.UserRoleTenants.Any(urt => TenantAccessor.Tenants.Contains(urt.TenantId))
+                b.HasIndex(p => p.UserId);
+            });
+
+
+            /* Global query filters */
+            builder.Entity<ApplicationUser>().
+                HasQueryFilter(u => DisableTenantFilter ||CurrentTenants.Count == 0 || u.UserRoleTenants.Any(urt => CurrentTenants.Contains(urt.TenantId))
                 );
+
+            /* corresponding entities */
+
+            builder.Entity<ApplicationUserClaim>().HasQueryFilter(x =>
+                DisableTenantFilter
+                || !CurrentTenants.Any()
+                || x.User.UserRoleTenants.Any(urt => CurrentTenants.Contains(urt.TenantId)));
+
+            builder.Entity<ApplicationUserLogin>().HasQueryFilter(x =>
+                DisableTenantFilter
+                || !CurrentTenants.Any()
+                || x.User.UserRoleTenants.Any(urt => CurrentTenants.Contains(urt.TenantId)));
+
+            builder.Entity<ApplicationUserToken>().HasQueryFilter(x =>
+                DisableTenantFilter
+                || !CurrentTenants.Any()
+                || x.User.UserRoleTenants.Any(urt => CurrentTenants.Contains(urt.TenantId)));
+
+            builder.Entity<PreviousPassword>().HasQueryFilter(x =>
+                DisableTenantFilter
+                || !CurrentTenants.Any()
+                || x.User.UserRoleTenants.Any(urt => CurrentTenants.Contains(urt.TenantId)));
+
+            // more performant
+            builder.Entity<ApplicationUserRoleTenant>().HasQueryFilter(urt =>
+                DisableTenantFilter || CurrentTenants.Count == 0 || CurrentTenants.Contains(urt.TenantId));
         }
 
         protected void RenameIdentityTables(ModelBuilder builder)
@@ -184,43 +204,71 @@ namespace PAP.Domain.DAL
 
         public override int SaveChanges()
         {
-            return SaveChangesAsync().Result;
+            RunTriggers();
+            return SaveChanges();
         }
 
         public override Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)
         {
-            if (!ChangeTracker.AutoDetectChangesEnabled) ChangeTracker.DetectChanges();
+            RunTriggers();
+            return base.SaveChangesAsync(cancellationToken);
+        }
+
+        private void RunTriggers()
+        {
+            if (!ChangeTracker.AutoDetectChangesEnabled)
+                ChangeTracker.DetectChanges();
 
             UserAddedTrigger();
             UserUpdatedTrigger();
-
-            return base.SaveChangesAsync(cancellationToken);
         }
 
         public void UserAddedTrigger()
         {
-            var entities = ChangeTracker.Entries<ApplicationUser>().Where(
-               x => x.State == EntityState.Added).Select(e => e.Entity);
+            var entities = ChangeTracker.Entries<ApplicationUser>()
+                            .Where(x => x.State == EntityState.Added)
+                            .Select(e => e.Entity);
 
             foreach (var entity in entities)
             {
-                var user = entity;
-                user.DateCreated = DateTime.UtcNow;
+                if (entity.DateCreated == default)
+                    entity.DateCreated = DateTime.UtcNow;
+
+                if (entity.UpdatedAt == default)
+                    entity.UpdatedAt = entity.DateCreated;
             }
         }
 
         public void UserUpdatedTrigger()
         {
-            var entities = ChangeTracker.Entries<ApplicationUser>().Where(
-               x => x.State == EntityState.Modified);
-
-            foreach (var entity in entities)
+            foreach (var entry in ChangeTracker.Entries<ApplicationUser>()
+                         .Where(e => e.State == EntityState.Modified))
             {
-                if (entity.OriginalValues[nameof(ApplicationUser.LastActivityDate)]
-                    == entity.CurrentValues[nameof(ApplicationUser.LastActivityDate)])
+                var triggerFields = new HashSet<string>
                 {
-                    var user = entity.Entity;
-                    user.UpdatedAt = DateTime.UtcNow;
+                    nameof(ApplicationUser.LastPasswordChangedDate),
+                    nameof(ApplicationUser.PasswordQuestion),
+                    nameof(ApplicationUser.PasswordAnswer),
+                    nameof(ApplicationUser.IsApproved),
+                    nameof(ApplicationUser.Language),
+                    nameof(ApplicationUser.Email),
+                    nameof(ApplicationUser.EmailConfirmed),
+                    nameof(ApplicationUser.PasswordHash),
+                    nameof(ApplicationUser.PhoneNumber),
+                    nameof(ApplicationUser.PhoneNumberConfirmed),
+                    nameof(ApplicationUser.TwoFactorEnabled),
+                    nameof(ApplicationUser.ADUserName),
+                    nameof(ApplicationUser.TwoFactorMethod),
+                };
+
+                var anyRelevantChange = entry.Properties.Any(p =>
+                    p.IsModified
+                    && triggerFields.Contains(p.Metadata.Name)
+                    && !Equals(p.OriginalValue, p.CurrentValue));
+
+                if (anyRelevantChange)
+                {
+                    entry.Entity.UpdatedAt = DateTime.UtcNow;
                 }
             }
         }

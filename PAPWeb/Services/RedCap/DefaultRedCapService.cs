@@ -10,12 +10,12 @@ namespace PAP.Web.Services.RedCap
     {
         public override async Task<ExternalProjectResult<ProjectRecord>> CreateProjectAsync(ProjectRecord model)
         {
-            return await Task.FromResult(new ExternalProjectResult<ProjectRecord>() { Success = false });
+            return await Task.FromResult(new ExternalProjectResult<ProjectRecord>() { Success = false, ErrorMessage = "No service available" });
         }
 
         public override async Task<ExternalProjectResult<ProjectRecord>> UpdateProjectAsync(string externalId, ProjectRecord model)
         {
-            return await Task.FromResult(new ExternalProjectResult<ProjectRecord>() { Success = false });
+            return await Task.FromResult(new ExternalProjectResult<ProjectRecord>() { Success = false, ErrorMessage = "No service available" });
         }
 
         public override Task<ProjectRecord?> GetProjectAsync(string externalId)

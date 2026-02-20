@@ -16,20 +16,19 @@ using PAP.Domain.Models.PAP.Files;
 using PAP.Domain.Models.PAP.Request;
 using PAP.Domain.Models.PAP.User;
 using PAP.Domain.Tenant;
+using System.Linq.Expressions;
 
 namespace PAP.Domain.DAL
 {
     public class PAPContext : DbContext
     {
-        private ITenantAccessor<string>? TenantAccessor { get; set; }
+        public bool DisableTenantFilter { get; set; } = false;
+        public IReadOnlyList<string> CurrentTenants { get; }
 
-        public PAPContext(DbContextOptions<PAPContext> options, ITenantAccessor<string>? tenantAccessor) : base(options)
+        public PAPContext(DbContextOptions<PAPContext> options, ITenantAccessor<string> tenantAccessor) : base(options)
         {
-            AppContext.SetSwitch("Npgsql.EnableLegacyTimestampBehavior", true);
-            TenantAccessor = tenantAccessor;
+            CurrentTenants = tenantAccessor?.Tenants ?? [];
         }
-
-        protected PAPContext() { }
 
         public DbSet<Disease> Diseases { get; set; }
         public DbSet<Material> Materials { get; set; }
@@ -101,16 +100,15 @@ namespace PAP.Domain.DAL
                 .WithOne(m => m.Project)
                 .HasForeignKey(f => f.ProjectId);
 
+            modelBuilder.Entity<Project>()
+                .HasIndex(p => p.Tenant)
+                .HasDatabaseName("IX_Projects_Tenant");
+
             /* datarequest relations */
             modelBuilder.Entity<DataRequest>()
                 .HasMany(l => l.DataCategory)
                 .WithOne(m => m.DataRequest)
                 .HasForeignKey(f => f.DataRequestId);
-
-            modelBuilder.Entity<Project>()
-            .HasQueryFilter(a => TenantAccessor == null ||
-                     TenantAccessor.Tenants!.Count == 0 ||
-                     TenantAccessor.Tenants.Contains(a.Tenant));
 
             /* materialrequest / abstraction properties */
             modelBuilder.Entity<MaterialRequest>()
@@ -133,64 +131,73 @@ namespace PAP.Domain.DAL
                 entity.HasKey(pl => pl.Id);
 
                 entity.HasOne(pl => pl.Project)
-                      .WithMany(p => p.PersonLabels) // falls Project eine ICollection<PersonLabel> hat
+                      .WithMany(p => p.PersonLabels)
                       .HasForeignKey(pl => pl.ProjectID);
 
                 entity.HasOne(pl => pl.Person)
-                      .WithMany(p => p.PersonLabels) // falls Person eine ICollection<PersonLabel> hat
+                      .WithMany(p => p.PersonLabels)
                       .HasForeignKey(pl => pl.PersonID);
             });
+
+            /* Global query filter */
+            modelBuilder.Entity<Project>().HasQueryFilter(a => DisableTenantFilter || CurrentTenants.Count == 0 || CurrentTenants.Contains(a.Tenant));
+
+            /* corresonding entities */
+            modelBuilder.Entity<CommitteeComment>().HasQueryFilter(p => DisableTenantFilter || CurrentTenants.Count == 0 || CurrentTenants.Contains(p.Project.Tenant));
+            modelBuilder.Entity<Reminder>().HasQueryFilter(p => DisableTenantFilter || CurrentTenants.Count == 0 || CurrentTenants.Contains(p.Project.Tenant));
+            modelBuilder.Entity<Vote>().HasQueryFilter(p => DisableTenantFilter || CurrentTenants.Count == 0 || CurrentTenants.Contains(p.Project.Tenant));
+            modelBuilder.Entity<PAPFile>().HasQueryFilter(p => DisableTenantFilter || CurrentTenants.Count == 0 || CurrentTenants.Contains(p.Project.Tenant));
+            modelBuilder.Entity<DataRequest>().HasQueryFilter(p => DisableTenantFilter || CurrentTenants.Count == 0 || CurrentTenants.Contains(p.Project.Tenant));
+            modelBuilder.Entity<MaterialListRequest>().HasQueryFilter(p => DisableTenantFilter || CurrentTenants.Count == 0 || CurrentTenants.Contains(p.Project.Tenant));
+            modelBuilder.Entity<MaterialRequest>().HasQueryFilter(p => DisableTenantFilter || CurrentTenants.Count == 0 || CurrentTenants.Contains(p.Project.Tenant));
+            modelBuilder.Entity<PProjectKind>().HasQueryFilter(p => DisableTenantFilter || CurrentTenants.Count == 0 || CurrentTenants.Contains(p.Project.Tenant));
+            modelBuilder.Entity<ProjectFinanciation>().HasQueryFilter(p => DisableTenantFilter || CurrentTenants.Count == 0 || CurrentTenants.Contains(p.Project.Tenant));
+            modelBuilder.Entity<ProjectLegalBasis>().HasQueryFilter(p => DisableTenantFilter || CurrentTenants.Count == 0 || CurrentTenants.Contains(p.Project.Tenant));
+            modelBuilder.Entity<ProjectScope>().HasQueryFilter(p => DisableTenantFilter || CurrentTenants.Count == 0 || CurrentTenants.Contains(p.Project.Tenant));
+            modelBuilder.Entity<ProjectTimeline>().HasQueryFilter(p => DisableTenantFilter || CurrentTenants.Count == 0 || CurrentTenants.Contains(p.Project.Tenant));
+            modelBuilder.Entity<DataCategory>().HasQueryFilter(p => DisableTenantFilter || CurrentTenants.Count == 0 || CurrentTenants.Contains(p.DataRequest.Project.Tenant));
+
         }
 
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         => optionsBuilder
             .UseLazyLoadingProxies();
-        //.EnableDetailedErrors()
-        //.EnableSensitiveDataLogging();
-
 
         protected override void ConfigureConventions(ModelConfigurationBuilder configurationBuilder)
         {
-            // Konfiguriert alle DateTime-Properties global als 'timestamp with time zone'
+            // Configures all DateTime-Properties global as 'timestamp with time zone'
             configurationBuilder.Properties<DateTime>().HaveColumnType("timestamp with time zone");
         }
 
-
-        public override async Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)
+        public override Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)
         {
-            if (!ChangeTracker.AutoDetectChangesEnabled) ChangeTracker.DetectChanges();
+            RunTriggers();
+            return base.SaveChangesAsync(cancellationToken);
+        }
+
+        public override int SaveChanges()
+        {
+            RunTriggers();
+            return base.SaveChanges();
+        }
+
+        private void RunTriggers()
+        {
+            if (!ChangeTracker.AutoDetectChangesEnabled)
+                ChangeTracker.DetectChanges();
 
             FileTrigger();
             PersonTrigger();
             ProjectTrigger();
 
             VotesTrigger();
+
             MaterialAbstractionTrigger();
             MaterialRequestTrigger();
             MaterialListRequestTrigger();
 
             DataAbstractionTrigger();
             DataRequestTrigger();
-
-            return await base.SaveChangesAsync(cancellationToken);
-        }
-
-        public override int SaveChanges()
-        {
-            if (!ChangeTracker.AutoDetectChangesEnabled) ChangeTracker.DetectChanges();
-
-            FileTrigger();
-            PersonTrigger();
-            ProjectTrigger();
-
-            VotesTrigger();
-
-            MaterialAbstractionTrigger();
-            MaterialRequestTrigger();
-            DataAbstractionTrigger();
-            DataRequestTrigger();
-
-            return base.SaveChanges();
         }
 
         public void VotesTrigger()

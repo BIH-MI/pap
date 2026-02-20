@@ -50,8 +50,8 @@ namespace PAPWorker.Workers
                     var _dbContext = scope.ServiceProvider.GetRequiredService<PAPContext>();
                     var _idContext = scope.ServiceProvider.GetRequiredService<IdentityContext>();
 
-                    var requester = await _dbContext.Persons.FirstOrDefaultAsync(p => p.Email.Equals("email@pap.de"), stoppingToken);
-                    var tenant = await _idContext.Tenants.FirstOrDefaultAsync(t => t.Id.Equals("tenantId"), stoppingToken);
+                    var requester = await _dbContext.Persons.FirstOrDefaultAsync(p => p.Email.Equals("lukas.steinmann@pap.de"), stoppingToken);
+                    var tenant = await _idContext.Tenants.FirstOrDefaultAsync(t => t.Name.Equals("DIZ"), stoppingToken);
 
                     ArgumentNullException.ThrowIfNull(nameof(tenant));
                     ArgumentNullException.ThrowIfNull(nameof(requester));
@@ -60,8 +60,8 @@ namespace PAPWorker.Workers
                     // DIZ
                     // Requested   Active DIZ Check FDPG_CHECK  LOCATION_CHECK + OPEN - DIZ - CHECK
 
-                    var proposalsDto = await _apiClient.GetAllAsync(PanelQuery.DIZ_REQUESTED, stoppingToken);
-                    var importProjects = proposalsDto.Where(p => p.LocationState == ProposalDto.LocationStateEnum.DIZCHECK);
+                    var proposalsDto = await _apiClient.GetAllAsync(PanelQuery.DIZ_PENDING, stoppingToken);
+                    var importProjects = proposalsDto.ToList();//Where(p => p.LocationState == ProposalDto.LocationStateEnum.DIZCHECK);
 
                     foreach (var proposal in importProjects)
                     {
@@ -91,6 +91,9 @@ namespace PAPWorker.Workers
                         {
                             var fileBytes = await _apiClient.DownloadUploadAsync(proposal.Id, upload.Id, stoppingToken);
                             FileType fileType = upload.Type.Equals("ETHIC_VOTE") ? FileType.EthicsCommittee : FileType.ProjectDescription;
+                            
+                            if (upload.FileName is { } fn)
+                                upload.FileName = fn.Replace("\uFFFD", "");
 
                             var file = new PAPFile()
                             {

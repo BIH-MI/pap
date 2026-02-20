@@ -30,8 +30,6 @@ namespace PAP.Web.Shared.Requests
         private DbSet<MaterialListRequest> MaterialListRequests => Context.Set<MaterialListRequest>();
         private DbSet<Quantity> Quantities => Context.Set<Quantity>();
         private DbSet<DataRequest> DataRequests => Context.Set<DataRequest>();
-        private DbSet<UserModels.Person> Persons => Context.Set<UserModels.Person>();
-        private DbSet<MaterialAbstraction> MaterialAbstractions => Context.Set<MaterialAbstraction>();
         private DbSet<DataAbstraction> DataAbstractions => Context.Set<DataAbstraction>();
 
         public async Task<List<Disease>> GetDiseasesAsync(CancellationToken cancellationToken = default)

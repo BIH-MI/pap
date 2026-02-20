@@ -233,7 +233,8 @@ namespace PAP.Web.Shared.Projects
 
                         if (!createdResult.Success)
                         {
-                            logger.LogError("Error creating issue for project {ProjectId}: {ErrorMessage}", _projectId, createdResult.ErrorMessage);
+                            logger.LogError("Could not create issue for project {ProjectId}: {ErrorMessage}", _projectId, createdResult.ErrorMessage);
+                            return;
                         }
 
                         if (redcapService is IExternalFileUploadService uploadService)
@@ -334,8 +335,8 @@ namespace PAP.Web.Shared.Projects
             }
         }
 
-
         public bool InCommittee() => machine.IsInState(ProjectStatus.InCommittee);
+
         public bool InReview() => machine.IsInState(ProjectStatus.Review);
 
         public bool InActive() => machine.IsInState(ProjectStatus.Approved);
@@ -358,7 +359,6 @@ namespace PAP.Web.Shared.Projects
         {
             machine.Fire(trigger);
         }
-
 
         public List<ProjectTriggers> GetPermittedTriggers() => [.. machine.PermittedTriggers];
 

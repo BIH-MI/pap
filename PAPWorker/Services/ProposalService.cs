@@ -60,9 +60,9 @@ namespace PAPWorker.Services
             response.EnsureSuccessStatusCode();
 
             // Read response body as JSON string and deserialize into a list of DTOs.
-            var contentString = await response.Content.ReadAsStringAsync(cancellationToken);
+            var contentStream = await response.Content.ReadAsStreamAsync(cancellationToken);
             var proposals =
-                JsonSerializer.Deserialize<List<ProposalDto>>(contentString, _jsonSerializerOptions)
+                JsonSerializer.Deserialize<List<ProposalDto>>(contentStream, _jsonSerializerOptions)
                 ?? Enumerable.Empty<ProposalDto>();
 
             // Return list or empty enumerable if deserialization returned null.
@@ -93,8 +93,8 @@ namespace PAPWorker.Services
             response.EnsureSuccessStatusCode();
 
             // Deserialize response JSON into details DTO.
-            var contentString = await response.Content.ReadAsStringAsync(cancellationToken);
-            var dto = JsonSerializer.Deserialize<ProposalDetailsDto>(contentString, _jsonSerializerOptions);
+            var contentStream = await response.Content.ReadAsStreamAsync(cancellationToken);
+            var dto = JsonSerializer.Deserialize<ProposalDetailsDto>(contentStream, _jsonSerializerOptions);
 
             return dto;
         }

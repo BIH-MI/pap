@@ -25,27 +25,27 @@ namespace PAP.Web.Validators
     public sealed class AnyRequiredIfAttribute : ValidationAttribute, IClientModelValidator
     {
         /// <summary>
-        /// Optional: Name der abhängigen Property. Wenn null, gilt die Regel immer.
+        /// Optional: Name of the dependent property. If null, the rule always applies.
         /// </summary>
         public string? DependentProperty { get; }
 
         /// <summary>
-        /// Erwarteter Wert der abhängigen Property.
-        /// Spezialfall: "__empty__" bedeutet "Dependent ist leer".
+        /// Expected value of the dependent property.
+        /// Special case: ‘__empty__’ means ‘Dependent is empty’.
         /// </summary>
         public object? ExpectedValue { get; }
 
         /// <summary>
-        /// Mindestens eine dieser Properties muss "nicht leer" sein.
-        /// (Property-Namen relativ zum gleichen Model)
+        /// At least one of these properties must be ‘not empty’.
+        /// (Property names relative to the same model)
         /// </summary>
         public string[] AnyOfProperties { get; }
 
-        /// <param name="dependentProperty">Name der Abhängigkeits-Property (oder null)</param>
+        /// <param name="dependentProperty">Name of the dependency property (or null)</param>
         /// <param name="expectedValue">
-        /// Erwarteter Wert; für "leer" den String "__empty__" verwenden (case-insensitive).
+        /// Expected value; use the string ‘__empty__’ for ‘empty’ (case-insensitive).
         /// </param>
-        /// <param name="anyOfProperties">Liste von Property-Namen, von denen mind. eins befüllt sein muss</param>
+        /// <param name="anyOfProperties">List of property names, at least one of which must be filled in</param>
         public AnyRequiredIfAttribute(string? dependentProperty, object? expectedValue, params string[] anyOfProperties)
             : base(() => "Field {0} is required.")
         {
@@ -69,21 +69,17 @@ namespace PAP.Web.Validators
             var expVal = ExpectedValue?.ToString() ?? string.Empty;
             var anyList = string.Join(", ", AnyOfProperties ?? []);
 
-            // Versuche sicher zu formatieren; wenn die Platzhalter nicht passen, gib die Vorlage zurück.
             return SafeFormat(ErrorMessageString ?? "Field {0} is required.", name, depName, expVal, anyList);
         }
 
         protected override ValidationResult? IsValid(object? value, ValidationContext validationContext)
         {
-            // 1) Bedingung prüfen (optional)
             if (!ShouldEnforce(validationContext))
                 return ValidationResult.Success;
 
-            // 2) Wenn das aktuelle Feld bereits befüllt ist → ok
             if (IsNonEmpty(value))
                 return ValidationResult.Success;
 
-            // 3) Sonst: AnyOfProperties – mind. eines muss befüllt sein
             foreach (var propName in AnyOfProperties)
             {
                 var prop = GetProperty(validationContext.ObjectType, propName);
@@ -93,7 +89,6 @@ namespace PAP.Web.Validators
                     return ValidationResult.Success;
             }
 
-            // 4) Alles leer ⇒ Fehler
             return new ValidationResult(FormatErrorMessage(validationContext.DisplayName));
         }
 
@@ -102,17 +97,17 @@ namespace PAP.Web.Validators
         private bool ShouldEnforce(ValidationContext ctx)
         {
             if (string.IsNullOrWhiteSpace(DependentProperty))
-                return true; // keine Abhängigkeit → immer prüfen
+                return true; // no dependency, always check
 
             var prop = GetProperty(ctx.ObjectType, DependentProperty!);
-            if (prop == null) return true; // konservativ prüfen
+            if (prop == null) return true; // conservatively assess
 
             var depVal = prop.GetValue(ctx.ObjectInstance);
-            // Sonderfall: Expected == "__empty__" → depVal muss leer sein
+            // Special case: Expected == "__empty__" means depVal must be empty
             if (ExpectedValue is string s && string.Equals(s, "__empty__", StringComparison.OrdinalIgnoreCase))
                 return IsEmpty(depVal);
 
-            // Normaler Vergleich (case-insensitive über ToString, inkl. bool/zahl)
+            // Normal comparison (case-insensitive via ToString, incl. bool/number)
             return ValuesEqual(depVal, ExpectedValue);
         }
 
@@ -124,10 +119,10 @@ namespace PAP.Web.Validators
             if (a is null && b is null) return true;
             if (a is null || b is null) return false;
 
-            // exakt gleicher Typ → Equals
+            // exact same type to Equals
             if (a.GetType() == b.GetType()) return a.Equals(b);
 
-            // versuche Typanpassung von a → Typ von b
+            // try type conversion from a to b
             try
             {
                 var converted = Convert.ChangeType(a, b.GetType(), CultureInfo.InvariantCulture);
@@ -135,12 +130,11 @@ namespace PAP.Web.Validators
             }
             catch
             {
-                // fallback: string-basierter Vergleich
+                // fallback: string based comparison
                 return string.Equals(a.ToString(), b.ToString(), StringComparison.OrdinalIgnoreCase);
             }
         }
 
-        // "Nicht leer" im generischen Sinn
         private static bool IsNonEmpty(object? v) => !IsEmpty(v);
 
         private static bool IsEmpty(object? v)
@@ -153,11 +147,11 @@ namespace PAP.Web.Validators
                 case IFormFile f: return f.Length <= 0;
                 case IFormFileCollection fc: return fc.Count <= 0;
                 case IEnumerable en:
-                    foreach (var _ in en) return false; // hat mind. ein Element
+                    foreach (var _ in en) return false; // min one element
                     return true;
             }
 
-            // numerische 0?
+            /* numeric 0 */
             try
             {
                 if (v is ValueType)
@@ -169,14 +163,13 @@ namespace PAP.Web.Validators
             }
             catch { /* ignore */ }
 
-            return false; // alles andere als "gefüllt" betrachten
+            return false; // all other is filled
         }
 
-        // Sichere Formatierung: zähle Platzhalter und gib genug Args mit
         private static string SafeFormat(string template, params object[] args)
         {
             try { return string.Format(template, args); }
-            catch { return template; } // Platzhalter passen nicht → Vorlage als Fallback
+            catch { return template; }
         }
 
         private static string? ResolveDisplayName(Type objectType, string? propertyName)
@@ -221,7 +214,7 @@ namespace PAP.Web.Validators
             if (ExpectedValue is not null)
                 Merge(attrs, "data-val-anyrequiredif-expectedvalue", ExpectedValue.ToString()!);
 
-            // Liste der Any-Properties kommasepariert
+            // List of Any-Properties comma seperated
             Merge(attrs, "data-val-anyrequiredif-any", string.Join(",", AnyOfProperties));
         }
 

@@ -108,7 +108,7 @@ namespace PAP.Web.Validators
             if (value1 == null && value2 == null) return true;
             if (value1 == null || value2 == null) return false;
 
-            // Equal: equal types → compare normally
+            // Equal: equal types then compare normally
             if (value1.GetType() == value2.GetType())
                 return value1.Equals(value2);
 

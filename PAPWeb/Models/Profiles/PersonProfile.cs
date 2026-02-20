@@ -47,9 +47,6 @@ namespace PAP.Web.Models.Profiles
                 .ForMember(dest => dest.Tenants, opt => opt.Ignore())
                 ;
 
-            // additional mapping
-            // CreateMap<Person, EditUserViewModel>().ForAllMembers(opt => opt.Ignore());
-            // CreateMap<EditUserViewModel, Person>().ForAllMembers(opt => opt.Ignore());
             CreateMap<Person, EditUserViewModel>()
                 .ForMember(dest => dest.AcademicTitle, opt => opt.MapFrom(src => src.AcademicTitle))
                 .ForMember(dest => dest.FirstName, opt => opt.MapFrom(src => src.FirstName))
@@ -66,12 +63,6 @@ namespace PAP.Web.Models.Profiles
                 .ForMember(dest => dest.TwoFactorEnabled, opt => opt.Ignore())
                 .ReverseMap().ForPath(dest => dest.ID, opt => opt.Ignore())
                 ;
-
-            // CreateMap<EditUserViewModel, Person>()
-            //                .ForMember(dest => dest.FirstName, opt => opt.MapFrom(src => src.FirstName))
-            //                .ForMember(dest => dest.LastName, opt => opt.MapFrom(src => src.LastName))
-            //                .ForMember(dest => dest.ID, opt => opt.Ignore())
-            //                ;
         }
     }
 }

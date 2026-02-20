@@ -24,7 +24,6 @@ namespace PAP.Web.Models.Profiles
         {
             CreateMap<ApplicationUser, EditUserViewModel>()
 
-                // .ConstructUsing( m => m.UserRole )
                 .ForMember(dest => dest.FirstName, opt => opt.Ignore())
                 .ForMember(dest => dest.LastName, opt => opt.Ignore())
                 .ForMember(dest => dest.AcademicTitle, opt => opt.Ignore())
@@ -89,27 +88,6 @@ namespace PAP.Web.Models.Profiles
             CreateMap<ApplicationRole, EditRoleViewModel>().ReverseMap();
 
             CreateMap<ApplicationTenant, EditTenantViewModel>().ReverseMap();
-
-            // CreateMap<ApplicationTenant, ManageUserTenantViewModel>()
-            //    .ForMember(dest => dest.UserTenants, opt => opt.MapFrom((src, d) => d.UserTenants.Add( src.UserRoles.Select(r => r.Role.Name)))
-            //    ;
-
-            // CreateMap<ApplicationTenant, UserTenantsViewModel>()
-            //    .ForMember(dest => dest.TenantName, opt => opt.MapFrom(src => src.Name))
-            //    ;
-
-            // CreateMap<ApplicationUserRole, UserRolesViewModel>()
-            //      //.ConstructUsing(m =>
-            //      //{
-            //      //    m.Role.
-            //      //})
-
-            // .ForMember(dest => dest.RoleName, opt => opt.MapFrom(src => src.Role.Name))
-            //    .ForMember(dest => dest.Selected, opt => opt.Ignore());
-
-            // CreateMap<ApplicationUser, ManageUserRoleViewModel>().
-            //     ForMember(dest => dest.UserRoles, opt => opt.MapFrom(src => src.UserRoles))
-            //     .ForMember(dest => dest.UserId, opt => opt.MapFrom(src => src.Id));
         }
     }
 }

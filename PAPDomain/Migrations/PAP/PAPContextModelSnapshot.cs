@@ -18,7 +18,7 @@ namespace PAP.Domain.Migrations
 #pragma warning disable 612, 618
             modelBuilder
                 .HasDefaultSchema("PAP")
-                .HasAnnotation("ProductVersion", "9.0.1")
+                .HasAnnotation("ProductVersion", "9.0.13")
                 .HasAnnotation("Proxies:ChangeTracking", false)
                 .HasAnnotation("Proxies:CheckEquality", false)
                 .HasAnnotation("Proxies:LazyLoading", true)
@@ -559,6 +559,9 @@ namespace PAP.Domain.Migrations
                     b.HasIndex("RequesterID");
 
                     b.HasIndex("SecondaryCoordinatorID");
+
+                    b.HasIndex("Tenant")
+                        .HasDatabaseName("IX_Projects_Tenant");
 
                     b.ToTable("Projects", "PAP");
                 });

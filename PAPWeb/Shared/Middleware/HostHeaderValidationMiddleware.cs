@@ -72,12 +72,12 @@ namespace PAP.Web.Shared.Middleware
 
                 if (sanExtension != null)
                 {
-                    var sanData = sanExtension.Format(true);  // Das SAN als String formatieren
+                    var sanData = sanExtension.Format(true);  // format SAN as string
 
                     sanData = sanData.Replace("DNS-Name=", "", StringComparison.OrdinalIgnoreCase);
                     sanData = sanData.Replace("DNS:", "", StringComparison.OrdinalIgnoreCase);
 
-                    // Optional: Parsing des Strings nach einem Muster für DNS-Namen
+                    // Optional: parse of strings by DNS names pattern
                     var separators = new[] { ",", "\r\n", "\n" };
                     var sanArray = sanData.Split(
                         separators,

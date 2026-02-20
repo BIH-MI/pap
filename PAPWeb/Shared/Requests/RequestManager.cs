@@ -119,53 +119,5 @@ namespace PAP.Web.Shared.Requests
         {
             return await Store.GetAliquotUnitAsync(id);
         }
-
-        /*
-        public Task<Request> Create(Request request)
-        {
-            return Store.Create(request);
-        }
-
-        public Task<Request> Get(int requestId)
-        {
-            return Store.Get(requestId);
-        }
-
-        public async Task<Request> Update(Request request)
-        {
-            var dbRequest = await Get(request.Id);
-            if (dbRequest.Definition == request.Definition
-                && dbRequest.DecisionComment == request.DecisionComment
-                && dbRequest.VotingResult == request.VotingResult)
-            {
-                return dbRequest;
-            }
-
-            dbRequest.Definition = request.Definition;
-            dbRequest.DecisionComment = request.DecisionComment;
-            dbRequest.VotingResult = request.VotingResult;
-
-            return await Store.Update(dbRequest);
-        }
-
-        public async Task<Request> SetStatus(int requestId, RequestStatus status)
-        {
-            var (updated, request) = await Store.SetStatus(requestId, status);
-
-            // if not updated or status is undecided, directly return
-            if (!updated || request.Status == RequestStatus.Undecided) return request;
-
-            var otherRequests = await Store.GetAllByProjectIdAsync(request.ProjectId);
-            var allResolved = otherRequests.All(r => r.Status != RequestStatus.Undecided);
-            if (allResolved)
-            {
-                // update project status if all requests are resolved
-                await _projectManager.SetStatus(request.ProjectId, ProjectStatus.Active);
-            }
-
-            return request;
-        }
-
-        */
     }
 }

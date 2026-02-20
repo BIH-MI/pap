@@ -60,12 +60,10 @@ namespace PAP.Web.Validators
 
                 if (!object.Equals(actualValue, expectedValue))
                 {
-                    // Bedingung nicht erfüllt → kein Vergleich
                     return ValidationResult.Success;
                 }
             }
 
-            // Alle Bedingungen erfüllt → vergleichen
             return base.IsValid(value, validationContext);
         }
 

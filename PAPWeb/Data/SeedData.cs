@@ -34,10 +34,14 @@ namespace PAP.Web.Data
             var identityContext = serviceProvider.GetRequiredService<IdentityContext>();
             var papDbContext = serviceProvider.GetRequiredService<PAPContext>();
 
+            identityContext.DisableTenantFilter = true;
+            papDbContext.DisableTenantFilter = true;
+
             // apply migration scripts async
             await papDbContext.Database.MigrateAsync();
             await identityContext.Database.MigrateAsync();
 
+            // check if seed by ignoring query filters
             if (await identityContext.Users.AnyAsync())
             {
                 return;   // DB has been seeded
@@ -46,10 +50,11 @@ namespace PAP.Web.Data
             var adminId = await EnsureUser(serviceProvider, initialUserPwd, initialUserEmail);
 
             // tenants
-            await EnsureTenants(serviceProvider);
+            var tenants = await EnsureTenants(serviceProvider);
 
             // tenant for admin
-            await EnsureRoleTenant(serviceProvider, adminId, nameof(Administrator), TenantManager.TENANT_BIOBANK);
+            var allTenants = tenants.Select(t => t.Id).ToArray();
+            await EnsureRoleTenant(serviceProvider, adminId, nameof(Administrator), allTenants);
 
             // person for admin
             papDbContext.Persons.Add(
@@ -73,52 +78,58 @@ namespace PAP.Web.Data
                 return;   // DB has been seeded
             }
 
+            // tenants for users
+            var tenantManager = serviceProvider.GetRequiredService<TenantManager>();
+            var allTenants = await tenantManager.GetAllAsync();
+
             var papUser = await EnsureUser(serviceProvider, initialUserPwd, "mario@pap.de");
-            await EnsureRoleTenant(serviceProvider, papUser, nameof(Coordinator), TenantManager.TENANT_BIOBANK);
+            await EnsureRoleTenant(serviceProvider, papUser, nameof(Coordinator), allTenants.First(t => t.Name == TenantManager.TENANT_BIOBANK).Id);
 
             papUser = await EnsureUser(serviceProvider, initialUserPwd, "moritz@mueller.de");
-            await EnsureRoleTenant(serviceProvider, papUser, nameof(Voter), TenantManager.TENANT_BIOBANK);
+            await EnsureRoleTenant(serviceProvider, papUser, nameof(Voter), allTenants.First(t => t.Name == TenantManager.TENANT_BIOBANK).Id);
 
             papUser = await EnsureUser(serviceProvider, initialUserPwd, "bea@beispiel.de");
-            await EnsureRoleTenant(serviceProvider, papUser, nameof(Requester), TenantManager.TENANT_BIOBANK, TenantManager.TENANT_DIZ);
+            await EnsureRoleTenant(serviceProvider, papUser, nameof(Requester), [.. allTenants.Where(t => t.Name == TenantManager.TENANT_BIOBANK 
+                                                                                    || t.Name == TenantManager.TENANT_DIZ).Select(t => t.Id)]);
 
             papUser = await EnsureUser(serviceProvider, initialUserPwd, "max@mustermann.de");
-            await EnsureRoleTenant(serviceProvider, papUser, nameof(Voter), TenantManager.TENANT_BIOBANK);
+            await EnsureRoleTenant(serviceProvider, papUser, nameof(Voter), allTenants.First(t => t.Name == TenantManager.TENANT_BIOBANK).Id);
 
             papUser = await EnsureUser(serviceProvider, initialUserPwd, "marie@mustermann.de");
-            await EnsureRoleTenant(serviceProvider, papUser, nameof(Coordinator), TenantManager.TENANT_BIOBANK);
+            await EnsureRoleTenant(serviceProvider, papUser, nameof(Coordinator), allTenants.First(t => t.Name == TenantManager.TENANT_BIOBANK).Id);
 
             papUser = await EnsureUser(serviceProvider, initialUserPwd, "demo@user.de");
-            await EnsureRoleTenant(serviceProvider, papUser, nameof(Administrator));
+            await EnsureRoleTenant(serviceProvider, papUser, nameof(Administrator), [.. allTenants.Select(t => t.Id)]);
 
             papUser = await EnsureUser(serviceProvider, initialUserPwd, "michael@mustermann.de");
-            await EnsureRoleTenant(serviceProvider, papUser, nameof(Coordinator), TenantManager.TENANT_BIOBANK);
+            await EnsureRoleTenant(serviceProvider, papUser, nameof(Coordinator), allTenants.First(t => t.Name == TenantManager.TENANT_BIOBANK).Id);
         }
 
-        private static async Task EnsureTenants(IServiceProvider serviceProvider)
+        private static async Task<List<ApplicationTenant>> EnsureTenants(IServiceProvider serviceProvider)
         {
-            ArgumentNullException.ThrowIfNull(serviceProvider.GetService<TenantManager>());
+            ArgumentNullException.ThrowIfNull(serviceProvider.GetRequiredService<TenantManager>());
 
-            var tenantManager = serviceProvider.GetService<TenantManager>();
-            await tenantManager.AddAsync(new ApplicationTenant()
-            {
-                Name = TenantManager.TENANT_BIOBANK
-            });
+            string[] allTenants = [
+                                TenantManager.TENANT_BIOBANK, 
+                                TenantManager.TENANT_DIZ, 
+                                TenantManager.TENANT_BIODIZ
+                             ];
 
-            await tenantManager.AddAsync(new ApplicationTenant()
-            {
-                Name = TenantManager.TENANT_DIZ
-            });
+            var list = new List<ApplicationTenant>();
+            var tenantManager = serviceProvider.GetRequiredService<TenantManager>();
 
-            await tenantManager.AddAsync(new ApplicationTenant()
+            foreach (var t in allTenants)
             {
-                Name = TenantManager.TENANT_BIODIZ
-            });
+                var added = await tenantManager.AddAsync(new ApplicationTenant { Name = t });
+                list.Add(added);
+            }
+
+            return list;
         }
 
         private static async Task<string> EnsureUser(IServiceProvider serviceProvider, string initialUserPwd, string UserName)
         {
-            var userManager = serviceProvider.GetService<UserManager>();
+            var userManager = serviceProvider.GetRequiredService<UserManager>();
 
             var user = await userManager.FindByNameAsync(UserName);
             if (user == null)
@@ -145,11 +156,11 @@ namespace PAP.Web.Data
             return user.Id;
         }
 
-        private static async Task<IdentityResult> EnsureRoleTenant(IServiceProvider serviceProvider, string uid, string role, params string[] tenants)
+        private static async Task<IdentityResult> EnsureRoleTenant(IServiceProvider serviceProvider, string uid, string role, params string[] tenantIds)
         {
-            var userRoleTenantManager = serviceProvider.GetService<IUserRoleTenantManager>();
-            var roleManager = serviceProvider.GetService<RoleManager>();
-            var permissionManager = serviceProvider.GetService<PermissionManager>();
+            var userRoleTenantManager = serviceProvider.GetRequiredService<IUserRoleTenantManager>();
+            var roleManager = serviceProvider.GetRequiredService<RoleManager>();
+            var permissionManager = serviceProvider.GetRequiredService<PermissionManager>();
 
             ArgumentNullException.ThrowIfNull(permissionManager);
             ArgumentNullException.ThrowIfNull(userRoleTenantManager);
@@ -169,9 +180,9 @@ namespace PAP.Web.Data
                     default: break;
                 }
             }
-            foreach (var tenant in tenants)
+            foreach (var tenantId in tenantIds)
             {
-                var result = await userRoleTenantManager.AssignRoleToUserInTenantAsync(uid, role, tenant);
+                var result = await userRoleTenantManager.AssignRoleToUserInTenantAsync(uid, role, tenantId);
                 if (result != IdentityResult.Success)
                 {
                     return result;
@@ -289,7 +300,7 @@ namespace PAP.Web.Data
 
         private static async Task SeedPersons(PAPContext context, IServiceProvider serviceProvider)
         {
-            var userManager = serviceProvider.GetService<UserManager>() ?? throw new Exception("userManager null");
+            var userManager = serviceProvider.GetRequiredService<UserManager>() ?? throw new Exception("userManager null");
 
             context.Persons.Add(
                 new Person
@@ -373,7 +384,7 @@ namespace PAP.Web.Data
 
         private static async Task SeedProjectRequests(PAPContext context, IServiceProvider serviceProvider)
         {
-            var tenantManager = serviceProvider.GetService<TenantManager>() ?? throw new Exception("tenantManager null");
+            var tenantManager = serviceProvider.GetRequiredService<TenantManager>() ?? throw new Exception("tenantManager null");
             var bbTenant = await tenantManager.GetByNameAsync(TenantManager.TENANT_BIOBANK);
 
             context.Projects.Add(

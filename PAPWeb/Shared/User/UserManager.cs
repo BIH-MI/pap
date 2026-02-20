@@ -180,6 +180,7 @@ namespace PAP.Web.Shared.User
             Task.Run(() => SetLanguageAsync(userName, language)).Wait();
         }
 
+        // TODO: check if we need this in all scenarios and if it is already handled internal
         public async Task SetLastLoginDateAsync(string userName, DateTime date)
         {
             ThrowIfDisposed();

@@ -19,7 +19,7 @@ namespace PAP.Web.Shared.Projects
 
 
         /// <summary>
-        /// Erzeugt einen SHA-256 Hash für eine int-ID mit festem Salt.
+        /// Generates a SHA-256 hash for an int ID with a fixed salt
         /// </summary>
         public string HashInt(int id)
         {
@@ -32,7 +32,7 @@ namespace PAP.Web.Shared.Projects
 
             byte[] hashBytes = SHA256.HashData(inputBytes);
 
-            // Hexstring zurückgeben
+            // return hex string
             StringBuilder sb = new();
             foreach (byte b in hashBytes)
             {

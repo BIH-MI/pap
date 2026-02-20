@@ -25,7 +25,7 @@ namespace PAP.Web.Services.GitLab
 
         public override async Task<ExternalProjectResult<GitLabIssue>> CreateProjectAsync(ProjectTemplate model)
         {
-            return await Task.FromResult(new ExternalProjectResult<GitLabIssue>() { Success = false });
+            return await Task.FromResult(new ExternalProjectResult<GitLabIssue>() { Success = false, ErrorMessage = "No service available" });
         }
 
         public override Task<GitLabIssue?> GetProjectAsync(string externalId)
@@ -35,7 +35,7 @@ namespace PAP.Web.Services.GitLab
 
         public override async Task<ExternalProjectResult<GitLabIssue>> UpdateProjectAsync(string externalId, UpdateIssueModel model)
         {
-            return await Task.FromResult(new ExternalProjectResult<GitLabIssue>() { Success = false });
+            return await Task.FromResult(new ExternalProjectResult<GitLabIssue>() { Success = false, ErrorMessage = "No service available" });
         }
 
         public override string GetProjectUrl(string externalId)

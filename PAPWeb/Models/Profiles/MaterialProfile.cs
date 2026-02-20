@@ -12,7 +12,6 @@
 
 using AutoMapper;
 using PAP.Domain.Models.PAP.Request;
-using PAP.Resources;
 using PAP.Web.Extensions;
 using PAP.Web.Models.GitLab;
 using PAP.Web.Models.RedCap;
@@ -73,23 +72,6 @@ namespace PAP.Web.Models.Profiles
 
             CreateMap<Category, DataCategory>().ConvertUsing<EnumDataRequestMetaConverter<Category, DataCategory>>();
             CreateMap<DataCategory, Category>().ConvertUsing<DataRequestMetaEnumConverter<DataCategory, Category>>();
-
-            // CreateMap<LegalBasis, DataLegalBasis>()
-
-            // .ForMember(d => d.DataRequestId,
-            //        opt => {
-            //        opt.NullSubstitute(0);
-            //        opt.PreCondition(ctx => ctx.Items["DataRequestId"] != null);
-            //            opt.MapFrom(
-            //            (src, dst, _, context) => context.Items["DataRequestId"]
-            //        );
-            //            }
-            //    )
-            //    .ForMember(d => d.MetaDate, opt => opt.MapFrom(s => s))
-
-            // .ReverseMap()
-            // ;
-
 
             CreateMap<DataRequest, ProjectRecord>()
                 .ConvertUsing<DataRequestToProjectRecordConverter>();
@@ -202,14 +184,16 @@ namespace PAP.Web.Models.Profiles
 
         public ProjectRecord Convert(DataRequest src, ProjectRecord dest, ResolutionContext context)
         {
+            var desc = string.IsNullOrEmpty(src.Project.Description) ? string.Empty : src.Project.Description;
+
             return new ProjectRecord
             {
                 record_id = _hashResolver.Resolve(src, dest, "record_id", context),
 
                 title = src.Project.Name[..Math.Min(src.Project.Name.Length, 255)],
                 akronym = "akro20zeichen",
-                short_desc = src.Project.Description!.Length > 255 ? "Siehe Beschreibung!" : src.Project.Description,
-                desc = src.Project.Description!.Length <= 255 ? "" : src.Project.Description,
+                short_desc = desc.Length > 255 ? "Siehe Beschreibung!" : desc,
+                desc = desc.Length <= 255 ? "" : desc,
 
                 contact_pi_email = src.Project.SuperiorEmail ?? src.Project.Requester.Email,
                 contact_pi = src.Project.SuperiorEmail ?? src.Project.Requester.FullName,

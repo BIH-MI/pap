@@ -202,7 +202,6 @@ namespace PAP.Web.Shared.Projects
             return query;
         }
 
-
         public async Task<IEnumerable<UserModels.Person>> GetCommitteeMembersAsync(Project project)
         {
             ArgumentNullException.ThrowIfNull(nameof(project));

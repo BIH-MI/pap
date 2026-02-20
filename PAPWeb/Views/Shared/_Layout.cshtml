@@ -106,7 +106,7 @@
                             <div class="d-flex align-items-center language-switch">
 
                                 <a href="#" class="lang-link @(lang == "de" ? "active" : "")"
-                                   onmousedown="event.preventDefault();"
+                                   onmousedown="arguments[0].preventDefault();"
                                    onclick="this.blur(); return @(lang == "de" ? "false" : "document.getElementById('setCultureDe').submit(), false");">
                                     DE
                                 </a>
@@ -114,7 +114,7 @@
                                 <span class="lang-sep">|</span>
 
                                 <a href="#" class="lang-link @(lang == "en" ? "active" : "")"
-                                   onmousedown="event.preventDefault();"
+                                   onmousedown="arguments[0].preventDefault();"
                                    onclick="this.blur(); return @(lang == "en" ? "false" : "document.getElementById('setCultureEn').submit(), false");">
                                     EN
                                 </a>
@@ -169,7 +169,7 @@
     @* @Html.DisableBackButton() *@
 
     <script>
-        // Internationale Texts for Upload-Plugin
+        // International Texts for Upload-Plugin
         globalThis.i18n = {
           warnTitle: '@Localizer["Warning"]',
           uploadTotalMsg: '@Localizer["UploadTotalMsg", "{0}", "{1}", "{2}"]'

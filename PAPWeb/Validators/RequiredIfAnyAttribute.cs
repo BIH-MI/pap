@@ -24,7 +24,7 @@ namespace PAP.Web.Validators
         public string[] AnyOfProperties { get; }
 
         /// <summary>
-        /// Wenn dependentProperty==null, gilt die Regel immer (z. B. Description==null ⇒ AnyOf required).
+        /// If dependentProperty==null, rule (e. g. Description==null then AnyOf required).
         /// </summary>
         public RequiredIfAnyAttribute(string? dependentProperty, object? expectedValue, params string[] anyOfProperties)
         {
@@ -35,16 +35,14 @@ namespace PAP.Web.Validators
 
         protected override ValidationResult? IsValid(object? value, ValidationContext ctx)
         {
-            // 1️⃣ Wenn keine Abhängigkeit angegeben ⇒ prüfen, ob value leer ist
             bool condition =
                 DependentProperty == null ||
                 ValuesEqual(
                     ctx.ObjectType.GetProperty(DependentProperty)?.GetValue(ctx.ObjectInstance),
                     ExpectedValue);
 
-            if (!condition) return ValidationResult.Success; // Bedingung nicht erfüllt → ok
+            if (!condition) return ValidationResult.Success;
 
-            // 2️⃣ Wenn aktuelles Feld leer → prüfen, ob eines der anderen gefüllt ist
             if (IsEmpty(value))
             {
                 foreach (var name in AnyOfProperties)
@@ -52,9 +50,9 @@ namespace PAP.Web.Validators
                     var prop = ctx.ObjectType.GetProperty(name);
                     var val = prop?.GetValue(ctx.ObjectInstance);
                     if (!IsEmpty(val))
-                        return ValidationResult.Success; // mind. eins gefüllt ⇒ ok
+                        return ValidationResult.Success;
                 }
-                return new ValidationResult(ErrorMessage); // alles leer ⇒ Fehler
+                return new ValidationResult(ErrorMessage);
             }
 
             return ValidationResult.Success;

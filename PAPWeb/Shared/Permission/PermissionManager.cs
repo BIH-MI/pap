@@ -96,12 +96,6 @@ namespace PAP.Web.Shared.Permission
             return await Store.GetUserPermissionsAsync(user);
         }
 
-        //public IList<ApplicationUser> GetUsersForPermission(string permission)
-        //{
-        //    ThrowIfDisposed();
-        //    return Store.GetUsersForPermission(permission);
-        //}
-
         public async Task<IList<ApplicationUser>> GetUsersForPermission(string permission, string tenantId = null)
         {
             ThrowIfDisposed();

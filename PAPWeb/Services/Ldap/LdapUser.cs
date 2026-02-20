@@ -14,19 +14,19 @@ namespace PAP.Web.Services.Ldap
 {
     public class LdapUser
     {
-        public string DistinguishedName { get; set; }
-        public string Street { get; set; }
-        public string Company { get; set; }
-        public string PostalCode { get; set; }
-        public string CommonName { get; set; }
-        public string Land { get; set; }
-        public string Username { get; set; }
-        public string FirstName { get; set; }
-        public string LastName { get; set; }
-        public string Email { get; set; }
-        public string PhoneNumber { get; set; }
-        public string Department { get; set; }
-        public string PersonalTitle { get; set; }
+        public string DistinguishedName { get; set; } = string.Empty;
+        public string Street { get; set; } = string.Empty;
+        public string Company { get; set; } = string.Empty;
+        public string PostalCode { get; set; } = string.Empty;
+        public string CommonName { get; set; } = string.Empty;
+        public string Land { get; set; } = string.Empty;
+        public string Username { get; set; } = string.Empty;
+        public string FirstName { get; set; } = string.Empty;
+        public string LastName { get; set; } = string.Empty;
+        public string Email { get; set; } = string.Empty;
+        public string PhoneNumber { get; set; } = string.Empty;
+        public string Department { get; set; }  = string.Empty;
+        public string PersonalTitle { get; set; } = string.Empty;
 
         public override string ToString()
         {

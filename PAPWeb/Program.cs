@@ -165,7 +165,7 @@ builder.Services.ConfigureApplicationCookie(options =>
     options.LoginPath = new PathString("/Identity/Account/Login");
     options.LogoutPath = new PathString("/Identity/Account/LogOut");
     options.Cookie.SecurePolicy = CookieSecurePolicy.Always;
-    options.Cookie.SameSite = SameSiteMode.Strict;
+    options.Cookie.SameSite = SameSiteMode.Lax;
     options.Cookie.IsEssential = true;
 
     // ReturnUrlParameter requires

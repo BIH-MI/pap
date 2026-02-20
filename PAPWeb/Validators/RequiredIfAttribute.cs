@@ -85,11 +85,6 @@ namespace PAP.Web.Validators
             }
         }
 
-        /// <summary>
-        /// oder mit getvalueor default??.
-        /// </summary>
-        /// <param name="value"></param>
-        /// <returns></returns>
         private static bool IsNullOrDefault(object? value)
         {
             if (value is ValueType)

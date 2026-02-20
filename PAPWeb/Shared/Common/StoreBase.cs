@@ -19,10 +19,6 @@ namespace PAP.Web.Shared.Common
     {
         public TContext Context { get; init; }
 
-        protected StoreBase()
-        {
-        }
-
         protected async Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)
         {
             return await Context.SaveChangesAsync(cancellationToken);

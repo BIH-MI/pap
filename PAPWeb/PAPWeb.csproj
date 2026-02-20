@@ -9,7 +9,7 @@
     <IncrementVersionOnBuild>2.yyyy.Mdd.Hmm</IncrementVersionOnBuild>
 	<DockerfileBuildArguments></DockerfileBuildArguments>
 	<DockerfileTag>/pap/pap2:latest</DockerfileTag>
-	<Version>2.2026.217.1434</Version>
+	<Version>2.2026.220.1357</Version>
 	<PreserveCompilationContext>true</PreserveCompilationContext>
 	<RootNamespace>PAP.Web</RootNamespace>
 	<PublishAot>False</PublishAot>
@@ -47,8 +47,8 @@
     <PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" Version="8.0.24" />
     <PackageReference Include="Microsoft.AspNetCore.Identity.UI" Version="8.0.24" />
     <PackageReference Include="Microsoft.Build" Version="17.11.48" />
-    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="8.0.24" />
-    <PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="8.0.24">
+    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="9.0.13" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="9.0.13">
       <PrivateAssets>all</PrivateAssets>
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
     </PackageReference>
@@ -61,7 +61,7 @@
     <PackageReference Include="Serilog.Sinks.File" Version="6.0.0" />
     <PackageReference Include="Stateless" Version="5.16.0" />
     <PackageReference Include="System.DirectoryServices.Protocols" Version="9.0.4" />
-    <PackageReference Include="System.Formats.Asn1" Version="9.0.0" />
+    <PackageReference Include="System.Formats.Asn1" Version="9.0.13" />
     <PackageReference Include="System.Text.Json" Version="10.0.3" />
   </ItemGroup>
 	
