@@ -191,7 +191,7 @@ namespace PAP.Web.Models.Profiles
                 record_id = _hashResolver.Resolve(src, dest, "record_id", context),
 
                 title = src.Project.Name[..Math.Min(src.Project.Name.Length, 255)],
-                akronym = "akro20zeichen",
+                akronym = "projektakronym1",
                 short_desc = desc.Length > 255 ? "Siehe Beschreibung!" : desc,
                 desc = desc.Length <= 255 ? "" : desc,
 
