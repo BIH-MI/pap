@@ -89,7 +89,6 @@ $.when($.ready).then(function () {
         // Check if the element is not a radio button or checkbox
         if (!($(this).is(":radio") || $(this).is(":checkbox"))) {
             let label = $('label[for="' + $(this).attr("id") + '"]');
-            console.log(label);
             let asterisksHtml = '<span style="color:red">&nbsp;*</span>';
             // Check if the label has text and doesn't already contain the asterisk
             if (label.text().length > 0 && !label.html().includes(asterisksHtml)) {
