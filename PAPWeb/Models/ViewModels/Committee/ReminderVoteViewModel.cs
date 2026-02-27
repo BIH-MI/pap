@@ -25,6 +25,6 @@ namespace PAP.Web.Models.ViewModels.Committee
         public bool Selected { get; set; }
 
         [Display(Name = "LastReminder", ResourceType = typeof(Resources.Resource))]
-        public DateTime? LastReminder { get; set; }
+        public DateTimeOffset? LastReminder { get; set; }
     }
 }

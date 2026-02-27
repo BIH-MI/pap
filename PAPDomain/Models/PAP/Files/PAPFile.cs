@@ -25,7 +25,7 @@ namespace PAP.Domain.Models.PAP.Files
         public string ContentType { get; set; } = default!;
         public byte[] Content { get; set; } = default!;
         public FileType FileType { get; set; }
-        public DateTime UploadDate { get; set; }
+        public DateTimeOffset UploadDate { get; set; }
 
         public virtual Project Project { get; set; } = default!;
         public virtual Person UploaderPerson { get; set; } = default!;

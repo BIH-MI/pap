@@ -69,7 +69,7 @@ namespace PAP.Domain.Models.PAP.User
         public virtual string FirstName { get; set; } = default!;
         public virtual string LastName { get; set; } = default!;
         public AcademicTitle AcademicTitle { get; set; }
-        public virtual DateTime LastUpdated { get; set; }
+        public virtual DateTimeOffset LastUpdated { get; set; }
         public virtual TKey UserID { get; set; } = default!;
 
         public virtual ICollection<Project> Projects { get; set; }

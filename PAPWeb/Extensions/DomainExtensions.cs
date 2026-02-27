@@ -18,10 +18,10 @@ namespace PAP.Web.Extensions
 {
     public static class DomainExtensions
     {
-        public static List<KeyValuePair<DateTime, IEnumerable<VoteViewModel>>> ToVotesCluster(
+        public static List<KeyValuePair<DateTimeOffset, IEnumerable<VoteViewModel>>> ToVotesCluster(
         this Project src, IRuntimeMapper mapper)
         {
-            var clusters = new List<KeyValuePair<DateTime, IEnumerable<VoteViewModel>>>();
+            var clusters = new List<KeyValuePair<DateTimeOffset, IEnumerable<VoteViewModel>>>();
 
             var timeline = src.Timeline
                 .Where(t => t.Status == ProjectStatus.Review
@@ -56,7 +56,7 @@ namespace PAP.Web.Extensions
                 // Only add cluster if there are votes without a vote date <-- openvotes
                 if (votesInCluster.Count != 0 && votesInCluster.Any(v => !v.DateVoted.HasValue))
                 {
-                    clusters.Add(new KeyValuePair<DateTime, IEnumerable<VoteViewModel>>(
+                    clusters.Add(new KeyValuePair<DateTimeOffset, IEnumerable<VoteViewModel>>(
                         start,
                         mapper.Map<IEnumerable<VoteViewModel>>(votesInCluster)
                     ));

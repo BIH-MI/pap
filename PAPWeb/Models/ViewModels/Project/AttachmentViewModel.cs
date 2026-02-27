@@ -25,7 +25,7 @@ namespace PAP.Web.Models.ViewModels.Project
         public FileType FileType { get; set; }
 
         [Display(Name = "UploadDate", ResourceType = typeof(Resources.Resource))]
-        public DateTime UploadDate { get; set; }
+        public DateTimeOffset UploadDate { get; set; }
 
         public IFormFile UploadedFile { get; set; }
     }

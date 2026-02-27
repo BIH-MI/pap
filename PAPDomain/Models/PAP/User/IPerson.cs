@@ -22,6 +22,6 @@ namespace PAP.Domain.Models.PAP.User
         string FirstName { get; set; }
         string LastName { get; set; }
         AcademicTitle AcademicTitle { get; set; }
-        DateTime LastUpdated { get; set; }
+        DateTimeOffset LastUpdated { get; set; }
     }
 }

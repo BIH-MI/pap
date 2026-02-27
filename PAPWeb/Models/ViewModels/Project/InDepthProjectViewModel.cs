@@ -30,7 +30,7 @@ namespace PAP.Web.Models.ViewModels.Project
         public string StudyCode { get; set; }
 
         [Display(Name = "VoteDeadline", ResourceType = typeof(Resource))]
-        public DateTime? VoteDeadline { get; set; }
+        public DateTimeOffset? VoteDeadline { get; set; }
 
         [Display(Name = "Centrum", ResourceType = typeof(Resource))]
         public string Centrum { get; set; }
@@ -60,10 +60,10 @@ namespace PAP.Web.Models.ViewModels.Project
         public string InternalComment { get; set; }
 
         [Display(Name = "CreationDate", ResourceType = typeof(Resource))]
-        public DateTime DateCreated { get; set; }
+        public DateTimeOffset DateCreated { get; set; }
 
         [Display(Name = "LastStatusChangeDate", ResourceType = typeof(Resource))]
-        public DateTime LastStatusChangeDate { get; set; }
+        public DateTimeOffset LastStatusChangeDate { get; set; }
 
         [Display(Name = "Reports", ResourceType = typeof(Resource))]
         public IEnumerable<ReportFileViewModel> AbstractionReports { get; set; } = [];

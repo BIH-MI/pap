@@ -19,7 +19,7 @@ namespace PAP.Web.Models.ViewModels.Committee
     public class BaseCommitteeViewModel : BaseProjectViewModel
     {
         [Display(Name = "BeginCommitteeDate", ResourceType = typeof(Resources.Resource))]
-        public DateTime? DateInCommittee { get; set; }
+        public DateTimeOffset? DateInCommittee { get; set; }
 
         [Display(Name = "Approval", ResourceType = typeof(Resources.Resource))]
         public bool? Approved { get; set; }

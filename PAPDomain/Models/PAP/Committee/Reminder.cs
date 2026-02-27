@@ -30,7 +30,7 @@ namespace PAP.Domain.Models.PAP.Committee
         public int ID { get; set; }
 
         [Column("DateCreated", Order = 2)]
-        public DateTime DateCreated { get; set; }
+        public DateTimeOffset DateCreated { get; set; }
 
         public virtual Project Project { get; set; } = default!;
         public virtual Person Person { get; set; } = default!;

@@ -15,7 +15,7 @@ namespace PAP.Domain.Models.PAP.Request
     public class Abstraction
     {
         public int ID { get; set; }
-        public DateTime DateCreated { get; set; }
+        public DateTimeOffset DateCreated { get; set; }
         public string? Comment { get; set; } = default!;
         public virtual Project Project { get; set; } = default!;
     }

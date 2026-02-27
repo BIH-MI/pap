@@ -38,15 +38,15 @@ namespace PAP.Domain.Models.PAP.Request
         public string? ConsentDetails { get; set; }
         public string? Position { get; set; }
         public string? Description { get; set; }
-        public DateTime DateCreated { get; set; }
+        public DateTimeOffset DateCreated { get; set; }
         public bool EthicsCommitteeLater { get; set; }
         public ProjectStatus Status { get; set; }
         public string Tenant { get; set; } = default!;
         public string? InternalComment { get; set; }
-        public DateTime? VoteDeadline { get; set; }
+        public DateTimeOffset? VoteDeadline { get; set; }
 
         [NotMapped]
-        public DateTime? DateInCommittee => Timeline.LastOrDefault(x => x.Status == ProjectStatus.InCommittee)?.CreationDate;
+        public DateTimeOffset? DateInCommittee => Timeline.LastOrDefault(x => x.Status == ProjectStatus.InCommittee)?.CreationDate;
 
         [NotMapped]
         public bool? Approved => Status switch
@@ -153,7 +153,7 @@ namespace PAP.Domain.Models.PAP.Request
             var lastApproved = Timeline
                 .Where(t => t.Status == ProjectStatus.Approved)
                 .Select(t => t.CreationDate)
-                .DefaultIfEmpty(DateTime.MinValue)
+                .DefaultIfEmpty(DateTimeOffset.MinValue)
                 .Max();
 
             return lastVote > lastApproved

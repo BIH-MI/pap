@@ -33,6 +33,6 @@ namespace PAP.Web.Models.ViewModels.Committee
 
         [Display(Name = "VoteDeadline", ResourceType = typeof(Resources.Resource))]
         [DataType(DataType.Text)]
-        public DateTime? VoteDeadline { get; set; }
+        public DateTimeOffset? VoteDeadline { get; set; }
     }
 }

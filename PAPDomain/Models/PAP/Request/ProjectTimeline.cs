@@ -18,7 +18,7 @@ namespace PAP.Domain.Models.PAP.Request
     {
         public int ID { get; set; }
         public ProjectStatus Status { get; set; }
-        public DateTime CreationDate { get; set; }
+        public DateTimeOffset CreationDate { get; set; }
         public string? Comment { get; set; }
         public virtual Project Project { get; set; } = default!;
         public virtual Person? Person { get; set; } = default!;

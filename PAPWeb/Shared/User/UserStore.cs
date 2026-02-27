@@ -27,7 +27,7 @@ namespace PAP.Web.Shared.User
         {
         }
 
-        public Task SetLastActiveAsync(ApplicationUser user, DateTime date)
+        public Task SetLastActiveAsync(ApplicationUser user, DateTimeOffset date)
         {
             user.LastActivityDate = date;
             return UpdateAsync(user);
@@ -39,7 +39,7 @@ namespace PAP.Web.Shared.User
             return UpdateAsync(user);
         }
 
-        public Task SetLastLoginDateAsync(ApplicationUser user, DateTime date)
+        public Task SetLastLoginDateAsync(ApplicationUser user, DateTimeOffset date)
         {
             user.LastLoginDate = date;
             return UpdateAsync(user);

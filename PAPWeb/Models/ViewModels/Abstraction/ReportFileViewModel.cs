@@ -16,7 +16,7 @@ namespace PAP.Web.Models.ViewModels.Abstraction
     {
         public string FileName { get; set; }
 
-        public DateTime UploadDate { get; set; }
+        public DateTimeOffset UploadDate { get; set; }
 
         public int ID { get; set; }
     }

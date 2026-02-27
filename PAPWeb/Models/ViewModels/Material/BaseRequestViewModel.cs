@@ -19,7 +19,7 @@ namespace PAP.Web.Models.ViewModels.Material
         public int RequestId { get; set; }
 
         [Display(Name = "CreationDate", ResourceType = typeof(Resources.Resource))]
-        public DateTime DateCreated { get; set; }
+        public DateTimeOffset DateCreated { get; set; }
 
         [Display(Name = "Status", ResourceType = typeof(Resources.Resource))]
         public string Status { get; set; }

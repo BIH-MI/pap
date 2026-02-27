@@ -273,7 +273,7 @@ namespace PAP.Web.Shared.Projects
             return await Store.AddVoteAsync(projectId, personId, comment, status);
         }
 
-        public async Task SetOpenVoteDatesAsync(int projectId, DateTime date)
+        public async Task SetOpenVoteDatesAsync(int projectId, DateTimeOffset date)
         {
             await Store.SetOpenVoteDatesAsync(projectId, date);
         }
@@ -283,7 +283,7 @@ namespace PAP.Web.Shared.Projects
             return await Store.AddCommitteeCommentAsync(projectId, personId, comment);
         }
 
-        public async Task<int> SetVoteDeadlineAsync(int projectId, DateTime voteDeadline)
+        public async Task<int> SetVoteDeadlineAsync(int projectId, DateTimeOffset voteDeadline)
         {
             return await Store.SetVoteDeadlineAsync(projectId, voteDeadline);
         }

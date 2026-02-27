@@ -25,7 +25,7 @@ namespace PAP.Web.Models.ViewModels.Project
         public Person Person { get; set; }
 
         [Display(Name = "CreationDate", ResourceType = typeof(Resources.Resource))]
-        public DateTime CreationDate { get; set; }
+        public DateTimeOffset CreationDate { get; set; }
 
         [Display(Name = "Comment", ResourceType = typeof(Resources.Resource))]
         public string Comment { get; set; }

@@ -18,7 +18,7 @@ namespace PAP.Web.Models.ViewModels.Committee
     public class ReminderCommitteeViewModel : BaseProjectViewModel
     {
         [Display(Name = "CreationDate", ResourceType = typeof(Resources.Resource))]
-        public DateTime? DateInCommittee { get; set; }
+        public DateTimeOffset? DateInCommittee { get; set; }
 
         [Display(Name = "Votes", ResourceType = typeof(Resources.Resource))]
         public List<ReminderVoteViewModel> LastVotes { get; set; }

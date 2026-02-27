@@ -15,6 +15,6 @@
         public bool discussion_locked { get; set; }
         public int epic_id { get; set; }
         public string issue_type { get; set; }
-        public DateTime created_at { get; set; }
+        public DateTimeOffset created_at { get; set; }
     }
 }

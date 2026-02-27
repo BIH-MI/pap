@@ -22,11 +22,11 @@ namespace PAP.Web.Models.ViewModels.Committee
             CommitteeComments = [];
         }
 
-        public DateTime? VoteDeadline { get; set; }
+        public DateTimeOffset? VoteDeadline { get; set; }
 
         public List<VoteViewModel> LastVotes { get; set; }
 
-        public List<KeyValuePair<DateTime, List<VoteViewModel>>> VotesCluster { get; set; } = default!;
+        public List<KeyValuePair<DateTimeOffset, List<VoteViewModel>>> VotesCluster { get; set; } = default!;
 
         public List<CommitteeCommentViewModel> CommitteeComments { get; set; }
 

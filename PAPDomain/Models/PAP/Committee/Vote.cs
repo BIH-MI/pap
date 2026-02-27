@@ -28,9 +28,9 @@ namespace PAP.Domain.Models.PAP.Committee
         public int PersonID { get; set; }
 
         [Column("DateCreated", Order = 2)]
-        public DateTime DateCreated { get; set; }
+        public DateTimeOffset DateCreated { get; set; }
 
-        public DateTime? DateVoted { get; set; }
+        public DateTimeOffset? DateVoted { get; set; }
 
         public VoteStatus Status { get; set; }
 

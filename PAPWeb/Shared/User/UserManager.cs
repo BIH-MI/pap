@@ -150,7 +150,7 @@ namespace PAP.Web.Shared.User
             return await store.SetIsApprovedAsync(userId);
         }
 
-        public async Task SetLastActivityDateAsync(string userName, DateTime date)
+        public async Task SetLastActivityDateAsync(string userName, DateTimeOffset date)
         {
             ThrowIfDisposed();
             if (Store is not UserStore store) throw new InvalidCastException("Store is not of type UserStore");
@@ -159,7 +159,7 @@ namespace PAP.Web.Shared.User
             await store.SetLastActiveAsync(user, date);
         }
 
-        public void SetLastActivityDate(string userName, DateTime date)
+        public void SetLastActivityDate(string userName, DateTimeOffset date)
         {
             ThrowIfDisposed();
             Task.Run(() => SetLastActivityDateAsync(userName, date)).Wait();
@@ -181,7 +181,7 @@ namespace PAP.Web.Shared.User
         }
 
         // TODO: check if we need this in all scenarios and if it is already handled internal
-        public async Task SetLastLoginDateAsync(string userName, DateTime date)
+        public async Task SetLastLoginDateAsync(string userName, DateTimeOffset date)
         {
             ThrowIfDisposed();
             if (Store is not UserStore store) throw new InvalidCastException("Store is not of type UserStore");
@@ -190,7 +190,7 @@ namespace PAP.Web.Shared.User
             await store.SetLastLoginDateAsync(user, date);
         }
 
-        public void SetLastLoginDate(string userName, DateTime date)
+        public void SetLastLoginDate(string userName, DateTimeOffset date)
         {
             ThrowIfDisposed();
             Task.Run(() => SetLastLoginDateAsync(userName, date)).Wait();

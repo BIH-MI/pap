@@ -11,7 +11,7 @@
 
     <IncrementVersionOnBuild>2.yyyy.Mdd.Hmm</IncrementVersionOnBuild>
 
-    <Version>2.2026.220.1058</Version>
+    <Version>2.2026.227.1505</Version>
 
     <UserSecretsId>f6a09df6-88fa-4544-8728-742d98320ec7</UserSecretsId>
   </PropertyGroup>

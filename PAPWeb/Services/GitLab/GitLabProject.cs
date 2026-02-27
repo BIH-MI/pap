@@ -15,7 +15,7 @@ namespace PAP.Web.Services.GitLab
         public string Name { get; set; }
 
         [JsonPropertyName("created_at")]
-        public DateTime CreatedAt { get; set; }
+        public DateTimeOffset CreatedAt { get; set; }
 
         [JsonPropertyName("default_branch")]
         public string DefaultBranch { get; set; }

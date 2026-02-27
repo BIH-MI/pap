@@ -113,7 +113,7 @@
 
                         @if (Model.Status == ProjectStatus.Rejected)
                         {
-                            <div class="bd-callout bd-callout-danger">
+                            <div class="bd-callout bd-callout-danger  mb-0 mt-3">
                                 @Localizer["requestRejected"]
                                 <p>
                                     @Localizer["justification"]: @Model.Timeline[Model.Timeline.Count - 1].Comment
@@ -148,7 +148,7 @@
                 <div class="accordion-body">
                     <h5 class="fw-bold">@Localizer["NewTaskReceived"]</h5>
                     <small>@Localizer["CorrectionRequired"]</small>
-                    <p class="text-muted mb-2 fw-bold"><i class="bi-calendar"></i> @Model.Timeline[Model.Timeline.Count - 1].CreationDate</p>
+                    <p class="text-muted mb-2 fw-bold"><i class="bi-calendar"></i> @Model.Timeline[Model.Timeline.Count - 1].CreationDate.ToLocalTime().ToString("dd.MM.yyyy HH:mm:ss")</p>
                     @if (!string.IsNullOrEmpty(@Model.Timeline[Model.Timeline.Count - 1].Comment))
                         {
                         <div class="bd-callout bd-callout-warning">

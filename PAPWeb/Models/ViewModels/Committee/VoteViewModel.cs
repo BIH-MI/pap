@@ -31,8 +31,8 @@ namespace PAP.Web.Models.ViewModels.Committee
         public string Comment { get; set; } = default!;
 
         [Display(Name = "VoteDate", ResourceType = typeof(Resources.Resource))]
-        public DateTime? VoteDate { get; set; }
+        public DateTimeOffset? VoteDate { get; set; }
 
-        public DateTime? DateCreated { get; set; }
+        public DateTimeOffset? DateCreated { get; set; }
     }
 }

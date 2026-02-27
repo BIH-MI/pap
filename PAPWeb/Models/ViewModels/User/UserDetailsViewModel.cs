@@ -19,13 +19,13 @@ namespace PAP.Web.Models.ViewModels.User
     {
         public string Id { get; set; } = default!;
         [Display(Name = "CreationDate")]
-        public DateTime? DateCreated { get; set; }
+        public DateTimeOffset? DateCreated { get; set; }
         [Display(Name = "UpdateDate")]
-        public DateTime? UpdatedAt { get; set; }
+        public DateTimeOffset? UpdatedAt { get; set; }
         [Display(Name = "LastActivityDate")]
-        public DateTime? LastActivityDate { get; set; }
+        public DateTimeOffset? LastActivityDate { get; set; }
         [Display(Name = "LastLoginDate")]
-        public DateTime? LastLoginDate { get; set; }
+        public DateTimeOffset? LastLoginDate { get; set; }
         [Display(Name = "Active")]
         public bool IsActive { get; set; }
         [Display(Name = "Approved")]

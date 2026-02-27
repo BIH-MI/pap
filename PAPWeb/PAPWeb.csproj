@@ -9,7 +9,7 @@
     <IncrementVersionOnBuild>2.yyyy.Mdd.Hmm</IncrementVersionOnBuild>
 	<DockerfileBuildArguments></DockerfileBuildArguments>
 	<DockerfileTag>/pap/pap2:latest</DockerfileTag>
-	<Version>2.2026.227.954</Version>
+	<Version>2.2026.227.1517</Version>
 	<PreserveCompilationContext>true</PreserveCompilationContext>
 	<RootNamespace>PAP.Web</RootNamespace>
 	<PublishAot>False</PublishAot>

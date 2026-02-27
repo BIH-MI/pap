@@ -365,7 +365,7 @@ namespace PAP.Web.Controllers
             {
                 // the base has to be the date of last gremium if one
                 var previousPersonIds = project.OpenVotes
-                    .Where(v => v.DateCreated > (dateOfLastGremium?.CreationDate ?? DateTime.MinValue))
+                    .Where(v => v.DateCreated > (dateOfLastGremium?.CreationDate ?? DateTimeOffset.MinValue))
                     .Select(v => v.Person.ID)
                     .ToHashSet();
 

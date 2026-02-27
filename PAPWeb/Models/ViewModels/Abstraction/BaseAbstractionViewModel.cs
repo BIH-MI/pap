@@ -17,7 +17,7 @@ namespace PAP.Web.Models.ViewModels.Abstraction
     public class BaseAbstractionViewModel
     {
         [Display(Name = "CreationDate", ResourceType = typeof(Resources.Resource))]
-        public DateTime DateCreated { get; set; }
+        public DateTimeOffset DateCreated { get; set; }
 
         [Display(Name = "RequesterComment", ResourceType = typeof(Resources.Resource))]
         public string RequesterComment { get; set; }

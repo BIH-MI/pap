@@ -17,7 +17,7 @@ namespace PAP.Web.Models.ViewModels.Committee
     public class IndexCommitteeViewModel : BaseCommitteeViewModel
     {
         [Display(Name = "ApprovalDate", ResourceType = typeof(Resources.Resource))]
-        public DateTime? DateApproved { get; set; }
+        public DateTimeOffset? DateApproved { get; set; }
 
         public bool IsAccessable { get; set; }
 

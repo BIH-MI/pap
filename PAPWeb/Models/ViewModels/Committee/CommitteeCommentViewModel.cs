@@ -17,7 +17,7 @@ namespace PAP.Web.Models.ViewModels.Committee
     public class CommitteeCommentViewModel
     {
         [Display(Name = "CreationDate", ResourceType = typeof(Resources.Resource))]
-        public DateTime DateCreated { get; set; }
+        public DateTimeOffset DateCreated { get; set; }
 
         [Display(Name = "Text", ResourceType = typeof(Resources.Resource))]
         public string Text { get; set; }

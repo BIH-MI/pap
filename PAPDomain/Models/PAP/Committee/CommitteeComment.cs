@@ -18,7 +18,7 @@ namespace PAP.Domain.Models.PAP.Committee
     public class CommitteeComment
     {
         public int ID { get; set; }
-        public DateTime DateCreated { get; set; }
+        public DateTimeOffset DateCreated { get; set; }
         public string Text { get; set; } = default!;
 
         public virtual Person Author { get; set; } = default!;

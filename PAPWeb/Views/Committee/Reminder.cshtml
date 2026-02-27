@@ -50,7 +50,7 @@
                             <td>@Html.DisplayFor(model => model.LastVotes[i].Email)</td>
                             <td>@Html.DisplayFor(model => model.LastVotes[i].Status)</td>
                             <td>
-                                @if (Model.LastVotes[i].LastReminder != DateTime.MinValue)
+                                @if (Model.LastVotes[i].LastReminder != DateTimeOffset.MinValue)
                                 {
                                     @Html.DisplayFor(model => model.LastVotes[i].LastReminder)
                                 }

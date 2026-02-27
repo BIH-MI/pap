@@ -25,12 +25,12 @@ namespace PAP.Domain.Models.Identity
         /// <summary>
         ///
         /// </summary>
-        public DateTime DateCreated { get; set; }
+        public DateTimeOffset DateCreated { get; set; }
 
         /// <summary>
         ///
         /// </summary>
-        public DateTime? UpdatedAt { get; set; }
+        public DateTimeOffset? UpdatedAt { get; set; }
 
         /// <summary>
         ///
@@ -40,17 +40,17 @@ namespace PAP.Domain.Models.Identity
         /// <summary>
         ///
         /// </summary>
-        public DateTime? LastActivityDate { get; set; }
+        public DateTimeOffset? LastActivityDate { get; set; }
 
         /// <summary>
         ///
         /// </summary>
-        public DateTime? LastLoginDate { get; set; }
+        public DateTimeOffset? LastLoginDate { get; set; }
 
         /// <summary>
         ///
         /// </summary>
-        public DateTime? LastPasswordChangedDate { get; set; }
+        public DateTimeOffset? LastPasswordChangedDate { get; set; }
 
         /// <summary>
         ///
@@ -66,7 +66,7 @@ namespace PAP.Domain.Models.Identity
         /// Gets a value indicating if a user is active within 5 minutes.
         /// </summary>
         [NotMapped]
-        public bool IsActive => LastActivityDate.HasValue && (DateTime.UtcNow - LastActivityDate.Value).TotalMinutes < 5;
+        public bool IsActive => LastActivityDate.HasValue && (DateTimeOffset.UtcNow - LastActivityDate.Value).TotalMinutes < 5;
 
         /// <summary>
         ///
@@ -109,8 +109,8 @@ namespace PAP.Domain.Models.Identity
         public bool IsLockedOutPermanent
         {
             get => LockoutEnd.HasValue
-                && LockoutEnd.Value.DateTime.Date == DateTime.MaxValue.Date;
-            set { if (value) LockoutEnd = DateTime.MaxValue.Date; else LockoutEnd = default; }
+                && LockoutEnd.Value.DateTime.Date == DateTimeOffset.MaxValue.Date;
+            set { if (value) LockoutEnd = DateTimeOffset.MaxValue.Date; else LockoutEnd = default; }
         }
 
         public virtual ICollection<ApplicationUserClaim> Claims { get; set; }

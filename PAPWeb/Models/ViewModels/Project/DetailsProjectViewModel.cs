@@ -24,7 +24,7 @@ namespace PAP.Web.Models.ViewModels.Project
         public DetailsProjectRequesterViewModel Requester { get; set; }
 
         /** Votes **/
-        public List<KeyValuePair<DateTime, List<VoteViewModel>>> VotesCluster { get; set; } = default!;
+        public List<KeyValuePair<DateTimeOffset, List<VoteViewModel>>> VotesCluster { get; set; } = default!;
 
         /** Materials **/
         [Display(Name = "Materials", ResourceType = typeof(Resources.Resource))]

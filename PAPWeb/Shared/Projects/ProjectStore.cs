@@ -589,7 +589,7 @@ namespace PAP.Web.Shared.Projects
             return await SaveChangesAsync(cancellationToken);
         }
 
-        public async Task SetOpenVoteDatesAsync(int projectId, DateTime date, CancellationToken cancellationToken = default)
+        public async Task SetOpenVoteDatesAsync(int projectId, DateTimeOffset date, CancellationToken cancellationToken = default)
         {
             cancellationToken.ThrowIfCancellationRequested();
             ThrowIfDisposed();
@@ -628,7 +628,7 @@ namespace PAP.Web.Shared.Projects
 
             return await SaveChangesAsync(cancellationToken);
         }
-        public async Task<int> SetVoteDeadlineAsync(int projectId, DateTime voteDeadline, CancellationToken cancellationToken = default)
+        public async Task<int> SetVoteDeadlineAsync(int projectId, DateTimeOffset voteDeadline, CancellationToken cancellationToken = default)
         {
             cancellationToken.ThrowIfCancellationRequested();
             ThrowIfDisposed();
