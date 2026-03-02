@@ -102,7 +102,7 @@ namespace PAPWorker.Workers
                                 Content = fileBytes,
                                 ContentType = UploadGetDto.MimetypeEnumToJsonValue(upload.Mimetype),
                                 FileName = upload.FileName,
-                                UploadDate = upload.CreatedAt.DateTime,
+                                UploadDate = upload.CreatedAt,
                             };
                             prop.Files.Add(file);
 

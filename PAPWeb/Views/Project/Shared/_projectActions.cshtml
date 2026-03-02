@@ -49,7 +49,7 @@
         var isReopen = triggerEnum == ProjectMachine.ProjectTriggers.Reopen;
 
         // --- Authorization logic ---
-        if (isBeginReview && !canUpdateRequests)
+        if (isBeginReview && !userIsRequester)
         {
             continue; // Do not show button
         }

@@ -15,5 +15,5 @@
 <tr id="@(Model.ID)">
     <th scope="row" style="width: 20px;"><i class="bi-trash deleterow" style="color: red;cursor:pointer;"></i></th>
     <td><a href=@Url.Action("Show", "File", new {id = @Model.ID})>@HttpUtility.HtmlEncode(Model.FileName)</a></td>
-    <td>@Model.UploadDate.ToString()</td>
+    <td>@Model.UploadDate.ToLocalTime().ToString("dd.MM.yyyy HH:mm:ss")</td>
 </tr>
