@@ -108,9 +108,11 @@ namespace PAP.Domain.Models.Identity
         [NotMapped]
         public bool IsLockedOutPermanent
         {
-            get => LockoutEnd.HasValue
-                && LockoutEnd.Value.DateTime.Date == DateTimeOffset.MaxValue.Date;
-            set { if (value) LockoutEnd = DateTimeOffset.MaxValue.Date; else LockoutEnd = default; }
+            get => LockoutEnd == DateTimeOffset.MaxValue;
+
+            set => LockoutEnd = value
+                ? DateTimeOffset.MaxValue
+                : null;
         }
 
         public virtual ICollection<ApplicationUserClaim> Claims { get; set; }

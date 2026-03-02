@@ -49,13 +49,13 @@ namespace PAP.Web.Controllers
                 return NotFound();
             }
 
-            var tenants = await tenantManager.GetAllAsync();
+            var tenants = await tenantManager.GetByEmailAsync(applicationUser.Email);
 
             ManageUserRoleViewModel model = new()
             {
                 UserId = applicationUser.Id,
                 UserName = applicationUser.UserName,
-                Tenants = [.. tenants.Select(t => new TenantRoleItem
+                Tenants = [.. tenants!.Select(t => new TenantRoleItem
                 {
                     TenantId = t.Id,
                     TenantName = t.Name,

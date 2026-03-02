@@ -259,6 +259,7 @@ namespace PAP.Domain.DAL
                     nameof(ApplicationUser.TwoFactorEnabled),
                     nameof(ApplicationUser.ADUserName),
                     nameof(ApplicationUser.TwoFactorMethod),
+                    nameof(ApplicationUser.LockoutEnd),
                 };
 
                 var anyRelevantChange = entry.Properties.Any(p =>
