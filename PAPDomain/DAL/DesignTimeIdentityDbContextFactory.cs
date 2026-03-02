@@ -14,10 +14,8 @@ namespace PAP.Domain.DAL
 {
     public class DesignTimeIdentityDbContextFactory : DesignTimeDbContextFactory<IdentityContext>
     {
-        public DesignTimeIdentityDbContextFactory()
+        public DesignTimeIdentityDbContextFactory() : base("IdentityContext.Core", "DbPassword")
         {
-            PasswordKey = "DbPassword";
-            ConnectionStringKey = "IdentityContext.Core";
         }
     }
 }

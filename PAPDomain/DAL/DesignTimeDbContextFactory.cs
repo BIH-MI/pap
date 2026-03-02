@@ -14,18 +14,29 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Design;
 using Microsoft.Extensions.Configuration;
 using Npgsql;
-using PAP.Domain.Tenant;
 using System.Reflection;
 
 namespace PAP.Domain.DAL
 {
-    public class DesignTimeDbContextFactory<T> : IDesignTimeDbContextFactory<T>
-        where T : DbContext
+    public abstract class DesignTimeDbContextFactory<T>
+    : IDesignTimeDbContextFactory<T>
+    where T : DbContext
     {
-        public string ConnectionStringKey { get; init; }
-        public string PasswordKey { get; init; }
+        protected string ConnectionStringKey { get; }
+        protected string PasswordKey { get; }
 
-        public T? CreateDbContext(string[] args)
+        protected DesignTimeDbContextFactory(
+            string connectionStringKey,
+            string passwordKey)
+        {
+            ConnectionStringKey = connectionStringKey
+                ?? throw new ArgumentNullException(nameof(connectionStringKey));
+
+            PasswordKey = passwordKey
+                ?? throw new ArgumentNullException(nameof(passwordKey));
+        }
+
+        public T CreateDbContext(string[] args)
         {
             IConfigurationRoot configuration = new ConfigurationBuilder()
                 .SetBasePath(Directory.GetCurrentDirectory())
@@ -35,16 +46,25 @@ namespace PAP.Domain.DAL
 
             var builder = new DbContextOptionsBuilder<T>();
 
-            var npgsqlConnectionString = new NpgsqlConnectionStringBuilder(configuration.GetConnectionString(ConnectionStringKey))
-            {
-                Password = configuration[PasswordKey]
-            };
+            var connectionString =
+                configuration.GetConnectionString(ConnectionStringKey)
+                ?? throw new InvalidOperationException(
+                    $"Connection string '{ConnectionStringKey}' not found.");
+
+            var password =
+                configuration[PasswordKey]
+                ?? throw new InvalidOperationException(
+                    $"Password '{PasswordKey}' not found.");
+
+            var npgsqlConnectionString =
+                new NpgsqlConnectionStringBuilder(connectionString)
+                {
+                    Password = password
+                };
 
             builder.UseNpgsql(npgsqlConnectionString.ConnectionString);
 
-            var dbContext = Activator.CreateInstance(typeof(T), [builder.Options, null]) as T;
-
-            return dbContext;
+            return (T)Activator.CreateInstance(typeof(T), builder.Options)!;
         }
     }
 }
