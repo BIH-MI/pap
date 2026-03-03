@@ -6,10 +6,12 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <UserSecretsId>684dffe7-0cf8-4090-8692-a645b6f102a7</UserSecretsId>
     <DockerDefaultTargetOS>Linux</DockerDefaultTargetOS>
-    <IncrementVersionOnBuild>2.yyyy.Mdd.Hmm</IncrementVersionOnBuild>
 	<DockerfileBuildArguments></DockerfileBuildArguments>
 	<DockerfileTag>/pap/pap2:latest</DockerfileTag>
-	<Version>2.2026.302.1034</Version>
+	<Version>$(VERSION)</Version>
+	<AssemblyVersion>2.1.0.0</AssemblyVersion>
+	<FileVersion>$(FILE_VERSION)</FileVersion>
+    <InformationalVersion>$(INFO_VERSION)</InformationalVersion>
 	<PreserveCompilationContext>true</PreserveCompilationContext>
 	<RootNamespace>PAP.Web</RootNamespace>
 	<PublishAot>False</PublishAot>

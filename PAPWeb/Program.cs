@@ -50,6 +50,7 @@ using RazorLight;
 using Serilog;
 using System.Globalization;
 using System.Reflection;
+using static NetTopologySuite.Geometries.Utilities.GeometryMapper;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -334,6 +335,25 @@ logger.LogInformation("Application Name: {Text}", builder.Environment.Applicatio
 logger.LogInformation("Environment Name: {Text}", builder.Environment.EnvironmentName);
 logger.LogInformation("ContentRoot Path: {Text}", builder.Environment.ContentRootPath);
 logger.LogInformation("WebRootPath: {Text}", builder.Environment.WebRootPath);
+
+// log versions of assemblies
+var assemblies = new[]
+{
+    typeof(Program).Assembly, // web
+    typeof(IdentityContext).Assembly, // domain
+    typeof(Resource).Assembly // resources
+};
+
+foreach (var asm in assemblies)
+{
+    var version = asm
+        .GetCustomAttribute<AssemblyInformationalVersionAttribute>()
+        ?.InformationalVersion;
+
+    logger.LogInformation("{Assembly} => {Version}",
+        asm.GetName().Name,
+        version);
+}
 
 if (app.Environment.IsDevelopment()) // don't use that for production
 {

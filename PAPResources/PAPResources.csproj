@@ -4,8 +4,10 @@
 		<TargetFramework>net8.0</TargetFramework>
 		<ImplicitUsings>enable</ImplicitUsings>
 		<Nullable>enable</Nullable>
-		<IncrementVersionOnBuild>2.yyyy.Mdd.Hmm</IncrementVersionOnBuild>
-		<Version>2.2026.302.1033</Version>
+		<Version>$(VERSION)</Version>
+		<AssemblyVersion>2.1.0.0</AssemblyVersion>
+		<FileVersion>$(FILE_VERSION)</FileVersion>
+		<InformationalVersion>$(INFO_VERSION)</InformationalVersion>
 		<RootNamespace>PAP.Resources</RootNamespace>
 	</PropertyGroup>
 
