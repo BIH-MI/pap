@@ -12,6 +12,9 @@ services:
         PRIVATE_BRANDING: ${PRIVATE_BRANDING:-false}
         GITLAB_NUGET_URL: ${GITLAB_NUGET_URL:-}
         GITLAB_USER: ${GITLAB_USER:-}
+        VERSION: ${VERSION:-1.0.0}
+        FILE_VERSION: ${FILE_VERSION:-1.0.0.0}
+        INFO_VERSION: ${INFO_VERSION:-1.0.0+local}
 
 secrets:
   gitlab_token:

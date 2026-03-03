@@ -26,6 +26,9 @@ ARG PRIVATE_BRANDING=false
 ARG GITLAB_NUGET_URL
 ARG GITLAB_USER
 ARG CACHEBUST=1
+ARG VERSION
+ARG FILE_VERSION
+ARG INFO_VERSION
 
 # Branding feed only when branding is active
 RUN --mount=type=secret,id=gitlab_token \
@@ -58,10 +61,10 @@ COPY . .
 WORKDIR "/src/PAPWeb"
 
 # Build + Publish with Branding-Flag
-RUN dotnet build "PAPWeb.csproj" -c Release -o /app/build /p:PrivateBranding=${PRIVATE_BRANDING}
+RUN dotnet build "PAPWeb.csproj" -c Release -o /app/build /p:PrivateBranding=${PRIVATE_BRANDING} /p:Version=$VERSION /p:FileVersion=$FILE_VERSION /p:InformationalVersion=$INFO_VERSION
 
 FROM build AS publish
-RUN dotnet publish "PAPWeb.csproj" -c Release -o /app/publish /p:UseAppHost=false /p:PrivateBranding=${PRIVATE_BRANDING} /p:DebugType=none /p:DebugSymbols=false
+RUN dotnet publish "PAPWeb.csproj" -c Release -o /app/publish /p:UseAppHost=false /p:PrivateBranding=${PRIVATE_BRANDING} /p:Version=$VERSION /p:FileVersion=$FILE_VERSION /p:InformationalVersion=$INFO_VERSION /p:DebugType=none /p:DebugSymbols=false
 
 FROM base AS final
 WORKDIR /app
