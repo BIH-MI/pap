@@ -14,9 +14,9 @@ using Microsoft.AspNetCore.Html;
 using Microsoft.AspNetCore.Mvc.ModelBinding;
 using Microsoft.AspNetCore.Mvc.Razor;
 using Microsoft.AspNetCore.Mvc.Rendering;
-using Microsoft.CodeAnalysis.CSharp.Syntax;
 using PAP.Domain.Models.PAP.Request;
 using PAP.Domain.Models.PAP.User;
+using System.Reflection;
 using System.Text.Encodings.Web;
 using System.Text.RegularExpressions;
 
@@ -34,7 +34,16 @@ namespace PAP.Web.Extensions
         /// <returns></returns>
         public static string GetAssemblyVersion(this IHtmlHelper helper)
         {
-            var version = System.Reflection.Assembly.GetExecutingAssembly().GetName().Version;
+            var version = Assembly.GetExecutingAssembly().GetAssemblyVersion();
+
+            var env = Environment.GetEnvironmentVariable("ASPNETCORE_ENVIRONMENT")?.ToLower() ?? "production";
+            
+            if (env == "prod" || env == "production")
+            {
+                var semver = version.Split('+')[0].Split('-')[0];
+                return semver;
+            }
+
             return string.Format("{0}", version);
         }
 
