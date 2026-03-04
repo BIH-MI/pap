@@ -58,6 +58,7 @@ namespace PAP.Web.Models.Profiles
                 .ForMember(dest => dest.PhoneNumber, opt => opt.Ignore())
                 .ForMember(dest => dest.PhoneNumberConfirmed, opt => opt.Ignore())
                 .ForMember(dest => dest.TwoFactorMethod, opt => opt.Ignore())
+                .ForMember(dest => dest.UpdatedById, opt => opt.Ignore())
                 ;
 
             CreateMap<ApplicationUser, UserDetailsViewModel>()
