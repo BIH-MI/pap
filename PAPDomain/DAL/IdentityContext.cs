@@ -26,15 +26,16 @@ namespace PAP.Domain.DAL
     {
         public bool DisableTenantFilter { get; set; } = false;
         public IReadOnlyList<string> CurrentTenants { get; }
+        private readonly ITenantAccessor<string> _tenantAccessor;
 
         /// <summary>
         /// Initializes a new instance of the identity context
         /// </summary>
         /// <param name="options">DbContext options</param>
         /// <param name="tenantAccessor">Tenent accessor</param>
-        public IdentityContext(DbContextOptions<IdentityContext> options, ITenantAccessor<string> tenantAccessor)
-            : base(options)
+        public IdentityContext(DbContextOptions<IdentityContext> options, ITenantAccessor<string> tenantAccessor) : base(options)
         {
+            _tenantAccessor = tenantAccessor;
             CurrentTenants = tenantAccessor?.Tenants ?? [];
         }
 
@@ -87,6 +88,12 @@ namespace PAP.Domain.DAL
                     .WithOne(e => e.User)
                     .HasForeignKey(uc => uc.UserId)
                     .IsRequired();
+
+                // each user can have an UpdatedBy User
+                b.HasOne(e => e.UpdatedBy)
+                    .WithMany()
+                    .HasForeignKey(e => e.UpdatedById)
+                    .OnDelete(DeleteBehavior.NoAction);
 
                 // Each User can have many UserLogins
                 b.HasMany(e => e.Logins)
@@ -267,9 +274,11 @@ namespace PAP.Domain.DAL
                     && triggerFields.Contains(p.Metadata.Name)
                     && !Equals(p.OriginalValue, p.CurrentValue));
 
+                var currentUser = _tenantAccessor?.PrincipleId;
                 if (anyRelevantChange)
                 {
                     entry.Entity.UpdatedAt = DateTime.UtcNow;
+                    if (!string.IsNullOrEmpty(currentUser)) entry.Entity.UpdatedById = currentUser;
                 }
             }
         }

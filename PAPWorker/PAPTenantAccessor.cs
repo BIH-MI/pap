@@ -17,5 +17,7 @@ namespace PAPWorker
     internal class PAPTenantAccessor : ITenantAccessor<string>
     {
         public List<string> Tenants => [];
+
+        public string PrincipleId => string.Empty;
     }
 }

@@ -13,7 +13,6 @@
 using Microsoft.AspNetCore.Identity;
 using Microsoft.Extensions.Options;
 using PAP.Domain.Models.Identity;
-using PAP.Web.Shared.Role;
 using PAP.Web.Shared.Tenant;
 using System.Security.Claims;
 
@@ -55,6 +54,17 @@ namespace PAP.Web.Shared.Claims
             foreach (var claim in papClaims)
             {
                 identity.AddClaim(claim);
+            }
+
+            // add language
+            if (!string.IsNullOrWhiteSpace(user.Language))
+            {
+                // Optional: bestehenden Claim ersetzen (falls vorhanden)
+                var existing = identity.FindFirst(PAPClaimTypes.Language);
+                if (existing is not null)
+                    identity.RemoveClaim(existing);
+
+                identity.AddClaim(new Claim(PAPClaimTypes.Language, user.Language));
             }
 
             return identity;

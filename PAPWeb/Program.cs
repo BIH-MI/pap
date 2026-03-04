@@ -50,7 +50,6 @@ using RazorLight;
 using Serilog;
 using System.Globalization;
 using System.Reflection;
-using static NetTopologySuite.Geometries.Utilities.GeometryMapper;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -222,8 +221,6 @@ builder.Services.AddScoped<PersonManager>();
 builder.Services.AddScoped<RequestManager>();
 
 builder.Services.AddScoped<PermissionManager>();
-
-builder.Services.AddTransient<IClaimsTransformation, DbClaimsTransformation>();
 
 builder.Services.AddAuth(builder.Configuration); // inclusive permissions
 

@@ -24,10 +24,12 @@ namespace PAP.Domain.DAL
     {
         public bool DisableTenantFilter { get; set; } = false;
         public IReadOnlyList<string> CurrentTenants { get; }
+        private string CurrentUser { get; }
 
         public PAPContext(DbContextOptions<PAPContext> options, ITenantAccessor<string> tenantAccessor) : base(options)
         {
             CurrentTenants = tenantAccessor?.Tenants ?? [];
+            CurrentUser = tenantAccessor?.PrincipleId ?? string.Empty;
         }
 
         public DbSet<Disease> Diseases { get; set; }

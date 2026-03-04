@@ -12,14 +12,16 @@
 
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Diagnostics;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using PAP.Domain.Models.Identity;
 using PAP.Web.Models;
 using PAP.Web.Shared.Common;
 using PAP.Web.Shared.User;
 
 namespace PAP.Web.Controllers
 {
-    public class HomeController(UserManager userManager) : BaseController<HomeController>
+    public class HomeController(UserManager userManager, SignInManager<ApplicationUser> _signInManager) : BaseController<HomeController>
     {
         public async Task<IActionResult> Index()
         {
@@ -34,6 +36,10 @@ namespace PAP.Web.Controllers
             // persist chosen culture
             // the value will be read in next request by DbClaimsTransformation and set by RequestCultureMiddleware
             await userManager.SetLanguageAsync(User.Identity!.Name!, culture);
+
+            var user = await userManager.GetUserAsync(User);
+
+            await _signInManager.RefreshSignInAsync(user!);
 
             return LocalRedirect(returnUrl);
         }

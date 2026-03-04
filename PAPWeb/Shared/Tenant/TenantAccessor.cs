@@ -10,6 +10,9 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+
+using System.Security.Claims;
+
 namespace PAP.Web.Shared.Tenant
 {
     public class TenantAccessor(IHttpContextAccessor httpContextAccessor) : Domain.Tenant.ITenantAccessor<string>
@@ -17,5 +20,7 @@ namespace PAP.Web.Shared.Tenant
         private readonly IHttpContextAccessor _httpContextAccessor = httpContextAccessor;
 
         public List<string>? Tenants => _httpContextAccessor.HttpContext?.GetTenants();
+
+        public string PrincipleId => _httpContextAccessor.HttpContext?.User?.FindFirstValue(ClaimTypes.NameIdentifier) ?? string.Empty;
     }
 }

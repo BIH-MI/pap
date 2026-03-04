@@ -17,5 +17,7 @@ namespace PAP.Web.Test.Shared.Permission
     internal class MyAccessor : ITenantAccessor<string>
     {
         public List<string> Tenants => ["Test"];
+
+        public string PrincipleId => string.Empty;
     }
 }

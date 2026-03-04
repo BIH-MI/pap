@@ -14,6 +14,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Design;
 using Microsoft.Extensions.Configuration;
 using Npgsql;
+using PAP.Domain.Tenant;
 using System.Reflection;
 
 namespace PAP.Domain.DAL
@@ -64,7 +65,13 @@ namespace PAP.Domain.DAL
 
             builder.UseNpgsql(npgsqlConnectionString.ConnectionString);
 
-            return (T)Activator.CreateInstance(typeof(T), builder.Options)!;
+            return (T)Activator.CreateInstance(typeof(T), builder.Options, new DesignTimeTenantAccessor())!;
+        }
+
+        private sealed class DesignTimeTenantAccessor : ITenantAccessor<string>
+        {
+            public string PrincipleId => string.Empty;
+            public List<string> Tenants => [];
         }
     }
 }

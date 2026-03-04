@@ -15,5 +15,6 @@ namespace PAP.Domain.Tenant
     public interface ITenantAccessor<T>
     {
         public List<T>? Tenants { get; }
+        public string PrincipleId { get; }
     }
 }

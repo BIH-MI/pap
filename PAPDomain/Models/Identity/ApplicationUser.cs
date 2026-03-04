@@ -38,6 +38,11 @@ namespace PAP.Domain.Models.Identity
         public virtual ApplicationUser? UpdatedBy { get; set; }
 
         /// <summary>
+        /// 
+        /// </summary>
+        public string? UpdatedById { get; set; }
+
+        /// <summary>
         ///
         /// </summary>
         public DateTimeOffset? LastActivityDate { get; set; }
