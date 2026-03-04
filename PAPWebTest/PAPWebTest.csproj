@@ -4,15 +4,12 @@
     <TargetFramework>net8.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
-
     <IsPackable>false</IsPackable>
-
     <RootNamespace>PAP.Web.Test</RootNamespace>
-
-    <IncrementVersionOnBuild>2.yyyy.Mdd.Hmm</IncrementVersionOnBuild>
-
-    <Version>2.2026.304.1359</Version>
-
+	<Version>$(VERSION)</Version>
+	<AssemblyVersion>2.1.0.0</AssemblyVersion>
+	<FileVersion>$(FILE_VERSION)</FileVersion>
+	<InformationalVersion>$(INFO_VERSION)</InformationalVersion>
     <UserSecretsId>f6a09df6-88fa-4544-8728-742d98320ec7</UserSecretsId>
   </PropertyGroup>
 
