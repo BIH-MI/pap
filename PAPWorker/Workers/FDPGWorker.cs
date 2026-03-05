@@ -72,21 +72,25 @@ namespace PAPWorker.Workers
                         // if project already exists ignore it
                         if (_dbContext.Projects.Any(p => p.PublicID == prop.PublicID)) continue;
 
+                        // create project
                         prop.Requester = requester!;
                         prop.Tenant = tenant!.Id;
                         prop = _dbContext.Projects.Add(prop).Entity;
                         await _dbContext.SaveChangesAsync(stoppingToken);
 
+                        // add timeline entry to project
                         prop.Timeline.Add(new ProjectTimeline
                         {
                             CreationDate = DateTime.UtcNow,
                             Status = prop.Status,
                             Person = prop.Requester,
-                            Comment = "Projekt durch Fdpg-Schnittstelle angelegt"
+                            Comment = "Projekt durch FDPG-Schnittstelle angelegt"
                         });
                         await _dbContext.SaveChangesAsync(stoppingToken);
+
                         _logger.LogInformation("Project with id {ProjectId} created.", prop.ID);
 
+                        // get upload files
                         foreach (var upload in proposalDeatilsDto!.Uploads)
                         {
                             var fileBytes = await _apiClient.DownloadUploadAsync(proposal.Id, upload.Id, stoppingToken);
@@ -109,6 +113,11 @@ namespace PAPWorker.Workers
                             await _dbContext.SaveChangesAsync(stoppingToken);
                             _logger.LogInformation("Upload file {FileName} for project {ProjectId} saved.", file.FileName, prop.ID);
                         }
+
+                        // create datarequest
+                        var request = _mapper.Map<DataRequest>(proposalDeatilsDto);
+                        prop.DataRequests.Add(request);
+                        await _dbContext.SaveChangesAsync(stoppingToken);
                     }
 
                     _logger.LogInformation("Proposals successfully synchronised.");

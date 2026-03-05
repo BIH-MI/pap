@@ -10,19 +10,33 @@ namespace PAPWorker
         {
             CreateMap<ProposalDetailsDto, Project>()
                 .ForMember(d => d.ID, opt => opt.Ignore())
-                .ForMember(d => d.PublicID, opt => opt.MapFrom(s => s.Id))
+                .ForMember(d => d.PublicID, opt => opt.MapFrom(s => $"{s.ProjectAbbreviation}-{s.Id}"))
                 .ForMember(d => d.Position, opt => opt.MapFrom(s => "UAC-Geschäftsstelle"))
-                .ForMember(d => d.Description, opt => opt.MapFrom(s => "Siehe Anlage Projektantrag"))
+                .ForMember(d => d.Description, opt => opt.MapFrom(s => s.UserProject.ProjectDetails.SimpleProjectDescription + "\n\nSiehe Anlage Projektantrag"))
                 .ForMember(d => d.Name, opt => opt.MapFrom(s => $"{s.ProjectAbbreviation}-{s.UserProject.GeneralProjectInformation.ProjectTitle}"))
-                .ForMember(d => d.Financiation, opt => opt.Ignore()) //MapFrom(s => new List<Financiation>() { Financiation.Other }))
+                .ForMember(d => d.Financiation, opt => opt.Ignore())
+                .AfterMap((src, dest) =>
+                {
+                    dest.Financiation =
+                    [
+                        new ProjectFinanciation { MetaDate = Financiation.Other }
+                    ];
+                })
                 .ForMember(d => d.FinanciationOther, opt => opt.MapFrom(s => s.UserProject.GeneralProjectInformation.ProjectFunding))
-                .ForMember(d => d.ProjectKind, opt => opt.Ignore()) //MapFrom(s => new List<ProjectKind>() { ProjectKind.Other }))
+                .ForMember(d => d.ProjectKind, opt => opt.Ignore())
+                .AfterMap((src, dest) =>
+                {
+                    dest.ProjectKind =
+                    [
+                        new PProjectKind {  MetaDate = ProjectKind.Other }
+                    ];
+                })
                 .ForMember(d => d.ProjectKindOther, opt => opt.MapFrom(s => "FDPG Nutzungsprojekt"))
                 .ForMember(d => d.CentrumOther, opt => opt.MapFrom(s => s.Applicant.Institute.Name))
                 .ForMember(d => d.Status, opt => opt.MapFrom(s => ProjectStatus.Draft))
                 .ForMember(d => d.DateCreated, opt => opt.MapFrom(s => s.CreatedAt.DateTime))
-                .ForMember(d => d.EthicsCommitteeLater, opt => opt.MapFrom(s => false))
-
+                .ForMember(d => d.EthicsCommitteeLater, opt => opt.MapFrom(s => s.UserProject.EthicVote.IsDone ?? false 
+                                                                            || s.UserProject.EthicVote.IsExisting))
                 .ForMember(d => d.StudyCode, opt => opt.Ignore())
                 .ForMember(d => d.CentrumId, opt => opt.Ignore())
                 .ForMember(d => d.Centrum, opt => opt.Ignore())
@@ -34,7 +48,6 @@ namespace PAPWorker
                 .ForMember(d => d.RequesterIsPI, opt => opt.Ignore())
                 .ForMember(d => d.ResearchPartner, opt => opt.Ignore())
                 .ForMember(d => d.ConsentDetails, opt => opt.Ignore())
-                .ForMember(d => d.EthicsCommitteeLater, opt => opt.Ignore())
                 .ForMember(d => d.Tenant, opt => opt.Ignore())
                 .ForMember(d => d.InternalComment, opt => opt.Ignore())
                 .ForMember(d => d.VoteDeadline, opt => opt.Ignore())
@@ -81,6 +94,8 @@ namespace PAPWorker
                 .ForMember(d => d.DataCategory, opt => opt.Ignore())
                 .ForMember(d => d.Comment, opt => opt.Ignore())
                 .ForMember(d => d.Project, opt => opt.Ignore())
+                .ForMember(d => d.ID, opt => opt.Ignore())
+
                 ;
         }
     }
