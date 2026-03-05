@@ -70,7 +70,9 @@ namespace PAPWorker.Workers
                         var prop = _mapper.Map<Project>(proposalDeatilsDto);
 
                         // if project already exists ignore it
-                        if (_dbContext.Projects.Any(p => p.PublicID == prop.PublicID)) continue;
+
+                        // maybe check only projects that were created by the interface for higher performance
+                        if (_dbContext.Projects.Any(p => p.Timeline.Any(t => t.Comment!.Contains(proposalDeatilsDto!.Id)))) continue;
 
                         // create project
                         prop.Requester = requester!;
@@ -84,7 +86,7 @@ namespace PAPWorker.Workers
                             CreationDate = DateTime.UtcNow,
                             Status = prop.Status,
                             Person = prop.Requester,
-                            Comment = "Projekt durch FDPG-Schnittstelle angelegt"
+                            Comment = $"Projekt ({proposalDeatilsDto!.Id}) durch FDPG-Schnittstelle angelegt"
                         });
                         await _dbContext.SaveChangesAsync(stoppingToken);
 

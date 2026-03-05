@@ -39,7 +39,9 @@
                 <tr class="@(item.IsAccessable ? "clickable-row" : "clickable-row pale")" data-href="@Url.Action("Details", new { id = item.ID })" id="r@(item.ID)">
 
                     <td>
-                        <a asp-action="Details" asp-route-id="@item.ID" asp-route-returnUrl="@responseUrl" style="text-decoration-line:none;">@Html.DisplayFor(m => item.PublicID)</a>
+                        <a asp-action="Details" asp-route-id="@item.ID" asp-route-returnUrl="@responseUrl" style="text-decoration-line:none;">
+                            @Html.DisplayFor(m => item.PublicID)
+                        </a>
                     </td>
                     <td>
                         <span class="d-inline-block text-truncate" style="width: 250px;">

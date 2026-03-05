@@ -49,11 +49,8 @@
             <td>@Html.DisplayFor(m => m.Description)</td>
         </tr>
         <tr>
-            @if (Model.EthicsCommitteeLater)
-            {
-                <th><strong><label asp-for="EthicsCommitteeLater"></label></strong></th>
-                <td><partial name="_CheckmarkTag" for="EthicsCommitteeLater" /></td>
-            }
+            <th><strong><label asp-for="EthicsCommitteeLater"></label></strong></th>
+            <td><partial name="_CheckmarkTag" for="EthicsCommitteeLater" /></td>
         </tr>
 
         <tr>

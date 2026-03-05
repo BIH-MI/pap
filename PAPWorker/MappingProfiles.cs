@@ -10,10 +10,10 @@ namespace PAPWorker
         {
             CreateMap<ProposalDetailsDto, Project>()
                 .ForMember(d => d.ID, opt => opt.Ignore())
-                .ForMember(d => d.PublicID, opt => opt.MapFrom(s => $"{s.ProjectAbbreviation}-{s.Id}"))
+                .ForMember(d => d.PublicID, opt => opt.MapFrom(s => $"{s.ProjectAbbreviation}"))
                 .ForMember(d => d.Position, opt => opt.MapFrom(s => "UAC-Geschäftsstelle"))
                 .ForMember(d => d.Description, opt => opt.MapFrom(s => s.UserProject.ProjectDetails.SimpleProjectDescription + "\n\nSiehe Anlage Projektantrag"))
-                .ForMember(d => d.Name, opt => opt.MapFrom(s => $"{s.ProjectAbbreviation}-{s.UserProject.GeneralProjectInformation.ProjectTitle}"))
+                .ForMember(d => d.Name, opt => opt.MapFrom(s => $"{s.UserProject.GeneralProjectInformation.ProjectTitle}"))
                 .ForMember(d => d.Financiation, opt => opt.Ignore())
                 .AfterMap((src, dest) =>
                 {
@@ -35,8 +35,8 @@ namespace PAPWorker
                 .ForMember(d => d.CentrumOther, opt => opt.MapFrom(s => s.Applicant.Institute.Name))
                 .ForMember(d => d.Status, opt => opt.MapFrom(s => ProjectStatus.Draft))
                 .ForMember(d => d.DateCreated, opt => opt.MapFrom(s => s.CreatedAt.DateTime))
-                .ForMember(d => d.EthicsCommitteeLater, opt => opt.MapFrom(s => s.UserProject.EthicVote.IsDone ?? false 
-                                                                            || s.UserProject.EthicVote.IsExisting))
+                .ForMember(d => d.EthicsCommitteeLater, opt => opt.MapFrom(s => !s.UserProject.EthicVote.IsDone ?? false 
+                                                                            || !s.UserProject.EthicVote.IsExisting))
                 .ForMember(d => d.StudyCode, opt => opt.Ignore())
                 .ForMember(d => d.CentrumId, opt => opt.Ignore())
                 .ForMember(d => d.Centrum, opt => opt.Ignore())
