@@ -833,7 +833,7 @@ namespace PAP.Web.Areas.Identity.Controllers
                     FirstName = userInfo.FirstName,
                     LastName = userInfo.LastName,
                     TelephoneNumber = userInfo.PhoneNumber,
-                    UserID = userId
+                    PrincipalId = userId
                 });
 
                 Logger.LogInformation(3, "User created by organisational account with password.");
@@ -857,7 +857,7 @@ namespace PAP.Web.Areas.Identity.Controllers
                 await personManager.AddAsync(new Domain.Models.PAP.User.Person
                 {
                     Email = username,
-                    UserID = userId,
+                    PrincipalId = userId,
                     FirstName = string.Empty,
                     LastName = username
                 });

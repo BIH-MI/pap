@@ -163,7 +163,7 @@ namespace PAP.Web.Shared.Projects
         public async Task<string> CreateDraftIdAsync(string userId, string tenantId)
         {
             ThrowIfDisposed();
-            var user = Store.Context.Persons.Where(u => u.UserID == userId).FirstOrDefault();
+            var user = Store.Context.Persons.Where(u => u.PrincipalId == userId).FirstOrDefault();
             if (user is null) return await Task.FromResult(string.Empty);
 
             var number = user.RequestedProjects.Count(r => r.Tenant == tenantId);

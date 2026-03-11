@@ -35,7 +35,7 @@ namespace PAP.Domain.Models.PAP.User
         /// <param name="Id"></param>
         public Person(string Id) : this()
         {
-            UserID = Id;
+            PrincipalId = Id;
         }
 
         /// <summary>
@@ -61,6 +61,7 @@ namespace PAP.Domain.Models.PAP.User
             SecondaryCoordinatedProjects = [];
             Projects = [];
             ProjectTimeline = [];
+            PersonLabels = [];
         }
 
         public virtual int ID { get; set; }
@@ -70,7 +71,9 @@ namespace PAP.Domain.Models.PAP.User
         public virtual string LastName { get; set; } = default!;
         public AcademicTitle AcademicTitle { get; set; }
         public virtual DateTimeOffset LastUpdated { get; set; }
-        public virtual TKey UserID { get; set; } = default!;
+
+        public PrincipalType PrincipalType { get; set; } = PrincipalType.User;
+        public virtual TKey PrincipalId { get; set; } = default!;
 
         public virtual ICollection<Project> Projects { get; set; }
         public virtual ICollection<Vote> Votes { get; set; }

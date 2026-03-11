@@ -23,6 +23,7 @@ namespace PAP.Domain.Models.PAP.Request
         public string PublicID { get; set; } = default!;
         public string? StudyCode { get; set; }
         public string Name { get; set; } = default!;
+        public string Petname { get; set; } = default!;
         public string? CentrumOther { get; set; }
         public int? CentrumId { get; set; } // Optional foreign key property
         public virtual Centrum? Centrum { get; set; } = null!;

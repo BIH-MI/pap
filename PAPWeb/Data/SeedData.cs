@@ -64,7 +64,7 @@ namespace PAP.Web.Data
                     LastName = initialUserEmail,
                     AcademicTitle = AcademicTitle.None,
                     Email = initialUserEmail,
-                    UserID = adminId,
+                    PrincipalId = adminId,
                     LastUpdated = DateTime.UtcNow,
                 });
         }
@@ -309,7 +309,7 @@ namespace PAP.Web.Data
                     LastName = "Mustermann",
                     AcademicTitle = AcademicTitle.None,
                     Email = "michael@mustermann.de",
-                    UserID = (await userManager.FindByEmailAsync("michael@mustermann.de")).Id,
+                    PrincipalId = (await userManager.FindByEmailAsync("michael@mustermann.de")).Id,
                     LastUpdated = DateTime.UtcNow,
                     TelephoneNumber = "0012/110220",
                 });
@@ -320,7 +320,7 @@ namespace PAP.Web.Data
                     LastName = "User",
                     AcademicTitle = AcademicTitle.None,
                     Email = "demo@user.de",
-                    UserID = (await userManager.FindByEmailAsync("demo@user.de")).Id,
+                    PrincipalId = (await userManager.FindByEmailAsync("demo@user.de")).Id,
                     LastUpdated = DateTime.UtcNow,
                     TelephoneNumber = "4567/456789",
                 });
@@ -331,7 +331,7 @@ namespace PAP.Web.Data
                     LastName = "Mustermann",
                     AcademicTitle = AcademicTitle.None,
                     Email = "marie@mustermann.de",
-                    UserID = (await userManager.FindByEmailAsync("marie@mustermann.de")).Id,
+                    PrincipalId = (await userManager.FindByEmailAsync("marie@mustermann.de")).Id,
                     LastUpdated = DateTime.UtcNow,
                     TelephoneNumber = "4567/456789",
                 });
@@ -342,7 +342,7 @@ namespace PAP.Web.Data
                     LastName = "Mustermann",
                     AcademicTitle = AcademicTitle.ProfDr,
                     Email = "max@mustermann.de",
-                    UserID = (await userManager.FindByEmailAsync("max@mustermann.de")).Id,
+                    PrincipalId = (await userManager.FindByEmailAsync("max@mustermann.de")).Id,
                     LastUpdated = DateTime.UtcNow,
                     TelephoneNumber = "0123/456789",
                 });
@@ -353,7 +353,7 @@ namespace PAP.Web.Data
                     LastName = "Beispiel",
                     AcademicTitle = AcademicTitle.ProfDr,
                     Email = "bea@beispiel.de",
-                    UserID = (await userManager.FindByEmailAsync("bea@beispiel.de")).Id,
+                    PrincipalId = (await userManager.FindByEmailAsync("bea@beispiel.de")).Id,
                     TelephoneNumber = "1234/567890",
                 });
             context.Persons.Add(
@@ -363,7 +363,7 @@ namespace PAP.Web.Data
                     LastName = "Müller",
                     AcademicTitle = AcademicTitle.None,
                     Email = "moritz@mueller.de",
-                    UserID = (await userManager.FindByEmailAsync("moritz@mueller.de")).Id,
+                    PrincipalId = (await userManager.FindByEmailAsync("moritz@mueller.de")).Id,
                     LastUpdated = DateTime.UtcNow.AddDays(-1),
                     TelephoneNumber = "0012/000010",
                 });
@@ -374,7 +374,7 @@ namespace PAP.Web.Data
                     LastName = "Core",
                     AcademicTitle = AcademicTitle.None,
                     Email = "mario@pap.de",
-                    UserID = (await userManager.FindByEmailAsync("mario@pap.de")).Id,
+                    PrincipalId = (await userManager.FindByEmailAsync("mario@pap.de")).Id,
                     LastUpdated = DateTime.UtcNow.AddDays(-3),
                     TelephoneNumber = "030/123456",
                 });

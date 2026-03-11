@@ -37,7 +37,7 @@ namespace PAP.Domain.Migrations
                     b.Property<int>("AuthorID")
                         .HasColumnType("integer");
 
-                    b.Property<DateTime>("DateCreated")
+                    b.Property<DateTimeOffset>("DateCreated")
                         .HasColumnType("timestamp with time zone");
 
                     b.Property<int>("ProjectID")
@@ -64,7 +64,7 @@ namespace PAP.Domain.Migrations
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("ID"));
 
-                    b.Property<DateTime>("DateCreated")
+                    b.Property<DateTimeOffset>("DateCreated")
                         .HasColumnType("timestamp with time zone")
                         .HasColumnName("DateCreated")
                         .HasColumnOrder(2);
@@ -100,7 +100,7 @@ namespace PAP.Domain.Migrations
                         .HasColumnName("Person_ID")
                         .HasColumnOrder(1);
 
-                    b.Property<DateTime>("DateCreated")
+                    b.Property<DateTimeOffset>("DateCreated")
                         .HasColumnType("timestamp with time zone")
                         .HasColumnName("DateCreated")
                         .HasColumnOrder(2);
@@ -108,7 +108,7 @@ namespace PAP.Domain.Migrations
                     b.Property<string>("Comment")
                         .HasColumnType("text");
 
-                    b.Property<DateTime?>("DateVoted")
+                    b.Property<DateTimeOffset?>("DateVoted")
                         .HasColumnType("timestamp with time zone");
 
                     b.Property<byte>("Status")
@@ -149,7 +149,7 @@ namespace PAP.Domain.Migrations
                     b.Property<int>("ProjectID")
                         .HasColumnType("integer");
 
-                    b.Property<DateTime>("UploadDate")
+                    b.Property<DateTimeOffset>("UploadDate")
                         .HasColumnType("timestamp with time zone");
 
                     b.Property<int>("UploaderPersonID")
@@ -199,7 +199,7 @@ namespace PAP.Domain.Migrations
                         .IsRequired()
                         .HasColumnType("text");
 
-                    b.Property<DateTime>("DateCreated")
+                    b.Property<DateTimeOffset>("DateCreated")
                         .HasColumnType("timestamp with time zone");
 
                     b.Property<int>("ProjectID")
@@ -246,7 +246,7 @@ namespace PAP.Domain.Migrations
                     b.Property<byte?>("DataProtection")
                         .HasColumnType("smallint");
 
-                    b.Property<DateTime>("DateCreated")
+                    b.Property<DateTimeOffset>("DateCreated")
                         .HasColumnType("timestamp with time zone");
 
                     b.Property<bool>("HpcRequired")
@@ -329,7 +329,7 @@ namespace PAP.Domain.Migrations
                     b.Property<string>("Comment")
                         .HasColumnType("text");
 
-                    b.Property<DateTime>("DateCreated")
+                    b.Property<DateTimeOffset>("DateCreated")
                         .HasColumnType("timestamp with time zone");
 
                     b.Property<int?>("DiseaseID")
@@ -369,7 +369,7 @@ namespace PAP.Domain.Migrations
                     b.Property<string>("Comment")
                         .HasColumnType("text");
 
-                    b.Property<DateTime>("DateCreated")
+                    b.Property<DateTimeOffset>("DateCreated")
                         .HasColumnType("timestamp with time zone");
 
                     b.Property<int>("FileId")
@@ -405,7 +405,7 @@ namespace PAP.Domain.Migrations
                     b.Property<string>("Comment")
                         .HasColumnType("text");
 
-                    b.Property<DateTime>("DateCreated")
+                    b.Property<DateTimeOffset>("DateCreated")
                         .HasColumnType("timestamp with time zone");
 
                     b.Property<int?>("DiseaseID")
@@ -478,7 +478,7 @@ namespace PAP.Domain.Migrations
                     b.Property<bool>("ContributingInstitution")
                         .HasColumnType("boolean");
 
-                    b.Property<DateTime>("DateCreated")
+                    b.Property<DateTimeOffset>("DateCreated")
                         .HasColumnType("timestamp with time zone");
 
                     b.Property<string>("Description")
@@ -497,6 +497,10 @@ namespace PAP.Domain.Migrations
                         .HasColumnType("text");
 
                     b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("Petname")
                         .IsRequired()
                         .HasColumnType("text");
 
@@ -544,7 +548,7 @@ namespace PAP.Domain.Migrations
                         .IsRequired()
                         .HasColumnType("text");
 
-                    b.Property<DateTime?>("VoteDeadline")
+                    b.Property<DateTimeOffset?>("VoteDeadline")
                         .HasColumnType("timestamp with time zone");
 
                     b.HasKey("ID");
@@ -616,7 +620,7 @@ namespace PAP.Domain.Migrations
                     b.Property<string>("Comment")
                         .HasColumnType("text");
 
-                    b.Property<DateTime>("CreationDate")
+                    b.Property<DateTimeOffset>("CreationDate")
                         .HasColumnType("timestamp with time zone");
 
                     b.Property<int?>("PersonID")
@@ -677,17 +681,23 @@ namespace PAP.Domain.Migrations
                         .IsRequired()
                         .HasColumnType("text");
 
-                    b.Property<DateTime>("LastUpdated")
+                    b.Property<DateTimeOffset>("LastUpdated")
                         .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("PrincipalId")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<int>("PrincipalType")
+                        .HasColumnType("integer");
 
                     b.Property<string>("TelephoneNumber")
                         .HasColumnType("text");
 
-                    b.Property<string>("UserID")
-                        .IsRequired()
-                        .HasColumnType("text");
-
                     b.HasKey("ID");
+
+                    b.HasIndex("PrincipalType", "PrincipalId")
+                        .IsUnique();
 
                     b.ToTable("Persons", "PAP");
                 });

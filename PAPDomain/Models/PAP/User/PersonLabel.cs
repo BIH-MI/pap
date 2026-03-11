@@ -22,7 +22,7 @@ namespace PAP.Domain.Models.PAP.User
 
         public int PersonID { get; set; }
 
-        public string Label { get; set; }
+        public string Label { get; set; } = string.Empty;
 
         public LabelType LabelType { get; set; }
 

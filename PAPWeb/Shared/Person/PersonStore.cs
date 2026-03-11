@@ -59,11 +59,11 @@ namespace PAP.Web.Shared.Person
             return user is null ? throw new ArgumentNullException(nameof(user)) : await GetByUserIdAsync(user.Id);
         }
 
-        public async Task<UserModels.Person?> GetByUserIdAsync(string userId)
+        public async Task<UserModels.Person?> GetByUserIdAsync(string principalId)
         {
-            return userId is null
-                ? throw new ArgumentNullException(nameof(userId))
-                : await Persons.FirstOrDefaultAsync(p => p.UserID.Equals(userId));
+            return principalId is null
+                ? throw new ArgumentNullException(nameof(principalId))
+                : await Persons.FirstOrDefaultAsync(p => p.PrincipalId.Equals(principalId));
         }
 
         public async Task<UserModels.Person?> GetByEmailAsync(string email)
@@ -126,7 +126,7 @@ namespace PAP.Web.Shared.Person
 
             ArgumentNullException.ThrowIfNull(email);
 
-            var person = await Persons.FirstOrDefaultAsync(p => p.UserID.Equals(userId), cancellationToken: cancellationToken) ?? throw new ArgumentNullException($"Person with Id {userId} not found.");
+            var person = await Persons.FirstOrDefaultAsync(p => p.PrincipalId.Equals(userId), cancellationToken: cancellationToken) ?? throw new ArgumentNullException($"Person with Id {userId} not found.");
             person.Email = email;
 
             return await SaveChangesAsync(cancellationToken) == 1;
@@ -136,7 +136,7 @@ namespace PAP.Web.Shared.Person
         {
             ArgumentNullException.ThrowIfNull(userId);
 
-            var person = await Persons.FirstOrDefaultAsync(p => p.UserID.Equals(userId), cancellationToken: cancellationToken) ?? throw new ArgumentNullException($"Person with Id {userId} not found.");
+            var person = await Persons.FirstOrDefaultAsync(p => p.PrincipalId.Equals(userId), cancellationToken: cancellationToken) ?? throw new ArgumentNullException($"Person with Id {userId} not found.");
             person.TelephoneNumber = phoneNumber;
 
             return await SaveChangesAsync(cancellationToken) == 1;

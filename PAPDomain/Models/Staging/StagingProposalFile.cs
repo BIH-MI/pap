@@ -4,7 +4,7 @@
     {
         public Guid Id { get; set; }
         public Guid ProposalId { get; set; }
-        public virtual StagingProposal Proposal { get; set; }
+        public virtual StagingProposal Proposal { get; set; } = default!;
 
         public string ExternalFileId { get; set; } = default!;
         public string FileName { get; set; } = default!;

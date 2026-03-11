@@ -111,7 +111,7 @@ namespace PAP.Web.Shared.Projects
 
             var query =
                 from person in Persons
-                where person.UserID.Equals(user.Id)
+                where person.PrincipalId.Equals(user.Id)
                 from project in Projects
                 where (project.PrimaryCoordinator == person) || (project.SecondaryCoordinator == person)
                 select project;
@@ -151,7 +151,7 @@ namespace PAP.Web.Shared.Projects
 
             var query =
                 from person in Persons
-                where person.UserID.Equals(user.Id)
+                where person.PrincipalId.Equals(user.Id)
                 from project in Projects
                 where project.Votes.Any(v => v.PersonID.Equals(person.ID))
 
@@ -172,7 +172,7 @@ namespace PAP.Web.Shared.Projects
 
             var query =
                 from person in Persons
-                where person.UserID.Equals(user.Id)
+                where person.PrincipalId.Equals(user.Id)
                 from project in Projects
                 where project.Votes.Any(v => v.PersonID.Equals(person.ID))
                 select project;
@@ -195,7 +195,7 @@ namespace PAP.Web.Shared.Projects
 
             var query =
                 from person in Persons
-                where person.UserID.Equals(user.Id)
+                where person.PrincipalId.Equals(user.Id)
                 from requester in person.Projects
                 select requester;
 
@@ -790,7 +790,7 @@ namespace PAP.Web.Shared.Projects
             ThrowIfDisposed();
 
             if (string.IsNullOrEmpty(userId)) return await Task.FromResult(new List<Project>());
-            else return await Projects.Where(p => p.Requester.UserID == userId).ToListAsync(cancellationToken: cancellationToken);
+            else return await Projects.Where(p => p.Requester.PrincipalId == userId).ToListAsync(cancellationToken: cancellationToken);
         }
 
         public async Task<List<Project>> GetOwnForStatusAsync(ApplicationUser user, ProjectStatus status, CancellationToken cancellationToken = default)

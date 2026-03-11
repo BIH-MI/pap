@@ -277,7 +277,7 @@ namespace PAP.Web.Shared.Projects
         private async Task OnEntryRejectedAsync()
         {
             var p = await projectManager.GetAsync(_projectId);
-            var user = await userManager.FindByIdAsync(p.Requester.UserID);
+            var user = await userManager.FindByIdAsync(p.Requester.PrincipalId);
             var reason = p.Timeline.Count > 0 ? p.Timeline.ToList()[p.Timeline.Count - 1].Comment : "-";
 
             await emailService.ProjectRejectedAsync(p.Name, p.PublicID, reason ?? string.Empty, user!.Email);
@@ -304,7 +304,7 @@ namespace PAP.Web.Shared.Projects
         private async Task OnEntryFromChangeNeeded()
         {
             var p = await projectManager.GetAsync(_projectId);
-            var user = await userManager.FindByIdAsync(p.Requester.UserID);
+            var user = await userManager.FindByIdAsync(p.Requester.PrincipalId);
             var reason = p.Timeline.Count > 0 ? p.Timeline.ToList()[p.Timeline.Count - 1].Comment : "-";
 
             await emailService.ProjectChangeNeededAsync(p.Name, p.PublicID, reason ?? string.Empty, user!.Email);

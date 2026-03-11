@@ -19,13 +19,10 @@ namespace PAPWorker.Mapping
                 .ForMember(d => d.DataRequest, o => o.MapFrom(s => s))
                 .ForMember(d => d.Files, o => o.Ignore())
                 .ForMember(d => d.Title, o => o.Ignore())
-                .ForMember(d => d.Description, o => o.Ignore())
-
                 ;
 
             CreateMap<ProposalDetailsDto, ProjectImportPayload>()
-                .ForMember(d => d.PublicId, o => o.MapFrom(s => s.ProjectAbbreviation))
-                .ForMember(d => d.Position, o => o.MapFrom(_ => "UAC-Geschäftsstelle"))
+                .ForMember(d => d.Petname, o => o.MapFrom(s => s.ProjectAbbreviation))
                 .ForMember(d => d.Description, o => o.MapFrom(s =>
                     (s.UserProject.ProjectDetails.SimpleProjectDescription ?? string.Empty)
                     + "\n\nSiehe Anlage Projektantrag"))

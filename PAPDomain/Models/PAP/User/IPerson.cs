@@ -16,7 +16,8 @@ namespace PAP.Domain.Models.PAP.User
     {
         string Email { get; set; }
         int ID { get; set; }
-        TKey UserID { get; set; }
+        TKey PrincipalId { get; set; }
+        PrincipalType PrincipalType { get; set; }
 
         string? TelephoneNumber { get; set; }
         string FirstName { get; set; }

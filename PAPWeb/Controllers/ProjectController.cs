@@ -101,7 +101,7 @@ namespace PAP.Web.Controllers
                 return BadRequest($"User {userId} not found.");
             }
 
-            if (!await tenantManager.HasTenantAsync(person.UserID, tenant.Name))
+            if (!await tenantManager.HasTenantAsync(person.PrincipalId, tenant.Name))
             {
                 return View(nameof(Initiate));
             }
@@ -268,7 +268,7 @@ namespace PAP.Web.Controllers
 
             if (req != null && req.Timeline.Count < 2
                 && req.Status.Equals(ProjectStatus.Draft)
-                && req.Requester.UserID == userManager.GetUserId(HttpContext.User)!) // only the requester can delete the project
+                && req.Requester.PrincipalId == userManager.GetUserId(HttpContext.User)!) // only the requester can delete the project
             {
                 return Ok(await projectManager.DeleteProjectByIdAsync(id) > 0);
             }
@@ -376,9 +376,9 @@ namespace PAP.Web.Controllers
                 return BadRequest($"Tenant {project.Tenant} not found.");
             }
 
-            if (await permissionManager.UserHasPermissionAsync(c1.UserID, PAPPermissions.NameFor(PAPResource.Status, PAPAction.Update)) &&
-                await permissionManager.UserHasPermissionAsync(c2.UserID, PAPPermissions.NameFor(PAPResource.Status, PAPAction.Update)) &&
-                await tenantManager.HasTenantAsync(c1.UserID, tenant.Name) && await tenantManager.HasTenantAsync(c2.UserID, tenant.Name))
+            if (await permissionManager.UserHasPermissionAsync(c1.PrincipalId, PAPPermissions.NameFor(PAPResource.Status, PAPAction.Update)) &&
+                await permissionManager.UserHasPermissionAsync(c2.PrincipalId, PAPPermissions.NameFor(PAPResource.Status, PAPAction.Update)) &&
+                await tenantManager.HasTenantAsync(c1.PrincipalId, tenant.Name) && await tenantManager.HasTenantAsync(c2.PrincipalId, tenant.Name))
             {
                 await projectManager.AddCoordinatorAsync(project.ID, c1.ID, true);
                 await projectManager.AddCoordinatorAsync(project.ID, c2.ID, false);

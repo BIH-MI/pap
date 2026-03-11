@@ -8,9 +8,8 @@ namespace PAPIntegration.Contracts
 {
     public sealed class ProjectImportPayload
     {
-        public string? PublicId { get; set; }
-        public string? Position { get; set; }
         public string? Name { get; set; }
+        public string? Petname { get; set; }
         public string? Description { get; set; }
 
         public List<string> Financiation { get; set; }

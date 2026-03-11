@@ -334,7 +334,7 @@ namespace PAP.Web.Controllers
             var uniqueMembers = new HashSet<int>(model.CommitteeMembers);
 
             var persons = uniqueMembers.Select(s => _personManager.GetByPersonIdAsync(s).Result);
-            var check = persons.All(p => permissionManager.UserHasPermissionAsync(p!.UserID, PAPPermissions.NameFor(PAPResource.Votes, PAPAction.Create)).Result);
+            var check = persons.All(p => permissionManager.UserHasPermissionAsync(p!.PrincipalId, PAPPermissions.NameFor(PAPResource.Votes, PAPAction.Create)).Result);
             if (!check)
             {
                 this.AddNotification(_localizer["AssignFailedUserPermission"], NotificationType.Alert);
@@ -342,7 +342,7 @@ namespace PAP.Web.Controllers
                 return RedirectToAction(nameof(Assign), new { id });
             }
 
-            check = persons.All(p => tenantManager.HasTenantAsync(p!.UserID, tenant.Name).Result);
+            check = persons.All(p => tenantManager.HasTenantAsync(p!.PrincipalId, tenant.Name).Result);
             if (!check)
             {
                 this.AddNotification(_localizer["AssignFailedUserTenant"], NotificationType.Alert);

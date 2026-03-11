@@ -16,7 +16,6 @@ using PAP.Domain.Models.PAP.Files;
 using PAP.Domain.Models.PAP.Request;
 using PAP.Domain.Models.PAP.User;
 using PAP.Domain.Tenant;
-using System.Linq.Expressions;
 
 namespace PAP.Domain.DAL
 {
@@ -80,6 +79,16 @@ namespace PAP.Domain.DAL
             {
                 e.ToTable(name: "Files");
             });
+
+            /* person config */
+            modelBuilder.Entity<Person>()
+                .Property(p => p.PrincipalType)
+                .HasConversion<int>()
+                .IsRequired();
+
+            modelBuilder.Entity<Person>()
+                .HasIndex(x => new { x.PrincipalType, x.PrincipalId })
+                .IsUnique();
 
             /* project relations */
             modelBuilder.Entity<Project>()
