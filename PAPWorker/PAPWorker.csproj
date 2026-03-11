@@ -27,5 +27,6 @@
 
   <ItemGroup>
     <ProjectReference Include="..\PAPDomain\PAPDomain.csproj" />
+    <ProjectReference Include="..\PAPIntegration\PAPIntegration.csproj" />
   </ItemGroup>
 </Project>

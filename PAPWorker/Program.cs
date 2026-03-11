@@ -2,14 +2,13 @@ using AutoMapper;
 using Microsoft.AspNetCore.Hosting.Server;
 using Microsoft.AspNetCore.Hosting.Server.Features;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.Options;
 using Npgsql;
 using PAP.Domain.DAL;
 using PAP.Domain.Tenant;
+using PAPIntegration.Dtos;
+using PAPIntegration.Serialization;
 using PAPWorker;
-using PAPWorker.Dtos;
-using PAPWorker.Serialization;
-using PAPWorker.Services;
+using PAPWorker.Extensions;
 using PAPWorker.Workers;
 using Serilog;
 using System.Text.Json;
@@ -25,38 +24,20 @@ builder.Host.UseSerilog((context, services, loggerConfiguration) =>
         .Enrich.FromLogContext();
 });
 
-// Omit the license key configuration and mute the license message category name automapper
-builder.Logging.AddFilter("LuckyPennySoftware.AutoMapper.License", LogLevel.None);
-
 // Connection strings
-var papConnectionString = new NpgsqlConnectionStringBuilder(builder.Configuration.GetConnectionString("PAPContext.Core"))
+var stagingConnectionString = new NpgsqlConnectionStringBuilder(builder.Configuration.GetConnectionString("StagingContext.Core"))
 { Password = builder.Configuration["DbPassword"] };
-
-var identityConnectionString = new NpgsqlConnectionStringBuilder(builder.Configuration.GetConnectionString("IdentityContext.Core"))
-{ Password = builder.Configuration["DbPassword"] };
-
-// Tenant support for DbContext
-builder.Services.AddSingleton<ITenantAccessor<string>, PAPTenantAccessor>();
 
 // Add Db Contexts
-builder.Services.AddDbContext<PAPContext>(options => options
-    .UseNpgsql(papConnectionString.ConnectionString)
-    .UseLoggerFactory(LoggerFactory.Create(builder => builder.AddSerilog()))
+builder.Services.AddDbContext<StagingContext>(options => options
+    .UseNpgsql(stagingConnectionString.ConnectionString)
+    .UseLoggerFactory(LoggerFactory.Create(logging => logging.AddSerilog()))
     );
 
-builder.Services.AddDbContext<IdentityContext>(options => options
-    .UseNpgsql(identityConnectionString.ConnectionString)
-    .UseLoggerFactory(LoggerFactory.Create(builder => builder.AddSerilog()))
-    );
+// Tenant support
+builder.Services.AddSingleton<ITenantAccessor<string>, PAPTenantAccessor>();
 
-// AutoMapper
-builder.Services.AddAutoMapper(cfg => cfg.AddProfile<MappingProfiles>());
-
-// Keycloak and http handler
-builder.Services.Configure<KeycloakOptions>(builder.Configuration.GetSection("Keycloak"));
-builder.Services.Configure<FDPG_ApiOptions>(builder.Configuration.GetSection("FDPGApi"));
-
-// Configure json options
+// Configure json options for DTO handling
 var _jsonOptions = new JsonSerializerOptions()
 {
     PropertyNameCaseInsensitive = true
@@ -65,20 +46,10 @@ var _jsonOptions = new JsonSerializerOptions()
 _jsonOptions.Converters.Add(new DtoEnumConverterFactory());
 _jsonOptions.Converters.Add(new DtoDecimalConverterFactory());
 
-JsonSerializerOptionsProvider jsonSerializerOptionsProvider = new(_jsonOptions);
-builder.Services.AddSingleton(jsonSerializerOptionsProvider);
+builder.Services.AddSingleton(new JsonSerializerOptionsProvider(_jsonOptions));
 
-// Add keycloak token service
-builder.Services.AddSingleton<ITokenService, KeycloakTokenService>();
-builder.Services.AddSingleton<KeycloakAuthHandler>();
-
-// Add http client
-builder.Services.AddHttpClient<IProposalService, ProposalService>((sp, client) =>
-{
-    var options = sp.GetRequiredService<IOptions<FDPG_ApiOptions>>().Value;
-    client.BaseAddress = new Uri(options.BaseUrl);
-})
-.AddHttpMessageHandler<KeycloakAuthHandler>();
+// FDPG import module
+builder.Services.AddFdpgImport(builder.Configuration);
 
 // Register workers
 builder.Services.AddSingleton<FdpgWorker>();
@@ -107,7 +78,7 @@ app.UseSerilogRequestLogging();
 var mapper = app.Services.GetRequiredService<IMapper>();
 mapper.ConfigurationProvider.AssertConfigurationIsValid();
 
-// Get worker instance
+// Get worker instance to control endpoints
 var fdpgWorker = app.Services.GetRequiredService<FdpgWorker>();
 
 // Worker API

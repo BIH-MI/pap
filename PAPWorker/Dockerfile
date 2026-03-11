@@ -16,6 +16,7 @@ WORKDIR /src
 # Copy project files and NuGet restore
 COPY ["PAPWorker/PAPWorker.csproj", "PAPWorker/"]
 COPY ["PAPDomain/PAPDomain.csproj", "PAPDomain/"]
+COPY ["PAPIntegration/PAPIntegration.csproj", "PAPIntegration/"]
 RUN dotnet restore "PAPWorker/PAPWorker.csproj"
 
 # Copy and build the remaining code

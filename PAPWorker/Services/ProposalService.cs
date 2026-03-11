@@ -1,6 +1,6 @@
 ﻿using Microsoft.AspNetCore.WebUtilities;
-using PAPWorker.Dtos;
-using PAPWorker.Serialization;
+using PAPIntegration.Dtos;
+using PAPIntegration.Serialization;
 using System.Text.Json;
 
 namespace PAPWorker.Services
@@ -44,6 +44,7 @@ namespace PAPWorker.Services
         /// <exception cref="OperationCanceledException">If the operation is cancelled via <paramref name="cancellationToken"/>.</exception>
         public async Task<IEnumerable<ProposalDto>> GetAllAsync(
             PanelQuery panelQuery = PanelQuery.DIZ_FINISHED,
+            ProposalDto.LocationStateEnum? locationState = null,
             CancellationToken cancellationToken = default)
         {
             // Build the "proposals?order=...&sortBy=...&panelQuery=..." URI.
@@ -64,6 +65,11 @@ namespace PAPWorker.Services
             var proposals =
                 JsonSerializer.Deserialize<List<ProposalDto>>(contentStream, _jsonSerializerOptions)
                 ?? Enumerable.Empty<ProposalDto>();
+
+            if (locationState.HasValue)
+            {
+                proposals = [.. proposals.Where(p => p.LocationState == locationState.Value)];
+            }
 
             // Return list or empty enumerable if deserialization returned null.
             return proposals;

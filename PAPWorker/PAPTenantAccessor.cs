@@ -16,6 +16,7 @@ namespace PAPWorker
 {
     internal class PAPTenantAccessor : ITenantAccessor<string>
     {
+        // access here configured tenants and set them for db access
         public List<string> Tenants => [];
 
         public string PrincipleId => string.Empty;
