@@ -14,7 +14,6 @@ using FluentEmail.MailKitSmtp;
 using FluentValidation;
 using FluentValidation.AspNetCore;
 using MailKit.Security;
-using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.DataProtection;
@@ -224,6 +223,14 @@ builder.Services.AddScoped<PermissionManager>();
 
 builder.Services.AddAuth(builder.Configuration); // inclusive permissions
 
+// provides access to principal and connects Person to principal (user or service)
+builder.Services.AddScoped<ICurrentPrincipalAccessor, CurrentPrincipalAccessor>();
+builder.Services.AddScoped<IPersonResolver, PersonResolver>();
+
+builder.Services.AddScoped<IServicePrincipalRoleTenantManager, ServicePrincipalRoleTenantManager>();
+builder.Services.AddScoped<IServicePrincipalClaimsFactory, ServicePrincipalClaimsFactory>();
+
+// razor light
 builder.Services.AddRazorLightEngine(() => new RazorLightEngineBuilder()
                                          .UseFileSystemProject(Path.Combine(Directory.GetCurrentDirectory(), "EmailTemplates"))
                                          .UseMemoryCachingProvider()
@@ -231,7 +238,7 @@ builder.Services.AddRazorLightEngine(() => new RazorLightEngineBuilder()
 
 var emailOptions = builder.Configuration.GetSection(EMailServiceOptions.EMailSettings).Get<EMailServiceOptions>();
 var pickupDir = Path.Combine(Path.GetTempPath(), emailOptions!.PickupDirectory);
-if (!Directory.Exists(pickupDir)) Directory.CreateDirectory(pickupDir); // make supre pickupdir exists
+if (!Directory.Exists(pickupDir)) Directory.CreateDirectory(pickupDir); // make sure pickupdir exists
 
 builder.Services.AddFluentEmail(emailOptions!.From, emailOptions!.FromName)
     .AddInjectedRazorRenderer() // extra renderer to allow @inject, path for searching for layout-templates

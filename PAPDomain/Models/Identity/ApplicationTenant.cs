@@ -21,11 +21,13 @@ namespace PAP.Domain.Models.Identity
         public ApplicationTenant()
         {
             UserRoleTenants = new HashSet<ApplicationUserRoleTenant>();
+            ServicePrincipalRoleTenants = new HashSet<ServicePrincipalRoleTenant>();
         }
 
         public string Id { get; set; } = Guid.NewGuid().ToString();
         public string Name { get; set; } = string.Empty;
 
         public virtual ICollection<ApplicationUserRoleTenant> UserRoleTenants { get; private set; }
+        public virtual ICollection<ServicePrincipalRoleTenant> ServicePrincipalRoleTenants { get; private set; }
     }
 }

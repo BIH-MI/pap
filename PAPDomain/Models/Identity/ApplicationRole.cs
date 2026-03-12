@@ -19,8 +19,11 @@ namespace PAP.Domain.Models.Identity
         public virtual string? Description { get; set; }
         public virtual ICollection<ApplicationUserRoleTenant> UserRoleTenants { get; set; }
         public virtual ICollection<ApplicationRoleClaim> RoleClaims { get; set; }
+        public virtual ICollection<ServicePrincipalRoleTenant> ServicePrincipalRoleTenants { get; set; }
+
         public ApplicationRole() : base()
         {
+            ServicePrincipalRoleTenants = new HashSet<ServicePrincipalRoleTenant>();
             UserRoleTenants = new HashSet<ApplicationUserRoleTenant>();
             RoleClaims = new HashSet<ApplicationRoleClaim>();
             Id = Guid.NewGuid().ToString();

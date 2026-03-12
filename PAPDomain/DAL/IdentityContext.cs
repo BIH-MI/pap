@@ -39,8 +39,13 @@ namespace PAP.Domain.DAL
             CurrentTenants = tenantAccessor?.Tenants ?? [];
         }
 
+        
         public DbSet<ApplicationTenant> Tenants { get; set; }
         public DbSet<ApplicationUserRoleTenant> UserRoleTenants { get; set; }
+
+        public DbSet<ServicePrincipal> ServicePrincipals { get; set; }
+        public DbSet<ServicePrincipalRoleTenant> ServicePrincipalRoleTenants { get; set; }
+
 
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         => optionsBuilder
@@ -109,6 +114,36 @@ namespace PAP.Domain.DAL
 
                 b.HasIndex(u => u.NormalizedUserName).HasDatabaseName("UserNameIndex");
             });
+
+            // Mapping for ServicePrincipalRoleTenant
+            builder.Entity<ServicePrincipalRoleTenant>().HasKey(r => new { r.RoleId, r.ServicePrincipalId, r.TenantId });
+
+            builder.Entity<ServicePrincipalRoleTenant>(b =>
+            {
+                b.HasKey(r => new { r.RoleId, r.ServicePrincipalId, r.TenantId });
+
+                b.HasIndex(r => r.TenantId)
+                    .HasDatabaseName("IX_ServicePrincipalRoleTenants_TenantId");
+
+                b.HasIndex(r => new { r.ServicePrincipalId, r.TenantId })
+                    .HasDatabaseName("IX_ServicePrincipalRoleTenants_ServicePrincipal_Tenant");
+
+                b.HasOne(r => r.ServicePrincipal)
+                    .WithMany(sp => sp.ServicePrincipalRoleTenants)
+                    .HasForeignKey(r => r.ServicePrincipalId)
+                    .OnDelete(DeleteBehavior.Cascade);
+
+                b.HasOne(r => r.Role)
+                    .WithMany(r => r.ServicePrincipalRoleTenants)
+                    .HasForeignKey(r => r.RoleId)
+                    .OnDelete(DeleteBehavior.Cascade);
+
+                b.HasOne(r => r.Tenant)
+                    .WithMany(t => t.ServicePrincipalRoleTenants)
+                    .HasForeignKey(r => r.TenantId)
+                    .OnDelete(DeleteBehavior.Cascade);
+            });
+
 
             // Mapping for ApplicationUserRoleTenant
             builder.Entity<ApplicationUserRoleTenant>().HasKey(r => new { r.RoleId, r.UserId, r.TenantId });
@@ -206,6 +241,14 @@ namespace PAP.Domain.DAL
             builder.Entity<ApplicationTenant>(entity =>
             {
                 entity.ToTable("Tenant");
+            });
+            builder.Entity<ServicePrincipal>(entity =>
+            {
+                entity.ToTable("ServicePrincipal");
+            });
+            builder.Entity<ServicePrincipalRoleTenant>(entity =>
+            {
+                entity.ToTable("ServicePrincipalRoleTenant");
             });
         }
 

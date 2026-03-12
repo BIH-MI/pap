@@ -15,6 +15,6 @@ namespace PAP.Domain.Models.PAP.User
     public enum PrincipalType : byte
     {
         User = 0,
-        ServicePrinciple
+        ServicePrincipal
     }
 }

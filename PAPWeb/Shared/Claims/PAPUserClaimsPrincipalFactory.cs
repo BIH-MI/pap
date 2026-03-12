@@ -13,6 +13,7 @@
 using Microsoft.AspNetCore.Identity;
 using Microsoft.Extensions.Options;
 using PAP.Domain.Models.Identity;
+using PAP.Domain.Models.PAP.User;
 using PAP.Web.Shared.Tenant;
 using System.Security.Claims;
 
@@ -55,6 +56,22 @@ namespace PAP.Web.Shared.Claims
             {
                 identity.AddClaim(claim);
             }
+
+            // principal_id
+            var existingPrincipalId = identity.FindFirst(PAPClaimTypes.PrincipalId);
+            if (existingPrincipalId is not null)
+            {
+                identity.RemoveClaim(existingPrincipalId);
+            }
+            identity.AddClaim(new Claim(PAPClaimTypes.PrincipalId, user.Id));
+
+            // principal_type
+            var existingPrincipalType = identity.FindFirst(PAPClaimTypes.PrincipalType);
+            if (existingPrincipalType is not null)
+            {
+                identity.RemoveClaim(existingPrincipalType);
+            }
+            identity.AddClaim(new Claim(PAPClaimTypes.PrincipalType, PrincipalType.User.ToString()));
 
             // add language
             if (!string.IsNullOrWhiteSpace(user.Language))

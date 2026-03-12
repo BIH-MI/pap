@@ -17,5 +17,9 @@ namespace PAP.Web.Shared.Claims
         public const string Permission = "Permission";
         public const string TenantKey = "Tenant";
         public const string Language = "Language";
+
+        public const string PrincipalId = "principal_id";
+        public const string PrincipalType = "principal_type";
+        public const string ClientId = "client_id";
     }
 }
