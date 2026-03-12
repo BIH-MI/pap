@@ -11,6 +11,7 @@
 // limitations under the License.
 
 using AutoMapper;
+using Microsoft.Extensions.Logging;
 using PAP.Web.Models.Profiles;
 
 namespace PAP.Web.Test
@@ -20,21 +21,26 @@ namespace PAP.Web.Test
         [Fact]
         public void ValidateMappingConfigurationTest()
         {
+            var loggerFactory = LoggerFactory.Create(builder => { });
+
             // the following order is mandantory
-            MapperConfiguration mapperConfig = new(
-            cfg =>
-            {
-                cfg.AddProfile<CommitteeProfile>();
+            var mapperConfig = new MapperConfiguration(
+                cfg =>
+                {
+                    cfg.AddProfile<CommitteeProfile>();
 
-                cfg.AddProfile<PersonProfile>();
-                cfg.AddProfile<MaterialProfile>();
-                cfg.AddProfile<AbstractionProfile>();
-                cfg.AddProfile<ProjectProfile>();
+                    cfg.AddProfile<PersonProfile>();
+                    cfg.AddProfile<MaterialProfile>();
+                    cfg.AddProfile<AbstractionProfile>();
+                    cfg.AddProfile<ProjectProfile>();
 
-                cfg.AddProfile<UserProfile>();
-            });
+                    cfg.AddProfile<UserProfile>();
 
-            IMapper mapper = new Mapper(mapperConfig);
+                    cfg.AddProfile<StagingImportProfile>();
+                },
+                loggerFactory);
+
+            var mapper = mapperConfig.CreateMapper();
 
             mapper.ConfigurationProvider.AssertConfigurationIsValid();
         }

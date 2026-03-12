@@ -107,7 +107,7 @@ namespace PAP.Web.Shared.Authentication
                     await ResetLockout(user);
                 }
 
-                await UserManager.SetLastLoginDateAsync(user.UserName, DateTime.UtcNow);
+                await UserManager.SetLastLoginDateAsync(user.UserName, DateTimeOffset.UtcNow);
 
                 return SignInResult.Success;
             }

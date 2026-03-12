@@ -32,7 +32,8 @@ namespace PAP.Web.Test.Services
             // IConfiguration registrieren
             services.AddSingleton<IConfiguration>(_configuration);
 
-            services.AddAutoMapper(AppDomain.CurrentDomain.GetAssemblies()); // add mappings in whole assembly
+            services.AddAutoMapper(_ => { },
+                AppDomain.CurrentDomain.GetAssemblies()); // add mappings in whole assembly
 
             services.AddSingleton<IntHasher>();
 

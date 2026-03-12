@@ -18,6 +18,6 @@ namespace PAP.Domain.Models.PAP.Files
         ProjectAttachment,
         EthicsCommittee,
         AbstractionReport,
-        MatrialList
+        MaterialList
     }
 }

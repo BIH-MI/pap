@@ -11,6 +11,7 @@
 // limitations under the License.
 
 using PAP.Domain.Models.PAP.User;
+using PAP.Web.Services.BackgroundServices;
 using System.Security.Claims;
 
 namespace PAP.Web.Shared.Claims
@@ -18,14 +19,20 @@ namespace PAP.Web.Shared.Claims
     public class CurrentPrincipalAccessor : ICurrentPrincipalAccessor
     {
         private readonly IHttpContextAccessor _httpContextAccessor;
+        private readonly IBackgroundExecutionContextAccessor _backgroundExecutionContextAccessor;
 
-        public CurrentPrincipalAccessor(IHttpContextAccessor httpContextAccessor)
+        public CurrentPrincipalAccessor(
+            IHttpContextAccessor httpContextAccessor,
+            IBackgroundExecutionContextAccessor backgroundExecutionContextAccessor)
         {
             _httpContextAccessor = httpContextAccessor;
+            _backgroundExecutionContextAccessor = backgroundExecutionContextAccessor;
         }
 
         public ClaimsPrincipal Principal =>
-            _httpContextAccessor.HttpContext?.User ?? new ClaimsPrincipal();
+            _backgroundExecutionContextAccessor.Principal
+            ?? _httpContextAccessor.HttpContext?.User
+            ?? new ClaimsPrincipal();
 
         public bool IsAuthenticated =>
             Principal.Identity?.IsAuthenticated ?? false;
@@ -51,7 +58,18 @@ namespace PAP.Web.Shared.Claims
             }
         }
 
-        public string? TenantId =>
-            Principal.FindFirstValue(PAPClaimTypes.TenantKey);
+        public string? TenantId
+        {
+            get
+            {
+                var backgroundTenant = _backgroundExecutionContextAccessor.TenantId;
+                if (backgroundTenant is not null)
+                {
+                    return backgroundTenant;
+                }
+
+                return Principal.FindFirstValue(PAPClaimTypes.TenantKey);
+            }
+        }
     }
 }

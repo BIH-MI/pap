@@ -11,15 +11,28 @@
 // limitations under the License.
 
 
+using PAP.Web.Services.BackgroundServices;
 using System.Security.Claims;
 
 namespace PAP.Web.Shared.Tenant
 {
-    public class TenantAccessor(IHttpContextAccessor httpContextAccessor) : Domain.Tenant.ITenantAccessor<string>
+    public class TenantAccessor(IHttpContextAccessor httpContextAccessor, IBackgroundExecutionContextAccessor backgroundExecutionContextAccessor) : Domain.Tenant.ITenantAccessor<string>
     {
         private readonly IHttpContextAccessor _httpContextAccessor = httpContextAccessor;
+        private readonly IBackgroundExecutionContextAccessor _backgroundExecutionContextAccessor = backgroundExecutionContextAccessor;
 
-        public List<string>? Tenants => _httpContextAccessor.HttpContext?.GetTenants();
+        public List<string>? Tenants
+        {
+            get
+            {
+                if (_backgroundExecutionContextAccessor.TenantId is not null)
+                {
+                    return [_backgroundExecutionContextAccessor.TenantId];
+                }
+
+                return _httpContextAccessor.HttpContext?.GetTenants();
+            }
+        }
 
         public string PrincipleId => _httpContextAccessor.HttpContext?.User?.FindFirstValue(ClaimTypes.NameIdentifier) ?? string.Empty;
     }

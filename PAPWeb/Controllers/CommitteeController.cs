@@ -430,7 +430,7 @@ namespace PAP.Web.Controllers
             var m = new CommitteeCommentViewModel()
             {
                 AuthorFullName = person.FullName,
-                DateCreated = DateTime.UtcNow,
+                DateCreated = DateTimeOffset.UtcNow,
                 Text = model.Text,
             };
 

@@ -1,0 +1,83 @@
+﻿using AutoMapper;
+using PAP.Domain.Models.PAP.Request;
+using PAPIntegration.Contracts;
+
+namespace PAP.Web.Models.Profiles
+{
+    public sealed class StagingImportProfile : Profile
+    {
+        public StagingImportProfile()
+        {
+            CreateMap<ProjectImportPayload, Project>()
+                .ForMember(d => d.ID, o => o.Ignore())
+                .ForMember(d => d.PublicID, o => o.Ignore())
+                .ForMember(d => d.Position, o => o.Ignore())
+                .ForMember(d => d.Description, o => o.MapFrom(s => s.Description))
+                .ForMember(d => d.Name, o => o.MapFrom(s => s.Name))
+                .ForMember(d => d.FinanciationOther, o => o.MapFrom(s => s.FinanciationOther))
+                .ForMember(d => d.ProjectKindOther, o => o.MapFrom(s => s.ProjectKindOther))
+                .ForMember(d => d.CentrumOther, o => o.MapFrom(s => s.CentrumOther))
+                .ForMember(d => d.Status, o => o.MapFrom(_ => ProjectStatus.Draft))
+                .ForMember(d => d.DateCreated, o => o.MapFrom(s => s.DateCreatedUtc ?? DateTime.UtcNow))
+                .ForMember(d => d.EthicsCommitteeLater, o => o.MapFrom(s => s.EthicsCommitteeLater))
+                .ForMember(d => d.Financiation, o => o.Ignore())
+                .ForMember(d => d.ProjectKind, o => o.Ignore())
+                .ForMember(d => d.Requester, o => o.Ignore())
+                .ForMember(d => d.Tenant, o => o.Ignore())
+                .ForMember(d => d.Files, o => o.Ignore())
+                .ForMember(d => d.DataRequests, o => o.Ignore())
+                .ForMember(d => d.Timeline, o => o.Ignore())
+
+                .ForMember(d => d.StudyCode, opt => opt.Ignore())
+                .ForMember(d => d.CentrumId, opt => opt.Ignore())
+                .ForMember(d => d.Centrum, opt => opt.Ignore())
+                .ForMember(d => d.LegalBasisOther, opt => opt.Ignore())
+                .ForMember(d => d.ScopeOther, opt => opt.Ignore())
+                .ForMember(d => d.ContributingInstitution, opt => opt.Ignore())
+                .ForMember(d => d.Superior, opt => opt.Ignore())
+                .ForMember(d => d.SuperiorEmail, opt => opt.Ignore())
+                .ForMember(d => d.RequesterIsPI, opt => opt.Ignore())
+                .ForMember(d => d.ResearchPartner, opt => opt.Ignore())
+                .ForMember(d => d.ConsentDetails, opt => opt.Ignore())
+                .ForMember(d => d.InternalComment, opt => opt.Ignore())
+                .ForMember(d => d.VoteDeadline, opt => opt.Ignore())
+                .ForMember(d => d.Coordinators, opt => opt.Ignore())
+                .ForMember(d => d.OpenMaterialRequests, opt => opt.Ignore())
+                .ForMember(d => d.OpenDataRequests, opt => opt.Ignore())
+                .ForMember(d => d.LastVotes, opt => opt.Ignore())
+                .ForMember(d => d.OpenVotes, opt => opt.Ignore())
+                .ForMember(d => d.Messages, opt => opt.Ignore())
+                .ForMember(d => d.DescriptionFiles, opt => opt.Ignore())
+                .ForMember(d => d.EthicsFiles, opt => opt.Ignore())
+                .ForMember(d => d.CommitteeMembers, opt => opt.Ignore())
+                .ForMember(d => d.DataAbstractions, opt => opt.Ignore())
+                .ForMember(d => d.MaterialRequests, opt => opt.Ignore())
+                .ForMember(d => d.MaterialListRequests, opt => opt.Ignore())
+                .ForMember(d => d.MaterialAbstractions, opt => opt.Ignore())
+                .ForMember(d => d.Votes, opt => opt.Ignore())
+                .ForMember(d => d.PersonLabels, opt => opt.Ignore())
+                .ForMember(d => d.LastReminder, opt => opt.Ignore())
+                .ForMember(d => d.CommitteeComments, opt => opt.Ignore())
+                .ForMember(d => d.LegalBasis, opt => opt.Ignore())
+                .ForMember(d => d.Scope, opt => opt.Ignore())
+                .ForMember(d => d.PrimaryCoordinator, opt => opt.Ignore())
+                .ForMember(d => d.SecondaryCoordinator, opt => opt.Ignore())
+                ;
+
+            CreateMap<DataRequestImportPayload, DataRequest>()
+                .ForMember(d => d.ID, o => o.Ignore())
+                .ForMember(d => d.DataProtection, o => o.MapFrom(_ => DataProtection.InVote))
+                .ForMember(d => d.CTONo, o => o.MapFrom(s => s.CtoNo))
+                .ForMember(d => d.Status, o => o.MapFrom(_ => RequestStatus.Requested))
+                .ForMember(d => d.DataDescription, o => o.MapFrom(s => s.DataDescription))
+                .ForMember(d => d.DateCreated, o => o.MapFrom(s => s.DateCreatedUtc ?? DateTime.UtcNow))
+                .ForMember(d => d.Project, o => o.Ignore())
+
+                .ForMember(d => d.Pseudonymization, opt => opt.Ignore())
+                .ForMember(d => d.HpcRequired, opt => opt.Ignore())
+                .ForMember(d => d.DataCategory, opt => opt.Ignore())
+                .ForMember(d => d.Comment, opt => opt.Ignore())
+                ;
+        }
+    }
+}

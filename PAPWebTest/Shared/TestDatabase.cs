@@ -39,6 +39,7 @@ namespace PAP.Web.Test.Shared
                     Name = "Test Project",
                     Description = "This is a test project",
                     EthicsCommitteeLater = true,
+                    Petname = "BigBear1",
                     CentrumOther = "Other Centrum",
                     DateCreated = DateTime.UtcNow,
                     PublicID = Guid.NewGuid().ToString(),

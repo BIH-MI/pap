@@ -94,6 +94,7 @@ namespace PAP.Web.Models.Profiles
 
                 .ForMember(dest => dest.Superior, opt => opt.MapFrom(src => src.Superior))
                 .ForMember(dest => dest.Name, opt => opt.MapFrom(src => src.Name))
+                .ForMember(dest => dest.Petname, opt => opt.Ignore())
 
                 .ForMember(dest => dest.ID, opt => opt.Ignore())
                 .ForMember(dest => dest.PublicID, opt => opt.Ignore())
@@ -172,6 +173,7 @@ namespace PAP.Web.Models.Profiles
                 .ForMember(dest => dest.VoteDeadline, opt => opt.Ignore())
                 .ForMember(dest => dest.MaterialListRequests, opt => opt.Ignore())
                 .ForMember(dest => dest.PersonLabels, opt => opt.Ignore())
+                .ForMember(dest => dest.Petname, opt => opt.Ignore())
 
                 .AfterMap<LoadOtherCentrumAfterMapCreate>()
             ;

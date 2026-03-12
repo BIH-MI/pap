@@ -31,6 +31,7 @@ using PAP.Web.Data;
 using PAP.Web.Extensions;
 using PAP.Web.Models.ModelBinder;
 using PAP.Web.Models.ViewModels.Email;
+using PAP.Web.Services.BackgroundServices;
 using PAP.Web.Services.EmailService;
 using PAP.Web.Services.Ldap;
 using PAP.Web.Shared.Authentication;
@@ -211,7 +212,8 @@ builder.Services.AddMvc(o =>
             factory.Create(typeof(Resource));
     });
 
-builder.Services.AddAutoMapper(AppDomain.CurrentDomain.GetAssemblies()); // add mappings in whole assembly
+builder.Services.AddAutoMapper(_ => { },
+    AppDomain.CurrentDomain.GetAssemblies()); // add mappings in whole assembly
 
 builder.Services.AddScoped<ProjectManager>();
 
@@ -222,13 +224,6 @@ builder.Services.AddScoped<RequestManager>();
 builder.Services.AddScoped<PermissionManager>();
 
 builder.Services.AddAuth(builder.Configuration); // inclusive permissions
-
-// provides access to principal and connects Person to principal (user or service)
-builder.Services.AddScoped<ICurrentPrincipalAccessor, CurrentPrincipalAccessor>();
-builder.Services.AddScoped<IPersonResolver, PersonResolver>();
-
-builder.Services.AddScoped<IServicePrincipalRoleTenantManager, ServicePrincipalRoleTenantManager>();
-builder.Services.AddScoped<IServicePrincipalClaimsFactory, ServicePrincipalClaimsFactory>();
 
 // razor light
 builder.Services.AddRazorLightEngine(() => new RazorLightEngineBuilder()
@@ -308,8 +303,25 @@ builder.Services.AddMemoryCache();
 // add optional GitLab-service, redCap-service or any other
 builder.Services.AddExternalDataServices(builder.Configuration);
 
+// provides access to principal and connects Person to principal (user or service)
+builder.Services.AddScoped<ICurrentPrincipalAccessor, CurrentPrincipalAccessor>();
+builder.Services.AddScoped<IPersonResolver, PersonResolver>();
+
+builder.Services.AddScoped<IServicePrincipalRoleTenantManager, ServicePrincipalRoleTenantManager>();
+builder.Services.AddScoped<IServicePrincipalClaimsFactory, ServicePrincipalClaimsFactory>();
+
 // add background services
 //builder.Services.AddHostedService<CommonBackgroundService>();
+builder.Services.Configure<StagingConsumerOptions>(
+    builder.Configuration.GetSection("StagingConsumer"));
+builder.Services.AddSingleton<IBackgroundExecutionContextAccessor, BackgroundExecutionContextAccessor>();
+
+builder.Services.AddScoped<IServicePrincipalStore, ServicePrincipalStore>();
+builder.Services.AddScoped<IServicePrincipalExecutionScopeFactory, ServicePrincipalExecutionScopeFactory>();
+
+builder.Services.AddScoped<IStagingProposalConsumer, StagingProposalConsumer>();
+
+builder.Services.AddHostedService<StagingProposalConsumerHostedService>();
 
 // creats a salted hash for externalisation of ids
 builder.Services.AddSingleton<IntHasher>();

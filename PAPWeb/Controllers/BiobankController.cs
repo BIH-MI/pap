@@ -167,7 +167,7 @@ namespace PAP.Web.Controllers
                     // delete the old
                     await requestManager.DeleteMaterialListRequestAsync(materialListRequests[0].ID);
                 }
-                int fileId = await projectManager.AddFile(project, project.Requester.ID, FileType.MatrialList, model.SampleFile);
+                int fileId = await projectManager.AddFile(project, project.Requester.ID, FileType.MaterialList, model.SampleFile);
 
                 await requestManager.AddMaterialListRequestAsync(project.ID, new MaterialListRequest()
                 {
