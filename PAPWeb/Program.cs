@@ -65,14 +65,22 @@ var identityConnectionString = new NpgsqlConnectionStringBuilder(builder.Configu
 var papConnectionString = new NpgsqlConnectionStringBuilder(builder.Configuration.GetConnectionString("PAPContext.Core"))
 { Password = builder.Configuration["DbPassword"], Username = builder.Configuration["DbUsername"] };
 
+var stagingConnectionString = new NpgsqlConnectionStringBuilder(builder.Configuration.GetConnectionString("StagingContext.Core"))
+{ Password = builder.Configuration["DbPassword"], Username = builder.Configuration["DbUsername"] };
+
 builder.Services.AddDbContext<PAPContext>(options => options
     .UseNpgsql(papConnectionString.ConnectionString)
-    .UseLoggerFactory(LoggerFactory.Create(builder => builder.AddSerilog()))
+    .UseLoggerFactory(LoggerFactory.Create(logger => logger.AddSerilog()))
     );
 
 builder.Services.AddDbContext<IdentityContext>(options => options
     .UseNpgsql(identityConnectionString.ConnectionString)
-    .UseLoggerFactory(LoggerFactory.Create(builder => builder.AddSerilog()))
+    .UseLoggerFactory(LoggerFactory.Create(logger => logger.AddSerilog()))
+    );
+
+builder.Services.AddDbContext<StagingContext>(options => options
+    .UseNpgsql(stagingConnectionString.ConnectionString)
+    .UseLoggerFactory(LoggerFactory.Create(logger => logger.AddSerilog()))
     );
 
 builder.Services.Configure<PasswordHasherOptions>(options => options.IterationCount = 600_000);
@@ -314,6 +322,7 @@ builder.Services.AddScoped<IServicePrincipalClaimsFactory, ServicePrincipalClaim
 //builder.Services.AddHostedService<CommonBackgroundService>();
 builder.Services.Configure<StagingConsumerOptions>(
     builder.Configuration.GetSection("StagingConsumer"));
+
 builder.Services.AddSingleton<IBackgroundExecutionContextAccessor, BackgroundExecutionContextAccessor>();
 
 builder.Services.AddScoped<IServicePrincipalStore, ServicePrincipalStore>();

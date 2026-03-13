@@ -11,6 +11,7 @@
 // limitations under the License.
 
 using Microsoft.EntityFrameworkCore;
+using PAP.Domain.Models.PAP.Request;
 using PAP.Domain.Models.Staging;
 
 namespace PAP.Domain.DAL
@@ -50,6 +51,11 @@ namespace PAP.Domain.DAL
             modelBuilder.Entity<StagingProposal>()
                 .Property(x => x.Status)
                 .HasConversion<int>()
+                .IsRequired();
+
+            modelBuilder.Entity<StagingProposal>()
+                .Property(p => p.PayloadJson)
+                .HasColumnType("jsonb")
                 .IsRequired();
 
             modelBuilder.Entity<StagingProposalFile>()

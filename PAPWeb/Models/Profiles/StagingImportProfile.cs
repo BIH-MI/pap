@@ -10,7 +10,7 @@ namespace PAP.Web.Models.Profiles
         {
             CreateMap<ProjectImportPayload, Project>()
                 .ForMember(d => d.ID, o => o.Ignore())
-                .ForMember(d => d.PublicID, o => o.Ignore())
+                .ForMember(d => d.PublicID, o => o.MapFrom(s => s.Petname))
                 .ForMember(d => d.Position, o => o.Ignore())
                 .ForMember(d => d.Description, o => o.MapFrom(s => s.Description))
                 .ForMember(d => d.Name, o => o.MapFrom(s => s.Name))
@@ -62,6 +62,27 @@ namespace PAP.Web.Models.Profiles
                 .ForMember(d => d.Scope, opt => opt.Ignore())
                 .ForMember(d => d.PrimaryCoordinator, opt => opt.Ignore())
                 .ForMember(d => d.SecondaryCoordinator, opt => opt.Ignore())
+
+                .AfterMap((src, dest) =>
+                {
+                    dest.Financiation.Clear();
+                    foreach (var item in src.Financiation)
+                    {
+                        if (Enum.TryParse<Financiation>(item, true, out var parsed))
+                        {
+                            dest.Financiation.Add(new ProjectFinanciation { MetaDate = parsed });
+                        }
+                    }
+
+                    dest.ProjectKind.Clear();
+                    foreach (var item in src.ProjectKind)
+                    {
+                        if (Enum.TryParse<ProjectKind>(item, true, out var parsed))
+                        {
+                            dest.ProjectKind.Add(new PProjectKind { MetaDate = parsed });
+                        }
+                    }
+                })
                 ;
 
             CreateMap<DataRequestImportPayload, DataRequest>()

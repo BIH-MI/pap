@@ -22,6 +22,7 @@ namespace PAP.Web.Services.BackgroundServices
         private readonly IMapper _mapper;
         private readonly IOptions<StagingConsumerOptions> _options;
         private readonly ILogger<StagingProposalConsumer> _logger;
+        private readonly IBackgroundExecutionContextAccessor _backgroundExecutionContextAccessor;
 
         public StagingProposalConsumer(
             StagingContext stagingContext,
@@ -30,7 +31,9 @@ namespace PAP.Web.Services.BackgroundServices
             IPersonResolver personResolver,
             IMapper mapper,
             IOptions<StagingConsumerOptions> options,
-            ILogger<StagingProposalConsumer> logger)
+            ILogger<StagingProposalConsumer> logger,
+            IBackgroundExecutionContextAccessor backgroundExecutionContextAccessor
+            )
         {
             _stagingContext = stagingContext;
             _papContext = papContext;
@@ -39,6 +42,7 @@ namespace PAP.Web.Services.BackgroundServices
             _mapper = mapper;
             _options = options;
             _logger = logger;
+            _backgroundExecutionContextAccessor = backgroundExecutionContextAccessor;
         }
 
         public async Task<int> ProcessBatchAsync(CancellationToken cancellationToken)
@@ -64,10 +68,14 @@ namespace PAP.Web.Services.BackgroundServices
                         stagingProposal.Status = IntegrationInboxStatus.Processing;
                         await _stagingContext.SaveChangesAsync(cancellationToken);
 
-                        using (await _executionScopeFactory.BeginAsync(
-                                   _options.Value.ServicePrincipalClientId,
-                                   stagingProposal.TenantId.ToString(),
-                                   cancellationToken))
+                        var executionContext = await _executionScopeFactory.CreateAsync(
+                            _options.Value.ServicePrincipalClientId,
+                            stagingProposal.TenantId.ToString(),
+                            cancellationToken);
+
+                        using (_backgroundExecutionContextAccessor.BeginScope(
+                                   executionContext.Principal,
+                                   executionContext.TenantId))
                         {
                             await ImportAsync(stagingProposal, cancellationToken);
                         }

@@ -6,5 +6,7 @@ namespace PAP.Web.Services.BackgroundServices
     {
         ClaimsPrincipal? Principal { get; set; }
         string? TenantId { get; set; }
+
+        IDisposable BeginScope(ClaimsPrincipal principal, string tenantId);
     }
 }

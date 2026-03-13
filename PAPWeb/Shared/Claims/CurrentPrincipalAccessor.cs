@@ -20,19 +20,27 @@ namespace PAP.Web.Shared.Claims
     {
         private readonly IHttpContextAccessor _httpContextAccessor;
         private readonly IBackgroundExecutionContextAccessor _backgroundExecutionContextAccessor;
+        private readonly ILogger<CurrentPrincipalAccessor> _logger;
 
         public CurrentPrincipalAccessor(
             IHttpContextAccessor httpContextAccessor,
-            IBackgroundExecutionContextAccessor backgroundExecutionContextAccessor)
+            IBackgroundExecutionContextAccessor backgroundExecutionContextAccessor,
+            ILogger<CurrentPrincipalAccessor> logger)
         {
             _httpContextAccessor = httpContextAccessor;
             _backgroundExecutionContextAccessor = backgroundExecutionContextAccessor;
+            _logger = logger;
         }
 
-        public ClaimsPrincipal Principal =>
-            _backgroundExecutionContextAccessor.Principal
-            ?? _httpContextAccessor.HttpContext?.User
-            ?? new ClaimsPrincipal();
+        public ClaimsPrincipal Principal
+        {
+            get
+            {
+                return _backgroundExecutionContextAccessor.Principal
+                       ?? _httpContextAccessor.HttpContext?.User
+                       ?? new ClaimsPrincipal();
+            }
+        }
 
         public bool IsAuthenticated =>
             Principal.Identity?.IsAuthenticated ?? false;

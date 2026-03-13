@@ -11,6 +11,7 @@
 // limitations under the License.
 
 using AutoMapper;
+using PAP.Domain.Models.PAP.Request;
 using PAPIntegration.Contracts;
 using PAPIntegration.Dtos;
 
@@ -38,12 +39,12 @@ namespace PAPWorker.Mapping
                     (s.UserProject.ProjectDetails.SimpleProjectDescription ?? string.Empty)
                     + "\n\nSiehe Anlage Projektantrag"))
                 .ForMember(d => d.Name, o => o.MapFrom(s => s.UserProject.GeneralProjectInformation.ProjectTitle))
-                .ForMember(d => d.Financiation, o => o.MapFrom(_ => new List<string> { "Other" }))
+                .ForMember(d => d.Financiation, o => o.MapFrom(_ => new List<string> { Financiation.Other.ToString() }))
                 .ForMember(d => d.FinanciationOther, o => o.MapFrom(s => s.UserProject.GeneralProjectInformation.ProjectFunding))
-                .ForMember(d => d.ProjectKind, o => o.MapFrom(_ => new List<string> { "Other" }))
+                .ForMember(d => d.ProjectKind, o => o.MapFrom(_ => new List<string> { ProjectKind.Other.ToString() }))
                 .ForMember(d => d.ProjectKindOther, o => o.MapFrom(_ => "FDPG Nutzungsprojekt"))
                 .ForMember(d => d.CentrumOther, o => o.MapFrom(s => s.Applicant.Institute.Name))
-                .ForMember(d => d.Status, o => o.MapFrom(_ => "Draft"))
+                .ForMember(d => d.Status, o => o.MapFrom(_ => ProjectStatus.Draft.ToString()))
                 .ForMember(d => d.DateCreatedUtc, o => o.MapFrom(s => s.CreatedAt.DateTime))
                 .ForMember(d => d.EthicsCommitteeLater, o => o.MapFrom(s =>
                     !(s.UserProject.EthicVote.IsDone ?? false) || !s.UserProject.EthicVote.IsExisting))
@@ -51,9 +52,9 @@ namespace PAPWorker.Mapping
                 ;
 
             CreateMap<ProposalDetailsDto, DataRequestImportPayload>()
-                .ForMember(d => d.DataProtection, o => o.MapFrom(_ => "InVote"))
+                .ForMember(d => d.DataProtection, o => o.MapFrom(_ => DataProtection.InVote.ToString()))
                 .ForMember(d => d.CtoNo, o => o.MapFrom(_ => "noch in Abstimmung"))
-                .ForMember(d => d.Status, o => o.MapFrom(_ => "Requested"))
+                .ForMember(d => d.Status, o => o.MapFrom(_ => RequestStatus.Requested.ToString()))
                 .ForMember(d => d.DataDescription, o => o.MapFrom(s =>
                     $"({s.RequestedData.DataInfo}\n{s.RequestedData.PatientInfo}\nAnzahl:{s.RequestedData.DesiredDataAmount}"))
                 .ForMember(d => d.DateCreatedUtc, o => o.MapFrom(s => s.CreatedAt.DateTime))
