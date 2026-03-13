@@ -33,6 +33,8 @@ namespace PAPWorker.Services
         private readonly IStagingProposalFileFactory _stagingProposalFileFactory;
         private readonly ILogger<ProposalImportService> _logger;
         private readonly Guid _tenantId;
+        private readonly PanelQuery _panelQuery;
+        private readonly ProposalDto.LocationStateEnum? _locationState;
 
         public ProposalImportService(
             IProposalService proposalService,
@@ -54,6 +56,8 @@ namespace PAPWorker.Services
 
             ArgumentNullException.ThrowIfNull(fdpgImportOptions);
             _tenantId = fdpgImportOptions.Value.TenantId;
+            _panelQuery = fdpgImportOptions.Value.PanelQuery;
+            _locationState = fdpgImportOptions.Value.LocationState;
 
             if (_tenantId == Guid.Empty)
             {
@@ -64,9 +68,9 @@ namespace PAPWorker.Services
         public async Task ImportPendingProposalsAsync(CancellationToken cancellationToken)
         {
             var proposals = await _proposalService.GetAllAsync(
-                panelQuery: PanelQuery.DIZ_PENDING,
-                // locationState: ProposalDto.LocationStateEnum.DIZCHECK,
-                cancellationToken: cancellationToken);
+                    panelQuery: _panelQuery,
+                    locationState: _locationState,
+                    cancellationToken: cancellationToken);
 
             _logger.LogInformation(
                 "Es wurden {ProposalCount} Proposals aus der Schnittstelle geladen.",

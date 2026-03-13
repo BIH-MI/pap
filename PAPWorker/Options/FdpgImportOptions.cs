@@ -10,10 +10,17 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+using PAPIntegration.Dtos;
+using PAPWorker.Services;
+
 namespace PAPWorker.Options
 {
     public sealed class FdpgImportOptions
     {
         public Guid TenantId { get; set; }
+        public PanelQuery PanelQuery { get; set; } = PanelQuery.DIZ_PENDING;
+
+        public ProposalDto.LocationStateEnum? LocationState { get; set; } =
+            ProposalDto.LocationStateEnum.DIZCHECK;
     }
 }
