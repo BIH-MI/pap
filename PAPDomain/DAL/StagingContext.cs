@@ -80,6 +80,7 @@ namespace PAP.Domain.DAL
         {
             // Configures all DateTime-Properties global as 'timestamp with time zone'
             configurationBuilder.Properties<DateTime>().HaveColumnType("timestamp with time zone");
+            configurationBuilder.Properties<DateTimeOffset>().HaveColumnType("timestamp with time zone");
         }
     }
 }

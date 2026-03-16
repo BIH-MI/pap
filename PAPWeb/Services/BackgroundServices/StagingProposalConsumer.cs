@@ -7,6 +7,7 @@ using PAP.Domain.Models.PAP.Request;
 using PAP.Domain.Models.PAP.User;
 using PAP.Domain.Models.Staging;
 using PAP.Web.Shared.Person;
+using PAP.Web.Shared.Projects;
 using PAPIntegration.Contracts;
 using PAPIntegration.Serialization;
 using PAPIntegration.Tracing;
@@ -17,6 +18,7 @@ namespace PAP.Web.Services.BackgroundServices
     {
         private readonly StagingContext _stagingContext;
         private readonly PAPContext _papContext;
+        private readonly ProjectMachine _projectMachine;
         private readonly IServicePrincipalExecutionScopeFactory _executionScopeFactory;
         private readonly IPersonResolver _personResolver;
         private readonly IMapper _mapper;
@@ -27,6 +29,7 @@ namespace PAP.Web.Services.BackgroundServices
         public StagingProposalConsumer(
             StagingContext stagingContext,
             PAPContext papContext,
+            ProjectMachine projectMachine,
             IServicePrincipalExecutionScopeFactory executionScopeFactory,
             IPersonResolver personResolver,
             IMapper mapper,
@@ -37,6 +40,7 @@ namespace PAP.Web.Services.BackgroundServices
         {
             _stagingContext = stagingContext;
             _papContext = papContext;
+            _projectMachine = projectMachine;
             _executionScopeFactory = executionScopeFactory;
             _personResolver = personResolver;
             _mapper = mapper;
@@ -112,6 +116,8 @@ namespace PAP.Web.Services.BackgroundServices
             StagingProposal stagingProposal,
             CancellationToken cancellationToken)
         {
+            await using var transaction = await _papContext.Database.BeginTransactionAsync(cancellationToken);
+
             var payload = IntegrationJsonSerializer.Deserialize<ProposalImportPayload>(stagingProposal.PayloadJson);
 
             var currentPerson = await _personResolver.GetCurrentPersonAsync(cancellationToken) 
@@ -139,8 +145,21 @@ namespace PAP.Web.Services.BackgroundServices
                 Comment = $"Projekt ({stagingProposal.ExternalRequestId}) durch Schnittstellen-Import angelegt"
             });
 
+            project.Timeline.Add(new ProjectTimeline
+            {
+                CreationDate = DateTimeOffset.UtcNow,
+                Status = ProjectStatus.Review,
+                Person = currentPerson,
+                Comment = $"Projekt ({stagingProposal.ExternalRequestId}) durch Schnittstellen-Import eingereicht"
+            });
+
             _papContext.Projects.Add(project);
             await _papContext.SaveChangesAsync(cancellationToken);
+
+            await transaction.CommitAsync(cancellationToken);
+
+            _projectMachine.InitializeMachine(project.ID);
+            await _projectMachine.SetTriggerAsync(ProjectMachine.ProjectTriggers.BeginReview);
         }
 
         private static PAPFile MapToPapFile(StagingProposalFile file, Person uploader)

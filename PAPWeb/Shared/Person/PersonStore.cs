@@ -16,8 +16,6 @@ using PAP.Domain.Models.Identity;
 using PAP.Domain.Models.PAP.Request;
 using PAP.Domain.Models.PAP.User;
 using PAP.Web.Shared.Common;
-using System.ClientModel.Primitives;
-using System.Threading;
 using UserModels = PAP.Domain.Models.PAP.User;
 
 namespace PAP.Web.Shared.Person

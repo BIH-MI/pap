@@ -60,7 +60,7 @@ namespace PAP.Web.Shared.Projects
             Reject,
         }
 
-        private StateMachine<ProjectStatus, ProjectTriggers> machine;
+        private StateMachine<ProjectStatus, ProjectTriggers> machine = null!;
         private bool _isInitialized;
         public bool IsInitialized => _isInitialized;
 
@@ -139,7 +139,7 @@ namespace PAP.Web.Shared.Projects
             }
             foreach (var r in materialListRequests)
             {
-                await requestManager.SetDataRequestStatusAsync(r.ID, RequestStatus.Completed);
+                await requestManager.SetMaterialRequestStatusAsync(r.ID, RequestStatus.Completed);
             }
         }
 

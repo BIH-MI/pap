@@ -136,7 +136,7 @@ namespace PAP.Web.Controllers
             ViewData["returnUrl"] = returnUrl;
 
             var project = await projectManager.GetAsync(id);
-            if (!project.Requester.Email.Equals(HttpContext?.User?.Identity?.Name))
+            if (!project!.Requester.Email.Equals(HttpContext?.User?.Identity?.Name))
             {
                 return BadRequest($"User {project.Requester.Email} not assigned to project.");
             }

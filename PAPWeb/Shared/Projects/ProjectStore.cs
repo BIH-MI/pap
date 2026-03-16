@@ -16,9 +16,7 @@ using PAP.Domain.Models.Identity;
 using PAP.Domain.Models.PAP.Committee;
 using PAP.Domain.Models.PAP.Files;
 using PAP.Domain.Models.PAP.Request;
-using PAP.Domain.Models.PAP.User;
 using PAP.Web.Shared.Common;
-using System;
 using UserModels = PAP.Domain.Models.PAP.User;
 
 namespace PAP.Web.Shared.Projects
@@ -636,7 +634,7 @@ namespace PAP.Web.Shared.Projects
             var project = await Projects.FindAsync([projectId, cancellationToken], cancellationToken: cancellationToken) ??
                 throw new ArgumentNullException(nameof(projectId));
 
-            project.VoteDeadline = voteDeadline;
+            project.VoteDeadline = voteDeadline.UtcDateTime;
 
             return await SaveChangesAsync(cancellationToken);
         }

@@ -215,7 +215,7 @@ namespace PAP.Web.Shared.Requests
             cancellationToken.ThrowIfCancellationRequested();
             ThrowIfDisposed();
 
-            var p = await Projects.FindAsync(new object?[] { projectId, cancellationToken }, cancellationToken: cancellationToken) ?? throw new ArgumentNullException(nameof(projectId));
+            var p = await Projects.FindAsync([projectId, cancellationToken], cancellationToken: cancellationToken) ?? throw new ArgumentNullException(nameof(projectId));
 
             abstraction.Project = p;
             abstraction.ID = 0;

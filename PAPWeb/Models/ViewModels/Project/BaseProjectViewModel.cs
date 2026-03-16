@@ -19,12 +19,14 @@ namespace PAP.Web.Models.ViewModels.Project
         public int ID { get; set; }
 
         [Display(Name = "PublicId", ResourceType = typeof(Resources.Resource))]
-        public string PublicID { get; set; }
+        public string PublicID { get; set; } = string.Empty;
 
         [Display(Name = "ProjectName", ResourceType = typeof(Resources.Resource))]
-        public string Name { get; set; }
+        public string Name { get; set; } = string.Empty;
+
+        public string Petname { get; set; } = string.Empty;
 
         [Display(Name = "Tenant", ResourceType = typeof(Resources.Resource))]
-        public string Tenant { get; set; }
+        public string Tenant { get; set; } = string.Empty;
     }
 }

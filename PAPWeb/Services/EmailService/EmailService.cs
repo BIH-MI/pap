@@ -75,9 +75,9 @@ namespace PAP.Web.Services.EmailService
             // set standard values in model
             model.BaseUrl = _contextAccessor.HttpContext != null
                 ? _linkGenerator.GetUriByAction(_contextAccessor.HttpContext
-                , nameof(ProjectController.Index)
-                , "Home"
-                , values: new { area = "" })!.ToString()
+                    , nameof(ProjectController.Index)
+                    , "Home"
+                    , values: new { area = "" })!.ToString()
                 : string.Empty;
 
             model.Salutation = _localizer["email_salutation"];
@@ -259,6 +259,8 @@ namespace PAP.Web.Services.EmailService
         public async Task ProjectCreatedAsync(string projectName, string publicId, string email)
         {
             var person = await _personManager.GetByEmailAsync(email);
+            if (person!.PrincipalType == Domain.Models.PAP.User.PrincipalType.ServicePrincipal) return;
+
             var emailCulture = await _userManager.GetPrefferredLanguageAsync(email);
 
             await WithCultureAsync(emailCulture, async () =>
@@ -268,7 +270,7 @@ namespace PAP.Web.Services.EmailService
                     Fullname = $"{person?.FirstName} {person?.LastName}",
                     Subject = _localizer["projectcreated_subject"],
                     LinkText = _localizer["toProject"],
-                    Link = _linkGenerator.GetUriByAction(_contextAccessor.HttpContext!, nameof(ProjectController.Details), "Project", new { publicId })!.ToString(),
+                    Link = await GenerateLink("Project", nameof(ProjectController.Details), new { publicId }),
                     Header = _localizer["projectcreated_header"],
                     Message = _localizer["projectcreated_message", publicId] + $"<br><br>{_localizer["projectName"]}: <I>{projectName}</I>"
                 };
@@ -288,7 +290,7 @@ namespace PAP.Web.Services.EmailService
                     Fullname = $"{person?.FirstName} {person?.LastName}",
                     Subject = _localizer["projectcreated_subject"],
                     LinkText = _localizer["toProject"],
-                    Link = _linkGenerator.GetUriByAction(_contextAccessor.HttpContext!, nameof(ProjectController.Details), "Project", new { publicId })!.ToString(),
+                    Link = await GenerateLink("Project", nameof(ProjectController.Details), new { publicId }),
                     Header = _localizer["projectcreated_header"],
                     Message = _localizer["projectcreatedcoord_message", publicId] + $"<br><br>{_localizer["projectName"]}: <I>{projectName}</I>"
                 };
@@ -307,7 +309,7 @@ namespace PAP.Web.Services.EmailService
                     Fullname = $"{piName}",
                     Subject = _localizer["projectcreated_subject"],
                     LinkText = _localizer["toProject"],
-                    Link = _linkGenerator.GetUriByAction(_contextAccessor.HttpContext!, nameof(ProjectController.Details), "Project", new { publicId })!.ToString(),
+                    Link = await GenerateLink("Project", nameof(ProjectController.Details), new { publicId }),
                     Header = _localizer["projectcreated_header"],
                     Message = _localizer["projectcreatedpi_message", publicId] + $"<br><br>{_localizer["projectName"]}: <I>{projectName}</I>"
                 };
@@ -345,7 +347,7 @@ namespace PAP.Web.Services.EmailService
                     Fullname = $"{person?.FirstName} {person?.LastName}",
                     Subject = _localizer["projectedited_subject"],
                     LinkText = _localizer["toProject"],
-                    Link = _linkGenerator.GetUriByAction(_contextAccessor.HttpContext!, nameof(ProjectController.Details), "Project", new { publicId })!.ToString(),
+                    Link = await GenerateLink("Project", nameof(ProjectController.Details), new { publicId }),
                     Header = _localizer["projectedited_header"],
                     Message = _localizer["projecteditedcoord_message", publicId] + $"<br><br>{_localizer["projectName"]}: <I>{projectName}</I>"
                 };
@@ -365,7 +367,7 @@ namespace PAP.Web.Services.EmailService
                     Fullname = $"{person?.FirstName} {person?.LastName}",
                     Subject = _localizer["projectstatuschanged_subject"],
                     LinkText = _localizer["toProject"],
-                    Link = _linkGenerator.GetUriByAction(_contextAccessor.HttpContext!, nameof(ProjectController.Details), "Project", new { publicId })!.ToString(),
+                    Link = await GenerateLink("Project", nameof(ProjectController.Details), new { publicId }),
                     Header = _localizer["projectstatuschanged_header"],
                     Message = _localizer["projectstatuschanged_message", publicId, status] + $"<br><br>{_localizer["projectName"]}: <I>{projectName}</I>"
                 };
@@ -385,7 +387,7 @@ namespace PAP.Web.Services.EmailService
                     Fullname = $"{person?.FirstName} {person?.LastName}",
                     Subject = _localizer["invitecoordinatorproject_subject", publicId],
                     LinkText = _localizer["toProject"],
-                    Link = _linkGenerator.GetUriByAction(_contextAccessor.HttpContext!, nameof(ProjectController.Details), "Project", new { publicId })!.ToString(),
+                    Link = await GenerateLink("Project", nameof(ProjectController.Details), new { publicId }),
                     Header = _localizer["invitecoordinatorproject_header"],
                     Message = _localizer["invitecoordinatorproject_message", publicId, _localizer["projectName"], projectName]
                 };
@@ -405,7 +407,7 @@ namespace PAP.Web.Services.EmailService
                     Fullname = $"{person?.FirstName} {person?.LastName}",
                     Subject = _localizer["invitecommittee_subject"],
                     LinkText = _localizer["toProject"],
-                    Link = _linkGenerator.GetUriByAction(_contextAccessor.HttpContext!, nameof(ProjectController.Details), "Committee", new { publicId })!.ToString(),
+                    Link = await GenerateLink("Committee", nameof(ProjectController.Details), new { publicId }),
                     Header = _localizer["invitecommittee_header"],
                     Message = _localizer["invitecommittee_message", publicId] + $"<br><br>{_localizer["projectName"]}: <I>{projectName}</I>"
                 };
@@ -462,7 +464,7 @@ namespace PAP.Web.Services.EmailService
                         Header = _localizer["committeementioned_header"],
                         Message = _localizer["committeementioned_message", publicId, mentioner] + $"<br><br>{_localizer["projectName"]}: <I>{projectName}</I>",
                         LinkText = _localizer["toProject"],
-                        Link = _linkGenerator.GetUriByAction(_contextAccessor.HttpContext!, nameof(ProjectController.Details), "Committee", new { publicId })!.ToString(),
+                        Link = await GenerateLink("Committee", nameof(ProjectController.Details), new { publicId }),
                     };
                     await SendEmailAsync(email, EMAILGENERIC, model);
                 });
@@ -498,7 +500,7 @@ namespace PAP.Web.Services.EmailService
                     Fullname = $"{person?.FirstName} {person?.LastName}",
                     Subject = _localizer["remindcommittee_subject"],
                     LinkText = _localizer["toProject"],
-                    Link = _linkGenerator.GetUriByAction(_contextAccessor.HttpContext!, nameof(ProjectController.Details), "Committee", new { publicId })!.ToString(),
+                    Link = await GenerateLink("Committee", nameof(ProjectController.Details), new { publicId }),
                     Header = _localizer["remindcommittee_header"],
                     Message = _localizer["remindcommittee_message"] + $"<br><br>{_localizer["projectName"]}: <I>{projectName}</I>"
                 };
@@ -576,6 +578,37 @@ namespace PAP.Web.Services.EmailService
                 };
                 await SendEmailAsync(email, EMAILGENERIC, model);
             });
+        }
+
+        private async Task<string> GenerateLink(string controller, string action, object? values)
+        {
+            var httpContext = _contextAccessor.HttpContext;
+
+            if (httpContext is not null)
+            {
+                var uri = _linkGenerator.GetUriByAction(
+                    httpContext,
+                    action: action,
+                    controller: controller,
+                    values: new { values });
+
+                if (!string.IsNullOrWhiteSpace(uri))
+                {
+                    return uri;
+                }
+            }
+
+            var path = _linkGenerator.GetPathByAction(
+                action: action,
+                controller: controller,
+                values: new { values });
+
+            if (string.IsNullOrWhiteSpace(path))
+            {
+                throw new InvalidOperationException("Could not generate project details path.");
+            }
+
+            return $"{"https://pap.de".TrimEnd('/')}{path}"; // in future PublicBaseUrl from appsettings
         }
     }
 }

@@ -76,12 +76,12 @@ namespace PAP.Web.Controllers
             request.Status = RequestStatus.Requested;
             if (request.ID > 0)
             {
-                await _requestManager.UpdateDataRequestAsync(project.ID, request);
+                await _requestManager.UpdateDataRequestAsync(project!.ID, request);
                 this.AddNotification(localizer["MessageDataUpdated"], NotificationType.Success);
             }
             else
             {
-                await _requestManager.AddDataRequestAsync(project.ID, request);
+                await _requestManager.AddDataRequestAsync(project!.ID, request);
                 this.AddNotification(localizer["MessageDataCreated"], NotificationType.Success);
             }
 
@@ -117,7 +117,7 @@ namespace PAP.Web.Controllers
             var project = await _projectManager.GetAsync(id);
             var abstraction = _mapper.Map<DataAbstraction>(model);
 
-            await _requestManager.AddDataAbstractionAsync(project.ID, abstraction);
+            await _requestManager.AddDataAbstractionAsync(project!.ID, abstraction);
 
             /** Complete materials and project, we have no deltion here like in Biobank **/
             foreach (var item in project.OpenDataRequests.Where(d => d.Status == RequestStatus.Requested))
