@@ -20,7 +20,7 @@ using UserModels = PAP.Domain.Models.PAP.User;
 
 namespace PAP.Web.Shared.Person
 {
-    public class PersonStore : StoreBase<PAPContext>
+    public class PersonStore(PAPContext context) : StoreBase<PAPContext>(context)
     {
         private DbSet<UserModels.Person> Persons => Context.Set<UserModels.Person>();
         private DbSet<PersonList> PersonLists => Context.Set<PersonList>();
@@ -29,7 +29,6 @@ namespace PAP.Web.Shared.Person
         public async Task<UserModels.Person> AddAsync(UserModels.Person person, CancellationToken cancellationToken = default)
         {
             cancellationToken.ThrowIfCancellationRequested();
-            ThrowIfDisposed();
 
             ArgumentNullException.ThrowIfNull(person);
 
@@ -42,7 +41,6 @@ namespace PAP.Web.Shared.Person
         public async Task<UserModels.Person> UpdateAsync(UserModels.Person person, CancellationToken cancellationToken = default)
         {
             cancellationToken.ThrowIfCancellationRequested();
-            ThrowIfDisposed();
 
             ArgumentNullException.ThrowIfNull(person);
 
@@ -54,14 +52,16 @@ namespace PAP.Web.Shared.Person
 
         public async Task<UserModels.Person?> GetByUserAsync(ApplicationUser user)
         {
-            return user is null ? throw new ArgumentNullException(nameof(user)) : await GetByUserIdAsync(user.Id);
+            ArgumentNullException.ThrowIfNull(user);
+
+            return await GetByUserIdAsync(user.Id);
         }
 
         public async Task<UserModels.Person?> GetByUserIdAsync(string principalId)
         {
-            return principalId is null
-                ? throw new ArgumentNullException(nameof(principalId))
-                : await Persons.FirstOrDefaultAsync(p => p.PrincipalId.Equals(principalId));
+            ArgumentNullException.ThrowIfNull(principalId);
+
+            return await Persons.FirstOrDefaultAsync(p => p.PrincipalId.Equals(principalId));
         }
 
         public async Task<UserModels.Person?> GetByEmailAsync(string email)

@@ -40,7 +40,8 @@ namespace PAP.Web.Controllers
         RoleManager<ApplicationRole> roleManager,
         IMapper mapper,
         IStringLocalizer<Resource> localizer,
-        IAuthorizationService authService) : BaseController<RolesController>
+        IAuthorizationService authService,
+        ILogger<UsersController> logger) : BaseController<UsersController>(logger)
     {
         // GET: Users
         [Permission(PAPPermissions.ViewUsers, PAPPermissions.ViewAllUsers)]

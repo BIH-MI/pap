@@ -19,10 +19,10 @@ using System.Security.Claims;
 
 namespace PAP.Web.Shared.Tenant
 {
-    public class UserRoleTenantManager(IServiceScopeFactory scopeFactory,
+    public class UserRoleTenantManager(UserRoleTenantStore store,
         RoleManager<ApplicationRole> roleManager,
         TenantManager tenantManager
-        ) : ManagerBase<IdentityContext, UserRoleTenantStore>(scopeFactory), IUserRoleTenantManager
+        ) : ManagerBase<IdentityContext, UserRoleTenantStore>(store), IUserRoleTenantManager
     {
         public async Task<IdentityResult> AssignRoleToUserInTenantAsync(string userId, string roleName, string tenantId, CancellationToken cancellationToken = default)
         {

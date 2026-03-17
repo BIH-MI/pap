@@ -44,7 +44,8 @@ namespace PAP.Web.Areas.Identity.Controllers
                              IStringLocalizer<Resource> localizer,
                              TenantManager tenantManager,
                              IUserRoleTenantManager userRoleTenantManager,
-                             ILdapService ldapService) : BaseController<AccountController>
+                             ILdapService ldapService,
+                             ILogger<AccountController> logger) : BaseController<AccountController>(logger)
     {
 
         //

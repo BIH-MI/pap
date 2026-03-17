@@ -37,12 +37,10 @@ using PAP.Web.Services.Ldap;
 using PAP.Web.Shared.Authentication;
 using PAP.Web.Shared.Authorization;
 using PAP.Web.Shared.Claims;
+using PAP.Web.Shared.Common;
 using PAP.Web.Shared.Filters;
 using PAP.Web.Shared.Middleware;
-using PAP.Web.Shared.Permission;
-using PAP.Web.Shared.Person;
 using PAP.Web.Shared.Projects;
-using PAP.Web.Shared.Requests;
 using PAP.Web.Shared.Role;
 using PAP.Web.Shared.Tenant;
 using PAP.Web.Shared.User;
@@ -53,103 +51,110 @@ using System.Reflection;
 
 var builder = WebApplication.CreateBuilder(args);
 
+// Logging
 builder.Host.UseSerilog((context, services, configuration) => configuration
-    .ReadFrom.Configuration(context.Configuration) // load configuration from appsettings.json
+    .ReadFrom.Configuration(context.Configuration)
     .ReadFrom.Services(services)
 );
 
-// Add services to the container.
-var identityConnectionString = new NpgsqlConnectionStringBuilder(builder.Configuration.GetConnectionString("IdentityContext.Core"))
-{ Password = builder.Configuration["DbPassword"], Username = builder.Configuration["DbUsername"] };
+// Connection strings
+var identityConnectionString = new NpgsqlConnectionStringBuilder(
+    builder.Configuration.GetConnectionString("IdentityContext.Core"))
+{
+    Password = builder.Configuration["DbPassword"],
+    Username = builder.Configuration["DbUsername"]
+};
 
-var papConnectionString = new NpgsqlConnectionStringBuilder(builder.Configuration.GetConnectionString("PAPContext.Core"))
-{ Password = builder.Configuration["DbPassword"], Username = builder.Configuration["DbUsername"] };
+var papConnectionString = new NpgsqlConnectionStringBuilder(
+    builder.Configuration.GetConnectionString("PAPContext.Core"))
+{
+    Password = builder.Configuration["DbPassword"],
+    Username = builder.Configuration["DbUsername"]
+};
 
-var stagingConnectionString = new NpgsqlConnectionStringBuilder(builder.Configuration.GetConnectionString("StagingContext.Core"))
-{ Password = builder.Configuration["DbPassword"], Username = builder.Configuration["DbUsername"] };
+var stagingConnectionString = new NpgsqlConnectionStringBuilder(
+    builder.Configuration.GetConnectionString("StagingContext.Core"))
+{
+    Password = builder.Configuration["DbPassword"],
+    Username = builder.Configuration["DbUsername"]
+};
 
-builder.Services.AddDbContext<PAPContext>(options => options
-    .UseNpgsql(papConnectionString.ConnectionString)
-    .UseLoggerFactory(LoggerFactory.Create(logger => logger.AddSerilog()))
-    );
+// DbContexts
+builder.Services.AddDbContext<PAPContext>(options =>
+    options.UseNpgsql(papConnectionString.ConnectionString));
 
-builder.Services.AddDbContext<IdentityContext>(options => options
-    .UseNpgsql(identityConnectionString.ConnectionString)
-    .UseLoggerFactory(LoggerFactory.Create(logger => logger.AddSerilog()))
-    );
+builder.Services.AddDbContext<IdentityContext>(options =>
+    options.UseNpgsql(identityConnectionString.ConnectionString));
 
-builder.Services.AddDbContext<StagingContext>(options => options
-    .UseNpgsql(stagingConnectionString.ConnectionString)
-    .UseLoggerFactory(LoggerFactory.Create(logger => logger.AddSerilog()))
-    );
+builder.Services.AddDbContext<StagingContext>(options =>
+    options.UseNpgsql(stagingConnectionString.ConnectionString));
 
-builder.Services.Configure<PasswordHasherOptions>(options => options.IterationCount = 600_000);
+// Identity / LDAP
+builder.Services.Configure<PasswordHasherOptions>(options =>
+    options.IterationCount = 600_000);
 
-builder.Services.Configure<LdapOptions>(builder.Configuration.GetSection("LdapSettings"));
+builder.Services.Configure<LdapOptions>(
+    builder.Configuration.GetSection("LdapSettings"));
+
 builder.Services.AddScoped<ILdapService, LdapService>();
-
-builder.Services.AddScoped<IUserRoleTenantStore, UserRoleTenantStore>();
-builder.Services.AddScoped<IUserRoleTenantManager, UserRoleTenantManager>();
 
 var identityBuilder = builder.Services.AddIdentity<ApplicationUser, ApplicationRole>(options =>
 {
-    // Default Password settings.
     options.Password.RequireDigit = false;
     options.Password.RequireLowercase = false;
     options.Password.RequireNonAlphanumeric = false;
     options.Password.RequireUppercase = false;
     options.Password.RequiredLength = 6;
     options.Password.RequiredUniqueChars = 1;
+
     options.SignIn.RequireConfirmedAccount = true;
     options.SignIn.RequireConfirmedEmail = true;
 
-    // Lockout settings.
     options.Lockout.DefaultLockoutTimeSpan = TimeSpan.FromMinutes(5);
     options.Lockout.MaxFailedAccessAttempts = 5;
     options.Lockout.AllowedForNewUsers = true;
 
-    // User settings.
     options.User.AllowedUserNameCharacters =
-    "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-._@+";
+        "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-._@+";
     options.User.RequireUniqueEmail = true;
+
     options.Tokens.ProviderMap.Add(
         "CustomEmailConfirmation",
-        new TokenProviderDescriptor(
-            typeof(CustomEmailConfirmationTokenProvider<ApplicationUser>)));
+        new TokenProviderDescriptor(typeof(CustomEmailConfirmationTokenProvider<ApplicationUser>)));
+
     options.Tokens.EmailConfirmationTokenProvider = "CustomEmailConfirmation";
 })
-    .AddEntityFrameworkStores<IdentityContext>()
-    .AddUserManager<UserManager>()
-    .AddUserStore<UserStore>()
-    .AddRoleManager<RoleManager>()
+.AddEntityFrameworkStores<IdentityContext>()
+.AddUserManager<UserManager>()
+.AddUserStore<UserStore>()
+.AddRoleManager<RoleManager>()
+.AddDefaultTokenProviders()
+.AddTokenProvider<CustomEmailConfirmationTokenProvider<ApplicationUser>>(
+    nameof(CustomEmailConfirmationTokenProvider<ApplicationUser>));
 
-    .AddDefaultTokenProviders()
-    .AddTokenProvider<CustomEmailConfirmationTokenProvider<ApplicationUser>>(nameof(CustomEmailConfirmationTokenProvider<ApplicationUser>));
-
-// Force Identity's security stamp to be validated every minute.
 builder.Services.Configure<SecurityStampValidatorOptions>(o =>
-                   o.ValidationInterval = TimeSpan.FromMinutes(1));
+    o.ValidationInterval = TimeSpan.FromMinutes(1));
 
 identityBuilder.AddSignInManager<ApplicationSignInManager>();
 
-builder.Services.AddMultiTenancy().WithStore<TenantStore>().WithResolutionStrategy<UserResolutionStrategy>();
+builder.Services.AddMultiTenancy()
+    .WithStore<TenantStore>()
+    .WithResolutionStrategy<UserResolutionStrategy>();
 
-// custom add user claims principal factory to prevent multiple claim values for the same claim type => uses MultiTenancy
 builder.Services.AddScoped<IUserClaimsPrincipalFactory<ApplicationUser>, PAPUserClaimsPrincipalFactory>();
 
+// Security / Cookies
 builder.Services.AddAntiforgery(options =>
 {
-    // Set Cookie properties using CookieBuilder properties�.
     options.FormFieldName = "AntiforgeryFieldname";
     options.HeaderName = "X-CSRF-TOKEN-HEADERNAME";
     options.Cookie.HttpOnly = true;
     options.SuppressXFrameOptionsHeader = false;
-
     options.Cookie.SecurePolicy = CookieSecurePolicy.Always;
 });
 
 builder.Services.Configure<DataProtectionTokenProviderOptions>(o =>
-       o.TokenLifespan = TimeSpan.FromHours(3));
+    o.TokenLifespan = TimeSpan.FromHours(3));
 
 builder.Services.AddHsts(options =>
 {
@@ -157,10 +162,9 @@ builder.Services.AddHsts(options =>
     options.Preload = true;
 });
 
-// configure Identity Services cookie
-if (!int.TryParse(builder.Configuration["PreferredCookieTimeout"], out int cookieTimeout) || cookieTimeout <= 0)
+if (!int.TryParse(builder.Configuration["PreferredCookieTimeout"], out var cookieTimeout) || cookieTimeout <= 0)
 {
-    cookieTimeout = 30; // fallback to 30 minutes if the value is not set or is invalid
+    cookieTimeout = 30;
 }
 
 builder.Services.ConfigureApplicationCookie(options =>
@@ -175,93 +179,105 @@ builder.Services.ConfigureApplicationCookie(options =>
     options.Cookie.SecurePolicy = CookieSecurePolicy.Always;
     options.Cookie.SameSite = SameSiteMode.Lax;
     options.Cookie.IsEssential = true;
-
-    // ReturnUrlParameter requires
-    // using Microsoft.AspNetCore.Authentication.Cookies;
     options.ReturnUrlParameter = CookieAuthenticationDefaults.ReturnUrlParameter;
 });
 
+// Authorization
 builder.Services.AddAuthorization(options =>
 {
     options.FallbackPolicy = new AuthorizationPolicyBuilder()
-            .RequireAuthenticatedUser() // always authenticate here
-            .AddRequirements(new UserApprovedRequirement()) // only let approved users access
-            .Build();
-}).AddSingleton<IAuthorizationMiddlewareResultHandler, PAPAuthorizationMiddlewareResultHandler>();
+        .RequireAuthenticatedUser()
+        .AddRequirements(new UserApprovedRequirement())
+        .Build();
+})
+.AddSingleton<IAuthorizationMiddlewareResultHandler, PAPAuthorizationMiddlewareResultHandler>();
 
 if (builder.Environment.IsDevelopment())
 {
     builder.Services.AddDatabaseDeveloperPageExceptionFilter();
 }
 
+// Localization / MVC
 builder.Services.Configure<RequestLocalizationOptions>(options =>
 {
     options.ApplyCurrentCultureToResponseHeaders = true;
+
     List<CultureInfo> supportedCultures =
     [
         new("de"),
-        new("en"),
+        new("en")
     ];
-    options.DefaultRequestCulture = new("de"); // that set the default request culture
+
+    options.DefaultRequestCulture = new("de");
     options.SupportedCultures = supportedCultures;
     options.SupportedUICultures = supportedCultures;
 });
 
 builder.Services.AddLocalization();
 
-// localized validation messages
 builder.Services.AddMvc(o =>
 {
     o.ModelMetadataDetailsProviders.Add(new CustomValidationMetadataProvider());
 })
-    .AddDataAnnotationsLocalization(options =>
-    {
-        options.DataAnnotationLocalizerProvider = (type, factory) =>
-            factory.Create(typeof(Resource));
-    });
+.AddDataAnnotationsLocalization(options =>
+{
+    options.DataAnnotationLocalizerProvider = (type, factory) =>
+        factory.Create(typeof(Resource));
+});
 
-builder.Services.AddAutoMapper(_ => { },
-    AppDomain.CurrentDomain.GetAssemblies()); // add mappings in whole assembly
+// AutoMapper - gezielter statt ganze AppDomain
+builder.Services.AddAutoMapper(
+    _ => { },
+    typeof(Program).Assembly,
+    typeof(IdentityContext).Assembly,
+    typeof(Resource).Assembly);
 
-builder.Services.AddScoped<ProjectManager>();
+// Business / Auth / Integration
+builder.Services.AddPapManagersAndStores();
+builder.Services.AddAuth(builder.Configuration);
+builder.Services.AddPapServicePrincipals();
+builder.Services.AddPapBackgroundConsumers(builder.Configuration);
 
-builder.Services.AddScoped<PersonManager>();
-
-builder.Services.AddScoped<RequestManager>();
-
-builder.Services.AddScoped<PermissionManager>();
-
-builder.Services.AddAuth(builder.Configuration); // inclusive permissions
-
-// razor light
+// Razor / Email
 builder.Services.AddRazorLightEngine(() => new RazorLightEngineBuilder()
-                                         .UseFileSystemProject(Path.Combine(Directory.GetCurrentDirectory(), "EmailTemplates"))
-                                         .UseMemoryCachingProvider()
-                                         .Build());
+    .UseFileSystemProject(Path.Combine(Directory.GetCurrentDirectory(), "EmailTemplates"))
+    .UseMemoryCachingProvider()
+    .Build());
 
-var emailOptions = builder.Configuration.GetSection(EMailServiceOptions.EMailSettings).Get<EMailServiceOptions>();
+var emailOptions = builder.Configuration
+    .GetSection(EMailServiceOptions.EMailSettings)
+    .Get<EMailServiceOptions>();
+
 var pickupDir = Path.Combine(Path.GetTempPath(), emailOptions!.PickupDirectory);
-if (!Directory.Exists(pickupDir)) Directory.CreateDirectory(pickupDir); // make sure pickupdir exists
+if (!Directory.Exists(pickupDir))
+{
+    Directory.CreateDirectory(pickupDir);
+}
 
-builder.Services.AddFluentEmail(emailOptions!.From, emailOptions!.FromName)
-    .AddInjectedRazorRenderer() // extra renderer to allow @inject, path for searching for layout-templates
+builder.Services.AddFluentEmail(emailOptions.From, emailOptions.FromName)
+    .AddInjectedRazorRenderer()
     .AddMailKitSender(new SmtpClientOptions
     {
-        User = emailOptions!.User,
-        Password = emailOptions!.Password,
-        Server = emailOptions!.Host,
-        Port = emailOptions!.Port,
-        UseSsl = !string.IsNullOrEmpty(emailOptions!.Password),
+        User = emailOptions.User,
+        Password = emailOptions.Password,
+        Server = emailOptions.Host,
+        Port = emailOptions.Port,
+        UseSsl = !string.IsNullOrEmpty(emailOptions.Password),
         MailPickupDirectory = pickupDir,
-        RequiresAuthentication = !string.IsNullOrEmpty(emailOptions!.Password),
+        RequiresAuthentication = !string.IsNullOrEmpty(emailOptions.Password),
         UsePickupDirectory = emailOptions.UsePickupDirectory,
-        SocketOptions = !string.IsNullOrEmpty(emailOptions!.Password) ? SecureSocketOptions.StartTls : SecureSocketOptions.None,
+        SocketOptions = !string.IsNullOrEmpty(emailOptions.Password)
+            ? SecureSocketOptions.StartTls
+            : SecureSocketOptions.None
     });
+
 builder.Services.AddTransient<IEmailService, EmailService>();
 
-builder.Services.AddFluentValidationAutoValidation().AddFluentValidationClientsideAdapters(); // add autovalidation
+// Validation
+builder.Services.AddFluentValidationAutoValidation()
+    .AddFluentValidationClientsideAdapters();
 
-builder.Services.AddValidatorsFromAssembly(Assembly.GetExecutingAssembly()); // add validators in whole assembly
+builder.Services.AddValidatorsFromAssembly(Assembly.GetExecutingAssembly());
 
 // Multipart/Form-Limit
 const long MaxBodySize = 40 * 1024 * 1024;
@@ -275,23 +291,27 @@ builder.Services.AddControllersWithViews(options =>
 {
     options.Filters.Add<AutoValidateAntiforgeryTokenAttribute>();
     options.Filters.Add<LastActivityFilterAttribute>();
-}).AddSessionStateTempDataProvider(); // for tempdata usage
+})
+.AddSessionStateTempDataProvider();
 
-builder.Services.AddControllers(
-    options =>
-    {
-        options.SuppressImplicitRequiredAttributeForNonNullableReferenceTypes = true;
-        options.ModelBinderProviders.Insert(0, new TrimStringModelProvider());
-    });
+builder.Services.AddControllers(options =>
+{
+    options.SuppressImplicitRequiredAttributeForNonNullableReferenceTypes = true;
+    options.ModelBinderProviders.Insert(0, new TrimStringModelProvider());
+});
 
-builder.Services.AddHttpContextAccessor(); // access httpcontext in services
+builder.Services.AddHttpContextAccessor();
 
-builder.Services.AddSession();
 builder.Services.AddDistributedMemoryCache();
+builder.Services.AddSession();
 
-builder.Services.AddTransient<ProjectMachine>();
+builder.Services.AddMemoryCache();
 
-// configure webserver
+// external services / helpers
+builder.Services.AddExternalDataServices(builder.Configuration);
+builder.Services.AddSingleton<IntHasher>();
+
+// Kestrel
 builder.WebHost.ConfigureKestrel(serverOptions =>
 {
     serverOptions.Limits.KeepAliveTimeout = TimeSpan.FromMinutes(2);
@@ -305,54 +325,22 @@ builder.WebHost.ConfigureKestrel(serverOptions =>
     serverOptions.AddServerHeader = false;
 });
 
-// add caching service
-builder.Services.AddMemoryCache();
-
-// add optional GitLab-service, redCap-service or any other
-builder.Services.AddExternalDataServices(builder.Configuration);
-
-// provides access to principal and connects Person to principal (user or service)
-builder.Services.AddScoped<ICurrentPrincipalAccessor, CurrentPrincipalAccessor>();
-builder.Services.AddScoped<IPersonResolver, PersonResolver>();
-
-builder.Services.AddScoped<IServicePrincipalRoleTenantManager, ServicePrincipalRoleTenantManager>();
-builder.Services.AddScoped<IServicePrincipalClaimsFactory, ServicePrincipalClaimsFactory>();
-
-// add background services
-//builder.Services.AddHostedService<CommonBackgroundService>();
-builder.Services.Configure<StagingConsumerOptions>(
-    builder.Configuration.GetSection("StagingConsumer"));
-
-builder.Services.AddSingleton<IBackgroundExecutionContextAccessor, BackgroundExecutionContextAccessor>();
-
-builder.Services.AddScoped<IServicePrincipalStore, ServicePrincipalStore>();
-builder.Services.AddScoped<IServicePrincipalExecutionScopeFactory, ServicePrincipalExecutionScopeFactory>();
-
-builder.Services.AddScoped<IStagingProposalConsumer, StagingProposalConsumer>();
-
-builder.Services.AddHostedService<StagingProposalConsumerHostedService>();
-
-// creats a salted hash for externalisation of ids
-builder.Services.AddSingleton<IntHasher>();
-
-// configure the request pipeline.
 var app = builder.Build();
 
-// if we are behind a load balancer or proxy, for host header injection prevention
+// Forwarded headers
 app.UseForwardedHeaders(new ForwardedHeadersOptions
 {
-    ForwardedHeaders = ForwardedHeaders.XForwardedHost,
-    // KnownProxies = { IPAddress.Parse("192.168.1.1") }
-    // KnownNetworks = { new IPNetwork(IPAddress.Parse("192.168.1.0"), 24) } // if you we have multiple trusted proxies
+    ForwardedHeaders =
+        ForwardedHeaders.XForwardedFor |
+        ForwardedHeaders.XForwardedProto |
+        ForwardedHeaders.XForwardedHost
 });
 
-// add request header validation
+// Middleware
 app.UseMiddleware<HostHeaderValidationMiddleware>();
-
-// add serilog request logging
 app.UseSerilogRequestLogging();
 
-// get logger by logger factory
+// Logger
 var loggerFactory = app.Services.GetRequiredService<ILoggerFactory>();
 var logger = loggerFactory.CreateLogger<Program>();
 
@@ -361,12 +349,12 @@ logger.LogInformation("Environment Name: {Text}", builder.Environment.Environmen
 logger.LogInformation("ContentRoot Path: {Text}", builder.Environment.ContentRootPath);
 logger.LogInformation("WebRootPath: {Text}", builder.Environment.WebRootPath);
 
-// log versions of assemblies
+// Assembly versions
 var assemblies = new[]
 {
-    typeof(Program).Assembly, // web
-    typeof(IdentityContext).Assembly, // domain
-    typeof(Resource).Assembly // resources
+    typeof(Program).Assembly,
+    typeof(IdentityContext).Assembly,
+    typeof(Resource).Assembly
 };
 
 foreach (var asm in assemblies)
@@ -380,72 +368,87 @@ foreach (var asm in assemblies)
         version);
 }
 
-if (app.Environment.IsDevelopment()) // don't use that for production
+// Vorsichtigeres Config-Logging nur in Development
+if (app.Environment.IsDevelopment())
 {
-    // log environment variables
     foreach (var c in builder.Configuration.AsEnumerable())
     {
-        logger.LogInformation(message: "{P1} = {P2}", c.Key, c.Value);
+        if (string.IsNullOrWhiteSpace(c.Key))
+        {
+            continue;
+        }
+
+        var isSensitive =
+            c.Key.Contains("Password", StringComparison.OrdinalIgnoreCase) ||
+            c.Key.Contains("Secret", StringComparison.OrdinalIgnoreCase) ||
+            c.Key.Contains("Token", StringComparison.OrdinalIgnoreCase) ||
+            c.Key.Contains("ConnectionString", StringComparison.OrdinalIgnoreCase);
+
+        logger.LogInformation("{Key} = {Value}",
+            c.Key,
+            isSensitive ? "***" : c.Value);
     }
 }
 
+// Seeding
 using (var scope = app.Services.CreateScope())
 {
     var services = scope.ServiceProvider;
 
-    // apply standard admin user seed (including admin person) with InitialAdminPassword and AdminEmailAdress
     var adminEmail = app.Configuration["AdminEmailAdress"];
     var initialAdminPwd = app.Configuration["InitialAdminPassword"];
 
-    await SeedData.Initialize(services,
+    await SeedData.Initialize(
+        services,
         string.IsNullOrWhiteSpace(initialAdminPwd) ? "admin123$" : initialAdminPwd,
         string.IsNullOrWhiteSpace(adminEmail) ? "admin@pap.de" : adminEmail);
 
-    // apply icd-10 catalog seed
-    // has to be run once or the other seeds fails but takes a while
-    // seeds materials & diseases
     await SeedCatalogs.Seed(services);
 
     if (app.Environment.IsDevelopment())
     {
-        // create test Users (identity) with InitialAdminPassword
-        await SeedData.SeedUser(services,
+        await SeedData.SeedUser(
+            services,
             string.IsNullOrWhiteSpace(initialAdminPwd) ? "admin123$" : initialAdminPwd);
 
-        // create test Persons and Projects 
         await SeedData.SeedPAPDb(services);
 
-        var discriminator = app.Services.GetRequiredService<IOptions<DataProtectionOptions>>().Value.ApplicationDiscriminator;
+        var discriminator = app.Services
+            .GetRequiredService<IOptions<DataProtectionOptions>>()
+            .Value.ApplicationDiscriminator;
+
         logger.LogInformation("ApplicationDiscriminator: {ApplicationDiscriminator}", discriminator);
     }
 
     if (services.GetRequiredService<IEmailService>() is EmailService email)
     {
         await email.SendEmailAsync(
-            string.IsNullOrWhiteSpace(adminEmail) ? string.Empty : adminEmail, 
-            EmailService.EMAILGENERIC, 
-            new SendEmailModel()
-        { Fullname = "Administrator", Header = "Application started", Message = "PAP has been started", Subject = "PAP" });
+            string.IsNullOrWhiteSpace(adminEmail) ? string.Empty : adminEmail,
+            EmailService.EMAILGENERIC,
+            new SendEmailModel
+            {
+                Fullname = "Administrator",
+                Header = "Application started",
+                Message = "PAP has been started",
+                Subject = "PAP"
+            });
     }
 }
 
-// Configure the HTTP request pipeline.
+// Pipeline
 if (app.Environment.IsDevelopment())
 {
     app.UseDeveloperExceptionPage();
-    app.UseMigrationsEndPoint(); // migrations will be applied
-    app.UseExceptionHandler("/Home/ErrorLocalDevelopment");
+    app.UseMigrationsEndPoint();
 }
 else
 {
     app.UseExceptionHandler("/Home/Error");
-
-    // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
     app.UseHsts();
 }
 
-var localizationOptions = app.Services.GetService<IOptions<RequestLocalizationOptions>>();
-app.UseRequestLocalization(localizationOptions?.Value!);
+var localizationOptions = app.Services.GetRequiredService<IOptions<RequestLocalizationOptions>>();
+app.UseRequestLocalization(localizationOptions.Value);
 
 app.UseHttpsRedirection();
 app.UseStaticFiles();
@@ -463,12 +466,10 @@ app.MapRazorPages();
 
 app.MapControllerRoute(
     name: "Identity",
-    pattern: "{area:exists}/{controller=Home}/{action=Index}/{id?}"
-    );
+    pattern: "{area:exists}/{controller=Home}/{action=Index}/{id?}");
 
 app.MapControllerRoute(
     name: "default",
-    pattern: "{controller=Home}/{action=Index}/{id?}"
-    );
+    pattern: "{controller=Home}/{action=Index}/{id?}");
 
 await app.RunAsync();

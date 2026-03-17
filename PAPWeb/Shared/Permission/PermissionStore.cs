@@ -20,7 +20,7 @@ using System.Data;
 
 namespace PAP.Web.Shared.Permission
 {
-    public class PermissionStore : StoreBase<IdentityContext>
+    public class PermissionStore(IdentityContext context) : StoreBase<IdentityContext>(context)
     {
         private DbSet<ApplicationRole> Roles => Context.Set<ApplicationRole>();
         private DbSet<ApplicationUser> Users => Context.Set<ApplicationUser>();
@@ -30,7 +30,6 @@ namespace PAP.Web.Shared.Permission
         public async Task<IdentityResult> AddToPermissionAsync(ApplicationRole role, string permission, CancellationToken cancellationToken = default)
         {
             cancellationToken.ThrowIfCancellationRequested();
-            ThrowIfDisposed();
             ArgumentNullException.ThrowIfNull(role);
 
             if (await HasPermissionAsync(role, permission, cancellationToken))
@@ -47,7 +46,6 @@ namespace PAP.Web.Shared.Permission
         public async Task<IdentityResult> RemoveFromPermissionAsync(ApplicationRole role, string permission, CancellationToken cancellationToken = default)
         {
             cancellationToken.ThrowIfCancellationRequested();
-            ThrowIfDisposed();
             ArgumentNullException.ThrowIfNull(role);
 
             var rolePermission = await FindRoleClaimPermissionAsync(role, permission, cancellationToken);
@@ -66,7 +64,6 @@ namespace PAP.Web.Shared.Permission
         public async Task<IList<string>> GetUserPermissionsAsync(ApplicationUser user, CancellationToken cancellationToken = default)
         {
             cancellationToken.ThrowIfCancellationRequested();
-            ThrowIfDisposed();
             ArgumentNullException.ThrowIfNull(user);
 
             var claimedUser = await Users.FindAsync([user.Id], cancellationToken: cancellationToken);
@@ -80,7 +77,6 @@ namespace PAP.Web.Shared.Permission
 
         public async Task<IList<ApplicationUser>> GetUsersForPermission(string permission, string tenantId = null)
         {
-            ThrowIfDisposed();
             ArgumentNullException.ThrowIfNull(permission);
 
             var userRoleTenant = UserRoleTenant
@@ -104,7 +100,6 @@ namespace PAP.Web.Shared.Permission
 
         public async Task<bool> UserHasPermissionAsync(string userId, string permission, string tenantId = null)
         {
-            ThrowIfDisposed();
             ArgumentNullException.ThrowIfNullOrEmpty(userId);
             ArgumentNullException.ThrowIfNullOrEmpty(permission);
 
@@ -125,7 +120,6 @@ namespace PAP.Web.Shared.Permission
         public async Task<IList<string>> GetPermissionsAsync(ApplicationRole role, CancellationToken cancellationToken = default)
         {
             cancellationToken.ThrowIfCancellationRequested();
-            ThrowIfDisposed();
             ArgumentNullException.ThrowIfNull(role);
 
             var query = from rolepermissions in RoleClaims
@@ -139,7 +133,6 @@ namespace PAP.Web.Shared.Permission
         public async Task<IList<ApplicationRoleClaim>> GetRoleClaimPermissionsAsync(ApplicationRole role, CancellationToken cancellationToken = default)
         {
             cancellationToken.ThrowIfCancellationRequested();
-            ThrowIfDisposed();
             ArgumentNullException.ThrowIfNull(role);
 
             var query = from rolepermissions in RoleClaims
@@ -153,7 +146,6 @@ namespace PAP.Web.Shared.Permission
         public async Task<bool> HasPermissionAsync(ApplicationRole role, string permission, CancellationToken cancellationToken = default)
         {
             cancellationToken.ThrowIfCancellationRequested();
-            ThrowIfDisposed();
             ArgumentNullException.ThrowIfNull(role);
 
             var rolePermission = await FindRolePermissionAsync(role, permission, cancellationToken);
@@ -164,7 +156,6 @@ namespace PAP.Web.Shared.Permission
         public ApplicationRole? GetRole(string normalizedRole, CancellationToken cancellationToken = default)
         {
             cancellationToken.ThrowIfCancellationRequested();
-            ThrowIfDisposed();
 
             return Roles?.SingleOrDefault(role => role.NormalizedName == normalizedRole);
         }
@@ -172,7 +163,6 @@ namespace PAP.Web.Shared.Permission
         public ApplicationUser? GetUser(string userId, CancellationToken cancellationToken = default)
         {
             cancellationToken.ThrowIfCancellationRequested();
-            ThrowIfDisposed();
 
             return Users?.SingleOrDefault(user => user.Id.Equals(userId));
         }
@@ -180,7 +170,6 @@ namespace PAP.Web.Shared.Permission
         public async Task<string?> FindRolePermissionAsync(ApplicationRole role, string permission, CancellationToken cancellationToken)
         {
             cancellationToken.ThrowIfCancellationRequested();
-            ThrowIfDisposed();
 
             var per = await GetPermissionsAsync(role, cancellationToken);
             return await Task.FromResult(per.FirstOrDefault(p => p.Equals(permission)));
@@ -189,7 +178,6 @@ namespace PAP.Web.Shared.Permission
         public async Task<ApplicationRoleClaim?> FindRoleClaimPermissionAsync(ApplicationRole role, string permission, CancellationToken cancellationToken)
         {
             cancellationToken.ThrowIfCancellationRequested();
-            ThrowIfDisposed();
 
             var per = await GetRoleClaimPermissionsAsync(role, cancellationToken);
             return await Task.FromResult(per.FirstOrDefault(p => p.ClaimValue == permission));

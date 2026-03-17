@@ -96,7 +96,7 @@ namespace PAP.Web.Test.Shared.Permission
 
             await using (var context = new IdentityContext(_options, new MyAccessor()))
             {
-                var manager = new PermissionManager { Store = new PermissionStore { Context = context } };
+                var manager = new PermissionManager(new PermissionStore(context));
                 var user = await context.Users.FirstOrDefaultAsync();
 
                 var result = await manager.GetUserPermissionsAsync(user!);
@@ -115,7 +115,7 @@ namespace PAP.Web.Test.Shared.Permission
 
             await using (var context = new IdentityContext(_options, new MyAccessor()))
             {
-                var manager = new PermissionManager { Store = new PermissionStore { Context = context } };
+                var manager = new PermissionManager(new PermissionStore(context));
                 await Assert.ThrowsAnyAsync<ArgumentException>(() => manager.GetUserPermissionsAsync((string)null!));
             }
         }
@@ -149,7 +149,7 @@ namespace PAP.Web.Test.Shared.Permission
 
             await using (var context = new IdentityContext(_options, new MyAccessor()))
             {
-                var manager = new PermissionManager { Store = new PermissionStore { Context = context } };
+                var manager = new PermissionManager(new PermissionStore(context));
                 var user = await context.Users.FirstOrDefaultAsync();
 
                 var result = await manager.GetUserPermissionsAsync(user?.Id!);
@@ -168,7 +168,7 @@ namespace PAP.Web.Test.Shared.Permission
 
             await using (var context = new IdentityContext(_options, new MyAccessor()))
             {
-                var manager = new PermissionManager { Store = new PermissionStore { Context = context } };
+                var manager = new PermissionManager(new PermissionStore(context));
                 await Assert.ThrowsAnyAsync<ArgumentException>(() => manager.GetUserPermissionsAsync("foo")
                 );
             }
@@ -225,7 +225,7 @@ namespace PAP.Web.Test.Shared.Permission
 
             await using (var context = new IdentityContext(_options, new MyAccessor()))
             {
-                var manager = new PermissionManager { Store = new PermissionStore { Context = context } };
+                var manager = new PermissionManager(new PermissionStore(context));
                 var result = await manager.GetPermissionsAsync(TestRoleName);
                 Assert.Single(result);
                 Assert.Equal(testPermission, result[0]);
@@ -242,7 +242,7 @@ namespace PAP.Web.Test.Shared.Permission
 
             await using (var context = new IdentityContext(_options, new MyAccessor()))
             {
-                var manager = new PermissionManager { Store = new PermissionStore { Context = context } };
+                var manager = new PermissionManager(new PermissionStore(context));
                 await Assert.ThrowsAnyAsync<ArgumentException>(() => manager.GetPermissionsAsync((string)null!));
             }
         }
@@ -263,7 +263,7 @@ namespace PAP.Web.Test.Shared.Permission
 
             await using (var context = new IdentityContext(_options, new MyAccessor()))
             {
-                var manager = new PermissionManager { Store = new PermissionStore { Context = context } };
+                var manager = new PermissionManager(new PermissionStore(context));
                 var result = await manager.GetPermissionsAsync(TestRoleName);
                 Assert.Empty(result);
             }
@@ -273,7 +273,7 @@ namespace PAP.Web.Test.Shared.Permission
         public async Task NoRole()
         {
             await using var context = new IdentityContext(_options, new MyAccessor());
-            var manager = new PermissionManager { Store = new PermissionStore { Context = context } };
+            var manager = new PermissionManager(new PermissionStore(context));
             await Assert.ThrowsAnyAsync<ArgumentException>(() => manager.GetPermissionsAsync("foo"));
         }
     }
@@ -325,7 +325,7 @@ namespace PAP.Web.Test.Shared.Permission
 
             await using (var context = new IdentityContext(_options, new MyAccessor()))
             {
-                var manager = new PermissionManager { Store = new PermissionStore { Context = context } };
+                var manager = new PermissionManager(new PermissionStore(context));
                 await Assert.ThrowsAnyAsync<ArgumentException>(() =>
                     manager.HasPermissionAsync((string)null!, testPermission));
             }
@@ -347,7 +347,7 @@ namespace PAP.Web.Test.Shared.Permission
 
             await using (var context = new IdentityContext(_options, new MyAccessor()))
             {
-                var manager = new PermissionManager { Store = new PermissionStore { Context = context } };
+                var manager = new PermissionManager(new PermissionStore(context));
                 var result = await manager.HasPermissionAsync(TestRoleName, testPermission);
                 Assert.False(result);
             }
@@ -369,7 +369,7 @@ namespace PAP.Web.Test.Shared.Permission
 
             await using (var context = new IdentityContext(_options, new MyAccessor()))
             {
-                var manager = new PermissionManager { Store = new PermissionStore { Context = context } };
+                var manager = new PermissionManager(new PermissionStore(context));
                 var role = await context.Roles.FirstOrDefaultAsync();
 
                 var result = await manager.HasPermissionAsync(role!, testPermission);
@@ -387,7 +387,7 @@ namespace PAP.Web.Test.Shared.Permission
                 { Name = TestRoleName, NormalizedName = TestRoleNameNormalized });
                 await context.SaveChangesAsync();
 
-                var manager = new PermissionManager { Store = new PermissionStore { Context = context } };
+                var manager = new PermissionManager(new PermissionStore(context));
                 await manager.AddToPermissionAsync(role.Entity, testPermission);
 
                 Assert.Single(context.Roles);
@@ -396,7 +396,7 @@ namespace PAP.Web.Test.Shared.Permission
 
             await using (var context = new IdentityContext(_options, new MyAccessor()))
             {
-                var manager = new PermissionManager { Store = new PermissionStore { Context = context } };
+                var manager = new PermissionManager(new PermissionStore(context));
                 var result = await manager.HasPermissionAsync(TestRoleName, testPermission);
                 Assert.True(result);
             }
@@ -412,7 +412,7 @@ namespace PAP.Web.Test.Shared.Permission
                 { Name = TestRoleName, NormalizedName = TestRoleNameNormalized });
                 await context.SaveChangesAsync();
 
-                var manager = new PermissionManager { Store = new PermissionStore { Context = context } };
+                var manager = new PermissionManager(new PermissionStore(context));
                 await manager.AddToPermissionAsync(role.Entity, testPermission);
 
                 Assert.Single(context.Roles);
@@ -421,7 +421,7 @@ namespace PAP.Web.Test.Shared.Permission
 
             await using (var context = new IdentityContext(_options, new MyAccessor()))
             {
-                var manager = new PermissionManager { Store = new PermissionStore { Context = context } };
+                var manager = new PermissionManager(new PermissionStore(context));
                 var role = await context.Roles.FirstOrDefaultAsync();
 
                 var result = await manager.HasPermissionAsync(role!, testPermission);
@@ -477,7 +477,7 @@ namespace PAP.Web.Test.Shared.Permission
 
             await using (var context = new IdentityContext(_options, new MyAccessor()))
             {
-                var manager = new PermissionManager { Store = new PermissionStore { Context = context } };
+                var manager = new PermissionManager(new PermissionStore(context));
                 await Assert.ThrowsAnyAsync<ArgumentException>(() =>
                     manager.AddToPermissionAsync((string)null!, testPermission));
             }
@@ -499,7 +499,7 @@ namespace PAP.Web.Test.Shared.Permission
 
             await using (var context = new IdentityContext(_options, new MyAccessor()))
             {
-                var manager = new PermissionManager { Store = new PermissionStore { Context = context } };
+                var manager = new PermissionManager(new PermissionStore(context));
                 var result = await manager.AddToPermissionAsync(TestRoleName, testPermission);
                 Assert.True(result.Succeeded);
                 Assert.Single(context.RoleClaims);
@@ -517,7 +517,7 @@ namespace PAP.Web.Test.Shared.Permission
                 { Name = TestRoleName, NormalizedName = TestRoleNameNormalized });
                 await context.SaveChangesAsync();
 
-                var manager = new PermissionManager { Store = new PermissionStore { Context = context } };
+                var manager = new PermissionManager(new PermissionStore(context));
                 await manager.AddToPermissionAsync(role.Entity, testPermission);
 
                 Assert.Single(context.Roles);
@@ -526,7 +526,7 @@ namespace PAP.Web.Test.Shared.Permission
 
             await using (var context = new IdentityContext(_options, new MyAccessor()))
             {
-                var manager = new PermissionManager { Store = new PermissionStore { Context = context } };
+                var manager = new PermissionManager(new PermissionStore(context));
                 var result = await manager.AddToPermissionAsync(TestRoleName, testPermission); // testrolename
                 Assert.False(result.Succeeded);
                 Assert.Single(context.RoleClaims);
@@ -581,7 +581,7 @@ namespace PAP.Web.Test.Shared.Permission
 
             await using (var context = new IdentityContext(_options, new MyAccessor()))
             {
-                var manager = new PermissionManager { Store = new PermissionStore { Context = context } };
+                var manager = new PermissionManager(new PermissionStore(context));
                 await Assert.ThrowsAnyAsync<ArgumentException>(() =>
                     manager.RemoveFromPermissionAsync((string)null!, testPermission));
             }
@@ -603,7 +603,7 @@ namespace PAP.Web.Test.Shared.Permission
 
             await using (var context = new IdentityContext(_options, new MyAccessor()))
             {
-                var manager = new PermissionManager { Store = new PermissionStore { Context = context } };
+                var manager = new PermissionManager(new PermissionStore(context));
                 var result = await manager.RemoveFromPermissionAsync(TestRoleName, testPermission);
                 Assert.False(result.Succeeded);
             }
@@ -619,7 +619,7 @@ namespace PAP.Web.Test.Shared.Permission
                 { Name = TestRoleName, NormalizedName = TestRoleNameNormalized });
                 await context.SaveChangesAsync();
 
-                var manager = new PermissionManager { Store = new PermissionStore { Context = context } };
+                var manager = new PermissionManager(new PermissionStore(context));
                 await manager.AddToPermissionAsync(role.Entity, testPermission);
 
                 Assert.Single(context.Roles);
@@ -628,7 +628,7 @@ namespace PAP.Web.Test.Shared.Permission
 
             await using (var context = new IdentityContext(_options, new MyAccessor()))
             {
-                var manager = new PermissionManager { Store = new PermissionStore { Context = context } };
+                var manager = new PermissionManager(new PermissionStore(context));
                 var result = await manager.RemoveFromPermissionAsync(TestRoleName, testPermission);
                 Assert.True(result.Succeeded);
                 Assert.Empty(context.RoleClaims);

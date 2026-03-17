@@ -19,7 +19,7 @@ using System.Security.Claims;
 
 namespace PAP.Web.Shared.Tenant
 {
-    public class UserRoleTenantStore : StoreBase<IdentityContext>, IUserRoleTenantStore
+    public class UserRoleTenantStore(IdentityContext identityContext) : StoreBase<IdentityContext>(identityContext), IUserRoleTenantStore
     {
         public async Task<ApplicationUserRoleTenant?> FindAsync(string userId, string roleId, string tenantId, CancellationToken cancellationToken = default)
         {
@@ -36,8 +36,6 @@ namespace PAP.Web.Shared.Tenant
             return await Context.UserRoleTenants
                 .AnyAsync(x => x.UserId == userId && x.RoleId == roleId && x.TenantId == tenantId, cancellationToken);
         }
-
-
 
         public async Task AddAsync(ApplicationUserRoleTenant entry, CancellationToken cancellationToken = default)
         {

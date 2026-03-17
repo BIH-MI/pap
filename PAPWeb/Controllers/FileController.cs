@@ -21,7 +21,10 @@ using System.Web;
 
 namespace PAP.Web.Controllers
 {
-    public class FileController(PersonManager personManager, ProjectManager projectManager) : BaseController<FileController>
+    public class FileController(
+        PersonManager personManager, 
+        ProjectManager projectManager,
+        ILogger<FileController> logger) : BaseController<FileController>(logger)
     {
         // GET: FileController/Show/5
         [Permission(PAPPermissions.ViewFiles)]

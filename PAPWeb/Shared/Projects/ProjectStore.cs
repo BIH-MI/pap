@@ -21,27 +21,25 @@ using UserModels = PAP.Domain.Models.PAP.User;
 
 namespace PAP.Web.Shared.Projects
 {
-    public class ProjectStore : StoreBase<PAPContext>
+    public class ProjectStore(PAPContext context) : StoreBase<PAPContext>(context)
     {
         private DbSet<UserModels.Person> Persons => Context.Set<UserModels.Person>();
         private DbSet<Project> Projects => Context.Set<Project>();
         private DbSet<PAPFile> Files => Context.Set<PAPFile>();
         private DbSet<Centrum> Centrums => Context.Set<Centrum>();
 
-        public Project Get(
+        public async Task<Project?> Get(
             int projectId,
             CancellationToken cancellationToken = default)
         {
             cancellationToken.ThrowIfCancellationRequested();
-            ThrowIfDisposed();
 
-            return GetInternalAsync(projectId, cancellationToken).Result;
+            return await GetInternalAsync(projectId, cancellationToken);
         }
 
         public IQueryable<Project> Get(IList<ProjectStatus>? excludeStatuses = null, CancellationToken cancellationToken = default)
         {
             cancellationToken.ThrowIfCancellationRequested();
-            ThrowIfDisposed();
 
             var query =
                 from project in Projects
@@ -62,7 +60,6 @@ namespace PAP.Web.Shared.Projects
             CancellationToken cancellationToken = default)
         {
             cancellationToken.ThrowIfCancellationRequested();
-            ThrowIfDisposed();
 
             return await GetInternalAsync(projectId, cancellationToken);
         }
@@ -72,7 +69,6 @@ namespace PAP.Web.Shared.Projects
             CancellationToken cancellationToken = default)
         {
             cancellationToken.ThrowIfCancellationRequested();
-            ThrowIfDisposed();
 
             var p = await GetInternalAsync(projectId, cancellationToken);
             if (p != null)
@@ -93,7 +89,6 @@ namespace PAP.Web.Shared.Projects
             CancellationToken cancellationToken = default)
         {
             cancellationToken.ThrowIfCancellationRequested();
-            ThrowIfDisposed();
 
             return await Projects.FindAsync([projectId], cancellationToken: cancellationToken);
         }
@@ -103,7 +98,6 @@ namespace PAP.Web.Shared.Projects
             CancellationToken cancellationToken = default)
         {
             cancellationToken.ThrowIfCancellationRequested();
-            ThrowIfDisposed();
 
             ArgumentNullException.ThrowIfNull(user);
 
@@ -120,7 +114,6 @@ namespace PAP.Web.Shared.Projects
         public async Task<List<Centrum>> GetCentrumsAsync(CancellationToken cancellationToken = default)
         {
             cancellationToken.ThrowIfCancellationRequested();
-            ThrowIfDisposed();
 
             return await Centrums.ToListAsync(cancellationToken);
         }
@@ -128,7 +121,6 @@ namespace PAP.Web.Shared.Projects
         public IQueryable<Project> GetNotCoordinated(CancellationToken cancellationToken = default, params ProjectStatus[] excluded)
         {
             cancellationToken.ThrowIfCancellationRequested();
-            ThrowIfDisposed();
 
             var query =
                 from project in Projects
@@ -143,7 +135,6 @@ namespace PAP.Web.Shared.Projects
             CancellationToken cancellationToken = default)
         {
             cancellationToken.ThrowIfCancellationRequested();
-            ThrowIfDisposed();
 
             ArgumentNullException.ThrowIfNull(user);
 
@@ -166,7 +157,6 @@ namespace PAP.Web.Shared.Projects
             CancellationToken cancellationToken = default)
         {
             cancellationToken.ThrowIfCancellationRequested();
-            ThrowIfDisposed();
 
             var query =
                 from person in Persons
@@ -187,7 +177,6 @@ namespace PAP.Web.Shared.Projects
             CancellationToken cancellationToken = default)
         {
             cancellationToken.ThrowIfCancellationRequested();
-            ThrowIfDisposed();
 
             ArgumentNullException.ThrowIfNull(user);
 
@@ -222,7 +211,7 @@ namespace PAP.Web.Shared.Projects
         public async Task<PAPFile> GetFileAsync(int id, CancellationToken cancellationToken = default)
         {
             cancellationToken.ThrowIfCancellationRequested();
-            ThrowIfDisposed();
+
             var file = await Files.FindAsync([id], cancellationToken: cancellationToken);
             ArgumentNullException.ThrowIfNull(file);
 
@@ -232,7 +221,7 @@ namespace PAP.Web.Shared.Projects
         public async Task<bool> DeleteFileAsync(int id, CancellationToken cancellationToken = default)
         {
             cancellationToken.ThrowIfCancellationRequested();
-            ThrowIfDisposed();
+
             var file = await Files.FindAsync([id], cancellationToken: cancellationToken);
             ArgumentNullException.ThrowIfNull(file);
 
@@ -245,7 +234,6 @@ namespace PAP.Web.Shared.Projects
         public IQueryable<Project> GetAll(CancellationToken cancellationToken = default)
         {
             cancellationToken.ThrowIfCancellationRequested();
-            ThrowIfDisposed();
 
             var query =
                from project in Projects
@@ -260,7 +248,6 @@ namespace PAP.Web.Shared.Projects
             CancellationToken cancellationToken = default)
         {
             cancellationToken.ThrowIfCancellationRequested();
-            ThrowIfDisposed();
 
             ArgumentNullException.ThrowIfNull(project);
             var requester = await Persons.FindAsync([personId], cancellationToken: cancellationToken);
@@ -340,7 +327,6 @@ namespace PAP.Web.Shared.Projects
             CancellationToken cancellationToken = default)
         {
             cancellationToken.ThrowIfCancellationRequested();
-            ThrowIfDisposed();
 
             var project = await GetInternalAsync(projectId, cancellationToken);
             ArgumentNullException.ThrowIfNull(project);
@@ -354,7 +340,6 @@ namespace PAP.Web.Shared.Projects
             CancellationToken cancellationToken = default)
         {
             cancellationToken.ThrowIfCancellationRequested();
-            ThrowIfDisposed();
 
             return await UpdateInternalAsync(project, cancellationToken);
         }
@@ -379,7 +364,6 @@ namespace PAP.Web.Shared.Projects
             CancellationToken cancellationToken = default)
         {
             cancellationToken.ThrowIfCancellationRequested();
-            ThrowIfDisposed();
 
             var person = await Persons.FirstOrDefaultAsync(p => p.Email.Equals(username), cancellationToken: cancellationToken);
             ArgumentNullException.ThrowIfNull(person);
@@ -406,7 +390,6 @@ namespace PAP.Web.Shared.Projects
             CancellationToken cancellationToken = default)
         {
             cancellationToken.ThrowIfCancellationRequested();
-            ThrowIfDisposed();
 
             var project = await GetInternalAsync(projectId, cancellationToken);
             ArgumentNullException.ThrowIfNull(project);
@@ -495,7 +478,6 @@ namespace PAP.Web.Shared.Projects
         public async Task<int> AddInitialVoteAsync(int projectId, int personId, CancellationToken cancellationToken = default)
         {
             cancellationToken.ThrowIfCancellationRequested();
-            ThrowIfDisposed();
 
             var project = await Projects.FindAsync([projectId, cancellationToken], cancellationToken: cancellationToken) ??
                 throw new ArgumentNullException(nameof(projectId));
@@ -524,7 +506,6 @@ namespace PAP.Web.Shared.Projects
         public async Task<int> RemoveInitialVoteAsync(int projectId, int personId, CancellationToken cancellationToken = default)
         {
             cancellationToken.ThrowIfCancellationRequested();
-            ThrowIfDisposed();
 
             var project = await Projects.FindAsync([projectId, cancellationToken], cancellationToken: cancellationToken) ??
                 throw new ArgumentNullException(nameof(projectId));
@@ -541,7 +522,6 @@ namespace PAP.Web.Shared.Projects
         public async Task<int> AddInternalCommentAsync(int projectId, string comment, CancellationToken cancellationToken = default)
         {
             cancellationToken.ThrowIfCancellationRequested();
-            ThrowIfDisposed();
 
             var project = await Projects.FindAsync([projectId, cancellationToken], cancellationToken: cancellationToken) ??
                 throw new ArgumentNullException(nameof(projectId));
@@ -554,7 +534,6 @@ namespace PAP.Web.Shared.Projects
         public async Task<int> SetInternalCommentAsync(int projectId, string comment, CancellationToken cancellationToken = default)
         {
             cancellationToken.ThrowIfCancellationRequested();
-            ThrowIfDisposed();
 
             var project = await Projects.FindAsync([projectId, cancellationToken], cancellationToken: cancellationToken) ??
                 throw new ArgumentNullException(nameof(projectId));
@@ -567,7 +546,6 @@ namespace PAP.Web.Shared.Projects
         public async Task<int> AddVoteAsync(int projectId, int personId, string comment, VoteStatus status, CancellationToken cancellationToken = default)
         {
             cancellationToken.ThrowIfCancellationRequested();
-            ThrowIfDisposed();
 
             var project = await Projects.FindAsync([projectId, cancellationToken], cancellationToken: cancellationToken) ??
                 throw new ArgumentNullException(nameof(projectId));
@@ -590,7 +568,6 @@ namespace PAP.Web.Shared.Projects
         public async Task SetOpenVoteDatesAsync(int projectId, DateTimeOffset date, CancellationToken cancellationToken = default)
         {
             cancellationToken.ThrowIfCancellationRequested();
-            ThrowIfDisposed();
 
             var project = await Projects.FindAsync([projectId, cancellationToken], cancellationToken: cancellationToken) ??
                 throw new ArgumentNullException(nameof(projectId));
@@ -607,7 +584,6 @@ namespace PAP.Web.Shared.Projects
         public async Task<int> AddCommitteeCommentAsync(int projectId, int personId, string comment, CancellationToken cancellationToken = default)
         {
             cancellationToken.ThrowIfCancellationRequested();
-            ThrowIfDisposed();
 
             var project = await Projects.FindAsync([projectId, cancellationToken], cancellationToken: cancellationToken) ??
                 throw new ArgumentNullException(nameof(projectId));
@@ -626,10 +602,10 @@ namespace PAP.Web.Shared.Projects
 
             return await SaveChangesAsync(cancellationToken);
         }
+
         public async Task<int> SetVoteDeadlineAsync(int projectId, DateTimeOffset voteDeadline, CancellationToken cancellationToken = default)
         {
             cancellationToken.ThrowIfCancellationRequested();
-            ThrowIfDisposed();
 
             var project = await Projects.FindAsync([projectId, cancellationToken], cancellationToken: cancellationToken) ??
                 throw new ArgumentNullException(nameof(projectId));
@@ -642,7 +618,6 @@ namespace PAP.Web.Shared.Projects
         public async Task<int> AddLastReminderAsync(int projectId, int personId, CancellationToken cancellationToken = default)
         {
             cancellationToken.ThrowIfCancellationRequested();
-            ThrowIfDisposed();
 
             var project = await Projects.FindAsync([projectId, cancellationToken], cancellationToken: cancellationToken) ??
                 throw new ArgumentNullException(nameof(projectId));
@@ -663,7 +638,6 @@ namespace PAP.Web.Shared.Projects
         public async Task<List<Vote>> GetVotesForPersonAsync(int projectId, int personId, CancellationToken cancellationToken = default)
         {
             cancellationToken.ThrowIfCancellationRequested();
-            ThrowIfDisposed();
 
             var project = await Projects.FindAsync([projectId, cancellationToken], cancellationToken: cancellationToken) ??
                 throw new ArgumentNullException(nameof(projectId));
@@ -677,7 +651,6 @@ namespace PAP.Web.Shared.Projects
         public async Task<Vote?> GetLastVoteByPersonAsync(int projectId, int personId, CancellationToken cancellationToken = default)
         {
             cancellationToken.ThrowIfCancellationRequested();
-            ThrowIfDisposed();
 
             var project = await Projects.FindAsync([projectId, cancellationToken], cancellationToken: cancellationToken) ??
                 throw new ArgumentNullException(nameof(projectId));
@@ -691,7 +664,6 @@ namespace PAP.Web.Shared.Projects
         public async Task<List<Project>> GetProjectsInCommitteeAsync(CancellationToken cancellationToken = default)
         {
             cancellationToken.ThrowIfCancellationRequested();
-            ThrowIfDisposed();
 
             return await Projects.Where(p => p.Status == ProjectStatus.InCommittee).ToListAsync(cancellationToken: cancellationToken);
         }
@@ -702,7 +674,6 @@ namespace PAP.Web.Shared.Projects
             CancellationToken cancellationToken = default)
         {
             cancellationToken.ThrowIfCancellationRequested();
-            ThrowIfDisposed();
 
             var project = await Projects.FindAsync([projectId, cancellationToken], cancellationToken: cancellationToken) ??
                 throw new ArgumentNullException(nameof(projectId));
@@ -713,7 +684,6 @@ namespace PAP.Web.Shared.Projects
         public async Task<List<Project>> GetProjectsInCommitteeForMemberAsync(int personId, CancellationToken cancellationToken = default)
         {
             cancellationToken.ThrowIfCancellationRequested();
-            ThrowIfDisposed();
             var projects = await Projects.Where(p => p.Status == ProjectStatus.InCommittee).ToListAsync(cancellationToken: cancellationToken);
 
             return projects.Where(p => p.CommitteeMembers.Any(m => m.ID == personId)).ToList();
@@ -721,33 +691,38 @@ namespace PAP.Web.Shared.Projects
 
         public async Task<List<Project>> GetProjectsInCommitteeForRequesterAsync(int personId, CancellationToken cancellationToken = default)
         {
-            cancellationToken.ThrowIfCancellationRequested();
-            ThrowIfDisposed();
-
             return await Projects.Where(p => p.Status == ProjectStatus.InCommittee && p.Requester.ID == personId).ToListAsync(cancellationToken: cancellationToken);
+        }
+
+        public async Task<List<Project>> GetRequestedProjectsForUserAsync(string principalId, CancellationToken cancellationToken = default)
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+
+            var user = await Persons.Where(u => u.PrincipalId == principalId).FirstOrDefaultAsync(cancellationToken: cancellationToken);
+            ArgumentNullException.ThrowIfNull(user, nameof(user));
+
+            return [.. user.RequestedProjects];
+        }
+
+        public async Task<UserModels.Person?> GetPersonAsync(string principalId, CancellationToken cancellationToken = default)
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+            
+            return await Persons.Where(u => u.PrincipalId == principalId).FirstOrDefaultAsync(cancellationToken: cancellationToken); ;
         }
 
         public async Task<List<Project>> GetProjectsInCommitteeForCoordinatorAsync(int personId, CancellationToken cancellationToken = default)
         {
-            cancellationToken.ThrowIfCancellationRequested();
-            ThrowIfDisposed();
-
             return await Projects.Where(p => p.Status == ProjectStatus.InCommittee && (p.PrimaryCoordinator!.ID == personId || p.SecondaryCoordinator!.ID == personId)).ToListAsync(cancellationToken: cancellationToken);
         }
 
         public async Task<List<Project>> GetProjectsWithVotesAsync(CancellationToken cancellationToken = default)
         {
-            cancellationToken.ThrowIfCancellationRequested();
-            ThrowIfDisposed();
-
             return await Projects.Where(x => x.Votes.Count != 0).ToListAsync(cancellationToken: cancellationToken);
         }
 
         public async Task<List<Project>> GetProjectsWithVotesForPersonAsync(int personId, CancellationToken cancellationToken = default)
         {
-            cancellationToken.ThrowIfCancellationRequested();
-            ThrowIfDisposed();
-
             return await Projects.Where(x => x.Votes.Count != 0)
                 .Where(p => p.Coordinators.Any(c => c.ID == personId) || p.CommitteeMembers.Any(m => m.ID == personId))
                 .ToListAsync(cancellationToken: cancellationToken);
@@ -755,9 +730,6 @@ namespace PAP.Web.Shared.Projects
 
         public async Task<List<Project>> GetProjectsForCommitteeMemberAsync(int personId, CancellationToken cancellationToken = default)
         {
-            cancellationToken.ThrowIfCancellationRequested();
-            ThrowIfDisposed();
-
             var person = await Persons.FindAsync([personId], cancellationToken: cancellationToken);
             ArgumentNullException.ThrowIfNull(person);
 
@@ -766,8 +738,6 @@ namespace PAP.Web.Shared.Projects
 
         public async Task<Project?> GetProjectByPublicIdAsync(string publicId, CancellationToken cancellationToken = default)
         {
-            cancellationToken.ThrowIfCancellationRequested();
-            ThrowIfDisposed();
             ArgumentException.ThrowIfNullOrWhiteSpace(publicId);
 
             return await Projects.FirstOrDefaultAsync(p => p.PublicID.Equals(publicId), cancellationToken: cancellationToken);
@@ -775,36 +745,24 @@ namespace PAP.Web.Shared.Projects
 
         public async Task<List<Project>> GetProjectsForStatusAsync(ProjectStatus status, CancellationToken cancellationToken = default, params ProjectStatus[] excluded)
         {
-            cancellationToken.ThrowIfCancellationRequested();
-            ThrowIfDisposed();
-
             if (status == ProjectStatus.Unknown) return await Projects.Where(s => !excluded.Any(e => s.Status == e)).ToListAsync(cancellationToken: cancellationToken);
             else return await Projects.Where(p => p.Status == status).ToListAsync(cancellationToken: cancellationToken);
         }
 
         public async Task<List<Project>> GetProjectsForUserIdAsync(string userId, CancellationToken cancellationToken = default)
         {
-            cancellationToken.ThrowIfCancellationRequested();
-            ThrowIfDisposed();
-
             if (string.IsNullOrEmpty(userId)) return await Task.FromResult(new List<Project>());
             else return await Projects.Where(p => p.Requester.PrincipalId == userId).ToListAsync(cancellationToken: cancellationToken);
         }
 
         public async Task<List<Project>> GetOwnForStatusAsync(ApplicationUser user, ProjectStatus status, CancellationToken cancellationToken = default)
         {
-            cancellationToken.ThrowIfCancellationRequested();
-            ThrowIfDisposed();
-
             if (status == ProjectStatus.Unknown) return await GetOwn(user, cancellationToken).ToListAsync(cancellationToken: cancellationToken);
             else return await GetOwn(user, cancellationToken).Where(p => p.Status == status).ToListAsync(cancellationToken: cancellationToken);
         }
 
         public async Task<List<Project>> GetCoordinatedForStatusAsync(ApplicationUser user, ProjectStatus status, CancellationToken cancellationToken = default, params ProjectStatus[] excluded)
         {
-            cancellationToken.ThrowIfCancellationRequested();
-            ThrowIfDisposed();
-
             if (status == ProjectStatus.Unknown) return await GetCoordinated(user, cancellationToken).Where(s => !excluded.Any(e => s.Status == e)).ToListAsync(cancellationToken: cancellationToken);
             else return await GetCoordinated(user, cancellationToken).Where(p => p.Status == status).Where(s => !excluded.Any(e => s.Status == e)).ToListAsync(cancellationToken: cancellationToken);
         }

@@ -35,7 +35,8 @@ namespace PAP.Web.Areas.Identity.Controllers
     PersonManager personManager,
     ApplicationSignInManager signInManager,
     IStringLocalizer<Resource> localizer,
-    UrlEncoder urlEncoder) : BaseController<ManageController>
+    UrlEncoder urlEncoder,
+    ILogger<ManageController> logger) : BaseController<ManageController>(logger)
     {
         private readonly UserManager _userManager = userManager;
         private readonly PersonManager _personManager = personManager;

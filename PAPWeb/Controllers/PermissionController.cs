@@ -20,13 +20,16 @@ using PAP.Web.Shared.Role;
 
 namespace PAP.Web.Controllers
 {
-    public class PermissionController(PermissionManager permissionManager, RoleManager roleManager) : BaseController<PermissionController>
+    public class PermissionController(
+        PermissionManager permissionManager, 
+        RoleManager roleManager,
+        ILogger<PermissionController> logger) : BaseController<PermissionController>(logger)
     {
         // GET: Permission/Edit/roleName
         [Permission(PAPPermissions.UpdatePermissions)]
         public async Task<IActionResult> Edit(string roleName)
         {
-            if (roleName is null || roleManager.Roles is null || permissionManager.Store is null)
+            if (string.IsNullOrWhiteSpace(roleName))
             {
                 return NotFound();
             }

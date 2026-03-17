@@ -32,7 +32,8 @@ namespace PAP.Web.Controllers
         RoleManager roleManager,
         IUserRoleTenantManager userRoleTenantManager,
         TenantManager tenantManager,
-        ApplicationSignInManager signInManager) : BaseController<RolesController>
+        ApplicationSignInManager signInManager,
+        ILogger<UserRolesController> logger) : BaseController<UserRolesController>(logger)
     {
         // GET: UserRoles/Edit/5
         [Permission(PAPPermissions.UpdateUserRoles, PAPPermissions.UpdateAllUserRoles)]

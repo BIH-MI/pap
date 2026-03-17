@@ -69,12 +69,12 @@ namespace PAP.Web.Shared.Projects
         public bool InitializeMachine(int projectId)
         {
             _projectId = projectId;
-            if (projectManager.Get(projectId) == null)
+            if (projectManager.Get(projectId) is null)
             {
                 return false;
             }
 
-            machine = new StateMachine<ProjectStatus, ProjectTriggers>(() => projectManager.Get(projectId).Status, s => { projectManager.SetStatus(projectId, s).Wait(); });
+            machine = new StateMachine<ProjectStatus, ProjectTriggers>(() => projectManager.Get(projectId)!.Status, s => { projectManager.SetStatus(projectId, s).Wait(); });
 
             machine.Configure(ProjectStatus.Draft)
                 .Permit(ProjectTriggers.BeginReview, ProjectStatus.Review)
@@ -144,20 +144,20 @@ namespace PAP.Web.Shared.Projects
         }
 
 
-        public bool CoordinatorsAssigned() => projectManager.Get(_projectId).Assigned;
+        public bool CoordinatorsAssigned() => projectManager.Get(_projectId)!.Assigned;
 
 
-        public bool CommitteeAssigned() => projectManager.Get(_projectId).CommitteeMembers.Any();
+        public bool CommitteeAssigned() => projectManager.Get(_projectId)!.CommitteeMembers.Any();
 
 
-        public bool AbstractionsExist() => projectManager.Get(_projectId).DataAbstractions.Count != 0
-            || projectManager.Get(_projectId).MaterialAbstractions.Count != 0;
+        public bool AbstractionsExist() => projectManager.Get(_projectId)!.DataAbstractions.Count != 0
+            || projectManager.Get(_projectId)!.MaterialAbstractions.Count != 0;
 
 
         private async Task OnEntryReviewAsync()
         {
             var p = await projectManager.GetAsync(_projectId);
-            var tenant = await tenantManager.GetByIdAsync(p.Tenant);
+            var tenant = await tenantManager.GetByIdAsync(p!.Tenant);
 
             if (CoordinatorsAssigned())
             {
@@ -343,7 +343,7 @@ namespace PAP.Web.Shared.Projects
 
         public bool InDraft() => machine.IsInState(ProjectStatus.Draft);
 
-        public bool Reopened() => projectManager.Get(_projectId).Timeline.Any(t => t.Status == ProjectStatus.Completed);
+        public bool Reopened() => projectManager.Get(_projectId)!.Timeline.Any(t => t.Status == ProjectStatus.Completed);
 
         public bool IstriggerAllowed(ProjectTriggers trigger) => machine.CanFire(trigger);
 

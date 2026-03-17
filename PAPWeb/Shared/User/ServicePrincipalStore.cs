@@ -4,14 +4,9 @@ using PAP.Domain.Models.Identity;
 
 namespace PAP.Web.Shared.User
 {
-    public class ServicePrincipalStore : IServicePrincipalStore
+    public class ServicePrincipalStore(IdentityContext identityContext) : IServicePrincipalStore
     {
-        private readonly IdentityContext _identityContext;
-
-        public ServicePrincipalStore(IdentityContext identityContext)
-        {
-            _identityContext = identityContext;
-        }
+        private readonly IdentityContext _identityContext = identityContext;
 
         public Task<ServicePrincipal?> FindByIdAsync(
             string id,

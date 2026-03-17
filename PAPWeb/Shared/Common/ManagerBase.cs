@@ -14,19 +14,15 @@ using Microsoft.EntityFrameworkCore;
 
 namespace PAP.Web.Shared.Common
 {
-    public class ManagerBase<TContext, TStore> : DisposableBase<TContext>
+    public abstract class ManagerBase<TContext, TStore>
         where TContext : DbContext
-        where TStore : StoreBase<TContext>, new()
+        where TStore : StoreBase<TContext>
     {
-        public ManagerBase(IServiceScopeFactory scopeFactory = null)
+        protected ManagerBase(TStore store)
         {
-            if (scopeFactory != null)
-            {
-                Store = new TStore
-                { Context = scopeFactory.CreateScope().ServiceProvider.GetRequiredService<TContext>() };
-            }
+            Store = store;
         }
 
-        public TStore Store { get; set; }
+        protected TStore Store { get; }
     }
 }

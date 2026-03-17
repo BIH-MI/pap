@@ -37,7 +37,8 @@ namespace PAP.Web.Controllers
         IMapper mapper,
         UserManager userManager,
         PersonManager personManager,
-        IAuthorizationService authService) : BaseController<ProjectController>
+        IAuthorizationService authService,
+        ILogger<ProjectController> logger) : BaseController<ProjectController>(logger)
     {
         // GET: Project/Initiate
         [Permission(PAPPermissions.CreateRequests)]
@@ -321,7 +322,7 @@ namespace PAP.Web.Controllers
         public async Task<ActionResult> AssignCoordinators(int id, [FromServices] PermissionManager permissionManager, [FromServices] TenantManager tenantManager)
         {
             var project = await projectManager.GetAsync(id);
-            var tenant = await tenantManager.GetByIdAsync(project.Tenant);
+            var tenant = await tenantManager.GetByIdAsync(project!.Tenant);
 
             // all users that have specific rights
             var coordinators = await permissionManager.GetUsersForPermission(PAPPermissions.UpdateAllStatus, tenant!.Id);
@@ -350,7 +351,7 @@ namespace PAP.Web.Controllers
             if (!ModelState.IsValid)
             {
                 // all users that have specific rights
-                var coordinators = await permissionManager.GetUsersForPermission(PAPPermissions.UpdateAllStatus, project.Tenant);
+                var coordinators = await permissionManager.GetUsersForPermission(PAPPermissions.UpdateAllStatus, project!.Tenant);
                 coordinators = [.. coordinators.Where(u => !u.IsLockedOutPermanent)];
 
                 var persons = coordinators.Select(c => personManager.GetByUserIdAsync(c.Id).Result).ToList();
@@ -370,7 +371,7 @@ namespace PAP.Web.Controllers
                 return BadRequest($"Project {project} or persons not found.");
             }
 
-            var tenant = await tenantManager.GetByIdAsync(project.Tenant);
+            var tenant = await tenantManager.GetByIdAsync(project!.Tenant);
             if (tenant is null)
             {
                 return BadRequest($"Tenant {project.Tenant} not found.");

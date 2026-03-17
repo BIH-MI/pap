@@ -33,7 +33,6 @@ namespace PAP.Web.Shared.Authentication
         ) : SignInManager<ApplicationUser>(userManager, contextAccessor, claimsFactory, optionsAccessor, logger, schemeProvider, iUserConfirmation)
     {
         public new UserManager UserManager { get; set; } = userManager ?? throw new ArgumentNullException(nameof(userManager));
-        private readonly IHttpContextAccessor _contextAccessor = contextAccessor ?? throw new ArgumentNullException(nameof(contextAccessor));
         public IdentityContext _context = context ?? throw new ArgumentNullException(nameof(context));
 
         private async Task<bool> IsTfaEnabled(ApplicationUser user)

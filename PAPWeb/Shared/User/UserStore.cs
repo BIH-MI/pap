@@ -15,7 +15,6 @@ using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 using PAP.Domain.DAL;
 using PAP.Domain.Models.Identity;
-using PAP.Domain.Models.PAP.User;
 
 namespace PAP.Web.Shared.User
 {

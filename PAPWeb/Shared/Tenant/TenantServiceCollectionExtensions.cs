@@ -14,7 +14,7 @@ using PAP.Domain.Models.Identity;
 
 namespace PAP.Web.Shared.Tenant
 {
-    public static class ServiceCollectionExtensions
+    public static class TenantServiceCollectionExtensions
     {
         /// <summary>
         /// Add the services (application specific tenant class).

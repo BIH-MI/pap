@@ -28,7 +28,11 @@ using PAP.Web.Shared.Tenant;
 namespace PAP.Web.Controllers
 {
     // module diz
-    public class DIZController(IMapper mapper, RequestManager requestManager, ProjectManager projectManager) : BaseController<DIZController>
+    public class DIZController(
+        IMapper mapper, 
+        RequestManager requestManager, 
+        ProjectManager projectManager,
+        ILogger<DIZController> logger) : BaseController<DIZController>(logger)
     {
         private readonly RequestManager _requestManager = requestManager;
         private readonly ProjectManager _projectManager = projectManager;
@@ -96,7 +100,7 @@ namespace PAP.Web.Controllers
         {
             var project = await _projectManager.GetAsync(id);
 
-            if (project.DataRequests.Count != 0)
+            if (project!.DataRequests.Count != 0)
             {
                 var dataAbstractionModel = _mapper.Map<DataAbstractionViewModel>(project);
                 return View(dataAbstractionModel);

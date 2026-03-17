@@ -17,17 +17,8 @@ using PAP.Web.Shared.Common;
 
 namespace PAP.Web.Shared.Tenant
 {
-    public class TenantStore : StoreBase<IdentityContext>, ITenantStore<ApplicationTenant, string>
+    public class TenantStore(IdentityContext identityContext) : StoreBase<IdentityContext>(identityContext), ITenantStore<ApplicationTenant, string>
     {
-        public TenantStore() { }
-        public TenantStore(IServiceScopeFactory scopeFactory) : this()
-        {
-            if (scopeFactory != null && Context == null)
-            {
-                Context = scopeFactory.CreateScope().ServiceProvider.GetRequiredService<IdentityContext>();
-            }
-        }
-
         public DbSet<ApplicationTenant> Tenants => Context.Set<ApplicationTenant>();
         public DbSet<ApplicationUser> Users => Context.Set<ApplicationUser>();
         public DbSet<ApplicationRole> Roles => Context.Set<ApplicationRole>();
@@ -40,7 +31,6 @@ namespace PAP.Web.Shared.Tenant
         public async Task<List<ApplicationTenant>> GetTenantsAsync(CancellationToken cancellationToken = default)
         {
             cancellationToken.ThrowIfCancellationRequested();
-            ThrowIfDisposed();
 
             return await Tenants.ToListAsync(cancellationToken: cancellationToken);
         }
@@ -53,7 +43,6 @@ namespace PAP.Web.Shared.Tenant
         public async Task<List<ApplicationTenant>> GetTenantsBySelectorAsync(string identifier, CancellationToken cancellationToken = default)
         {
             cancellationToken.ThrowIfCancellationRequested();
-            ThrowIfDisposed();
             ArgumentNullException.ThrowIfNull(identifier);
 
             var user = await Users
@@ -74,7 +63,6 @@ namespace PAP.Web.Shared.Tenant
         public async Task<List<string>> GetTenantIdsBySelectorAsync(string identifier, CancellationToken cancellationToken = default)
         {
             cancellationToken.ThrowIfCancellationRequested();
-            ThrowIfDisposed();
 
             var user = await Users.Include(u => u.UserRoleTenants).FirstOrDefaultAsync(u => u.Email.Equals(identifier), cancellationToken: cancellationToken);
             return user == null
@@ -91,7 +79,6 @@ namespace PAP.Web.Shared.Tenant
         public async Task<ApplicationTenant?> GetTenantByIdAsync(string id, CancellationToken cancellationToken = default)
         {
             cancellationToken.ThrowIfCancellationRequested();
-            ThrowIfDisposed();
 
             return await Tenants.FindAsync([id, cancellationToken], cancellationToken: cancellationToken);
         }
@@ -99,7 +86,6 @@ namespace PAP.Web.Shared.Tenant
         public async Task<ApplicationTenant?> GetTenantByNameAsync(string name, CancellationToken cancellationToken = default)
         {
             cancellationToken.ThrowIfCancellationRequested();
-            ThrowIfDisposed();
 
             return await Tenants.SingleOrDefaultAsync(t => t.Name.Equals(name), cancellationToken: cancellationToken);
         }
@@ -107,8 +93,6 @@ namespace PAP.Web.Shared.Tenant
         public async Task<ApplicationTenant> AddAsync(ApplicationTenant tenant, CancellationToken cancellationToken = default)
         {
             cancellationToken.ThrowIfCancellationRequested();
-            ThrowIfDisposed();
-
             ArgumentNullException.ThrowIfNull(tenant);
 
             var entry = Tenants.Add(tenant);
@@ -120,8 +104,6 @@ namespace PAP.Web.Shared.Tenant
         public async Task<ApplicationTenant> UpdateAsync(ApplicationTenant tenant, CancellationToken cancellationToken = default)
         {
             cancellationToken.ThrowIfCancellationRequested();
-            ThrowIfDisposed();
-
             ArgumentNullException.ThrowIfNull(tenant);
 
             var entry = Tenants.Update(tenant);

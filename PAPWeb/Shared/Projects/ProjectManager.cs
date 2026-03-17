@@ -21,16 +21,16 @@ using UserModels = PAP.Domain.Models.PAP.User;
 
 namespace PAP.Web.Shared.Projects
 {
-    public class ProjectManager(IServiceScopeFactory scopeFactory) : ManagerBase<PAPContext, ProjectStore>(scopeFactory)
+    public class ProjectManager(ProjectStore projectStore) : ManagerBase<PAPContext, ProjectStore>(projectStore)
     {
         public async Task<int> DeleteProjectByIdAsync(int projectId)
         {
             return await Store.DeleteProjectByIdAsync(projectId);
         }
 
-        public Project Get(int projectId)
+        public Project? Get(int projectId)
         {
-            return Store.Get(projectId);
+            return Store.Get(projectId).Result;
         }
 
         public IQueryable<Project> Get(IList<ProjectStatus>? excludeStatuses = null)
@@ -109,10 +109,9 @@ namespace PAP.Web.Shared.Projects
 
         public Task<Project> UpdateAsync(Project project)
         {
-            ThrowIfDisposed();
             var dbProject = Get(project.ID);
 
-            dbProject.Name = project.Name;
+            dbProject!.Name = project.Name;
             dbProject.Description = project.Description;
 
             return Store.UpdateAsync(dbProject);
@@ -120,37 +119,31 @@ namespace PAP.Web.Shared.Projects
 
         public async Task AddTimeLineEntry(int projectId, ProjectStatus status, string username, string comment)
         {
-            ThrowIfDisposed();
             await Store.AddTimeLineEntry(projectId, status, username, comment);
         }
 
         public async Task<int> SetStatus(int projectId, ProjectStatus status)
         {
-            ThrowIfDisposed();
             return await Store.SetStatus(projectId, status);
         }
 
         public async Task<bool> AddCoordinatorAsync(int projectId, int personId, bool isPrimary)
         {
-            ThrowIfDisposed();
             return await Store.AddCoordinatorAsync(projectId, personId, isPrimary);
         }
 
         public Task<Project> Create(Project project, int requesterId)
         {
-            ThrowIfDisposed();
             return Store.Create(project, requesterId);
         }
 
         public Task<Project> Create(Project project, UserModels.Person person)
         {
-            ThrowIfDisposed();
             return Store.Create(project, person);
         }
 
         public async Task<Project> EditAsync(int projectId, Project newproject)
         {
-            ThrowIfDisposed();
             return await Store.EditAsync(projectId, newproject);
         }
 
@@ -160,17 +153,18 @@ namespace PAP.Web.Shared.Projects
         /// <param name="userId"></param>
         /// <param name="tenantId"></param>
         /// <returns></returns>
-        public async Task<string> CreateDraftIdAsync(string userId, string tenantId)
+        public async Task<string> CreateDraftIdAsync(string userId, string tenantId, CancellationToken cancellationToken = default)
         {
-            ThrowIfDisposed();
-            var user = Store.Context.Persons.Where(u => u.PrincipalId == userId).FirstOrDefault();
-            if (user is null) return await Task.FromResult(string.Empty);
+            var projects = await Store.GetRequestedProjectsForUserAsync(userId, cancellationToken);
+            var person = await Store.GetPersonAsync(userId, cancellationToken);
 
-            var number = user.RequestedProjects.Count(r => r.Tenant == tenantId);
+            ArgumentNullException.ThrowIfNull(person, nameof(person));
+
+            var number = projects.Count(r => r.Tenant == tenantId);
             number += 1;
             var year = DateTime.UtcNow.Year.ToString();
 
-            return await Task.FromResult($"{string.Join(string.Empty, new[] { tenantId.First(), tenantId.Last() }).ToUpper()}_{user.ID}{number:D4}_{year}");
+            return await Task.FromResult($"{string.Join(string.Empty, new[] { tenantId.First(), tenantId.Last() }).ToUpper()}_{person.ID}{number:D4}_{year}");
         }
 
         /// <summary>
@@ -181,7 +175,6 @@ namespace PAP.Web.Shared.Projects
         /// <exception cref="ArgumentNullException"></exception>
         public async Task<string> CreatePublicIdAsync(string tenantName, string tenantId)
         {
-            ThrowIfDisposed();
             if (string.IsNullOrEmpty(tenantName)) throw new ArgumentNullException(nameof(tenantName));
 
             var year = DateTime.UtcNow.Year.ToString();
@@ -209,37 +202,31 @@ namespace PAP.Web.Shared.Projects
 
         public async Task SetPublicIdAsync(int projectId, string publicId)
         {
-            ThrowIfDisposed();
             await Store.SetPublicIdAsync(projectId, publicId);
         }
 
         public async Task<int> AddFile(Project project, int personId, FileType fileType, IFormFile file)
         {
-            ThrowIfDisposed();
             return await Store.AddFile(project, personId, fileType, file);
         }
 
         public async Task<bool> AddProjectDescription(Project project, int personId, IFormFile file)
         {
-            ThrowIfDisposed();
             return await Store.AddFile(project, personId, FileType.ProjectDescription, file) != 0;
         }
 
         public async Task<bool> AddEthicsVote(Project project, int personId, IFormFile file)
         {
-            ThrowIfDisposed();
             return await Store.AddFile(project, personId, FileType.EthicsCommittee, file) != 0;
         }
 
         public async Task<bool> AddAbstractionReport(Project project, int personId, IFormFile file)
         {
-            ThrowIfDisposed();
             return await Store.AddFile(project, personId, FileType.AbstractionReport, file) != 0;
         }
 
         public async Task<int> AddProjectMessage(Project project, int personId, IFormFile file)
         {
-            ThrowIfDisposed();
             return await Store.AddFile(project, personId, FileType.ProjectAttachment, file);
         }
 

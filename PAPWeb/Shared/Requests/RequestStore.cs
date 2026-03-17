@@ -15,13 +15,11 @@ using Microsoft.EntityFrameworkCore;
 using PAP.Domain.DAL;
 using PAP.Domain.Models.PAP.Request;
 using PAP.Web.Shared.Common;
-using System.Threading;
 using Project = PAP.Domain.Models.PAP.Request.Project;
-using UserModels = PAP.Domain.Models.PAP.User;
 
 namespace PAP.Web.Shared.Requests
 {
-    public class RequestStore : StoreBase<PAPContext>
+    public class RequestStore(PAPContext context) : StoreBase<PAPContext>(context)
     {
         private DbSet<Project> Projects => Context.Set<Project>();
         private DbSet<Disease> Diseases => Context.Set<Disease>();
@@ -35,7 +33,6 @@ namespace PAP.Web.Shared.Requests
         public async Task<List<Disease>> GetDiseasesAsync(CancellationToken cancellationToken = default)
         {
             cancellationToken.ThrowIfCancellationRequested();
-            ThrowIfDisposed();
 
             return await Diseases.ToListAsync(cancellationToken);
         }
@@ -43,23 +40,20 @@ namespace PAP.Web.Shared.Requests
         public async Task<List<Material>> GetMaterialsAsync(CancellationToken cancellationToken = default)
         {
             cancellationToken.ThrowIfCancellationRequested();
-            ThrowIfDisposed();
 
             return await Materials.ToListAsync(cancellationToken);
         }
 
-        public async Task<Disease> GetDiseaseAsync(int id, CancellationToken cancellationToken = default)
+        public async Task<Disease?> GetDiseaseAsync(int id, CancellationToken cancellationToken = default)
         {
             cancellationToken.ThrowIfCancellationRequested();
-            ThrowIfDisposed();
 
             return await Diseases.FindAsync([id], cancellationToken: cancellationToken);
         }
 
-        public async Task<Material> GetMaterialAsync(int id, CancellationToken cancellationToken = default)
+        public async Task<Material?> GetMaterialAsync(int id, CancellationToken cancellationToken = default)
         {
             cancellationToken.ThrowIfCancellationRequested();
-            ThrowIfDisposed();
 
             return await Materials.FindAsync([id], cancellationToken: cancellationToken);
         }
@@ -67,7 +61,6 @@ namespace PAP.Web.Shared.Requests
         public async Task<List<DataRequest>> GetDataRequestsForProjectAsync(int projectId, CancellationToken cancellationToken = default, params RequestStatus[] status)
         {
             cancellationToken.ThrowIfCancellationRequested();
-            ThrowIfDisposed();
 
             var query = DataRequests.Where(r => r.Project != null && r.Project.ID == projectId);
 
@@ -82,7 +75,6 @@ namespace PAP.Web.Shared.Requests
         public async Task<int> DeleteMaterialListRequestAsync(int materialListRequest, CancellationToken cancellationToken = default)
         {
             cancellationToken.ThrowIfCancellationRequested();
-            ThrowIfDisposed();
 
             var req = await MaterialListRequests.FirstOrDefaultAsync(r => r.ID == materialListRequest, cancellationToken: cancellationToken);
             if (req != null) MaterialListRequests.Remove(req);
@@ -93,7 +85,6 @@ namespace PAP.Web.Shared.Requests
         public async Task<List<MaterialListRequest>> GetMaterialListRequestsForProjectAsync(int projectId, CancellationToken cancellationToken = default, params RequestStatus[] status)
         {
             cancellationToken.ThrowIfCancellationRequested();
-            ThrowIfDisposed();
 
             var query = MaterialListRequests.Where(r => r.Project != null && r.Project.ID == projectId);
 
@@ -108,7 +99,6 @@ namespace PAP.Web.Shared.Requests
         public async Task<int> AddMaterialListRequestAsync(int id, MaterialListRequest request, CancellationToken cancellationToken = default)
         {
             cancellationToken.ThrowIfCancellationRequested();
-            ThrowIfDisposed();
 
             var p = await Projects.FindAsync([id, cancellationToken], cancellationToken: cancellationToken) ?? throw new ArgumentNullException(nameof(id));
             p.MaterialListRequests.Add(request);
@@ -119,7 +109,6 @@ namespace PAP.Web.Shared.Requests
         public async Task<List<MaterialRequest>> GetMaterialRequestsForProjectAsync(int projectId, CancellationToken cancellationToken = default, params RequestStatus[] status)
         {
             cancellationToken.ThrowIfCancellationRequested();
-            ThrowIfDisposed();
 
             var query = MaterialRequests.Where(r => r.Project != null && r.Project.ID == projectId);
 
@@ -131,10 +120,9 @@ namespace PAP.Web.Shared.Requests
             return await query.ToListAsync(cancellationToken);
         }
 
-        public async Task<MaterialRequest> GetMaterialRequestsByIdAsync(int materialRequest, CancellationToken cancellationToken = default)
+        public async Task<MaterialRequest?> GetMaterialRequestsByIdAsync(int materialRequest, CancellationToken cancellationToken = default)
         {
             cancellationToken.ThrowIfCancellationRequested();
-            ThrowIfDisposed();
 
             return await MaterialRequests.Where(r => r.ID == materialRequest).FirstOrDefaultAsync(cancellationToken: cancellationToken);
         }
@@ -142,7 +130,6 @@ namespace PAP.Web.Shared.Requests
         public async Task<int> DeleteMaterialRequestsByIdAsync(int materialRequest, CancellationToken cancellationToken = default)
         {
             cancellationToken.ThrowIfCancellationRequested();
-            ThrowIfDisposed();
 
             var req = await MaterialRequests.Where(r => r.ID == materialRequest).FirstOrDefaultAsync(cancellationToken: cancellationToken);
             if (req != null) MaterialRequests.Remove(req);
@@ -153,7 +140,6 @@ namespace PAP.Web.Shared.Requests
         public async Task<int> AddMaterialRequestAsync(int id, MaterialRequest request, CancellationToken cancellationToken = default)
         {
             cancellationToken.ThrowIfCancellationRequested();
-            ThrowIfDisposed();
 
             var p = await Projects.FindAsync([id, cancellationToken], cancellationToken: cancellationToken) ?? throw new ArgumentNullException(nameof(id));
             p.MaterialRequests.Add(request);
@@ -164,7 +150,6 @@ namespace PAP.Web.Shared.Requests
         public async Task<int> AddDataRequestAsync(int projectId, DataRequest request, CancellationToken cancellationToken = default)
         {
             cancellationToken.ThrowIfCancellationRequested();
-            ThrowIfDisposed();
 
             var p = await Projects.FindAsync([projectId, cancellationToken], cancellationToken: cancellationToken) ?? throw new ArgumentNullException(nameof(projectId));
             p.DataRequests.Add(request);
@@ -175,7 +160,6 @@ namespace PAP.Web.Shared.Requests
         public async Task<int> UpdateDataRequestAsync(int projectId, DataRequest request, CancellationToken cancellationToken = default)
         {
             cancellationToken.ThrowIfCancellationRequested();
-            ThrowIfDisposed();
 
             var p = await Projects.FindAsync([projectId, cancellationToken], cancellationToken: cancellationToken) ?? throw new ArgumentNullException(nameof(projectId));
             var r = p.DataRequests.SingleOrDefault(r => r.ID == request.ID) ?? throw new ArgumentNullException(nameof(request));
@@ -200,7 +184,6 @@ namespace PAP.Web.Shared.Requests
         public async Task<int> AddMaterialAbstractionAsync(int projectId, MaterialAbstraction abstraction, CancellationToken cancellationToken = default)
         {
             cancellationToken.ThrowIfCancellationRequested();
-            ThrowIfDisposed();
 
             var p = await Projects.FindAsync([projectId, cancellationToken], cancellationToken: cancellationToken) ?? throw new ArgumentNullException(nameof(projectId));
 
@@ -213,7 +196,6 @@ namespace PAP.Web.Shared.Requests
         public async Task<int> AddDataAbstractionAsync(int projectId, DataAbstraction abstraction, CancellationToken cancellationToken = default)
         {
             cancellationToken.ThrowIfCancellationRequested();
-            ThrowIfDisposed();
 
             var p = await Projects.FindAsync([projectId, cancellationToken], cancellationToken: cancellationToken) ?? throw new ArgumentNullException(nameof(projectId));
 
@@ -234,7 +216,7 @@ namespace PAP.Web.Shared.Requests
 
         public async Task<int> SetMaterialListRequestStatusAsync(int materialListRequestId, RequestStatus status, CancellationToken cancellationToken = default)
         {
-            var request = await MaterialListRequests.FindAsync([materialListRequestId, cancellationToken], cancellationToken: cancellationToken) ?? throw new ArgumentNullException(nameof(materialRequestId));
+            var request = await MaterialListRequests.FindAsync([materialListRequestId, cancellationToken], cancellationToken: cancellationToken) ?? throw new ArgumentNullException(nameof(materialListRequestId));
             request.Status = status;
 
             return await SaveChangesAsync(cancellationToken);

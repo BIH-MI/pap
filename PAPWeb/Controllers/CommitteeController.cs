@@ -37,9 +37,13 @@ using System.Text.Json;
 
 namespace PAP.Web.Controllers
 {
-#pragma warning disable S6934
-    public class CommitteeController(IMapper mapper, ProjectManager projectManager, IStringLocalizer<Resource> localizer,
-        IAuthorizationService authService, PersonManager personManager) : BaseController<CommitteeController>
+    public class CommitteeController(
+        IMapper mapper, 
+        ProjectManager projectManager, 
+        IStringLocalizer<Resource> localizer,
+        IAuthorizationService authService, 
+        PersonManager personManager,
+        ILogger<CommitteeController> logger) : BaseController<CommitteeController>(logger)
     {
         private readonly ProjectManager _projectManager = projectManager;
         private readonly IStringLocalizer<Resource> _localizer = localizer;
@@ -134,7 +138,7 @@ namespace PAP.Web.Controllers
                 return RedirectToAction("Details", new { id = model.ID });
             }
 
-            var vote = await _projectManager.GetLastVoteByPersonAsync(project.ID, person!.ID);
+            var vote = await _projectManager.GetLastVoteByPersonAsync(project!.ID, person!.ID);
             if (vote != null && vote.Status == actualVote.Status && vote.Comment == actualVote.Comment)
             {
                 this.AddNotification(_localizer["MessageNoChangeOfVote"], NotificationType.Warning);
@@ -220,7 +224,7 @@ namespace PAP.Web.Controllers
         {
             var project = await _projectManager.GetAsync(id);
 
-            var votes = await _projectManager.GetVotesForPersonAsync(project.ID, personId);
+            var votes = await _projectManager.GetVotesForPersonAsync(project!.ID, personId);
             var userVote = _mapper.Map<CreateVoteViewModel>(votes.OrderBy(d => d.DateCreated).LastOrDefault()); // last vote of a user
             var options = _mapper.Map<IDictionary<string, string>>(Enum.GetValues(typeof(VoteStatus)));
             options.Remove(nameof(VoteStatus.Open));

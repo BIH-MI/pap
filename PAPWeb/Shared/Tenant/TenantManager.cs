@@ -18,7 +18,7 @@ using PAP.Web.Shared.Common;
 
 namespace PAP.Web.Shared.Tenant
 {
-    public class TenantManager(IServiceScopeFactory scopeFactory) : ManagerBase<IdentityContext, TenantStore>(scopeFactory)
+    public class TenantManager(TenantStore tenantStore) : ManagerBase<IdentityContext, TenantStore>(tenantStore)
     {
         public const string TENANT_BIOBANK = "Biobank";
         public const string TENANT_DIZ = "DIZ";
@@ -26,44 +26,36 @@ namespace PAP.Web.Shared.Tenant
 
         public async Task<ApplicationTenant> AddAsync(ApplicationTenant tenant)
         {
-            ThrowIfDisposed();
             return await Store.AddAsync(tenant);
         }
 
         public async Task<List<ApplicationTenant>> GetAllAsync()
         {
-            ThrowIfDisposed();
             return await Store.GetTenantsAsync();
         }
 
         public async Task<ApplicationTenant> UpdateAsync(ApplicationTenant tenant)
         {
-            ThrowIfDisposed();
             return await Store.UpdateAsync(tenant);
         }
 
         public async Task<List<ApplicationTenant>?> GetByEmailAsync(string email)
         {
-            ThrowIfDisposed();
             return await Store.GetTenantsBySelectorAsync(email);
         }
 
         public async Task<ApplicationTenant?> GetByIdAsync(string id)
         {
-            ThrowIfDisposed();
             return await Store.GetTenantByIdAsync(id);
         }
 
         public async Task<ApplicationTenant?> GetByNameAsync(string name)
         {
-            ThrowIfDisposed();
             return await Store.GetTenantByNameAsync(name);
         }
 
         public async Task<bool> HasTenantAsync(string userId, string tenantName)
         {
-            ThrowIfDisposed();
-
             var user = await Store.Users
                 .Where(u => u.Id == userId)
                 .FirstOrDefaultAsync();
@@ -78,7 +70,6 @@ namespace PAP.Web.Shared.Tenant
 
         public async Task<bool> HasTenantAsync(ApplicationUser user, string tenantName)
         {
-            ThrowIfDisposed();
             if (user is null)
             {
                 throw new InvalidOperationException($"User {user} not found");
@@ -89,7 +80,6 @@ namespace PAP.Web.Shared.Tenant
 
         public virtual async Task<ApplicationTenant> RemoveFromTenantAsync(ApplicationUser user, string tenant)
         {
-            ThrowIfDisposed();
             if (user is null)
             {
                 throw new InvalidOperationException($"User {user} not found");
@@ -113,7 +103,6 @@ namespace PAP.Web.Shared.Tenant
 
         public virtual async Task<IdentityResult> RemoveFromTenantsAsync(string userId, IEnumerable<string> tenants)
         {
-            ThrowIfDisposed();
             var user = await Store.Users
                 .Where(u => u.Id == userId)
                 .FirstOrDefaultAsync();
@@ -126,7 +115,6 @@ namespace PAP.Web.Shared.Tenant
 
         public virtual async Task<IdentityResult> RemoveFromTenantsAsync(ApplicationUser user, IEnumerable<string> tenants)
         {
-            ThrowIfDisposed();
             ArgumentNullException.ThrowIfNull(user);
             ArgumentNullException.ThrowIfNull(tenants);
 
@@ -145,7 +133,6 @@ namespace PAP.Web.Shared.Tenant
 
         public async Task<IdentityResult> AddToTenantAsync(string userId, string tenantName, string stdRoleName)
         {
-            ThrowIfDisposed();
             ArgumentNullException.ThrowIfNull(userId);
             ArgumentNullException.ThrowIfNull(tenantName);
 
@@ -166,8 +153,8 @@ namespace PAP.Web.Shared.Tenant
 
         public virtual async Task<IdentityResult> AddToTenantAsync(ApplicationUser user, string tenant, string stdRoleName)
         {
-            ThrowIfDisposed();
             ArgumentNullException.ThrowIfNull(user);
+
             if (await HasTenantAsync(user, tenant))
             {
                 return IdentityResult.Failed(new IdentityError() { Description = "Tenant already connected" });
@@ -197,7 +184,6 @@ namespace PAP.Web.Shared.Tenant
 
         public virtual async Task<IdentityResult> AddToTenantsAsync(string userId, IEnumerable<string> tenants, string stdRoleName)
         {
-            ThrowIfDisposed();
             var user = await Store.Users
                 .Where(u => u.Id == userId)
                 .FirstOrDefaultAsync();
@@ -210,7 +196,6 @@ namespace PAP.Web.Shared.Tenant
 
         public virtual async Task<IdentityResult> AddToTenantsAsync(ApplicationUser user, IEnumerable<string> tenants, string stdRoleName)
         {
-            ThrowIfDisposed();
             ArgumentNullException.ThrowIfNull(user);
             ArgumentNullException.ThrowIfNull(tenants);
 

@@ -26,7 +26,8 @@ namespace PAP.Web.Controllers
     public class UserTenantsController(
         UserManager userManager,
         TenantManager tenantManager,
-        IStringLocalizer<Resources.ValidationErrorMessageResource> validationlocalizer) : BaseController<UserTenantsController>
+        IStringLocalizer<Resources.ValidationErrorMessageResource> validationlocalizer,
+        ILogger<UserTenantsController> logger) : BaseController<UserTenantsController>(logger)
     {
         private readonly TenantManager _tenantManager = tenantManager;
         private readonly UserManager _userManager = userManager;
@@ -36,7 +37,7 @@ namespace PAP.Web.Controllers
         [Permission(PAPPermissions.UpdateTenants, PAPPermissions.UpdateAllTenants)]
         public async Task<IActionResult> Edit(string id, [FromServices] IAuthorizationService _authService)
         {
-            if (id is null || _userManager.Users is null || _tenantManager.Store is null)
+            if (string.IsNullOrWhiteSpace(id))
             {
                 return NotFound();
             }

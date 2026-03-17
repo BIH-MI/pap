@@ -19,10 +19,8 @@ using PAP.Web.Shared.Tenant;
 namespace PAP.Web.Controllers
 {
     // module biobankdiz
-    public class BiobankDIZController : BaseController<BiobankDIZController>
+    public class BiobankDIZController(ILogger<BiobankDIZController> logger) : BaseController<BiobankDIZController>(logger)
     {
-        public BiobankDIZController() { }
-
         // GET: BiobankDIZController/Create
         [TypeFilter<ProjectFoundFilter>(Arguments = new object[] { "id" })]
         [TypeFilter<ProjectOwnerFilter>(Arguments = new object[] { "id" })]

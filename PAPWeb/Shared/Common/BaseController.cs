@@ -14,13 +14,8 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace PAP.Web.Shared.Common
 {
-    public class BaseController<T> : Controller
-        where T : BaseController<T>
+    public abstract class BaseController<T>(ILogger<T> logger) : Controller
     {
-        private ILogger<T>? _logger;
-        protected ILogger<T> Logger => _logger ??= HttpContext.RequestServices.GetRequiredService<ILogger<T>>();
-        public BaseController()
-        {
-        }
+        protected ILogger<T> Logger { get; } = logger;
     }
 }

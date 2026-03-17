@@ -25,7 +25,12 @@ using PAP.Web.Shared.User;
 
 namespace PAP.Web.Controllers
 {
-    public class RolesController(RoleManager roleManager, IMapper mapper, UserManager userManager, IStringLocalizer<Resource> localizer) : BaseController<RolesController>
+    public class RolesController(
+        RoleManager roleManager, 
+        IMapper mapper, 
+        UserManager userManager, 
+        IStringLocalizer<Resource> localizer,
+        ILogger<RolesController> logger) : BaseController<RolesController>(logger)
     {
         // GET: Roles
         [Permission(PAPPermissions.ViewRoles)]

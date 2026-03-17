@@ -21,7 +21,10 @@ using PAP.Web.Shared.User;
 
 namespace PAP.Web.Controllers
 {
-    public class HomeController(UserManager userManager, SignInManager<ApplicationUser> _signInManager) : BaseController<HomeController>
+    public class HomeController(
+        UserManager userManager, 
+        SignInManager<ApplicationUser> _signInManager,
+        ILogger<HomeController> logger) : BaseController<HomeController>(logger)
     {
         public async Task<IActionResult> Index()
         {

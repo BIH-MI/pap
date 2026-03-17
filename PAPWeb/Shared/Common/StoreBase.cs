@@ -14,27 +14,19 @@ using Microsoft.EntityFrameworkCore;
 
 namespace PAP.Web.Shared.Common
 {
-    public class StoreBase<TContext> : DisposableBase<TContext>
+    public abstract class StoreBase<TContext>
         where TContext : DbContext
     {
-        public TContext Context { get; init; }
-
-        protected async Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)
+        protected StoreBase(TContext context)
         {
-            return await Context.SaveChangesAsync(cancellationToken);
+            Context = context;
         }
 
-        protected override void Dispose(bool disposing)
+        protected TContext Context { get; }
+
+        protected Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)
         {
-            if (disposed || Context is null)
-                return;
-
-            if (disposing)
-            {
-                Context.Dispose();
-            }
-
-            base.Dispose(disposing);
+            return Context.SaveChangesAsync(cancellationToken);
         }
     }
 }

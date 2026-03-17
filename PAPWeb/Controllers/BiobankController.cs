@@ -34,18 +34,22 @@ using PAP.Web.Shared.User;
 namespace PAP.Web.Controllers
 {
     // module biobank
-    public class BiobankController(IMapper mapper, RequestManager requestManager, ProjectManager projectManager) : BaseController<BiobankController>
+    public class BiobankController(
+        IMapper mapper, 
+        RequestManager requestManager, 
+        ProjectManager projectManager,
+        ILogger<BiobankController> logger) : BaseController<BiobankController>(logger)
     {
         // GET: BiobankController/GetMaterialRow/3
         public async Task<PartialViewResult> GetMaterialRow(CreateMaterialFormViewModel model)
         {
             var m = mapper.Map<CreateMateriaListViewModel>(model);
-            m.MaterialName = (await requestManager.GetMaterialAsync(model.SelectedMaterialID)).Name;
-            m.MaterialDescription = (await requestManager.GetMaterialAsync(model.SelectedMaterialID)).Description;
+            m.MaterialName = (await requestManager.GetMaterialAsync(model.SelectedMaterialID))?.Name ?? string.Empty;
+            m.MaterialDescription = (await requestManager.GetMaterialAsync(model.SelectedMaterialID))?.Description ?? string.Empty;
             if (model.SelectedDiseaseID.HasValue && model.SelectedDiseaseID.Value > 0)
             {
-                m.DiseaseName = (await requestManager.GetDiseaseAsync(model.SelectedDiseaseID.Value)).Name;
-                m.DiseaseDescription = (await requestManager.GetDiseaseAsync(model.SelectedDiseaseID.Value)).Description;
+                m.DiseaseName = (await requestManager.GetDiseaseAsync(model.SelectedDiseaseID.Value))?.Name;
+                m.DiseaseDescription = (await requestManager.GetDiseaseAsync(model.SelectedDiseaseID.Value))?.Description ?? string.Empty;
             }
 
             if (model.SelectedAliquotUnitID.HasValue)
@@ -81,7 +85,7 @@ namespace PAP.Web.Controllers
         public async Task<ActionResult> Create(int id)
         {
             var project = await projectManager.GetAsync(id);
-            var materialListRequests = await requestManager.GetMaterialListRequestsForProjectAsync(project.ID, RequestStatus.Created, RequestStatus.Requested);
+            var materialListRequests = await requestManager.GetMaterialListRequestsForProjectAsync(project!.ID, RequestStatus.Created, RequestStatus.Requested);
             var firstFileName = materialListRequests?.FirstOrDefault()?.File.FileName ?? string.Empty;
 
             var m = new CreateMaterialViewModel()
@@ -115,7 +119,7 @@ namespace PAP.Web.Controllers
         {
             var addedMaterials = model.AddedMaterials;
             var project = await projectManager.GetAsync(id);
-            var tenant = await tenantManager.GetByIdAsync(project.Tenant);
+            var tenant = await tenantManager.GetByIdAsync(project!.Tenant);
 
             var validatorFired = addedMaterials.Any(m => !validator.Validate(m).IsValid);
 
@@ -202,7 +206,7 @@ namespace PAP.Web.Controllers
                     materialRequest.Quantity = await requestManager.GetAliquotUnitAsync(item.SelectedAliquotUnitID.Value);
                 }
 
-                materialRequest.Material = await requestManager.GetMaterialAsync(item.SelectedMaterialID);
+                materialRequest.Material = await requestManager.GetMaterialAsync(item.SelectedMaterialID) ?? new();
 
                 await requestManager.AddMaterialRequestAsync(id, materialRequest);
             }
@@ -249,7 +253,7 @@ namespace PAP.Web.Controllers
             var project = await projectManager.GetAsync(id);
             var m = new CreateMaterialAbstractionViewModel()
             {
-                ID = project.ID,
+                ID = project!.ID,
                 Name = project.Name,
                 PublicID = project.PublicID,
                 Abstraction = new CreateMaterialFormViewModel()
@@ -278,7 +282,7 @@ namespace PAP.Web.Controllers
             [FromServices] TenantManager tenantManager)
         {
             var project = await projectManager.GetAsync(id);
-            var tenant = await tenantManager.GetByIdAsync(project.Tenant);
+            var tenant = await tenantManager.GetByIdAsync(project!.Tenant);
 
             var user = await userManager.FindByEmailAsync(User?.Identity!.Name!);
             var person = await personManager.GetByUserIdAsync(user!.Id);
@@ -305,7 +309,7 @@ namespace PAP.Web.Controllers
                 {
                     materialAbstraction.Disease = null;
                 }
-                materialAbstraction.Material = await requestManager.GetMaterialAsync(item.SelectedMaterialID);
+                materialAbstraction.Material = await requestManager.GetMaterialAsync(item.SelectedMaterialID) ?? new();
 
                 await requestManager.AddMaterialAbstractionAsync(id, materialAbstraction);
             }

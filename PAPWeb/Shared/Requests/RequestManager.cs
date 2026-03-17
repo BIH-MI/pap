@@ -13,15 +13,11 @@
 using PAP.Domain.DAL;
 using PAP.Domain.Models.PAP.Request;
 using PAP.Web.Shared.Common;
-using PAP.Web.Shared.Projects;
-using System.Collections.Generic;
 
 namespace PAP.Web.Shared.Requests
 {
-    public class RequestManager(ProjectManager projectManager, IServiceScopeFactory scopeFactory = null) : ManagerBase<PAPContext, RequestStore>(scopeFactory)
+    public class RequestManager(RequestStore requestStore) : ManagerBase<PAPContext, RequestStore>(requestStore)
     {
-        private readonly ProjectManager _projectManager = projectManager;
-
         public async Task<List<Material>> GetMaterialsAsync()
         {
             return await Store.GetMaterialsAsync();
@@ -32,12 +28,12 @@ namespace PAP.Web.Shared.Requests
             return await Store.GetDiseasesAsync();
         }
 
-        public async Task<Material> GetMaterialAsync(int id)
+        public async Task<Material?> GetMaterialAsync(int id)
         {
             return await Store.GetMaterialAsync(id);
         }
 
-        public async Task<Disease> GetDiseaseAsync(int id)
+        public async Task<Disease?> GetDiseaseAsync(int id)
         {
             return await Store.GetDiseaseAsync(id);
         }
@@ -46,6 +42,7 @@ namespace PAP.Web.Shared.Requests
         {
             return await Store.GetDataRequestsForProjectAsync(projectId, status: status);
         }
+
         public async Task<List<MaterialListRequest>> GetMaterialListRequestsForProjectAsync(int projectId, params RequestStatus[] status)
         {
             return await Store.GetMaterialListRequestsForProjectAsync(projectId, status: status);
@@ -61,7 +58,7 @@ namespace PAP.Web.Shared.Requests
             return await Store.GetMaterialRequestsForProjectAsync(projectId, status: status);
         }
 
-        public async Task<MaterialRequest> GetMaterialRequestsByIdAsync(int materialRequest)
+        public async Task<MaterialRequest?> GetMaterialRequestsByIdAsync(int materialRequest)
         {
             return await Store.GetMaterialRequestsByIdAsync(materialRequest);
         }

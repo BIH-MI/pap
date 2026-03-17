@@ -24,15 +24,17 @@ using PAP.Web.Shared.Tenant;
 
 namespace PAP.Web.Controllers
 {
-    public class TenantsController(TenantManager tenantManager, IMapper mapper, IStringLocalizer<Resource> localizer) : BaseController<TenantsController>
+    public class TenantsController(
+        TenantManager tenantManager, 
+        IMapper mapper, 
+        IStringLocalizer<Resource> localizer,
+        ILogger<TenantsController> logger) : BaseController<TenantsController>(logger)
     {
         // GET: Tenants
         [Permission(PAPPermissions.ViewTenants)]
         public async Task<IActionResult> Index()
         {
-            return tenantManager.Store is not null ?
-                        View(await tenantManager.GetAllAsync()) :
-                        Problem("Entity set 'Tenants'  is null.");
+            return View(await tenantManager.GetAllAsync());
         }
 
         // GET: Tenants/Create
@@ -67,7 +69,7 @@ namespace PAP.Web.Controllers
         [Permission(PAPPermissions.UpdateTenants)]
         public async Task<IActionResult> Edit(string id)
         {
-            if (id is null || tenantManager.Store is null)
+            if (string.IsNullOrWhiteSpace(id))
             {
                 return NotFound();
             }
