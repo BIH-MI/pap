@@ -232,6 +232,14 @@ namespace PAP.Web.Shared.Requests
             return await SaveChangesAsync(cancellationToken);
         }
 
+        public async Task<int> SetMaterialListRequestStatusAsync(int materialListRequestId, RequestStatus status, CancellationToken cancellationToken = default)
+        {
+            var request = await MaterialListRequests.FindAsync([materialListRequestId, cancellationToken], cancellationToken: cancellationToken) ?? throw new ArgumentNullException(nameof(materialRequestId));
+            request.Status = status;
+
+            return await SaveChangesAsync(cancellationToken);
+        }
+
         public async Task<int> SetDataRequestStatusAsync(int dataRequestId, RequestStatus status, CancellationToken cancellationToken = default)
         {
             var request = await DataRequests.FindAsync([dataRequestId, cancellationToken], cancellationToken: cancellationToken) ?? throw new ArgumentNullException(nameof(dataRequestId));

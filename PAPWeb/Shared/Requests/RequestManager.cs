@@ -105,6 +105,11 @@ namespace PAP.Web.Shared.Requests
             return await Store.SetMaterialRequestStatusAsync(materialRequestId, status);
         }
 
+        public async Task<int> SetMaterialListRequestStatusAsync(int materialListRequestId, RequestStatus status)
+        {
+            return await Store.SetMaterialListRequestStatusAsync(materialListRequestId, status);
+        }
+
         public async Task<int> SetDataRequestStatusAsync(int dataRequestId, RequestStatus status)
         {
             return await Store.SetDataRequestStatusAsync(dataRequestId, status);

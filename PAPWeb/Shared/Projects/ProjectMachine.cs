@@ -139,7 +139,7 @@ namespace PAP.Web.Shared.Projects
             }
             foreach (var r in materialListRequests)
             {
-                await requestManager.SetMaterialRequestStatusAsync(r.ID, RequestStatus.Completed);
+                await requestManager.SetMaterialListRequestStatusAsync(r.ID, RequestStatus.Completed);
             }
         }
 
