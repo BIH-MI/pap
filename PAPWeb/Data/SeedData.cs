@@ -28,7 +28,6 @@ namespace PAP.Web.Data
 {
     public static class SeedData
     {
-#pragma warning disable CS8602 // Dereference of a possibly null reference.
         public static async Task Initialize(IServiceProvider serviceProvider, string initialUserPwd, string initialUserEmail)
         {
             var identityContext = serviceProvider.GetRequiredService<IdentityContext>();

@@ -37,7 +37,7 @@ namespace PAP.Web.Data
 
         public static async Task Seed(IServiceProvider serviceProvider)
         {
-            using var context = serviceProvider.GetRequiredService<PAPContext>();
+            var context = serviceProvider.GetRequiredService<PAPContext>();
             await context.Database.MigrateAsync();
 
             if (!await context.Materials.AnyAsync())

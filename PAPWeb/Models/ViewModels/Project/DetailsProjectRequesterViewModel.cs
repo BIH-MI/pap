@@ -42,5 +42,7 @@ namespace PAP.Web.Models.ViewModels.Project
 
         [Display(Name = "PhoneNumber", ResourceType = typeof(Resource))]
         public string PersonTelephoneNumber { get; set; }
+
+        public bool IsServicePrincipal { get; set; }
     }
 }

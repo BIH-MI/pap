@@ -247,6 +247,7 @@ namespace PAP.Web.Models.Profiles
                 .ForMember(dest => dest.RequesterIsPI, opt => opt.MapFrom(src => src.RequesterIsPI))
                 .ForMember(dest => dest.PositionName, opt => opt.MapFrom(src => src.Position))
                 .ForMember(dest => dest.Centrum, opt => opt.MapFrom(src => src.Centrum!.Name))
+                .ForMember(dest => dest.IsServicePrincipal, opt => opt.MapFrom(src => src.Requester.PrincipalType == Domain.Models.PAP.User.PrincipalType.ServicePrincipal))
                 ;
 
             CreateMap<Project, DetailsProjectViewModel>()

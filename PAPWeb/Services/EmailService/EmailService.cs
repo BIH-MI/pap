@@ -12,6 +12,7 @@
 
 using FluentEmail.Core;
 using Microsoft.Extensions.Localization;
+using PAP.Domain.Models.PAP.User;
 using PAP.Resources;
 using PAP.Web.Controllers;
 using PAP.Web.Models.ViewModels.Email;
@@ -61,46 +62,45 @@ namespace PAP.Web.Services.EmailService
 
         public async Task<bool> SendEmailAsync(string email, string templateName, SendEmailModel model)
         {
-            if (string.IsNullOrEmpty(email))
-            {
-                return false;
-            }
+            if (string.IsNullOrEmpty(email)) return false;
 
             var user = await _userManager.FindByEmailAsync(email);
-            if (user is null || user.IsLockedOutPermanent)
-            {
-                return false;
-            }
+            if (user is null || user.IsLockedOutPermanent) return false;
 
-            // set standard values in model
+            var principal = await _personManager.GetByUserIdAsync(user.Id);
+            if (principal is null || principal.PrincipalType == PrincipalType.ServicePrincipal) return false;
+
+            // Template & Model
             model.BaseUrl = _contextAccessor.HttpContext != null
-                ? _linkGenerator.GetUriByAction(_contextAccessor.HttpContext
-                    , nameof(ProjectController.Index)
-                    , "Home"
-                    , values: new { area = "" })!.ToString()
+                ? _linkGenerator.GetUriByAction(
+                    _contextAccessor.HttpContext,
+                    nameof(ProjectController.Index),
+                    "Home",
+                    values: new { area = "" }) ?? string.Empty
                 : string.Empty;
 
             model.Salutation = _localizer["email_salutation"];
-
             model.FinalFooter = _localizer["general_dont_respond"];
-
             model.Organisation = _configuration["Organisation"]!;
-
             model.Year = DateTime.UtcNow.Year.ToString(CultureInfo.CurrentCulture);
 
-            string prefix = (Environment.GetEnvironmentVariable("ASPNETCORE_ENVIRONMENT")!.ToLower(CultureInfo.CurrentCulture)).Equals("Development", StringComparison.CurrentCultureIgnoreCase) ? "[PAP-TEST]" : "";
+            string prefix = Environment.GetEnvironmentVariable("ASPNETCORE_ENVIRONMENT")?
+                                .Equals("Development", StringComparison.OrdinalIgnoreCase) == true
+                            ? "[PAP-TEST]" : "";
+
             var emailMessage = FluentEmailFactory
                 .Create()
                 .To(email)
                 .Subject($"{prefix} {model.Subject}")
-                .UsingTemplateFromFile(Path.Combine(Directory.GetCurrentDirectory(), $"EmailTemplates{Path.DirectorySeparatorChar}{templateName}.cshtml"), model, true);
+                .UsingTemplateFromFile(
+                    Path.Combine(Directory.GetCurrentDirectory(), $"EmailTemplates{Path.DirectorySeparatorChar}{templateName}.cshtml"),
+                    model,
+                    true)
+                .PlaintextAlternativeUsingTemplateFromFile(
+                    Path.Combine(Directory.GetCurrentDirectory(), $"EmailTemplates{Path.DirectorySeparatorChar}{templateName}.txt"),
+                    model);
 
-            // add plain text alternative
-            emailMessage.PlaintextAlternativeUsingTemplateFromFile(Path.Combine(Directory.GetCurrentDirectory(), $"EmailTemplates{Path.DirectorySeparatorChar}{templateName}.txt"), model);
-
-            // .UsingTemplateFromEmbedded($"PAP.Web.EmailTemplates.{templateName}.cshtml", model, Assembly.GetExecutingAssembly(), true);
             var result = await emailMessage.SendAsync();
-
             return result.Successful;
         }
 
@@ -259,8 +259,6 @@ namespace PAP.Web.Services.EmailService
         public async Task ProjectCreatedAsync(string projectName, string publicId, string email)
         {
             var person = await _personManager.GetByEmailAsync(email);
-            if (person!.PrincipalType == Domain.Models.PAP.User.PrincipalType.ServicePrincipal) return;
-
             var emailCulture = await _userManager.GetPrefferredLanguageAsync(email);
 
             await WithCultureAsync(emailCulture, async () =>

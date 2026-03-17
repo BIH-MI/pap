@@ -61,7 +61,7 @@ namespace PAP.Web.Shared.Person
         {
             ArgumentNullException.ThrowIfNull(principalId);
 
-            return await Persons.FirstOrDefaultAsync(p => p.PrincipalId.Equals(principalId));
+            return await Persons.FirstOrDefaultAsync(p => p.PrincipalId == principalId);
         }
 
         public async Task<UserModels.Person?> GetByEmailAsync(string email)

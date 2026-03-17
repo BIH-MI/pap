@@ -23,10 +23,14 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+using PAP.Web.Models.ViewModels.Email;
+
 namespace PAP.Web.Services.EmailService
 {
     public interface IEmailService
     {
+        public Task<bool> SendEmailAsync(string email, string templateName, SendEmailModel model);
+
         public Task WelcomeAndComfirmAsync(string email, string link);
         public Task WelcomeAndComfirmManualAsync(string email, string link);
         public Task WelcomeAsync(string email);

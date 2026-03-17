@@ -225,7 +225,7 @@ builder.Services.AddMvc(o =>
         factory.Create(typeof(Resource));
 });
 
-// AutoMapper - gezielter statt ganze AppDomain
+// AutoMapper
 builder.Services.AddAutoMapper(
     _ => { },
     typeof(Program).Assembly,
@@ -271,7 +271,7 @@ builder.Services.AddFluentEmail(emailOptions.From, emailOptions.FromName)
             : SecureSocketOptions.None
     });
 
-builder.Services.AddTransient<IEmailService, EmailService>();
+builder.Services.AddScoped<IEmailService, EmailService>();
 
 // Validation
 builder.Services.AddFluentValidationAutoValidation()
@@ -368,7 +368,7 @@ foreach (var asm in assemblies)
         version);
 }
 
-// Vorsichtigeres Config-Logging nur in Development
+// only in Development
 if (app.Environment.IsDevelopment())
 {
     foreach (var c in builder.Configuration.AsEnumerable())
@@ -413,25 +413,25 @@ using (var scope = app.Services.CreateScope())
 
         await SeedData.SeedPAPDb(services);
 
-        var discriminator = app.Services
+        var discriminator = services
             .GetRequiredService<IOptions<DataProtectionOptions>>()
             .Value.ApplicationDiscriminator;
 
         logger.LogInformation("ApplicationDiscriminator: {ApplicationDiscriminator}", discriminator);
     }
 
-    if (services.GetRequiredService<IEmailService>() is EmailService email)
+    if (services.GetRequiredService<IEmailService>() is EmailService emailService)
     {
-        await email.SendEmailAsync(
-            string.IsNullOrWhiteSpace(adminEmail) ? string.Empty : adminEmail,
-            EmailService.EMAILGENERIC,
-            new SendEmailModel
-            {
-                Fullname = "Administrator",
-                Header = "Application started",
-                Message = "PAP has been started",
-                Subject = "PAP"
-            });
+        await emailService.SendEmailAsync(
+        string.IsNullOrWhiteSpace(adminEmail) ? string.Empty : adminEmail,
+        EmailService.EMAILGENERIC,
+        new SendEmailModel
+        {
+            Fullname = "Administrator",
+            Header = "Application started",
+            Message = "PAP has been started",
+            Subject = "PAP"
+        });
     }
 }
 
