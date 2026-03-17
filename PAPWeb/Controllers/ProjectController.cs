@@ -153,6 +153,7 @@ namespace PAP.Web.Controllers
         // GET: Project/Edit
         [HttpPost]
         [TypeFilter<ProjectOwnerFilter>(Arguments = ["id"])]
+        [TypeFilter<ProjectFoundFilter>(Arguments = ["id"])]
         [Permission(PAPPermissions.UpdateRequests)]
         public async Task<IActionResult> Edit(EditProjectViewModel model, int id, string returnUrl = "~/")
         {
@@ -160,6 +161,7 @@ namespace PAP.Web.Controllers
             {
                 ViewData["returnUrl"] = returnUrl;
                 ViewData["id"] = id;
+
                 return View(model);
             }
 
