@@ -2064,4 +2064,7 @@
   <data name="LoginInfo" xml:space="preserve">
     <value></value>
   </data>
+  <data name="ExternalRequest" xml:space="preserve">
+    <value>Externe Anfrage</value>
+  </data>
 </root>

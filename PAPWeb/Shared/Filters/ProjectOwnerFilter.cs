@@ -28,6 +28,7 @@ namespace PAP.Web.Shared.Filters
         public override void OnActionExecuting(ActionExecutingContext context)
         {
             var project = GetProject(context);
+
             if (context.Controller is Controller controller)
             {
                 if (project == null)
@@ -41,7 +42,19 @@ namespace PAP.Web.Shared.Filters
                 }
                 else
                 {
-                    if (!project.Requester.Email.Equals(context.HttpContext?.User?.Identity?.Name))
+                    var currentUserEmail = context.HttpContext?.User?.Identity?.Name;
+
+                    var isRequester =
+                        !string.IsNullOrWhiteSpace(currentUserEmail) &&
+                        string.Equals(project.Requester?.Email, currentUserEmail, StringComparison.OrdinalIgnoreCase);
+
+                    var isCoordinatorOfExternalProject =
+                        project.Requester?.PrincipalType == Domain.Models.PAP.User.PrincipalType.ServicePrincipal &&
+                        project.Coordinators.Any(c =>
+                            !string.IsNullOrWhiteSpace(c.Email) &&
+                            string.Equals(c.Email, currentUserEmail, StringComparison.OrdinalIgnoreCase));
+
+                    if (!isRequester && !isCoordinatorOfExternalProject)
                     {
                         controller.AddNotification(Resource.MessageProjectNotRequester, NotificationType.Warning);
                         context.Result = new RedirectToRouteResult(

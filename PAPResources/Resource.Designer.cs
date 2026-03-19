@@ -1888,6 +1888,15 @@ namespace PAP.Resources {
         }
         
         /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Externe Anfrage ähnelt.
+        /// </summary>
+        public static string ExternalRequest {
+            get {
+                return ResourceManager.GetString("ExternalRequest", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Faxnummer ähnelt.
         /// </summary>
         public static string FaxNumber {

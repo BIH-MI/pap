@@ -68,6 +68,7 @@ namespace PAP.Web.Models.Profiles
                 .ForMember(dest => dest.Name, opt => opt.MapFrom(src => src.Name))
                 .ForMember(dest => dest.SuperiorEmailComfirm, opt => opt.MapFrom(src => src.SuperiorEmail))
                 .ForMember(dest => dest.CentrumsList, opt => opt.Ignore())
+                .ForMember(dest => dest.RequesterIsServicePrincipal, opt => opt.MapFrom(src => src.Requester.PrincipalType == Domain.Models.PAP.User.PrincipalType.ServicePrincipal))
 
                 .AfterMap<TenantValueAction>()
                 .AfterMap<LoadOtherCentrumAfterMapEditModel>()

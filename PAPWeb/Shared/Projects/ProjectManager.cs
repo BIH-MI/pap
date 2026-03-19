@@ -200,6 +200,11 @@ namespace PAP.Web.Shared.Projects
             return await Task.FromResult(newId);
         }
 
+        public async Task SetPetnameAsync(int projectId, string petname, CancellationToken cancellationToken = default)
+        {
+            await Store.SetPetnameAsync(projectId, petname, cancellationToken);
+        }
+
         public async Task SetPublicIdAsync(int projectId, string publicId)
         {
             await Store.SetPublicIdAsync(projectId, publicId);
@@ -390,6 +395,20 @@ namespace PAP.Web.Shared.Projects
             params ProjectStatus[] excluded)
         {
             var projects = await Store.GetCoordinatedForStatusAsync(user, status, excluded: excluded);
+
+            if (tenantIds is { Length: > 0 })
+                projects = [.. projects.Where(p => tenantIds.Contains(p.Tenant))];
+
+            return projects;
+        }
+
+        public async Task<List<Project>> GetCoordinatedServicePrincipalProjectsAsync(
+            ApplicationUser user,
+            ProjectStatus status = ProjectStatus.Unknown,
+            string[]? tenantIds = null,
+            params ProjectStatus[] excluded)
+        {
+            var projects = await Store.GetCoordinatedServicePrincipalProjectsAsync(user, status, excluded: excluded);
 
             if (tenantIds is { Length: > 0 })
                 projects = [.. projects.Where(p => tenantIds.Contains(p.Tenant))];

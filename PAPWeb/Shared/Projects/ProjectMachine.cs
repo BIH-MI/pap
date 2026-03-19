@@ -15,6 +15,7 @@ using Microsoft.CodeAnalysis;
 using PAP.Domain.Models.PAP.Request;
 using PAP.Web.Models.GitLab;
 using PAP.Web.Models.RedCap;
+using PAP.Web.Services.Common;
 using PAP.Web.Services.EmailService;
 using PAP.Web.Services.ExternalDataService;
 using PAP.Web.Shared.Authorization;
@@ -37,7 +38,8 @@ namespace PAP.Web.Shared.Projects
         IExternalService<ProjectTemplate, UpdateIssueModel, GitLabIssue> gitLabService,
         IExternalService<ProjectRecord, ProjectRecord, ProjectRecord> redcapService,
         ILogger<ProjectMachine> logger,
-        IMapper automapper
+        IMapper automapper,
+        IProjectAliasService sut
         )
     {
         public enum ProjectTriggers
@@ -200,6 +202,13 @@ namespace PAP.Web.Shared.Projects
                 string newPublicId = await projectManager.CreatePublicIdAsync(tenant!.Name, tenant!.Id);
                 await projectManager.SetPublicIdAsync(p.ID, newPublicId);
 
+
+                if (string.IsNullOrWhiteSpace(p.Petname)) // external projects have a petname
+                {
+                    var petname = sut.CreatePetName(newPublicId);
+                    await projectManager.SetPetnameAsync(p.ID, petname);
+                }
+
                 await emailService.ProjectCreatedAsync(p.Name, p.PublicID, p.Requester.Email);
 
                 if (!p.RequesterIsPI && !string.IsNullOrEmpty(p.SuperiorEmail))
@@ -304,10 +313,15 @@ namespace PAP.Web.Shared.Projects
         private async Task OnEntryFromChangeNeeded()
         {
             var p = await projectManager.GetAsync(_projectId);
-            var user = await userManager.FindByIdAsync(p.Requester.PrincipalId);
-            var reason = p.Timeline.Count > 0 ? p.Timeline.ToList()[p.Timeline.Count - 1].Comment : "-";
+            var servicePrincipal = await userManager.GetServicePrincipalAsync(p!.Requester.PrincipalId);
+            
+            if (servicePrincipal is null)
+            {
+                var user = await userManager.FindByIdAsync(p.Requester.PrincipalId);
+                var reason = p.Timeline.Count > 0 ? p.Timeline.ToList()[p.Timeline.Count - 1].Comment : "-";
 
-            await emailService.ProjectChangeNeededAsync(p.Name, p.PublicID, reason ?? string.Empty, user!.Email);
+                await emailService.ProjectChangeNeededAsync(p.Name, p.PublicID, reason ?? string.Empty, user!.Email);
+            }
         }
 
 

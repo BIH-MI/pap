@@ -32,6 +32,7 @@ using PAP.Web.Extensions;
 using PAP.Web.Models.ModelBinder;
 using PAP.Web.Models.ViewModels.Email;
 using PAP.Web.Services.BackgroundServices;
+using PAP.Web.Services.Common;
 using PAP.Web.Services.EmailService;
 using PAP.Web.Services.Ldap;
 using PAP.Web.Shared.Authentication;
@@ -237,6 +238,7 @@ builder.Services.AddPapManagersAndStores();
 builder.Services.AddAuth(builder.Configuration);
 builder.Services.AddPapServicePrincipals();
 builder.Services.AddPapBackgroundConsumers(builder.Configuration);
+builder.Services.AddScoped<IProjectAliasService, ProjectAliasService>();
 
 // Razor / Email
 builder.Services.AddRazorLightEngine(() => new RazorLightEngineBuilder()

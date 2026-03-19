@@ -18,13 +18,10 @@ using PAP.Domain.Models.Identity;
 
 namespace PAP.Web.Shared.User
 {
-    public class UserStore : UserStore<ApplicationUser, ApplicationRole, IdentityContext,
-        string, ApplicationUserClaim, ApplicationUserRoleTenant, ApplicationUserLogin, ApplicationUserToken, ApplicationRoleClaim>
+    public class UserStore(IdentityContext context, IdentityErrorDescriber? describer = null) : UserStore<ApplicationUser, ApplicationRole, IdentityContext,
+        string, ApplicationUserClaim, ApplicationUserRoleTenant, ApplicationUserLogin, ApplicationUserToken, ApplicationRoleClaim>(context, describer)
     {
-        public UserStore(IdentityContext context, IdentityErrorDescriber? describer = null)
-            : base(context, describer)
-        {
-        }
+        private DbSet<ServicePrincipal> ServicePrincipals => Context.Set<ServicePrincipal>();
 
         public Task SetLastActiveAsync(ApplicationUser user, DateTimeOffset date)
         {
@@ -71,10 +68,17 @@ namespace PAP.Web.Shared.User
         public async Task<ApplicationUser?> FindByADNameAsync(string adusername, CancellationToken cancellationToken = default)
         {
             cancellationToken.ThrowIfCancellationRequested();
-            ThrowIfDisposed();
             ArgumentNullException.ThrowIfNull(adusername);
 
             return await Users.Where(u => u.ADUserName!.ToLower() == adusername.ToLower()).FirstOrDefaultAsync(cancellationToken);
+        }
+
+        public async Task<ServicePrincipal?> FindServicePrinipalAsync(string principalId, CancellationToken cancellationToken = default)
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+            ArgumentNullException.ThrowIfNullOrWhiteSpace(principalId);
+
+            return await ServicePrincipals.FindAsync([principalId, cancellationToken], cancellationToken: cancellationToken);
         }
 
         /// <summary>

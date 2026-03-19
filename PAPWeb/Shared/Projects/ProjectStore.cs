@@ -98,17 +98,11 @@ namespace PAP.Web.Shared.Projects
             CancellationToken cancellationToken = default)
         {
             cancellationToken.ThrowIfCancellationRequested();
-
             ArgumentNullException.ThrowIfNull(user);
 
-            var query =
-                from person in Persons
-                where person.PrincipalId.Equals(user.Id)
-                from project in Projects
-                where (project.PrimaryCoordinator == person) || (project.SecondaryCoordinator == person)
-                select project;
-
-            return query;
+            return Projects.Where(project =>
+                (project.PrimaryCoordinator != null && project.PrimaryCoordinator.PrincipalId == user.Id) ||
+                (project.SecondaryCoordinator != null && project.SecondaryCoordinator.PrincipalId == user.Id));
         }
 
         public async Task<List<Centrum>> GetCentrumsAsync(CancellationToken cancellationToken = default)
@@ -319,6 +313,16 @@ namespace PAP.Web.Shared.Projects
             await SaveChangesAsync(cancellationToken);
 
             return project;
+        }
+
+        public async Task SetPetnameAsync(int projectId, string petname,
+            CancellationToken cancellationToken = default)
+        {
+            var project = await GetInternalAsync(projectId, cancellationToken);
+            ArgumentNullException.ThrowIfNull(project);
+
+            project.Petname = petname;
+            await UpdateInternalAsync(project, cancellationToken);
         }
 
         public async Task SetPublicIdAsync(
@@ -761,10 +765,55 @@ namespace PAP.Web.Shared.Projects
             else return await GetOwn(user, cancellationToken).Where(p => p.Status == status).ToListAsync(cancellationToken: cancellationToken);
         }
 
-        public async Task<List<Project>> GetCoordinatedForStatusAsync(ApplicationUser user, ProjectStatus status, CancellationToken cancellationToken = default, params ProjectStatus[] excluded)
+        public async Task<List<Project>> GetCoordinatedForStatusAsync(
+            ApplicationUser user,
+            ProjectStatus status,
+            CancellationToken cancellationToken = default,
+            params ProjectStatus[] excluded)
         {
-            if (status == ProjectStatus.Unknown) return await GetCoordinated(user, cancellationToken).Where(s => !excluded.Any(e => s.Status == e)).ToListAsync(cancellationToken: cancellationToken);
-            else return await GetCoordinated(user, cancellationToken).Where(p => p.Status == status).Where(s => !excluded.Any(e => s.Status == e)).ToListAsync(cancellationToken: cancellationToken);
+            ArgumentNullException.ThrowIfNull(user);
+            cancellationToken.ThrowIfCancellationRequested();
+
+            excluded ??= [];
+
+            var query = GetCoordinated(user, cancellationToken);
+
+            if (status != ProjectStatus.Unknown)
+            {
+                query = query.Where(p => p.Status == status);
+            }
+
+            if (excluded.Length > 0)
+            {
+                query = query.Where(p => !excluded.Contains(p.Status));
+            }
+
+            return await query.ToListAsync(cancellationToken);
+        }
+
+        public async Task<List<Project>> GetCoordinatedServicePrincipalProjectsAsync(
+            ApplicationUser user,
+            ProjectStatus status,
+            IReadOnlyCollection<ProjectStatus> excluded,
+            CancellationToken cancellationToken = default)
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+            ArgumentNullException.ThrowIfNull(user);
+
+            var query = GetCoordinated(user, cancellationToken)
+                .Where(p => p.Requester.PrincipalType == UserModels.PrincipalType.ServicePrincipal);
+
+            if (status != ProjectStatus.Unknown)
+            {
+                query = query.Where(p => p.Status == status);
+            }
+
+            if (excluded.Count > 0)
+            {
+                query = query.Where(p => !excluded.Contains(p.Status));
+            }
+
+            return await query.ToListAsync(cancellationToken);
         }
     }
 }

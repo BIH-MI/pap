@@ -22,7 +22,7 @@ namespace PAP.Web.Models.ViewModels.Project
     {
         [Display(Name = "ProjectName", ResourceType = typeof(Resource))]
         [Required(AllowEmptyStrings = false)]
-        public string Name { get; set; }
+        public string Name { get; set; } = string.Empty;
 
         [Display(Name = "Superior", ResourceType = typeof(Resource))]
         [RequiredIfValue(nameof(RequesterIsPI), false, ErrorMessageResourceName = "FieldRequiredIfOtherFieldValue", ErrorMessageResourceType = typeof(ValidationErrorMessageResource))]
@@ -30,7 +30,7 @@ namespace PAP.Web.Models.ViewModels.Project
 
         [Display(Name = "StudyCode", ResourceType = typeof(Resource))]
         [StringLength(10, ErrorMessageResourceName = "MaxLengthAttribute", ErrorMessageResourceType = typeof(ValidationErrorMessageResource))]
-        public string StudyCode { get; set; }
+        public string StudyCode { get; set; } = string.Empty;
 
         [Display(Name = "SuperiorEmail", ResourceType = typeof(Resource))]
         [RequiredIfValue(nameof(RequesterIsPI), false, ErrorMessageResourceName = "FieldRequiredIfOtherFieldValue", ErrorMessageResourceType = typeof(ValidationErrorMessageResource))]
@@ -130,6 +130,8 @@ namespace PAP.Web.Models.ViewModels.Project
         public int EthicsCommitteeFileNamesCount => EthicsCommitteeFileNames.Count;
 
         [Display(Name = "Tenant", ResourceType = typeof(Resource))]
-        public string Tenant { get; set; }
+        public string Tenant { get; set; } = string.Empty;
+
+        public bool RequesterIsServicePrincipal { get; set; }
     }
 }

@@ -2061,4 +2061,7 @@
   <data name="OwnVote" xml:space="preserve">
     <value>Own vote</value>
   </data>
+  <data name="ExternalRequest" xml:space="preserve">
+    <value>External request</value>
+  </data>
 </root>

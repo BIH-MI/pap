@@ -137,11 +137,6 @@ namespace PAP.Web.Controllers
             ViewData["returnUrl"] = returnUrl;
 
             var project = await projectManager.GetAsync(id);
-            if (!project!.Requester.Email.Equals(HttpContext?.User?.Identity?.Name))
-            {
-                return BadRequest($"User {project.Requester.Email} not assigned to project.");
-            }
-
             var model = mapper.Map<EditProjectViewModel>(project);
             model.CentrumsList.InsertRange(0, await projectManager.GetCentrumsAsync());
 
@@ -150,7 +145,7 @@ namespace PAP.Web.Controllers
             return View(model);
         }
 
-        // GET: Project/Edit
+        // POST: Project/Edit
         [HttpPost]
         [TypeFilter<ProjectOwnerFilter>(Arguments = ["id"])]
         [TypeFilter<ProjectFoundFilter>(Arguments = ["id"])]
@@ -170,12 +165,6 @@ namespace PAP.Web.Controllers
             if (person is null)
             {
                 return View(model);
-            }
-
-            var p = person.Projects.FirstOrDefault(p => p.ID == id);
-            if (p is null)
-            {
-                return BadRequest($"User {person.Email} not assigned to project.");
             }
 
             var newValues = mapper.Map<Project>(model, options => options.SetProjectId(id));
@@ -242,6 +231,9 @@ namespace PAP.Web.Controllers
                         break;
                     case ProjectViewFilter.UnAssigned:
                         rawProjects = await projectManager.GetNotCoordinated(tenantIds: [.. tenantIdsCoord], excluded: ProjectStatus.Draft).ToListAsync();
+                        break;
+                    case ProjectViewFilter.External:
+                        rawProjects = await projectManager.GetCoordinatedServicePrincipalProjectsAsync(currentUser!, ProjectStatus.Draft, tenantIds: [.. tenantIdsCoord]);
                         break;
                 }
             }

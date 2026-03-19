@@ -74,6 +74,22 @@ namespace PAP.Web.Shared.Person
             return await Persons.FindAsync(personId);
         }
 
+        public async Task<(PrincipalType PrincipalType, string PrincipalId)?> GetPrincipalReferenceByPersonIdAsync(
+            string personId,
+            CancellationToken cancellationToken = default)
+        {
+            var person = await Persons
+                    .AsNoTracking()
+                    .FirstOrDefaultAsync(p => p.PrincipalId == personId, cancellationToken);
+
+            if (person is null)
+            {
+                return null;
+            }
+
+            return (person.PrincipalType, person.PrincipalId);
+        }
+
         public async Task<bool> AddPersonLabelAsync(int personId, string labelText, LabelType labelType, int? projectId)
         {
             if (personId <= 0)

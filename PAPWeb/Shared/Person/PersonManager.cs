@@ -50,6 +50,13 @@ namespace PAP.Web.Shared.Person
             return await Store.GetByPersonIdAsync(personId);
         }
 
+        public async Task<(PrincipalType PrincipalType, string PrincipalId)?> GetPrincipalReferenceByPersonIdAsync(
+            string personId,
+            CancellationToken cancellationToken = default)
+        {
+            return await Store.GetPrincipalReferenceByPersonIdAsync(personId, cancellationToken);
+        }
+
         public async Task<bool> AddPersonLabelAsync(int personId, string labelText, LabelType labelType, int? projectId)
         {
             return await Store.AddPersonLabelAsync(personId, labelText, labelType, projectId);

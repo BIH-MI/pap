@@ -14,6 +14,8 @@
 
 @{
     var userIsProjectCoordinator = (ViewData["UserIsProjectCoordinator"] as bool?) ?? false;
+    var requesterIsServicePrincipal = (ViewData["RequesterIsServicePrincipal"] as bool?) ?? false;
+
     var userIsRequester = (ViewData["UserIsRequester"] as bool?) ?? false;
 
     var canUpdateRequests = await _authService.AuthorizePermissionAsync(
@@ -49,7 +51,7 @@
         var isReopen = triggerEnum == ProjectMachine.ProjectTriggers.Reopen;
 
         // --- Authorization logic ---
-        if (isBeginReview && !userIsRequester)
+        if (isBeginReview && (!userIsRequester && !(userIsProjectCoordinator && requesterIsServicePrincipal)))
         {
             continue; // Do not show button
         }

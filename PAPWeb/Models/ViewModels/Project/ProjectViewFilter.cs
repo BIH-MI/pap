@@ -18,6 +18,7 @@ namespace PAP.Web.Models.ViewModels.Project
         My,
         All,
         UnAssigned,
-        Assigned
+        Assigned,
+        External
     }
 }

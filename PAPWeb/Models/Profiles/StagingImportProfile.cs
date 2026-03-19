@@ -36,7 +36,7 @@ namespace PAP.Web.Models.Profiles
                 .ForMember(d => d.ContributingInstitution, opt => opt.Ignore())
                 .ForMember(d => d.Superior, opt => opt.Ignore())
                 .ForMember(d => d.SuperiorEmail, opt => opt.Ignore())
-                .ForMember(d => d.RequesterIsPI, opt => opt.Ignore())
+                .ForMember(d => d.RequesterIsPI, opt => opt.MapFrom(d => true))
                 .ForMember(d => d.ResearchPartner, opt => opt.Ignore())
                 .ForMember(d => d.ConsentDetails, opt => opt.Ignore())
                 .ForMember(d => d.InternalComment, opt => opt.Ignore())
