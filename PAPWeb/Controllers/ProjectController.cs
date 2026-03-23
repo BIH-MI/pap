@@ -397,9 +397,6 @@ namespace PAP.Web.Controllers
             {
                 await projectMachine.SetTriggerAsync(model.Trigger);
 
-                // the operation before needs more time internally than only settrigger
-                // that's why we wate a moment to prevent change tracking exceptions,
-                // e. g. see https://github.com/mjrousos/MultiThreadedEFCoreSample
                 await projectManager.AddTimeLineEntry(id, projectMachine.GetStatus(), User.Identity!.Name!, model.Comment!);
 
                 this.AddNotification(localizer["StatusChanged"], NotificationType.Success);

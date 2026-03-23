@@ -9,25 +9,75 @@ namespace PAP.Web.Services.Common
     {
         private static readonly string[] Adjectives =
         [
-            "klar", "still", "rasch", "hell", "wild", "treu", "klug", "leise",
-            "stark", "kuehn", "fein", "tapfer", "sicher", "sanft", "frostig", "neblig",
-            "sonnig", "mutig", "flink", "ruhig", "edel", "fern", "wach", "frisch",
-            "bunt", "ernst", "frei", "weich", "fest", "zart", "weise", "kuhl"
+            "clear", "silent", "swift", "bright", "wild", "loyal", "clever", "quiet",
+            "strong", "bold", "fine", "brave", "steady", "gentle", "frosty", "foggy",
+            "sunny", "courageous", "quick", "calm", "noble", "distant", "alert", "fresh",
+            "colorful", "serious", "free", "soft", "firm", "delicate", "wise", "cool",
+
+            "sharp", "smooth", "rough", "warm", "cold", "hot", "chilly", "icy",
+            "dusty", "dry", "wet", "noisy", "silent", "loud", "faint", "deep",
+            "shallow", "vast", "narrow", "wide", "thick", "thin", "heavy", "light",
+
+            "rapid", "slow", "eager", "lazy", "happy", "sad", "angry", "kind",
+            "cruel", "friendly", "hostile", "bright", "dark", "dim", "glowing", "dull",
+
+            "clean", "dirty", "pure", "rough", "smooth", "tough", "fragile", "solid",
+            "liquid", "gaseous", "stable", "unstable", "simple", "complex", "rich", "poor",
+
+            "modern", "ancient", "young", "old", "new", "used", "early", "late",
+            "open", "closed", "full", "empty"
         ];
 
         private static readonly string[] Nouns =
         [
-            "luchs", "otter", "falke", "biber", "rabe", "fink", "hirsch", "dachs",
-        "fuchs", "eule", "kranich", "wolf", "milan", "reiher", "storch", "taucher",
-        "stern", "quarz", "fjord", "hafen", "pfad", "wald", "strom", "ufer",
-        "mond", "tau", "funke", "fels", "hain", "bogen", "anker", "grat"
+            "lynx", "otter", "falcon", "beaver", "raven", "finch", "deer", "badger",
+            "fox", "owl", "crane", "wolf", "kite", "heron", "stork", "diver",
+
+            "lion", "tiger", "leopard", "cheetah", "panther", "jaguar", "hyena", "wolf",
+            "dog", "cat", "mouse", "rat", "squirrel", "rabbit", "hare", "bat",
+
+            "bear", "panda", "koala", "kangaroo", "wallaby", "wombat", "platypus", "sloth",
+            "monkey", "ape", "gorilla", "chimpanzee", "lemur", "weasel", "ferret", "marten",
+
+            "horse", "donkey", "zebra", "camel", "llama", "alpaca", "buffalo", "bison",
+            "goat", "sheep", "pig", "boar", "cow", "ox", "yak", "reindeer",
+
+            "eagle", "hawk", "vulture", "sparrow", "robin", "crow", "magpie", "swallow",
+            "parrot", "peacock", "penguin", "seagull", "albatross", "woodpecker", "duck", "goose",
+
+            "shark", "whale", "dolphin", "seal", "walrus", "octopus", "squid", "crab",
+            "lobster", "shrimp", "jellyfish", "starfish", "eel", "salmon", "trout", "pike"
         ];
 
         private static readonly HashSet<string> GermanStopWords = new(StringComparer.OrdinalIgnoreCase)
         {
             "der", "die", "das", "und", "oder", "fuer", "für", "mit", "von", "im", "in",
             "am", "an", "zu", "zur", "zum", "des", "den", "dem", "ein", "eine", "einer",
-            "einem", "einen", "eines", "auf", "aus", "bei", "nach", "ueber", "über", "unter"
+            "einem", "einen", "eines", "auf", "aus", "bei", "nach", "ueber", "über", "unter",
+
+            "a", "an", "the", "and", "or", "but", "if", "then", "else",
+            "of", "to", "in", "on", "at", "by", "for", "with", "about",
+            "against", "between", "into", "through", "during", "before", "after",
+            "above", "below", "from", "up", "down", "out", "off", "over", "under",
+
+            "again", "further", "once", "here", "there", "when", "where", "why", "how",
+
+            "all", "any", "both", "each", "few", "more", "most", "other", "some", "such",
+            "no", "nor", "not", "only", "own", "same", "so", "than", "too", "very",
+
+            "can", "will", "just", "should", "now",
+
+            "is", "am", "are", "was", "were", "be", "been", "being",
+            "have", "has", "had", "having",
+            "do", "does", "did", "doing",
+
+            "i", "me", "my", "mine", "myself",
+            "you", "your", "yours", "yourself", "yourselves",
+            "he", "him", "his", "himself",
+            "she", "her", "hers", "herself",
+            "it", "its", "itself",
+            "we", "us", "our", "ours", "ourselves",
+            "they", "them", "their", "theirs", "themselves"
         };
 
         private readonly SlugHelper _slugHelper = new(new SlugHelperConfiguration
