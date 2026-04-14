@@ -18,8 +18,10 @@
 @inject UserManager usermananer
 
 @{
-    var responseUrl = string.IsNullOrEmpty(Context.Request.Path) ? "~/" :
-        $"~{Context.Request.Path.Value}{Context.Request.QueryString}";
+    var responseUrl = string.IsNullOrEmpty(Context.Request.Path)
+        ? "/"
+        : $"{Context.Request.Path}{Context.Request.QueryString}";
+
     ViewData["responseUrl"] = responseUrl;
 
     var lang = Thread.CurrentThread.CurrentUICulture.Name;

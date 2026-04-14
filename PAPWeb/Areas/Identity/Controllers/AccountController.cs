@@ -223,11 +223,12 @@ namespace PAP.Web.Areas.Identity.Controllers
         //
         // POST: /Account/LogOff
         [HttpPost]
-        public async Task<IActionResult>? LogOff()
+        public async Task<IActionResult>? LogOff(string? returnUrl = null)
         {
             await signInManager.SignOutAsync();
             Logger.LogInformation(4, "User logged out.");
-            return RedirectToLocal("~/");
+
+            return RedirectToLocal(returnUrl);
         }
 
         //
@@ -908,9 +909,9 @@ namespace PAP.Web.Areas.Identity.Controllers
 
         private IActionResult RedirectToLocal(string? returnUrl)
         {
-            if (Url.IsLocalUrl(returnUrl))
+            if (!string.IsNullOrEmpty(returnUrl) && Url.IsLocalUrl(returnUrl))
             {
-                return Redirect(returnUrl);
+                return LocalRedirect(returnUrl);
             }
             else
             {

@@ -34,10 +34,10 @@
                 <div class="progress-bar bg-success" id="autologoutbar" role="progressbar" aria-label="auto logout bar" style="width: 100%;" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100">
                 </div>
             </div>
-        <div>
+        </div>
     </li>
     <li class="nav-item">
-        <form class="form-inline" id="logoutForm" asp-area="Identity" asp-controller="Account" asp-action="LogOff" asp-route-returnUrl="@Model)">
+        <form class="form-inline" id="logoutForm" asp-area="Identity" asp-controller="Account" asp-action="LogOff" asp-route-returnUrl="@Model" method="post">
             <button type="submit" class="btn p-0 pt-2" title="Logout"><i class="bi bi-box-arrow-right" style="font-size: 2rem;"></i></button>
         </form>
     </li>
@@ -52,6 +52,10 @@
 
 @Html.PartialSectionScripts(
     @<script type="text/javascript">
+         document.addEventListener("DOMContentLoaded", function () {
+             sessionStorage.removeItem("sessionExpired");
+         });
+
         var minutes = @CookieOptions.Get(Microsoft.AspNetCore.Identity.IdentityConstants.ApplicationScheme).ExpireTimeSpan.Minutes;
         var date = new Date(minutes * 60 * 1000);
         date.setHours(0);
@@ -76,7 +80,12 @@
             if (date.getMinutes() == 0 && date.getSeconds() == 0)
             {
                 this.clearInterval(interval);
-            $("#logoutForm").submit();
+
+                if (!sessionStorage.getItem("sessionExpired"))
+                {
+                    sessionStorage.setItem("sessionExpired", "true");
+                    window.location.reload();
+                }
             }
         }
     </script>
