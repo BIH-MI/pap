@@ -98,10 +98,10 @@ namespace PAP.Web.Services.Common
             }
         });
 
-        public string CreatePetName(string projectId, bool includeSuffix = true)
+        public string CreatePetName(string projectId, bool includeReadableSuffix = true)
         {
             if (string.IsNullOrWhiteSpace(projectId))
-                throw new ArgumentException("The Project ID cannot be empty.", nameof(projectId));
+                throw new ArgumentException("Project ID darf nicht leer sein.", nameof(projectId));
 
             var normalized = NormalizeProjectId(projectId);
             var hash = SHA256.HashData(Encoding.UTF8.GetBytes(normalized));
@@ -109,37 +109,38 @@ namespace PAP.Web.Services.Common
             var adjective = Adjectives[hash[0] % Adjectives.Length];
             var noun = Nouns[hash[1] % Nouns.Length];
 
-            if (!includeSuffix)
+            if (!includeReadableSuffix)
                 return $"{adjective}-{noun}";
 
-            var suffix = ToBase32(hash.AsSpan(2, 3));
+            var suffix = CreateReadableSuffix(normalized);
             return $"{adjective}-{noun}-{suffix}";
         }
 
-        public string CreateDisplayName(string projectId, bool includeSuffix = true)
+        public string CreateDisplayName(string projectId, bool includeReadableSuffix = true)
         {
-            var petName = CreatePetName(projectId, includeSuffix);
+            var petName = CreatePetName(projectId, includeReadableSuffix);
             var parts = petName.Split('-', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
 
             if (parts.Length < 2)
                 return petName;
 
-            var adjective = Capitalize(parts[0]);
-            var noun = Capitalize(parts[1]);
+            var adjective = HumanizeWord(parts[0]);
+            var noun = HumanizeWord(parts[1]);
 
-            if (!includeSuffix || parts.Length < 3)
+            if (!includeReadableSuffix || parts.Length < 4)
                 return $"{adjective} {noun}";
 
-            return $"{adjective} {noun} ({parts[2]})";
+            var readableSuffix = $"{parts[2]}-{parts[3]}";
+            return $"{adjective} {noun} ({readableSuffix})";
         }
 
         public string CreateShortCode(string projectId, int length = 6)
         {
             if (string.IsNullOrWhiteSpace(projectId))
-                throw new ArgumentException("The Project ID cannot be empty.", nameof(projectId));
+                throw new ArgumentException("Project ID darf nicht leer sein.", nameof(projectId));
 
             if (length is < 4 or > 12)
-                throw new ArgumentOutOfRangeException(nameof(length), "Length must be between 4 and 12.");
+                throw new ArgumentOutOfRangeException(nameof(length), "Length muss zwischen 4 und 12 liegen.");
 
             var normalized = NormalizeProjectId(projectId);
             var hash = SHA256.HashData(Encoding.UTF8.GetBytes(normalized));
@@ -151,7 +152,7 @@ namespace PAP.Web.Services.Common
         public string CreateAcronymFromTitle(string title, string? uniqueId = null)
         {
             if (string.IsNullOrWhiteSpace(title))
-                throw new ArgumentException("The title cannot be left blank.", nameof(title));
+                throw new ArgumentException("Titel darf nicht leer sein.", nameof(title));
 
             var slug = _slugHelper.GenerateSlug(title);
 
@@ -163,9 +164,10 @@ namespace PAP.Web.Services.Common
 
             if (tokens.Length == 0)
             {
-                tokens = [.. slug
+                tokens = slug
                     .Split('-', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
-                    .Where(t => t.Any(char.IsLetterOrDigit))];
+                    .Where(t => t.Any(char.IsLetterOrDigit))
+                    .ToArray();
             }
 
             var acronym = string.Concat(tokens.Select(GetFirstLetterOrDigit)).ToUpperInvariant();
@@ -179,10 +181,10 @@ namespace PAP.Web.Services.Common
 
             if (!string.IsNullOrWhiteSpace(uniqueId))
             {
-                var normalizedId = NormalizeProjectId(uniqueId);
-                var hash = SHA256.HashData(Encoding.UTF8.GetBytes(normalizedId));
-                var suffix = ToBase32(hash.AsSpan(0, 2));
-                return $"{acronym}-{suffix}";
+                var readableSuffix = CreateReadableSuffix(NormalizeProjectId(uniqueId))
+                    .Replace("-", "", StringComparison.Ordinal);
+
+                return $"{acronym}-{readableSuffix}";
             }
 
             return acronym;
@@ -191,9 +193,28 @@ namespace PAP.Web.Services.Common
         private static string NormalizeProjectId(string input)
         {
             var normalized = input.Trim().ToUpperInvariant();
-            normalized = ProjectRegex().Replace(normalized, "");
+            normalized = NormalizedProjectIdRegex().Replace(normalized, "");
             normalized = normalized.Replace('-', '_');
             return normalized;
+        }
+
+        private static string CreateReadableSuffix(string projectId)
+        {
+            var match = ProjectIdRegex().Match(projectId);
+
+            if (!match.Success)
+            {
+                var fallbackHash = SHA256.HashData(Encoding.UTF8.GetBytes(projectId));
+                return ToBase32(fallbackHash.AsSpan(0, 2));
+            }
+
+            var year = match.Groups["year"].Value;
+            var numberRaw = match.Groups["number"].Value;
+
+            var yearShort = year[^2..];
+            var number = int.Parse(numberRaw);
+
+            return $"{yearShort}-{number}";
         }
 
         private static char GetFirstLetterOrDigit(string token)
@@ -207,12 +228,20 @@ namespace PAP.Web.Services.Common
             return 'X';
         }
 
-        private static string Capitalize(string value)
+        private static string HumanizeWord(string value)
         {
             if (string.IsNullOrWhiteSpace(value))
                 return value;
 
-            return char.ToUpperInvariant(value[0]) + value[1..].ToLowerInvariant();
+            return value switch
+            {
+                "praezise" => "Präzise",
+                "zuverlaessig" => "Zuverlässig",
+                "tragfaehig" => "Tragfähig",
+                "frueh" => "Früh",
+                "bruecke" => "Brücke",
+                _ => char.ToUpperInvariant(value[0]) + value[1..].ToLowerInvariant()
+            };
         }
 
         private static string ToBase32(ReadOnlySpan<byte> data)
@@ -243,7 +272,10 @@ namespace PAP.Web.Services.Common
             return output.ToString();
         }
 
+        [GeneratedRegex(@"^(?<prefix>[A-Z]+)_(?<number>\d+)_(?<year>\d{4})$")]
+        private static partial Regex ProjectIdRegex();
+
         [GeneratedRegex(@"\s+")]
-        private static partial Regex ProjectRegex();
+        private static partial Regex NormalizedProjectIdRegex();
     }
 }

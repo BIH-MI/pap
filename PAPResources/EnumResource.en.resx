@@ -205,13 +205,13 @@
     <value>Not applicable</value>
   </data>
   <data name="DataProtection_InVote" xml:space="preserve">
-    <value>Still in coordination</value>
+    <value>Vote following a positive UAC decision</value>
   </data>
   <data name="DataProtection_PositiveVote" xml:space="preserve">
     <value>Positive coordination with Data Protection Officer/Data Protection Board/DPIA</value>
   </data>
   <data name="Pseudonymization_NoPseudonyms" xml:space="preserve">
-    <value>None. Extraction as clear data</value>
+    <value>No pseudonymisation. Extraction as clear data</value>
   </data>
   <data name="Pseudonymization_PseudonymsDefined" xml:space="preserve">
     <value>Pseudonyms are already defined on the project side</value>

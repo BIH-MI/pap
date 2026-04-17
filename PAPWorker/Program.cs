@@ -14,6 +14,7 @@ using AutoMapper;
 using Microsoft.AspNetCore.Hosting.Server;
 using Microsoft.AspNetCore.Hosting.Server.Features;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.DependencyInjection;
 using Npgsql;
 using PAP.Domain.DAL;
 using PAP.Domain.Tenant;
@@ -69,6 +70,15 @@ builder.Services.AddHostedService(sp => sp.GetRequiredService<FdpgWorker>());
 
 // Prepare minimal API
 var app = builder.Build();
+
+// apply migration scripts async
+using (var scope = app.Services.CreateScope())
+{
+    var services = scope.ServiceProvider;
+
+    var stagingContext = services.GetRequiredService<StagingContext>();
+    await stagingContext.Database.MigrateAsync();
+}
 
 // Give orientation
 app.Lifetime.ApplicationStarted.Register(() =>

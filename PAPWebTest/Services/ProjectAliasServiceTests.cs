@@ -31,7 +31,7 @@ namespace PAP.Web.Test.Services
         {
             var result = _sut.CreatePetName("DZ_000004_2025", includeSuffix: true);
 
-            Assert.Matches("^[a-z]+-[a-z0-9]+-[A-Z2-9]+$", result);
+            Assert.Matches("^[a-z]+-[a-z]+-[0-9]{2}-[0-9]+$", result);
         }
 
         [Fact]
@@ -45,16 +45,17 @@ namespace PAP.Web.Test.Services
         }
 
         [Fact]
-        public void CreatePetName_WithSuffix_ReturnsThreeParts()
+        public void CreatePetName_WithSuffix_ReturnsFourParts()
         {
             var result = _sut.CreatePetName("DZ_000004_2025", includeSuffix: true);
 
             var parts = result.Split('-');
 
-            Assert.Equal(3, parts.Length);
+            Assert.Equal(4, parts.Length);
             Assert.False(string.IsNullOrWhiteSpace(parts[0]));
             Assert.False(string.IsNullOrWhiteSpace(parts[1]));
-            Assert.False(string.IsNullOrWhiteSpace(parts[2]));
+            Assert.Matches(@"^\d{2}$", parts[2]);
+            Assert.Matches(@"^\d+$", parts[3]);
         }
 
         [Fact]
@@ -85,7 +86,7 @@ namespace PAP.Web.Test.Services
 
             Assert.Contains("(", result);
             Assert.Contains(")", result);
-            Assert.DoesNotContain("-", result);
+            Assert.Matches(@".+\(\d{2}-\d+\)$", result);
         }
 
         [Fact]

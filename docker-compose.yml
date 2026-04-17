@@ -109,6 +109,12 @@ services:
       - Umami__BaseUrl=${UMAMIBASEURL:-}
       - Umami__WebsiteId=${UMAMIWEBSITEID:-}
 
+      - StagingConsumer__Enabled=${STAGINGCONSUMERENABLED:-false}
+      - StagingConsumer__PollIntervalSeconds=${STAGINGCONSUMERPOLLINTERVAL:-600}
+      - StagingConsumer__BatchSize=${STAGINGCONSUMERBATCHSIZE:-10}
+      - StagingConsumer__StartHourLocal=${STAGINGCONSUMERSTARTHOURLOCAL:-8}
+      - StagingConsumer__EndHourLocal=${STAGINGCONSUMERENDHOURLOCAL:-18}
+      - StagingConsumer__ServicePrincipalClientId=${STAGINGCONSUMERSERVICEPRINCIPALCLIENTID:-external-import}
   postgres:
     image: postgres:15.6
     container_name: postgres

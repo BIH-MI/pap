@@ -74,7 +74,7 @@ namespace PAP.Web.Components
                 /** END GENERAL **/
 
                 /** COORD **/
-                AllCommittees = (await projectManager.GetProjectsInCommitteeAsync(tenantIdsCoord.ToArray())).Count,
+                AllCommittees = (await projectManager.GetProjectsInCommitteeAsync([.. tenantIdsCoord])).Count,
                 // for coordinators, all projects except drafts, // for coordinators, all projects except drafts
                 AllProjects = projectManager.GetAllForTenantId(tenantIdsCoord).Where(p => p.Status != ProjectStatus.Draft).Count(),
 
@@ -86,6 +86,7 @@ namespace PAP.Web.Components
                 RejectedProjects = (await projectManager.GetProjectsForStatusAsync(ProjectStatus.Rejected, tenantIds: [.. tenantIdsCoord])).Count,
 
                 AssignedProjects = person != null ? person.CoordinatedProjects.Count(p => p.Status != ProjectStatus.Draft) : 0,
+                ExternalProjects = person != null ? (await projectManager.GetCoordinatedServicePrincipalProjectsAsync(user!, ProjectStatus.Draft, tenantIds: [.. tenantIdsCoord])).Count : 0,
                 AssignedVotesCoordinator = person != null ? (await projectManager.GetProjectsInCommitteeForCoordinatorAsync(person.ID, [.. tenantIdsCoord])).Count : 0,
 
                 UnassignedProjects = projectManager.GetNotCoordinated(tenantIds: [.. tenantIdsCoord], excluded: ProjectStatus.Draft).Count(),
@@ -112,11 +113,11 @@ namespace PAP.Web.Components
 
                 main1.AddChild(sub1);
 
-                main1.AddChild(new MenuModel() { Name = stringLocalizer["UnassignedProjects"], SortOrder = 3, BadgeCount = model.UnassignedProjects, Controller = "Project", Action = "Index", Parameter = new { filter = ProjectViewFilter.UnAssigned } }.RequirePermission(PAPPermissions.NameFor(PAPResource.Projects, PAPAction.ViewAll)));
-                main1.AddChild(new MenuModel() { Name = stringLocalizer["MyAssignedProjects"], SortOrder = 4, BadgeCount = model.AssignedProjects, Controller = "Project", Action = "Index", Parameter = new { filter = ProjectViewFilter.Assigned } }.RequirePermission(PAPPermissions.NameFor(PAPResource.Projects, PAPAction.View)));
-
-                main1.AddChild(new MenuModel() { Name = stringLocalizer["ToMyAssignedVotes"], SortOrder = 5, BadgeCount = model.AssignedVotesCoordinator, Controller = "Committee", Action = "Index", Parameter = new { filter = ProjectViewFilter.Assigned } }.RequirePermission(PAPPermissions.NameFor(PAPResource.Votes, PAPAction.ViewAll)));
-                main1.AddChild(new MenuModel() { Name = stringLocalizer["ToAllVotes"], SortOrder = 6, BadgeCount = model.AllCommittees, Controller = "Committee", Action = "Index", Parameter = new { filter = ProjectViewFilter.All } }.RequirePermission(PAPPermissions.NameFor(PAPResource.Votes, PAPAction.ViewAll)));
+                main1.AddChild(new MenuModel() { Name = stringLocalizer["MyAssignedExternalProjects"], SortOrder = 3, BadgeCount = model.ExternalProjects, Controller = "Project", Action = "Index", Parameter = new { filter = ProjectViewFilter.External } }.RequirePermission(PAPPermissions.NameFor(PAPResource.Projects, PAPAction.ViewAll)));
+                main1.AddChild(new MenuModel() { Name = stringLocalizer["UnassignedProjects"], SortOrder = 4, BadgeCount = model.UnassignedProjects, Controller = "Project", Action = "Index", Parameter = new { filter = ProjectViewFilter.UnAssigned } }.RequirePermission(PAPPermissions.NameFor(PAPResource.Projects, PAPAction.ViewAll)));
+                main1.AddChild(new MenuModel() { Name = stringLocalizer["MyAssignedProjects"], SortOrder = 5, BadgeCount = model.AssignedProjects, Controller = "Project", Action = "Index", Parameter = new { filter = ProjectViewFilter.Assigned } }.RequirePermission(PAPPermissions.NameFor(PAPResource.Projects, PAPAction.View)));
+                main1.AddChild(new MenuModel() { Name = stringLocalizer["ToMyAssignedVotes"], SortOrder = 6, BadgeCount = model.AssignedVotesCoordinator, Controller = "Committee", Action = "Index", Parameter = new { filter = ProjectViewFilter.Assigned } }.RequirePermission(PAPPermissions.NameFor(PAPResource.Votes, PAPAction.ViewAll)));
+                main1.AddChild(new MenuModel() { Name = stringLocalizer["ToAllVotes"], SortOrder = 7, BadgeCount = model.AllCommittees, Controller = "Committee", Action = "Index", Parameter = new { filter = ProjectViewFilter.All } }.RequirePermission(PAPPermissions.NameFor(PAPResource.Votes, PAPAction.ViewAll)));
 
                 _menu.AddMenuItem(main1);
             }
