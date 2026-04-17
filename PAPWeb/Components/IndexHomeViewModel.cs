@@ -56,6 +56,8 @@ namespace PAP.Web.Components
 
         public int AssignedProjects { get; set; }
 
+        public int ExternalProjects { get; set; }
+
         public int MyProjects { get; set; }
 
         public int AssignedVotesCoordinator { get; set; }

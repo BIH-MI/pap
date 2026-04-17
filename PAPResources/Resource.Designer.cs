@@ -1618,7 +1618,7 @@ namespace PAP.Resources {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die bearbeiten ähnelt.
+        ///   Sucht eine lokalisierte Zeichenfolge, die Bearbeiten ähnelt.
         /// </summary>
         public static string Edit {
             get {
@@ -3184,6 +3184,15 @@ namespace PAP.Resources {
         }
         
         /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Mir zugewiesene externe Projekte ähnelt.
+        /// </summary>
+        public static string MyAssignedExternalProjects {
+            get {
+                return ResourceManager.GetString("MyAssignedExternalProjects", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Mir zugewiesene Projekte ähnelt.
         /// </summary>
         public static string MyAssignedProjects {
@@ -3670,7 +3679,7 @@ namespace PAP.Resources {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Eigene Abstimmung ähnelt.
+        ///   Sucht eine lokalisierte Zeichenfolge, die Bereits abgestimmt ähnelt.
         /// </summary>
         public static string OwnVote {
             get {

@@ -814,7 +814,7 @@
     <value>Dieser Vorgesetzte ist nicht Ihnen zugeordnet.</value>
   </data>
   <data name="Edit" xml:space="preserve">
-    <value>bearbeiten</value>
+    <value>Bearbeiten</value>
   </data>
   <data name="SuperiorEdit" xml:space="preserve">
     <value>Verantwortlichen Wissenschaftler bearbeiten</value>
@@ -2059,12 +2059,15 @@
     <value>Nicht zutreffend</value>
   </data>
   <data name="OwnVote" xml:space="preserve">
-    <value>Eigene Abstimmung</value>
+    <value>Bereits abgestimmt</value>
   </data>
   <data name="LoginInfo" xml:space="preserve">
     <value></value>
   </data>
   <data name="ExternalRequest" xml:space="preserve">
     <value>Externe Anfrage</value>
+  </data>
+  <data name="MyAssignedExternalProjects" xml:space="preserve">
+    <value>Mir zugewiesene externe Projekte</value>
   </data>
 </root>

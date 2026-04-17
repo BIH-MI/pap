@@ -277,7 +277,7 @@ namespace PAP.Resources {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Noch in Abstimmung ähnelt.
+        ///   Sucht eine lokalisierte Zeichenfolge, die Abstimmung bei positivem UAC-Entscheid ähnelt.
         /// </summary>
         public static string DataProtection_InVote {
             get {
@@ -718,7 +718,7 @@ namespace PAP.Resources {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Keine. Ausleitung als Klardaten ähnelt.
+        ///   Sucht eine lokalisierte Zeichenfolge, die Keine Pseudonymisierung. Ausleitung als Klardaten ähnelt.
         /// </summary>
         public static string Pseudonymization_NoPseudonyms {
             get {

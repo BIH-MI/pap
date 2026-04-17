@@ -802,7 +802,7 @@
     <value>This superior is not assigned to you.</value>
   </data>
   <data name="Edit" xml:space="preserve">
-    <value>edit</value>
+    <value>Edit</value>
   </data>
   <data name="SuperiorEdit" xml:space="preserve">
     <value>Edit principal investigator</value>
@@ -2059,9 +2059,12 @@
     <value>Not applicable</value>
   </data>
   <data name="OwnVote" xml:space="preserve">
-    <value>Own vote</value>
+    <value>Already voted</value>
   </data>
   <data name="ExternalRequest" xml:space="preserve">
     <value>External request</value>
+  </data>
+  <data name="MyAssignedExternalProjects" xml:space="preserve">
+    <value>External projects assigned to me</value>
   </data>
 </root>

@@ -205,13 +205,13 @@
     <value>Nicht zutreffend</value>
   </data>
   <data name="DataProtection_InVote" xml:space="preserve">
-    <value>Noch in Abstimmung</value>
+    <value>Abstimmung bei positivem UAC-Entscheid</value>
   </data>
   <data name="DataProtection_PositiveVote" xml:space="preserve">
     <value>Positive Abstimmung mit Datenschutzbeauftragtem/Datenschutzvotum/DSFA</value>
   </data>
   <data name="Pseudonymization_NoPseudonyms" xml:space="preserve">
-    <value>Keine. Ausleitung als Klardaten</value>
+    <value>Keine Pseudonymisierung. Ausleitung als Klardaten</value>
   </data>
   <data name="Pseudonymization_PseudonymsDefined" xml:space="preserve">
     <value>Pseudonyme sind bereits Projekt-seitig definiert</value>
