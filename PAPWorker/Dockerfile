@@ -10,8 +10,12 @@ EXPOSE 80
 # Build-Stage
 # ========================
 FROM mcr.microsoft.com/dotnet/sdk:8.0.420 AS build
-ARG BUILD_CONFIGURATION=Release
 WORKDIR /src
+
+ARG BUILD_CONFIGURATION=Release
+ARG VERSION
+ARG FILE_VERSION
+ARG INFO_VERSION
 
 # Copy project files and NuGet restore
 COPY ["PAPWorker/PAPWorker.csproj", "PAPWorker/"]
@@ -22,14 +26,14 @@ RUN dotnet restore "PAPWorker/PAPWorker.csproj"
 # Copy and build the remaining code
 COPY . .
 WORKDIR "/src/PAPWorker"
-RUN dotnet build "PAPWorker.csproj" -c $BUILD_CONFIGURATION -o /app/build
+RUN dotnet build "PAPWorker.csproj" -c $BUILD_CONFIGURATION -o /app/build /p:Version=$VERSION /p:FileVersion=$FILE_VERSION /p:InformationalVersion=$INFO_VERSION
 
 # ========================
 # Publish-Stage
 # ========================
 FROM build AS publish
 ARG BUILD_CONFIGURATION=Release
-RUN dotnet publish "PAPWorker.csproj" -c $BUILD_CONFIGURATION -o /app/publish /p:UseAppHost=false
+RUN dotnet publish "PAPWorker.csproj" -c $BUILD_CONFIGURATION -o /app/publish /p:Version=$VERSION /p:FileVersion=$FILE_VERSION /p:InformationalVersion=$INFO_VERSION /p:UseAppHost=false
 
 # ========================
 # Final-Stage (Production)
