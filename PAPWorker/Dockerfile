@@ -21,6 +21,7 @@ ARG INFO_VERSION
 COPY ["PAPWorker/PAPWorker.csproj", "PAPWorker/"]
 COPY ["PAPDomain/PAPDomain.csproj", "PAPDomain/"]
 COPY ["PAPIntegration/PAPIntegration.csproj", "PAPIntegration/"]
+COPY ["PAPResources/PAPResources.csproj", "PAPResources/"]
 RUN dotnet restore "PAPWorker/PAPWorker.csproj"
 
 # Copy and build the remaining code
