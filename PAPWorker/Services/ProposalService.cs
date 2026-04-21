@@ -189,8 +189,14 @@ namespace PAPWorker.Services
             using var response = await _httpClient.SendAsync(request, cancellationToken);
             response.EnsureSuccessStatusCode();
 
-            // Read the PDF binary content directly.
-            var pdfBytes = await response.Content.ReadAsByteArrayAsync(cancellationToken);
+            // Read the PDF content.
+            await using var stream = await response.Content.ReadAsStreamAsync(cancellationToken);
+            using var ms = new MemoryStream();
+
+            await stream.CopyToAsync(ms, cancellationToken);
+
+            var pdfBytes = ms.ToArray();
+
             return pdfBytes;
         }
 
@@ -209,7 +215,10 @@ namespace PAPWorker.Services
         private static async Task<byte[]> DownloadFileFromSignedUrlAsync(string signedUrl, CancellationToken cancellationToken)
         {
             // Dedicated client for external signed URL download.
-            using var client = new HttpClient();
+            using var client = new HttpClient
+            {
+                Timeout = TimeSpan.FromMinutes(5)
+            };
 
             // Create request to signed URL.
             using var request = new HttpRequestMessage(HttpMethod.Get, signedUrl);
@@ -222,7 +231,12 @@ namespace PAPWorker.Services
 
             response.EnsureSuccessStatusCode();
 
-            return await response.Content.ReadAsByteArrayAsync(cancellationToken);
+            await using var stream = await response.Content.ReadAsStreamAsync(cancellationToken);
+            using var ms = new MemoryStream();
+
+            await stream.CopyToAsync(ms, cancellationToken);
+
+            return ms.ToArray();
         }
 
         /// <summary>

@@ -47,6 +47,7 @@ namespace PAPWorker.Extensions
             {
                 var options = sp.GetRequiredService<IOptions<FDPG_ApiOptions>>().Value;
                 client.BaseAddress = new Uri(options.BaseUrl);
+                client.Timeout = TimeSpan.FromMinutes(5);
             })
             .AddHttpMessageHandler<KeycloakAuthHandler>();
 
