@@ -6,6 +6,12 @@ WORKDIR /app
 # USER $APP_UID  # Optional, only if you have a special user
 EXPOSE 80
 
+# Set timezone in your docker image - for Ubuntu images
+RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install tzdata
+ENV TZ=Europe/Berlin
+RUN ln -snf /usr/share/zoneinfo/$TZ /etc/localtime && echo $TZ > /etc/timezone
+RUN dpkg-reconfigure --frontend noninteractive tzdata
+
 # ========================
 # Build-Stage
 # ========================
