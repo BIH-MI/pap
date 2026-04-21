@@ -39,7 +39,10 @@ builder.Host.UseSerilog((context, services, loggerConfiguration) =>
 
 // Connection strings
 var stagingConnectionString = new NpgsqlConnectionStringBuilder(builder.Configuration.GetConnectionString("StagingContext.Core"))
-{ Password = builder.Configuration["DbPassword"] };
+{ 
+    Password = builder.Configuration["DbPassword"],
+    Username = builder.Configuration["DbUsername"]
+};
 
 // Add Db Contexts
 builder.Services.AddDbContext<StagingContext>(options => options

@@ -41,7 +41,7 @@ namespace PAPWorker.Extensions
 
             // Auth / API access
             services.AddSingleton<ITokenService, KeycloakTokenService>();
-            services.AddSingleton<KeycloakAuthHandler>();
+            services.AddTransient<KeycloakAuthHandler>();
 
             services.AddHttpClient<IProposalService, ProposalService>((sp, client) =>
             {
