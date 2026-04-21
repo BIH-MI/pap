@@ -119,11 +119,11 @@ namespace PAPWorker.Services
                         var stagedFiles = new List<StagingProposalFile>();
                         var payloadFiles = new List<ImportedFilePayload>();
 
-                        await AddProposalPdfIfAvailableAsync(
-                            details,
-                            stagedFiles,
-                            payloadFiles,
-                            cancellationToken);
+                        //await AddProposalPdfIfAvailableAsync(
+                        //    details,
+                        //    stagedFiles,
+                        //    payloadFiles,
+                        //    cancellationToken);
 
                         await AddUploadFilesAsync(
                             details,
