@@ -46,7 +46,7 @@ namespace PAPWorker.Services
                 ChecksumAlgorithm = _checksumService.Algorithm,
                 ChecksumHex = _checksumService.ComputeHex(content),
                 FileCategory = fileCategory,
-                CreatedAtUtc = DateTime.UtcNow
+                CreatedAtUtc = DateTimeOffset.UtcNow
             };
         }
     }

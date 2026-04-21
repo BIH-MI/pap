@@ -1,10 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace PAPIntegration.Contracts
+﻿namespace PAPIntegration.Contracts
 {
     public sealed class ProjectImportPayload
     {
@@ -21,7 +15,7 @@ namespace PAPIntegration.Contracts
         public string? CentrumOther { get; set; }
 
         public string? Status { get; set; }
-        public DateTime? DateCreatedUtc { get; set; }
+        public DateTimeOffset? DateCreatedUtc { get; set; }
 
         public bool EthicsCommitteeLater { get; set; }
     }

@@ -12,6 +12,6 @@ namespace PAPIntegration.Contracts
         public string? CtoNo { get; set; }
         public string? Status { get; set; }
         public string? DataDescription { get; set; }
-        public DateTime? DateCreatedUtc { get; set; }
+        public DateTimeOffset? DateCreatedUtc { get; set; }
     }
 }

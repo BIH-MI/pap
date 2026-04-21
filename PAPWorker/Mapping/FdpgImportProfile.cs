@@ -45,7 +45,7 @@ namespace PAPWorker.Mapping
                 .ForMember(d => d.ProjectKindOther, o => o.MapFrom(_ => "FDPG Nutzungsprojekt"))
                 .ForMember(d => d.CentrumOther, o => o.MapFrom(s => s.Applicant.Institute.Name))
                 .ForMember(d => d.Status, o => o.MapFrom(_ => ProjectStatus.Draft.ToString()))
-                .ForMember(d => d.DateCreatedUtc, o => o.MapFrom(s => s.CreatedAt.DateTime))
+                .ForMember(d => d.DateCreatedUtc, o => o.MapFrom(s => s.CreatedAt.UtcDateTime))
                 .ForMember(d => d.EthicsCommitteeLater, o => o.MapFrom(s =>
                     !(s.UserProject.EthicVote.IsDone ?? false) || !s.UserProject.EthicVote.IsExisting))
                 
@@ -57,7 +57,7 @@ namespace PAPWorker.Mapping
                 .ForMember(d => d.Status, o => o.MapFrom(_ => RequestStatus.Requested.ToString()))
                 .ForMember(d => d.DataDescription, o => o.MapFrom(s =>
                     $"({s.RequestedData.DataInfo}\n{s.RequestedData.PatientInfo}\nAnzahl:{s.RequestedData.DesiredDataAmount}"))
-                .ForMember(d => d.DateCreatedUtc, o => o.MapFrom(s => s.CreatedAt.DateTime))
+                .ForMember(d => d.DateCreatedUtc, o => o.MapFrom(s => s.CreatedAt.UtcDateTime))
                 
                 ;
 

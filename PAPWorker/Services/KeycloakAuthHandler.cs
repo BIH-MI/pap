@@ -21,7 +21,7 @@ namespace PAPWorker.Services
         protected override async Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
         {
             // Get token
-            var token = await _tokenService.GetTokenAsync();
+            var token = await _tokenService.GetTokenAsync(cancellationToken);
 
             // Set authorisation header
             request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", token);

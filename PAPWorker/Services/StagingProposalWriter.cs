@@ -61,7 +61,7 @@ namespace PAPWorker.Services
                 CorrelationId = correlationId,
                 Status = 0,
                 Attempts = 0,
-                ReceivedAtUtc = DateTime.UtcNow,
+                ReceivedAtUtc = DateTimeOffset.UtcNow,
                 Files = [.. files]
             };
 

@@ -22,20 +22,20 @@ namespace PAPWorker.Services
         private readonly JsonSerializerOptions _jsonSerializerOptions = new () { PropertyNameCaseInsensitive = true };
         
         private string? _cachedToken;
-        private DateTime _expiresAt;
+        private DateTimeOffset _expiresAt;
         private readonly SemaphoreSlim _tokenLock = new(1, 1);
 
         public async Task<string> GetTokenAsync(CancellationToken cancellationToken = default)
         {
             // Fast-path without Lock
-            if (!string.IsNullOrEmpty(_cachedToken) && _expiresAt > DateTime.UtcNow.AddSeconds(30))
+            if (!string.IsNullOrEmpty(_cachedToken) && _expiresAt > DateTimeOffset.UtcNow.AddSeconds(30))
                 return _cachedToken;
 
             await _tokenLock.WaitAsync(cancellationToken);
             try
             {
                 // Double-check after lock
-                if (!string.IsNullOrEmpty(_cachedToken) && _expiresAt > DateTime.UtcNow.AddSeconds(30))
+                if (!string.IsNullOrEmpty(_cachedToken) && _expiresAt > DateTimeOffset.UtcNow.AddSeconds(30))
                     return _cachedToken;
 
                 var form = new FormUrlEncodedContent(new Dictionary<string, string>
@@ -55,7 +55,7 @@ namespace PAPWorker.Services
                 _cachedToken = json.AccessToken;
 
                 // Safety buffer that we never run right at the edge
-                _expiresAt = DateTime.UtcNow.AddSeconds(json.ExpiresIn - 30);
+                _expiresAt = DateTimeOffset.UtcNow.AddSeconds(json.ExpiresIn - 30);
 
                 return _cachedToken;
             }
