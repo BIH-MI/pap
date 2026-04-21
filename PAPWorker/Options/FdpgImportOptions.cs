@@ -20,7 +20,6 @@ namespace PAPWorker.Options
         public Guid TenantId { get; set; }
         public PanelQuery PanelQuery { get; set; } = PanelQuery.DIZ_PENDING;
 
-        public ProposalDto.LocationStateEnum? LocationState { get; set; } =
-            ProposalDto.LocationStateEnum.DIZCHECK;
+        public ProposalDto.LocationStateEnum? LocationState { get; set; } = null;
     }
 }
