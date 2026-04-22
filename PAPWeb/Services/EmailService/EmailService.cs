@@ -11,6 +11,7 @@
 // limitations under the License.
 
 using FluentEmail.Core;
+using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Localization;
 using PAP.Domain.Models.PAP.User;
 using PAP.Resources;
@@ -597,6 +598,9 @@ namespace PAP.Web.Services.EmailService
                 }
             }
 
+            // configured public base url
+            var baseUrl = _configuration["PublicBaseUrl"] ?? "https://pap.de";
+
             var path = _linkGenerator.GetPathByAction(
                 action: action,
                 controller: controller,
@@ -607,7 +611,7 @@ namespace PAP.Web.Services.EmailService
                 throw new InvalidOperationException("Could not generate project details path.");
             }
 
-            return $"{"https://pap.de".TrimEnd('/')}{path}"; // in future PublicBaseUrl from appsettings
+            return $"{baseUrl.TrimEnd('/')}/{path.TrimStart('/')}";
         }
     }
 }

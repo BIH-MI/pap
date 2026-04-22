@@ -3,7 +3,10 @@ services:
     restart: always
     environment:
       - ASPNETCORE_ENVIRONMENT=Development
-
+  papworker:
+    restart: always
+    environment:
+      - ASPNETCORE_ENVIRONMENT=$ENVIRONMENT
   backup:
     image: postgres:15.6
     container_name: postgres-backup

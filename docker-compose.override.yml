@@ -15,7 +15,13 @@ services:
         VERSION: ${VERSION:-1.0.0}
         FILE_VERSION: ${FILE_VERSION:-1.0.0.0}
         INFO_VERSION: ${INFO_VERSION:-1.0.0+local}
-
+  papworker:
+    build:
+      context: ./pap
+      dockerfile: PAPWorker/Dockerfile
+    args:
+        http_proxy: ${HTTPPROXY:-}
+        https_proxy: ${HTTPSPROXY:-}
 secrets:
   gitlab_token:
     environment: GITLAB_TOKEN

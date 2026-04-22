@@ -50,7 +50,38 @@ services:
           mv -f "$$TMPPFX" "/out/$$CERTFILE";
           chmod 644 "/out/$$CERTFILE";
           echo "cert-init: done."'
+  papworker:
+    image: ${WORKER_IMAGE_REF:-${REGISTRY}${WORKER_IMAGE_REPO}:latest}
+    pull_policy: always
+    container_name: papworker
+    depends_on:
+      postgres:
+        condition: service_healthy
+    volumes:
+      - /etc/timezone:/etc/timezone:ro
+      - /etc/localtime:/etc/localtime:ro
+      - ${WORKER_LOGDIR:-./logs/worker}:/app/logs
+    ports:
+      - "8081:80"
+    environment:
+      - HTTP_PROXY=${HTTPPROXY:-}
+      - HTTPS_PROXY=${HTTPSPROXY:-}
+      - NO_PROXY=${NO_PROXY:-postgres,localhost,127.0.0.1}
+      - ASPNETCORE_ENVIRONMENT=${ENVIRONMENT:-Development}
+      - ASPNETCORE_URLS=http://+:80
 
+      - DbPassword=${DBPWD:-postgrespwd}
+      - DbUsername=${DBUSER:-postgres}
+
+      - FDPGApi__BaseUrl=${FDPGAPI_BASEURL:-https://api/v1/}
+
+      - Keycloak__TokenUrl=${KEYCLOAK_TOKENURL:-https://keycloak.url.de/token}
+      - Keycloak__ClientSecret=${KEYCLOAK_CLIENTSECRET:-secret}
+      - Keycloak__ClientId=${KEYCLOAK_CLIENTID:-clientId}
+
+      - FdpgImport__TenantId=${FDPGIMPORT_TENANTID:-tenantHash}
+      - FdpgImport__PanelQuery=${FDPGIMPORT_PANELQUERY:-DIZ_PENDING}
+      - FdpgImport__LocationState=${FDPGIMPORT_LOCATIONSTATE:-}
   pap2:
     image: ${IMAGE_REF:-${REGISTRY:-}${IMAGE_REPO:-pap-dev}:latest}
     pull_policy: always
@@ -70,6 +101,7 @@ services:
     environment:
       - ASPNETCORE_ENVIRONMENT=${ENVIRONMENT:-Development}
       - ASPNETCORE_URLS=https://+:443
+      - PublicBaseUrl=${PUBLICBASEURL:-https://localhost:8443}
       - ASPNETCORE_Kestrel__Certificates__Default__Password=${CERTPWD}
       - ASPNETCORE_Kestrel__Certificates__Default__Path=/https/${CERTFILE:-devcert.pfx}
 
