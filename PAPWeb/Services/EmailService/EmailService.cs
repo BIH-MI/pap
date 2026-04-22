@@ -588,7 +588,8 @@ namespace PAP.Web.Services.EmailService
                     httpContext,
                     action: action,
                     controller: controller,
-                    values: new { values });
+                    scheme: "https",
+                    values: values);
 
                 if (!string.IsNullOrWhiteSpace(uri))
                 {
@@ -599,7 +600,7 @@ namespace PAP.Web.Services.EmailService
             var path = _linkGenerator.GetPathByAction(
                 action: action,
                 controller: controller,
-                values: new { values });
+                values: values);
 
             if (string.IsNullOrWhiteSpace(path))
             {

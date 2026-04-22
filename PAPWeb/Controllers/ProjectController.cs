@@ -131,7 +131,8 @@ namespace PAP.Web.Controllers
 
         // GET: Project/Edit
         [TypeFilter<ProjectOwnerFilter>(Arguments = [nameof(id)])]
-        [Permission(PAPPermissions.UpdateRequests)]
+        [TypeFilter<ProjectFoundFilter>(Arguments = ["id"])]
+        [Permission(PAPPermissions.UpdateRequests, PAPPermissions.UpdateProjects)]
         public async Task<IActionResult> Edit(int id, string returnUrl = "~/")
         {
             ViewData["returnUrl"] = returnUrl;
@@ -149,7 +150,7 @@ namespace PAP.Web.Controllers
         [HttpPost]
         [TypeFilter<ProjectOwnerFilter>(Arguments = ["id"])]
         [TypeFilter<ProjectFoundFilter>(Arguments = ["id"])]
-        [Permission(PAPPermissions.UpdateRequests)]
+        [Permission(PAPPermissions.UpdateRequests, PAPPermissions.UpdateProjects)]
         public async Task<IActionResult> Edit(EditProjectViewModel model, int id, string returnUrl = "~/")
         {
             if (!ModelState.IsValid)
