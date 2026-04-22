@@ -49,6 +49,9 @@
 
         var isBeginReview = triggerEnum == ProjectMachine.ProjectTriggers.BeginReview;
         var isReopen = triggerEnum == ProjectMachine.ProjectTriggers.Reopen;
+        var isEditableStateTransition = isBeginReview || (isReopen && userIsRequester);
+
+        var hasPermission = canUpdateRequests || (userIsProjectCoordinator && requesterIsServicePrincipal);
 
         // --- Authorization logic ---
         if (isBeginReview && (!userIsRequester && !(userIsProjectCoordinator && requesterIsServicePrincipal)))
@@ -56,7 +59,7 @@
             continue; // Do not show button
         }
 
-        if ((isBeginReview || (isReopen && userIsRequester)) && canUpdateRequests)
+        if (isEditableStateTransition && hasPermission)
         {
             <button type="button" class="btn btn-@tag modalbtn" Trigger="@trigger">
                 @triggerEnum.GetDisplayName()
