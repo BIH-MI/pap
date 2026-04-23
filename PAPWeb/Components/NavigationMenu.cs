@@ -86,7 +86,7 @@ namespace PAP.Web.Components
                 RejectedProjects = (await projectManager.GetProjectsForStatusAsync(ProjectStatus.Rejected, tenantIds: [.. tenantIdsCoord])).Count,
 
                 AssignedProjects = person != null ? person.CoordinatedProjects.Count(p => p.Status != ProjectStatus.Draft) : 0,
-                ExternalProjects = person != null ? (await projectManager.GetCoordinatedServicePrincipalProjectsAsync(user!, ProjectStatus.Draft, tenantIds: [.. tenantIdsCoord])).Count : 0,
+                ExternalProjects = person != null ? (await projectManager.GetCoordinatedServicePrincipalProjectsAsync(user!, tenantIds: [.. tenantIdsCoord])).Count : 0,
                 AssignedVotesCoordinator = person != null ? (await projectManager.GetProjectsInCommitteeForCoordinatorAsync(person.ID, [.. tenantIdsCoord])).Count : 0,
 
                 UnassignedProjects = projectManager.GetNotCoordinated(tenantIds: [.. tenantIdsCoord], excluded: ProjectStatus.Draft).Count(),

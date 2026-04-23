@@ -234,7 +234,7 @@ namespace PAP.Web.Controllers
                         rawProjects = await projectManager.GetNotCoordinated(tenantIds: [.. tenantIdsCoord], excluded: ProjectStatus.Draft).ToListAsync();
                         break;
                     case ProjectViewFilter.External:
-                        rawProjects = await projectManager.GetCoordinatedServicePrincipalProjectsAsync(currentUser!, ProjectStatus.Draft, tenantIds: [.. tenantIdsCoord]);
+                        rawProjects = await projectManager.GetCoordinatedServicePrincipalProjectsAsync(currentUser!, tenantIds: [.. tenantIdsCoord]);
                         break;
                 }
             }
