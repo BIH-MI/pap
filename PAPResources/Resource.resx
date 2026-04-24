@@ -2070,4 +2070,10 @@
   <data name="MyAssignedExternalProjects" xml:space="preserve">
     <value>Mir zugewiesene externe Projekte</value>
   </data>
+  <data name="RequesterIsInternalPI" xml:space="preserve">
+    <value>Ich bin der interne Verantwortliche</value>
+  </data>
+  <data name="InternalSuperior" xml:space="preserve">
+    <value>Stellvertretend verantwortlicher Wissenschaftler</value>
+  </data>
 </root>

@@ -41,7 +41,9 @@
                     <span asp-validation-for="Position" class="text-danger"></span>
                 </div>
                 <div class="mb-3 form-check form-switch">
-                    <label asp-for="RequesterIsPI" class="form-check-label"></label>
+                    <label asp-for="RequesterIsPI" class="form-check-label">
+                        @(Model.RequesterIsServicePrincipal ? Localizer["RequesterIsInternalPI"] : Localizer["RequesterIsPI"])
+                    </label>
                     <input asp-for="RequesterIsPI" class="form-check-input" />
                     <span asp-validation-for="RequesterIsPI" class="text-danger"></span>
                 </div>

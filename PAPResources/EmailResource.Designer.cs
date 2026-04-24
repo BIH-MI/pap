@@ -485,6 +485,15 @@ namespace PAP.Resources {
         }
         
         /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Sie wurden als stellvertretend verantwortlicher Wissenschaftler für ein externes Nutzungsprojekt mit der Nummer {0} benannt. ähnelt.
+        /// </summary>
+        public static string projectcreatedinternalpi_message {
+            get {
+                return ResourceManager.GetString("projectcreatedinternalpi_message", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die es wurde eine neue Anfrage, in der Sie als verantwortlicher Wissenschaftler genannt wurden, mit der Nummer {0} erstellt. ähnelt.
         /// </summary>
         public static string projectcreatedpi_message {

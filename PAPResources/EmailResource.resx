@@ -346,4 +346,7 @@ können nicht gelesen werden.</value>
   <data name="registration_ad_manual_text" xml:space="preserve">
     <value>Sie wurden erfolgreich im Projektanfrageportal registriert.</value>
   </data>
+  <data name="projectcreatedinternalpi_message" xml:space="preserve">
+    <value>Sie wurden als stellvertretend verantwortlicher Wissenschaftler für ein externes Nutzungsprojekt mit der Nummer {0} benannt.</value>
+  </data>
 </root>

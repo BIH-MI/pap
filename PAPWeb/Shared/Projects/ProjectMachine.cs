@@ -161,6 +161,18 @@ namespace PAP.Web.Shared.Projects
             var p = await projectManager.GetAsync(_projectId);
             var tenant = await tenantManager.GetByIdAsync(p!.Tenant);
 
+            if (!p.RequesterIsPI && !string.IsNullOrEmpty(p.SuperiorEmail))
+            {
+                if (p.Requester.PrincipalType == Domain.Models.PAP.User.PrincipalType.ServicePrincipal)
+                {
+                    await emailService.InformInternalPIProjectCreatedAsync(p.Name, p.Superior!, p.PublicID, p.SuperiorEmail);
+                }
+                else
+                {
+                    await emailService.InformPIProjectCreatedAsync(p.Name, p.Superior!, p.PublicID, p.SuperiorEmail);
+                }
+            }
+
             if (CoordinatorsAssigned())
             {
                 // it's an edit
@@ -210,11 +222,6 @@ namespace PAP.Web.Shared.Projects
                 }
 
                 await emailService.ProjectCreatedAsync(p.Name, p.PublicID, p.Requester.Email);
-
-                if (!p.RequesterIsPI && !string.IsNullOrEmpty(p.SuperiorEmail))
-                {
-                    await emailService.InformPIProjectCreatedAsync(p.Name, p.Superior!, p.PublicID, p.SuperiorEmail);
-                }
 
                 var users = await userManager.GetUsersForTenantIdAsync(p.Tenant);
                 foreach (var user in users)

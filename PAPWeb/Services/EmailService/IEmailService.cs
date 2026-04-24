@@ -44,6 +44,7 @@ namespace PAP.Web.Services.EmailService
 
         public Task ProjectCreatedAsync(string projectName, string publicId, string email);
         public Task InformCoordProjectCreatedAsync(string projectName, string publicId, string email);
+        public Task InformInternalPIProjectCreatedAsync(string projectName, string piName, string publicId, string email);
         public Task InformPIProjectCreatedAsync(string projectName, string piName, string publicId, string email);
         public Task ProjectEditedAsync(string projectName, string publicId, string email);
         public Task InformCoordProjectEditedAsync(string projectName, string publicId, string email);

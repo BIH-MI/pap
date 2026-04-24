@@ -49,6 +49,30 @@
             <td>@Html.DisplayFor(m => m.Description)</td>
         </tr>
         <tr>
+            <th>
+                @if (Model.Requester.IsServicePrincipal)
+                {
+                    <strong>@Localizer["InternalSuperior"]</strong>
+                }
+                else
+                {
+                    <label asp-for="Superior"></label>
+                }
+            </th>
+            <td>
+                @if (string.IsNullOrEmpty(Model.SuperiorEmail))
+                {
+                    @(Model.Requester.IsServicePrincipal 
+                        ? Localizer["Coordination"] 
+                        : Localizer["Requester"])
+                }
+                else
+                {
+                    @(Model.Superior + ", " + Model.SuperiorEmail)
+                }
+            </td>
+        </tr>
+        <tr>
             <th><strong><label asp-for="EthicsCommitteeLater"></label></strong></th>
             <td><partial name="_CheckmarkTag" for="EthicsCommitteeLater" /></td>
         </tr>

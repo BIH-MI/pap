@@ -2266,6 +2266,15 @@ namespace PAP.Resources {
         }
         
         /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Stellvertretend verantwortlicher Wissenschaftler ähnelt.
+        /// </summary>
+        public static string InternalSuperior {
+            get {
+                return ResourceManager.GetString("InternalSuperior", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Der Code ist nicht gültig ähnelt.
         /// </summary>
         public static string InvalidCode {
@@ -4593,6 +4602,15 @@ namespace PAP.Resources {
         public static string RequesterCount {
             get {
                 return ResourceManager.GetString("RequesterCount", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Ich bin der interne Verantwortliche ähnelt.
+        /// </summary>
+        public static string RequesterIsInternalPI {
+            get {
+                return ResourceManager.GetString("RequesterIsInternalPI", resourceCulture);
             }
         }
         

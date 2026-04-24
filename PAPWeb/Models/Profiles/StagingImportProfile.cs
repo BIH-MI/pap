@@ -10,7 +10,8 @@ namespace PAP.Web.Models.Profiles
         {
             CreateMap<ProjectImportPayload, Project>()
                 .ForMember(d => d.ID, o => o.Ignore())
-                .ForMember(d => d.PublicID, o => o.MapFrom(s => s.Petname))
+                .ForMember(d => d.Petname, o => o.MapFrom(s => s.Petname))
+                .ForMember(d => d.PublicID, o => o.Ignore())
                 .ForMember(d => d.Position, o => o.Ignore())
                 .ForMember(d => d.Description, o => o.MapFrom(s => s.Description))
                 .ForMember(d => d.Name, o => o.MapFrom(s => s.Name))

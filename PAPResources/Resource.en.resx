@@ -2067,4 +2067,10 @@
   <data name="MyAssignedExternalProjects" xml:space="preserve">
     <value>External projects assigned to me</value>
   </data>
+  <data name="RequesterIsInternalPI" xml:space="preserve">
+    <value>I am the internal responsible</value>
+  </data>
+  <data name="InternalSuperior" xml:space="preserve">
+    <value>Internal superior investigator</value>
+  </data>
 </root>

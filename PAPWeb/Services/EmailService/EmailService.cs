@@ -17,6 +17,7 @@ using PAP.Domain.Models.PAP.User;
 using PAP.Resources;
 using PAP.Web.Controllers;
 using PAP.Web.Models.ViewModels.Email;
+using PAP.Web.Services.Ldap;
 using PAP.Web.Shared.Person;
 using PAP.Web.Shared.User;
 using System.Globalization;
@@ -30,7 +31,8 @@ namespace PAP.Web.Services.EmailService
         LinkGenerator linkGenerator,
         IHttpContextAccessor contextAccessor,
         IStringLocalizer<EmailResource> localizer,
-        IConfiguration configuration) : IEmailService
+        IConfiguration configuration,
+        ILdapService ldapService) : IEmailService
     {
         public const string EMAILTYPEINFO = "EmailInfo";
         public const string EMAILTYPEWITHLINK = "EmailWithLink";
@@ -43,6 +45,7 @@ namespace PAP.Web.Services.EmailService
         private readonly IHttpContextAccessor _contextAccessor = contextAccessor;
         private readonly IStringLocalizer<EmailResource> _localizer = localizer;
         private readonly IConfiguration _configuration = configuration;
+        private readonly ILdapService _ldapService = ldapService;
 
         private static async Task WithCultureAsync(string culture, Func<Task> action)
         {
@@ -66,10 +69,16 @@ namespace PAP.Web.Services.EmailService
             if (string.IsNullOrEmpty(email)) return false;
 
             var user = await _userManager.FindByEmailAsync(email);
-            if (user is null || user.IsLockedOutPermanent) return false;
-
-            var principal = await _personManager.GetByUserIdAsync(user.Id);
-            if (principal is null || principal.PrincipalType == PrincipalType.ServicePrincipal) return false;
+            if (user is not null)
+            {
+                var principal = await _personManager.GetByUserIdAsync(user.Id);
+                if (user.IsLockedOutPermanent || (principal is not null && principal.PrincipalType == PrincipalType.ServicePrincipal)) return false;
+            } else
+            {
+                // check by ad
+                var usr = await ldapService.SearchUserByEmailAsync(email);
+                if (usr is null) return false;
+            }
 
             // Template & Model
             model.BaseUrl = _contextAccessor.HttpContext != null
@@ -292,6 +301,25 @@ namespace PAP.Web.Services.EmailService
                     Link = await GenerateLink("Project", nameof(ProjectController.Details), new { publicId }),
                     Header = _localizer["projectcreated_header"],
                     Message = _localizer["projectcreatedcoord_message", publicId] + $"<br><br>{_localizer["projectName"]}: <I>{projectName}</I>"
+                };
+                await SendEmailAsync(email, EMAILGENERIC, model);
+            });
+        }
+        
+        public async Task InformInternalPIProjectCreatedAsync(string projectName, string? piName, string publicId, string email)
+        {
+            var emailCulture = await _userManager.GetPrefferredLanguageAsync(email);
+
+            await WithCultureAsync(emailCulture, async () =>
+            {
+                var model = new SendEmailModel()
+                {
+                    Fullname = $"{piName}",
+                    Subject = _localizer["projectcreated_subject"],
+                    LinkText = _localizer["toProject"],
+                    Link = await GenerateLink("Project", nameof(ProjectController.Details), new { publicId }),
+                    Header = _localizer["projectcreated_header"],
+                    Message = _localizer["projectcreatedinternalpi_message", publicId] + $"<br><br>{_localizer["projectName"]}: <I>{projectName}</I>"
                 };
                 await SendEmailAsync(email, EMAILGENERIC, model);
             });
