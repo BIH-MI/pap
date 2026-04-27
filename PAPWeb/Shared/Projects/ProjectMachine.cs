@@ -178,8 +178,11 @@ namespace PAP.Web.Shared.Projects
                 // it's an edit
                 await emailService.ProjectEditedAsync(p.Name, p.PublicID, p.Requester.Email);
 
-                // if we have here a data request, create a gitlab master issue
-                if ((tenant!.Name.Equals(TenantManager.TENANT_DIZ) || tenant!.Name.Equals(TenantManager.TENANT_BIODIZ)))
+                // if we have here a data request, create a gitlab master issue for internal projects
+                if (
+                    (tenant!.Name.Equals(TenantManager.TENANT_DIZ) 
+                    || tenant!.Name.Equals(TenantManager.TENANT_BIODIZ))
+                    && p.Requester.PrincipalType != Domain.Models.PAP.User.PrincipalType.ServicePrincipal)
                 {
                     var dataRequest = (await requestManager.GetDataRequestsForProjectAsync(_projectId, RequestStatus.Requested)).FirstOrDefault();
 
@@ -215,7 +218,7 @@ namespace PAP.Web.Shared.Projects
                 await projectManager.SetPublicIdAsync(p.ID, newPublicId);
 
 
-                if (string.IsNullOrWhiteSpace(p.Petname)) // external projects have a petname
+                if (string.IsNullOrWhiteSpace(p.Petname)) // projects can have a petname
                 {
                     var petname = sut.CreatePetName(newPublicId);
                     await projectManager.SetPetnameAsync(p.ID, petname);
@@ -234,8 +237,11 @@ namespace PAP.Web.Shared.Projects
                     }
                 }
 
-                // if we have here a first data request, create a redcap project
-                if ((tenant!.Name.Equals(TenantManager.TENANT_DIZ) || tenant!.Name.Equals(TenantManager.TENANT_BIODIZ)))
+                // if we have here a first data request, create a redcap project for internal requests
+                if (
+                    (tenant!.Name.Equals(TenantManager.TENANT_DIZ) 
+                    || tenant!.Name.Equals(TenantManager.TENANT_BIODIZ)) 
+                        && p.Requester.PrincipalType != Domain.Models.PAP.User.PrincipalType.ServicePrincipal)
                 {
                     var dataRequests = await requestManager.GetDataRequestsForProjectAsync(_projectId, RequestStatus.Requested);
 
