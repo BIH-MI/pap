@@ -99,7 +99,7 @@ namespace PAP.Web.Models.Profiles
                 .ForMember(dest => dest.CommitteeMember, opt => opt.MapFrom(src => src.Person.FullName))
                 .ForMember(dest => dest.VoteDate, opt => opt.MapFrom(src => src.DateVoted))
                 .ForMember(dest => dest.MemberPersonId, opt => opt.MapFrom(src => src.PersonID))
-                .ForMember(dest => dest.Petname, opt => opt.Ignore())
+                .ForMember(dest => dest.PetName, opt => opt.Ignore())
                 .ForMember(dest => dest.CommitteeLabel,
                     opt => opt.MapFrom(src =>
                     src.Person.PersonLabels
@@ -120,7 +120,7 @@ namespace PAP.Web.Models.Profiles
                 .ForMember(dest => dest.Comment, opt => opt.MapFrom(src => string.Empty))
                 .ForMember(m => m.VoteDate, opt => opt.Ignore())
                 .ForMember(m => m.VoteOptions, opt => opt.Ignore())
-                .ForMember(dest => dest.Petname, opt => opt.Ignore())
+                .ForMember(dest => dest.PetName, opt => opt.Ignore())
                 .ForMember(dest => dest.MemberPersonId, opt => opt.MapFrom(src => src.PersonID))
                 .ForMember(dest => dest.CommitteeLabel,
                     opt => opt.MapFrom(src =>
@@ -138,7 +138,7 @@ namespace PAP.Web.Models.Profiles
                 .ForMember(dest => dest.Tenant, opt => opt.MapFrom(src => src.Project.Tenant))
                 .ForMember(dest => dest.PublicID, opt => opt.MapFrom(src => src.Project.PublicID))
                 .ForMember(dest => dest.Name, opt => opt.MapFrom(src => src.Project.Name))
-                .ForMember(dest => dest.Petname, opt => opt.Ignore())
+                .ForMember(dest => dest.PetName, opt => opt.Ignore())
 
                 .ForMember(dest => dest.Email, opt => opt.MapFrom(src => src.Person.Email))
                 .ForMember(dest => dest.VoterId, opt => opt.MapFrom(src => src.Person.ID))

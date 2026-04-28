@@ -2076,4 +2076,7 @@
   <data name="InternalSuperior" xml:space="preserve">
     <value>Stellvertretend verantwortlicher Wissenschaftler</value>
   </data>
+  <data name="PetName" xml:space="preserve">
+    <value>Projektpseudonym</value>
+  </data>
 </root>

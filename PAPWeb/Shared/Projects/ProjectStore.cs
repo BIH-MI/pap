@@ -278,6 +278,7 @@ namespace PAP.Web.Shared.Projects
             var project = await Projects.FindAsync([projectId], cancellationToken: cancellationToken) ?? throw new ArgumentNullException(nameof(projectId));
 
             project.Name = newProject.Name;
+            project.PetName = newProject.PetName;
             project.Description = newProject.Description;
             project.EthicsCommitteeLater = newProject.EthicsCommitteeLater;
 
@@ -314,6 +315,14 @@ namespace PAP.Web.Shared.Projects
 
             return project;
         }
+        
+        public async Task<bool> PetnameExistsAsync(string petname,
+            CancellationToken cancellationToken = default)
+        {
+            petname = petname.ToLower();
+
+            return await Projects.AnyAsync(p => p.PetName.ToLower() == petname, cancellationToken);
+        }
 
         public async Task SetPetnameAsync(int projectId, string petname,
             CancellationToken cancellationToken = default)
@@ -321,7 +330,7 @@ namespace PAP.Web.Shared.Projects
             var project = await GetInternalAsync(projectId, cancellationToken);
             ArgumentNullException.ThrowIfNull(project);
 
-            project.Petname = petname;
+            project.PetName = petname.ToLower();
             await UpdateInternalAsync(project, cancellationToken);
         }
 

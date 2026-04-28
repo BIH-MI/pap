@@ -10,6 +10,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+using AspNetCoreGeneratedDocument;
 using AutoMapper;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -20,6 +21,7 @@ using PAP.Resources;
 using PAP.Web.Extensions;
 using PAP.Web.Models.Profiles;
 using PAP.Web.Models.ViewModels.Project;
+using PAP.Web.Services.Common;
 using PAP.Web.Services.EmailService;
 using PAP.Web.Shared.Authorization;
 using PAP.Web.Shared.Common;
@@ -29,10 +31,11 @@ using PAP.Web.Shared.Person;
 using PAP.Web.Shared.Projects;
 using PAP.Web.Shared.Tenant;
 using PAP.Web.Shared.User;
+using System.Text.RegularExpressions;
 
 namespace PAP.Web.Controllers
 {
-    public class ProjectController(IStringLocalizer<Resource> localizer,
+    public partial class ProjectController(IStringLocalizer<Resource> localizer,
         ProjectManager projectManager,
         IMapper mapper,
         UserManager userManager,
@@ -420,6 +423,41 @@ namespace PAP.Web.Controllers
             return View(model);
         }
 
+        /// <summary>
+        /// Validates a petname string if it already exists and if it has right format
+        /// </summary>
+        /// <param name="petname"></param>
+        /// <param name="aliasService"></param>
+        /// <returns></returns>
+        [AcceptVerbs("GET", "POST")]
+        public async Task<IActionResult> IsPetnameAvailable(string PetName, [FromServices] IStringLocalizer<ValidationErrorMessageResource> validationLocalizer)
+        {
+            if (string.IsNullOrWhiteSpace(PetName))
+            {
+                return Json(true);
+            }
+
+            // normalize
+            PetName = PetName.ToLower();
+
+            // validate format: max 20 Zeichen, a-z, 0-9, -
+            var regex = PetnameRegex();
+            if (!regex.IsMatch(PetName))
+            {
+                return Json(validationLocalizer["PetNameFormat"].Value);
+            }
+
+            // Validate if already exists (case-insensitive)
+            var exists = await projectManager.PetnameExistsAsync(PetName);
+
+            if (exists)
+            {
+                return Json(validationLocalizer["PetNameExists"].Value);
+            }
+
+            return Json(true);
+        }
+
         private IActionResult RedirectToLocal(string returnUrl)
         {
             if (Url.IsLocalUrl(returnUrl))
@@ -431,5 +469,8 @@ namespace PAP.Web.Controllers
                 return RedirectToAction(nameof(Index), nameof(ProjectController), new { area = "" });
             }
         }
+
+        [GeneratedRegex("^[a-z0-9-]{1,20}$")]
+        private static partial Regex PetnameRegex();
     }
 }

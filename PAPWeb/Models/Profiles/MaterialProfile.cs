@@ -98,7 +98,7 @@ namespace PAP.Web.Models.Profiles
             CreateMap<DataRequest, ProjectTemplate>()
                 .ForMember(dest => dest.RecordId, opt => opt.MapFrom<IntHashResolver>())
                 .ForMember(dest => dest.Title, opt => opt.MapFrom(source => source.Project.Name))
-                .ForMember(dest => dest.Akronym, opt => opt.Ignore())
+                .ForMember(dest => dest.Akronym, opt => opt.MapFrom(source => source.Project.PetName))
                 .ForMember(dest => dest.ShortDesc, opt => opt.MapFrom(source => source.Project.Description))
                 .ForMember(dest => dest.BeginDate, opt => opt.Ignore())
                 .ForMember(dest => dest.EndDate, opt => opt.Ignore())
@@ -191,7 +191,7 @@ namespace PAP.Web.Models.Profiles
                 record_id = _hashResolver.Resolve(src, dest, "record_id", context),
 
                 title = src.Project.Name[..Math.Min(src.Project.Name.Length, 255)],
-                akronym = "projektakronym1",
+                akronym = src.Project.PetName!,
                 short_desc = desc.Length > 255 ? "Siehe Beschreibung!" : desc,
                 desc = desc.Length <= 255 ? "" : desc,
 

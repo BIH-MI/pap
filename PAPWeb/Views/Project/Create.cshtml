@@ -86,7 +86,12 @@
                     <span asp-validation-for="Name" class="text-danger"></span>
                 </div>
                 <div class="form-floating mb-3">
-                
+                    <input asp-for="PetName" placeholder="@Localizer["PetName"]" class="form-control" />
+                    <label asp-for="PetName"></label>
+                    <span asp-validation-for="PetName" class="text-danger"></span>
+                </div>
+
+                <div class="form-floating mb-3">
                     <textarea asp-for="Description" placeholder="@Localizer["ProjectDescription"]" class="form-control" style="height:200px;"></textarea>
                     <label asp-for="Description"></label>
                     <span asp-validation-for="Description" class="text-danger"></span>

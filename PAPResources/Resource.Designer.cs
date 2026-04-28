@@ -3904,6 +3904,15 @@ namespace PAP.Resources {
         }
         
         /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Projektpseudonym ähnelt.
+        /// </summary>
+        public static string PetName {
+            get {
+                return ResourceManager.GetString("PetName", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Telefonnummer ähnelt.
         /// </summary>
         public static string PhoneNumber {

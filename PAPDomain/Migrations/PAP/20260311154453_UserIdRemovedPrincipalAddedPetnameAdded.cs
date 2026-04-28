@@ -29,7 +29,7 @@ namespace PAP.Domain.Migrations
                 newName: "PrincipalId");
 
             migrationBuilder.AddColumn<string>(
-                name: "Petname",
+                name: "PetName",
                 schema: "PAP",
                 table: "Projects",
                 type: "text",
@@ -61,7 +61,7 @@ namespace PAP.Domain.Migrations
                 table: "Persons");
 
             migrationBuilder.DropColumn(
-                name: "Petname",
+                name: "PetName",
                 schema: "PAP",
                 table: "Projects");
 

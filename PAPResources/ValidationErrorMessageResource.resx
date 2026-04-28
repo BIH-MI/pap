@@ -160,4 +160,10 @@
   <data name="ValidateUsernameOrEmail" xml:space="preserve">
     <value>E-Mail / Benutzername falsch. Bitte korrigieren sie Ihre Angaben.</value>
   </data>
+  <data name="PetNameExists" xml:space="preserve">
+    <value>Das Projektpseudonym ist bereits vergeben. Wählen Sie bitte einen anderen.</value>
+  </data>
+  <data name="PetNameFormat" xml:space="preserve">
+    <value>Maximal 20 Zeichen. Nur Kleinbuchstaben, Zahlen und Bindestriche sind erlaubt.</value>
+  </data>
 </root>

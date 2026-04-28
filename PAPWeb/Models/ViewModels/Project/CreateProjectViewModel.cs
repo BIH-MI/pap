@@ -10,6 +10,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+using Microsoft.AspNetCore.Mvc;
 using PAP.Domain.Models.PAP.Request;
 using PAP.Resources;
 using PAP.Web.Validators;
@@ -21,7 +22,12 @@ namespace PAP.Web.Models.ViewModels.Project
     {
         [Display(Name = "ProjectName", ResourceType = typeof(Resource))]
         [Required(AllowEmptyStrings = false)]
-        public string Name { get; set; }
+        public string Name { get; set; } = string.Empty;
+
+        [Display(Name = "PetName", ResourceType = typeof(Resource))]
+        [Remote(action: "IsPetnameAvailable", controller: "Project")]
+        [StringLength(20)]
+        public string? PetName { get; set; } = null;
 
         [Display(Name = "Superior", ResourceType = typeof(Resource))]
         [RequiredIfValue(nameof(RequesterIsPI), false, ErrorMessageResourceName = "FieldRequiredIfOtherFieldValue", ErrorMessageResourceType = typeof(ValidationErrorMessageResource))]
@@ -29,7 +35,7 @@ namespace PAP.Web.Models.ViewModels.Project
 
         [Display(Name = "StudyCode", ResourceType = typeof(Resource))]
         [StringLength(10, ErrorMessageResourceName = "MaxLengthAttribute", ErrorMessageResourceType = typeof(ValidationErrorMessageResource))]
-        public string StudyCode { get; set; }
+        public string StudyCode { get; set; } = default!;
 
         [Display(Name = "EmailPI", ResourceType = typeof(Resource))]
         [RequiredIfValue(nameof(RequesterIsPI), false, ErrorMessageResourceName = "FieldRequiredIfOtherFieldValue", ErrorMessageResourceType = typeof(ValidationErrorMessageResource))]

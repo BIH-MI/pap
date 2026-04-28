@@ -24,6 +24,11 @@ namespace PAP.Web.Models.ViewModels.Project
         [Required(AllowEmptyStrings = false)]
         public string Name { get; set; } = string.Empty;
 
+        [Display(Name = "PetName", ResourceType = typeof(Resource))]
+        [Remote(action: "IsPetnameAvailable", controller: "Project")]
+        [StringLength(20)]
+        public string? PetName { get; set; } = default!;
+
         [Display(Name = "Superior", ResourceType = typeof(Resource))]
         [RequiredIfValue(nameof(RequesterIsPI), false, ErrorMessageResourceName = "FieldRequiredIfOtherFieldValue", ErrorMessageResourceType = typeof(ValidationErrorMessageResource))]
         public string? Superior { get; set; }

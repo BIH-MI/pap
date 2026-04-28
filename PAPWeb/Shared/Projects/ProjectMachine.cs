@@ -218,7 +218,7 @@ namespace PAP.Web.Shared.Projects
                 await projectManager.SetPublicIdAsync(p.ID, newPublicId);
 
 
-                if (string.IsNullOrWhiteSpace(p.Petname)) // projects can have a petname
+                if (string.IsNullOrWhiteSpace(p.PetName)) // projects can have a petname
                 {
                     var petname = sut.CreatePetName(newPublicId);
                     await projectManager.SetPetnameAsync(p.ID, petname);

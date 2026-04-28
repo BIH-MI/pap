@@ -49,13 +49,16 @@
          .Select(c => c.Email) ?? Enumerable.Empty<string>())
          .Contains(User!.Identity!.Name);
     ViewData["UserIsRequester"] = isRequester;
-}
 
+    var heading = $"{Model.PublicID} - {Model.Name}" +
+                  (string.IsNullOrWhiteSpace(Model.PetName) ? "" : $" ({Model.PetName})");
+}
 
 @section Styles {
     <link rel="stylesheet" href="~/css/timeline.css" />
 }
-<partial name="_HeadingBanner" model="@($"{Model.PublicID} - {Model.Name} ({Model.Petname})")" />
+
+<partial name="_HeadingBanner" model="@heading" />
 
 @Html.AntiForgeryToken()
 <partial name="_Callout" model="@(Localizer["PageInfoProjectDetails"]?.ToString())" view-data='@(new ViewDataDictionary(ViewData) { { "calloutType", "info" } })' />

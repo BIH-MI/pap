@@ -60,6 +60,7 @@ namespace PAP.Web.Models.Profiles
                         src => src.Files.Count(x => x.FileType == FileType.ProjectDescription)))
                 .ForMember(dest => dest.EthicsCommitteeFileNamesCount, opt => opt.MapFrom(
                         src => src.Files.Count(x => x.FileType == FileType.EthicsCommittee)))
+                .ForMember(dest => dest.PetName, opt => opt.MapFrom(src => src.PetName))
                 .ForMember(dest => dest.Description, opt => opt.MapFrom(src => src.Description))
                 .ForMember(dest => dest.Position, opt => opt.MapFrom(src => src.Position))
                 .ForMember(dest => dest.CentrumOther, opt => opt.MapFrom(src => src.CentrumOther))
@@ -95,7 +96,7 @@ namespace PAP.Web.Models.Profiles
 
                 .ForMember(dest => dest.Superior, opt => opt.MapFrom(src => src.Superior))
                 .ForMember(dest => dest.Name, opt => opt.MapFrom(src => src.Name))
-                .ForMember(dest => dest.Petname, opt => opt.Ignore())
+                .ForMember(dest => dest.PetName, opt => opt.MapFrom(src => src.PetName == null ? null : src.PetName.ToLower()))
 
                 .ForMember(dest => dest.ID, opt => opt.Ignore())
                 .ForMember(dest => dest.PublicID, opt => opt.Ignore())
@@ -174,7 +175,7 @@ namespace PAP.Web.Models.Profiles
                 .ForMember(dest => dest.VoteDeadline, opt => opt.Ignore())
                 .ForMember(dest => dest.MaterialListRequests, opt => opt.Ignore())
                 .ForMember(dest => dest.PersonLabels, opt => opt.Ignore())
-                .ForMember(dest => dest.Petname, opt => opt.MapFrom(src => string.Empty))
+                .ForMember(dest => dest.PetName, opt => opt.MapFrom(src => src.PetName == null ? null : src.PetName.ToLower()))
 
                 .AfterMap<LoadOtherCentrumAfterMapCreate>()
             ;

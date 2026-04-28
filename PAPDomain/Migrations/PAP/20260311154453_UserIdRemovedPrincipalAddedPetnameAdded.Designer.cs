@@ -515,7 +515,7 @@ namespace PAP.Domain.Migrations
                         .IsRequired()
                         .HasColumnType("text");
 
-                    b.Property<string>("Petname")
+                    b.Property<string>("PetName")
                         .IsRequired()
                         .HasColumnType("text");
 

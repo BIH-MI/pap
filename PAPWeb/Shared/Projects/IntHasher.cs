@@ -33,7 +33,7 @@ namespace PAP.Web.Shared.Projects
         /// <summary>
         /// Generates a SHA-256 hash for an int ID with a fixed salt
         /// </summary>
-        public string HashInt(int id)
+        public string HashInt(int id, int length = 12)
         {
             // Int32 → Bytearray
             byte[] idBytes = BitConverter.GetBytes(id);
@@ -42,15 +42,9 @@ namespace PAP.Web.Shared.Projects
             Buffer.BlockCopy(idBytes, 0, inputBytes, 0, idBytes.Length);
             Buffer.BlockCopy(_salt, 0, inputBytes, idBytes.Length, _salt.Length);
 
-            byte[] hashBytes = SHA256.HashData(inputBytes);
-
             // return hex string
-            StringBuilder sb = new();
-            foreach (byte b in hashBytes)
-            {
-                sb.Append(b.ToString("x2"));
-            }
-            return sb.ToString();
+            return Convert.ToHexString(SHA256.HashData(inputBytes))
+                .ToLowerInvariant()[..length];
         }
     }
 }

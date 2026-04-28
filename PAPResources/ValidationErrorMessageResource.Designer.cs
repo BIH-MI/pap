@@ -187,6 +187,24 @@ namespace PAP.Resources {
         }
         
         /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Das Projektpseudonym ist bereits vergeben. Wählen Sie bitte einen anderen. ähnelt.
+        /// </summary>
+        public static string PetNameExists {
+            get {
+                return ResourceManager.GetString("PetNameExists", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Maximal 20 Zeichen. Nur Kleinbuchstaben, Zahlen und Bindestriche sind erlaubt. ähnelt.
+        /// </summary>
+        public static string PetNameFormat {
+            get {
+                return ResourceManager.GetString("PetNameFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Das Feld {0} ist keine gültige Telefonnummer. ähnelt.
         /// </summary>
         public static string PhoneAttribute {

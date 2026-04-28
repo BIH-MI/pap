@@ -2073,4 +2073,7 @@
   <data name="InternalSuperior" xml:space="preserve">
     <value>Internal superior investigator</value>
   </data>
+  <data name="PetName" xml:space="preserve">
+    <value>Project pseudonym</value>
+  </data>
 </root>

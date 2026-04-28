@@ -24,7 +24,8 @@ namespace PAP.Web.Models.ViewModels.Project
         [Display(Name = "ProjectName", ResourceType = typeof(Resources.Resource))]
         public string Name { get; set; } = string.Empty;
 
-        public string Petname { get; set; } = string.Empty;
+        [Display(Name = "PetName", ResourceType = typeof(Resources.Resource))]
+        public string PetName { get; set; } = string.Empty;
 
         [Display(Name = "Tenant", ResourceType = typeof(Resources.Resource))]
         public string Tenant { get; set; } = string.Empty;
