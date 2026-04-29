@@ -347,6 +347,6 @@ cannot be read.</value>
     <value>You have been successfully registered on the Project Request Portal.</value>
   </data>
   <data name="projectcreatedinternalpi_message" xml:space="preserve">
-    <value>You have been appointed as the deputy principal investigator for an external research project numbered {0}.</value>
+    <value>You have been appointed as the internal lead researcher for an external user project with the reference number {0}.</value>
   </data>
 </root>

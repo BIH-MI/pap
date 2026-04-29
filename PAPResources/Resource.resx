@@ -2074,7 +2074,7 @@
     <value>Ich bin der interne Verantwortliche</value>
   </data>
   <data name="InternalSuperior" xml:space="preserve">
-    <value>Stellvertretend verantwortlicher Wissenschaftler</value>
+    <value>Intern verantwortlicher Wissenschaftler</value>
   </data>
   <data name="PetName" xml:space="preserve">
     <value>Projektpseudonym</value>

@@ -2266,7 +2266,7 @@ namespace PAP.Resources {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Stellvertretend verantwortlicher Wissenschaftler ähnelt.
+        ///   Sucht eine lokalisierte Zeichenfolge, die Intern verantwortlicher Wissenschaftler ähnelt.
         /// </summary>
         public static string InternalSuperior {
             get {
