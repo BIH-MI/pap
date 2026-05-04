@@ -51,7 +51,7 @@ namespace PAPWorker.Workers
             {
                 if (_paused)
                 {
-                    await Task.Delay(TimeSpan.FromSeconds(5), stoppingToken);
+                    await Task.Delay(TimeSpan.FromHours(6), stoppingToken);
                     continue;
                 }
 
@@ -67,7 +67,7 @@ namespace PAPWorker.Workers
                     _logger.LogError(ex, "Error while importing proposals.");
                 }
 
-                await Task.Delay(TimeSpan.FromMinutes(5), stoppingToken);
+                await Task.Delay(TimeSpan.FromHours(6), stoppingToken);
             }
         }
     }
