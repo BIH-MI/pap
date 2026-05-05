@@ -34,6 +34,7 @@
         <div class="row row-cols-1">
             <form id="editform" asp-action="Edit" asp-controller="Project" asp-route-id="@ViewData["id"]" asp-route-returnUrl="@ViewData["returnUrl"]" method="post" enctype="multipart/form-data">
                 <input asp-for="Tenant" type="hidden" />
+                <input type="hidden" asp-for="Id" />
                 <h4>@Localizer["Requester"]</h4>
                 <div class="form-floating mb-3">
                     <input asp-for="Position" placeholder="@Localizer["YourPosition"]" class="form-control" />

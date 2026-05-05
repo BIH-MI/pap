@@ -319,9 +319,19 @@ namespace PAP.Web.Shared.Projects
         public async Task<bool> PetnameExistsAsync(string petname,
             CancellationToken cancellationToken = default)
         {
+            if (string.IsNullOrEmpty(petname)) return false;
             petname = petname.ToLower();
 
-            return await Projects.AnyAsync(p => p.PetName.ToLower() == petname, cancellationToken);
+            return await Projects.AnyAsync(p => p.PetName!.ToLower() == petname, cancellationToken);
+        }
+
+        public async Task<bool> PetnameExistsAsync(string petname, int id,
+            CancellationToken cancellationToken = default)
+        {
+            if (string.IsNullOrEmpty(petname)) return false;
+            petname = petname.ToLower();
+
+            return await Projects.AnyAsync(p => p.PetName == petname && p.ID != id, cancellationToken: cancellationToken);
         }
 
         public async Task SetPetnameAsync(int projectId, string petname,

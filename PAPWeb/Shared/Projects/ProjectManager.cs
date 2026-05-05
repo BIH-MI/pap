@@ -205,6 +205,11 @@ namespace PAP.Web.Shared.Projects
             return await Store.PetnameExistsAsync(petname, cancellationToken);
         }
 
+        public async Task<bool> PetnameExistsAsync(string petname, int id, CancellationToken cancellationToken = default)
+        {
+            return await Store.PetnameExistsAsync(petname, id, cancellationToken);
+        }
+
         public async Task SetPetnameAsync(int projectId, string petname, CancellationToken cancellationToken = default)
         {
             await Store.SetPetnameAsync(projectId, petname, cancellationToken);

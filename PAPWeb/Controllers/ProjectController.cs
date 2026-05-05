@@ -430,7 +430,7 @@ namespace PAP.Web.Controllers
         /// <param name="aliasService"></param>
         /// <returns></returns>
         [AcceptVerbs("GET", "POST")]
-        public async Task<IActionResult> IsPetnameAvailable(string PetName, [FromServices] IStringLocalizer<ValidationErrorMessageResource> validationLocalizer)
+        public async Task<IActionResult> IsPetnameAvailable(string PetName, [FromServices] IStringLocalizer<ValidationErrorMessageResource> validationLocalizer, int id = 0)
         {
             if (string.IsNullOrWhiteSpace(PetName))
             {
@@ -440,15 +440,15 @@ namespace PAP.Web.Controllers
             // normalize
             PetName = PetName.ToLower();
 
-            // validate format: max 20 Zeichen, a-z, 0-9, -
+            // validate format: max 20 letters, a-z, 0-9, -
             var regex = PetnameRegex();
             if (!regex.IsMatch(PetName))
             {
                 return Json(validationLocalizer["PetNameFormat"].Value);
             }
 
-            // Validate if already exists (case-insensitive)
-            var exists = await projectManager.PetnameExistsAsync(PetName);
+            // Validate if already exists
+            var exists = await projectManager.PetnameExistsAsync(PetName, id);
 
             if (exists)
             {

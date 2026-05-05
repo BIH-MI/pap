@@ -24,8 +24,10 @@ namespace PAP.Web.Models.ViewModels.Project
         [Required(AllowEmptyStrings = false)]
         public string Name { get; set; } = string.Empty;
 
+        public int Id { get; set; }
+
         [Display(Name = "PetName", ResourceType = typeof(Resource))]
-        [Remote(action: "IsPetnameAvailable", controller: "Project")]
+        [Remote(action: "IsPetnameAvailable", controller: "Project", AdditionalFields = nameof(Id))]
         [StringLength(20)]
         public string? PetName { get; set; } = default!;
 

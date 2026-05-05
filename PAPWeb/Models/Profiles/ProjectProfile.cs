@@ -47,6 +47,7 @@ namespace PAP.Web.Models.Profiles
             CreateMap<PProjectKind, ProjectKind>().ConvertUsing<ProjectMetaEnumConverter<PProjectKind, ProjectKind>>();
 
             CreateMap<Project, EditProjectViewModel>()
+                .ForMember(dest => dest.Id, exp => exp.MapFrom(src => src.ID))
                 .ForMember(dest => dest.Tenant, exp => exp.Ignore())
                 .ForMember(dest => dest.EthicsCommitteeFiles, opt => opt.Ignore())
                 .ForMember(dest => dest.EthicsCommitteeFileNames, opt => opt.MapFrom(
