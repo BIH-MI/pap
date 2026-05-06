@@ -14,7 +14,7 @@
     <div class="container py-3 pb-5">
         @if (Model.CommitteeComments.Count < 1)
         {
-            <div class="bd-callout bd-callout-info">
+            <div class="bd-callout bd-callout-info" id="nocomments">
                 @Localizer["NoCommitteeCommentsAvailable"]
             </div>
         }
