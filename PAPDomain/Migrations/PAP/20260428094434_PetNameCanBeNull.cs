@@ -10,12 +10,6 @@ namespace PAP.Domain.Migrations
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
         {
-            migrationBuilder.RenameColumn(
-                name: "Petname",
-                schema: "PAP",
-                table: "Projects",
-                newName: "PetName");
-
             migrationBuilder.AlterColumn<string>(
                 name: "PetName",
                 schema: "PAP",
@@ -39,12 +33,6 @@ namespace PAP.Domain.Migrations
                 oldClrType: typeof(string),
                 oldType: "text",
                 oldNullable: true);
-
-            migrationBuilder.RenameColumn(
-                name: "PetName",
-                schema: "PAP",
-                table: "Projects",
-                newName: "Petname");
         }
     }
 }
