@@ -256,12 +256,16 @@
                 syncMentionedIdsFromText();
 
                 var form = $(this).parents(placeholderElement).closest('form');
+                
                 $.validator.unobtrusive.parse(form);
                 if ($(form).valid()) {
 
                     var actionUrl = form.attr('action');
                     var dataToSend = form.serialize();
                     var list = $('#chatList');
+
+                    var text = $('#Text').val();
+                    if (text.length < 1) return;
 
                     $.post(actionUrl, dataToSend)
                         .done(function (data) {
@@ -271,8 +275,8 @@
                             if ($('#nocomments').length) {
                                 $('#nocomments').hide();
                             }
-                        }).fail(function (data) {
-                            alert("failed(" + data.status + "):" + data.responseText);
+                        }).fail(function() {
+                            console.log("Request failed, not valid.");
                         });
                 } else {
                     alert("form is not valid.");

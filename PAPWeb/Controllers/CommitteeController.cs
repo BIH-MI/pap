@@ -409,16 +409,22 @@ namespace PAP.Web.Controllers
             [FromServices] UserManager userManager,
             [FromServices] IEmailService emailService)
         {
+            if (!ModelState.IsValid)
+            {
+                Response.StatusCode = StatusCodes.Status400BadRequest;
+                return PartialView("View/_CommitteeCommentForm", model);
+            }
+
             var ids = string.IsNullOrEmpty(model.MentionedUserIds)
                 ? []
                 : JsonSerializer.Deserialize<List<int>>(model.MentionedUserIds);
 
             var project = await _projectManager.GetAsync(id);
-            ArgumentNullException.ThrowIfNull(nameof(project));
+            ArgumentNullException.ThrowIfNull(project);
 
             var user = await userManager.FindByEmailAsync(User.Identity!.Name!);
             var person = await _personManager.GetByUserIdAsync(user!.Id);
-            ArgumentNullException.ThrowIfNullOrEmpty(nameof(person));
+            ArgumentNullException.ThrowIfNull(person);
 
             foreach (var mentioned in ids!)
             {
