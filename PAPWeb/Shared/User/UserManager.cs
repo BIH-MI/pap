@@ -204,7 +204,11 @@ namespace PAP.Web.Shared.User
 
         public async Task<IList<ApplicationUser>> GetNotApprovedAsync()
         {
-            return await Users.Where(u => !u.IsApproved && !u.IsLockedOutPermanent).ToListAsync();
+            return await Users.Where(u => !u.IsApproved &&
+            (
+                !u.LockoutEnd.HasValue ||
+                u.LockoutEnd <= DateTimeOffset.UtcNow
+            )).ToListAsync();
         }
 
         public async Task<IList<ApplicationUser>> GetUsersForTenantAsync(string tenantName)
