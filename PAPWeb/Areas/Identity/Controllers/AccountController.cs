@@ -860,7 +860,7 @@ namespace PAP.Web.Areas.Identity.Controllers
                 {
                     Email = username,
                     PrincipalId = userId,
-                    FirstName = string.Empty,
+                    FirstName = "NN", // no name
                     LastName = username
                 });
 
