@@ -368,7 +368,7 @@ namespace PAP.Resources {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Ihnen wurde die folgende Anfrage mit der Anfragenummer {0} zur Koordination zugewiesen:&lt;br&gt;&lt;br&gt;{1}: &lt;I&gt;{2}&lt;/I&gt;&lt;br&gt;&lt;br&gt;Sie wurden als stellvertretender Koordinatorin für diese Anfrage eingetragen. Bitte überprüfen Sie die Anfrage und übernehmen Sie die weiteren Schritte der Bearbeitung.&lt;br&gt;&lt;br&gt;Über den folgenden Link können Sie das Projekt direkt öffnen: ähnelt.
+        ///   Sucht eine lokalisierte Zeichenfolge, die Ihnen wurde die folgende Anfrage mit der Projektummer {0} zur Koordination zugewiesen:&lt;br&gt;&lt;br&gt;{1}: &lt;I&gt;{2}&lt;/I&gt;&lt;br&gt;&lt;br&gt;Über den folgenden Link können Sie das Projekt direkt öffnen. ähnelt.
         /// </summary>
         public static string invitecoordinatorproject_message {
             get {

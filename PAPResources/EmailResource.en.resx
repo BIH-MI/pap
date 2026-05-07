@@ -199,7 +199,7 @@
     <value>Request has been assigned</value>
   </data>
   <data name="invitecoordinatorproject_message" xml:space="preserve">
-    <value>The following request with number {0} has been assigned to you for coordination:&lt;br&gt;&lt;br&gt;{1}: &lt;I&gt;{2}&lt;/I&gt;&lt;br&gt;&lt;br&gt;You have been registered as the deputy coordinator for this request. Please review the request and take the next steps in processing it.&lt;br&gt;&lt;br&gt;You can open the project directly via the following link:</value>
+    <value>The following request, with project number {0}, has been assigned to you for coordination:&lt;br&gt;&lt;br&gt;{1}: &lt;I&gt;{2}&lt;/I&gt;&lt;br&gt;&lt;br&gt;You can open the project directly via the following link.</value>
   </data>
   <data name="invitecoordinatorproject_subject" xml:space="preserve">
     <value>New request assigned for review and processing: {0}</value>
