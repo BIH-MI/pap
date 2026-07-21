@@ -471,6 +471,8 @@ namespace PAP.Web.Services.EmailService
                 {
                     Fullname = $"{person?.FirstName} {person?.LastName}",
                     Subject = _localizer["committeevoted_subject"],
+                    LinkText = _localizer["toProject"],
+                    Link = await GenerateLink("Committee", nameof(ProjectController.Details), new { publicId }),
                     Header = _localizer["committeevoted_header"],
                     Message = _localizer["committeevoted_message", publicId, committeName] + $"<br><br>{_localizer["projectName"]}: <I>{projectName}</I>"
                 };
