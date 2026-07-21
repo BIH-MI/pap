@@ -1,7 +1,7 @@
 # ========================
 # Base-Stage (Runtime)
 # ========================
-FROM mcr.microsoft.com/dotnet/aspnet:8.0.26 AS base
+FROM mcr.microsoft.com/dotnet/aspnet:8.0.29 AS base
 WORKDIR /app
 # USER $APP_UID  # Optional, only if you have a special user
 EXPOSE 80
@@ -15,7 +15,7 @@ RUN dpkg-reconfigure --frontend noninteractive tzdata
 # ========================
 # Build-Stage
 # ========================
-FROM mcr.microsoft.com/dotnet/sdk:8.0.420 AS build
+FROM mcr.microsoft.com/dotnet/sdk:8.0.423 AS build
 WORKDIR /src
 
 ARG BUILD_CONFIGURATION=Release

@@ -147,7 +147,7 @@ namespace PAP.Web.Services.BackgroundServices
 
             project.Timeline.Add(new ProjectTimeline
             {
-                CreationDate = DateTimeOffset.UtcNow,
+                CreationDate = DateTimeOffset.UtcNow.AddSeconds(1),
                 Status = ProjectStatus.Review,
                 Person = currentPerson,
                 Comment = $"Projekt ({stagingProposal.ExternalRequestId}) durch Schnittstellen-Import eingereicht"

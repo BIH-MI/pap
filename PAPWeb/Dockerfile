@@ -1,7 +1,7 @@
 # See https://aka.ms/customizecontainer to learn how to customize your debug container and how Visual Studio uses this Dockerfile to build your images for faster debugging.
 
 # base stage - use official .NET Core SDK-Image as base -> https://github.com/dotnet/dotnet-docker/blob/main/README.aspnet.md
-FROM mcr.microsoft.com/dotnet/aspnet:8.0.26 AS base
+FROM mcr.microsoft.com/dotnet/aspnet:8.0.29 AS base
 WORKDIR /app
 
 EXPOSE 80
@@ -18,7 +18,7 @@ RUN apt-get update && apt-get install -y libldap-2.5-0 ldap-utils \
     && rm -rf /var/lib/apt/lists/*
 
 # build stage -> https://github.com/dotnet/dotnet-docker/blob/main/README.sdk.md
-FROM mcr.microsoft.com/dotnet/sdk:8.0.420 AS build
+FROM mcr.microsoft.com/dotnet/sdk:8.0.423 AS build
 WORKDIR /src
 
 # Copy branding to target path
