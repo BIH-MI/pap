@@ -52,7 +52,9 @@ namespace PAP.Domain.Models.PAP.Request
         [Display(Name = "datacategory_studyData", ResourceType = typeof(EnumResource))]
         StudyData,
         [Display(Name = "datacategory_syntheticData", ResourceType = typeof(EnumResource))]
-        SyntheticData
+        SyntheticData,
+        [Display(Name = "datacategory_microbiology", ResourceType = typeof(EnumResource))]
+        Microbiology
 
         // ,
         // [Display(Name = "datacategory_other", ResourceType = typeof(EnumResource))]
