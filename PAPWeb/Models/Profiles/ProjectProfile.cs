@@ -192,13 +192,16 @@ namespace PAP.Web.Models.Profiles
                 .ForMember(dest => dest.LabelColor, opt => opt.Ignore())
                 .ForMember(dest => dest.SizeBytes, opt => opt.Ignore());
 
-            CreateMap<Project, BaseProjectViewModel>();
+            CreateMap<Project, BaseProjectViewModel>()
+                .ForMember(dest => dest.Actions, opt => opt.Ignore());
 
             CreateMap<Project, DetailsProjectAttachmentViewModel>()
+                .ForMember(dest => dest.Actions, opt => opt.Ignore())
                 .ForMember(dest => dest.Attachments, opt => opt.MapFrom(src => src.Files.Where(x => x.FileType == FileType.ProjectAttachment)))
                 ;
 
             CreateMap<Project, InDepthProjectViewModel>()
+                .ForMember(dest => dest.Actions, opt => opt.Ignore())
                 .ForMember(dest => dest.LastStatusChangeDate, opt => opt.MapFrom(src => src.Timeline.Count != 0 ? src.Timeline.Last().CreationDate : src.DateCreated))
                 .ForMember(dest => dest.DescriptionFiles, opt => opt.MapFrom(
                         src => src.Files.Where(x => x.FileType == FileType.ProjectDescription))) // => IEnumerable<FileViewModel>
@@ -212,6 +215,7 @@ namespace PAP.Web.Models.Profiles
 
             CreateMap<Project, IndexProjectViewModel>() // includeBase IndepthProject if access attributes need to be filled
                 .IncludeBase<Project, InDepthProjectViewModel>()
+                .ForMember(dest => dest.Actions, opt => opt.Ignore())
 
                 .ForMember(dest => dest.AbstractionReports, opt => opt.Ignore())
                 .ForMember(dest => dest.DescriptionFiles, opt => opt.Ignore())
@@ -231,11 +235,13 @@ namespace PAP.Web.Models.Profiles
                 ;
 
             CreateMap<Project, AssignAbstractorProjectViewModel>()
+                .ForMember(dest => dest.Actions, opt => opt.Ignore())
                 .ForMember(dest => dest.Abstractors, opt => opt.Ignore())
                 .ForMember(dest => dest.SelectedAbstractorID, opt => opt.Ignore())
                 ;
 
             CreateMap<Project, AssignCoordinatorsProjectViewModel>()
+                .ForMember(dest => dest.Actions, opt => opt.Ignore())
                 .ForMember(dest => dest.SelectedPrimaryCoordinatorID, opt => opt.Ignore())
                 .ForMember(dest => dest.SelectedSecondaryCoordinatorID, opt => opt.Ignore())
                 .ForMember(dest => dest.Coordinator, opt => opt.Ignore())
@@ -255,6 +261,7 @@ namespace PAP.Web.Models.Profiles
 
             CreateMap<Project, DetailsProjectViewModel>()
                 .IncludeBase<Project, InDepthProjectViewModel>()
+                .ForMember(dest => dest.Actions, opt => opt.Ignore())
 
                 .ForMember(dest => dest.Centrum, opt => opt.MapFrom(src => src.Centrum!.Name))
                 .ForMember(dest => dest.Superior, opt => opt.MapFrom(src => src.Superior))

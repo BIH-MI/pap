@@ -30,12 +30,14 @@ namespace PAP.Web.Models.Profiles
             CreateMap<Person, CommitteeMemberViewModel>();
 
             CreateMap<Project, BaseCommitteeViewModel>()
+                .ForMember(dest => dest.Actions, opt => opt.Ignore())
                 .ForMember(dest => dest.CommitteeComment, opt => opt.MapFrom(s => s.InternalComment))
                 .ForMember(dest => dest.Approved, opt => opt.MapFrom(s => s.Approved))
                 ;
 
             CreateMap<Project, IndexCommitteeViewModel>()
                 .IncludeBase<Project, BaseCommitteeViewModel>()
+                .ForMember(dest => dest.Actions, opt => opt.Ignore())
 
                 .ForMember(dest => dest.DateApproved, opt => opt.Ignore())
 
@@ -56,6 +58,7 @@ namespace PAP.Web.Models.Profiles
                 ;
 
             CreateMap<Project, CreateCommitteeCommentViewModel>()
+                .ForMember(dest => dest.Actions, opt => opt.Ignore())
                 .ForMember(dest => dest.Text, opt => opt.Ignore())
                 .ForMember(dest => dest.MentionedUserIds, opt => opt.Ignore())
                 ;
@@ -63,6 +66,7 @@ namespace PAP.Web.Models.Profiles
 
             CreateMap<Project, DetailsCommitteeViewModel>()
                 .IncludeBase<Project, BaseCommitteeViewModel>()
+                .ForMember(dest => dest.Actions, opt => opt.Ignore())
 
                 .ForMember(dest => dest.VoteDeadline, opt => opt.MapFrom(src => src.VoteDeadline))
                 .ForMember(dest => dest.CommitteeComments, opt => opt.MapFrom(src => src.CommitteeComments))
@@ -78,6 +82,7 @@ namespace PAP.Web.Models.Profiles
                 ;
 
             CreateMap<Project, OpenCommitteeViewModel>()
+                .ForMember(dest => dest.Actions, opt => opt.Ignore())
                 .ForMember(m => m.Comment, opt => opt.MapFrom(s => s.InternalComment))
                 .ForMember(m => m.Members, opt => opt.Ignore())
                 .ForMember(m => m.CommitteeMembers, opt => opt.MapFrom(s => s.LastVotes.Select(m => m.PersonID).ToArray()))
@@ -85,13 +90,16 @@ namespace PAP.Web.Models.Profiles
                 .ForMember(m => m.GremiumList, opt => opt.Ignore())
                 ;
 
-            CreateMap<Project, CloseCommitteeViewModel>();
-            CreateMap<Project, ReminderCommitteeViewModel>();
+            CreateMap<Project, CloseCommitteeViewModel>()
+                .ForMember(dest => dest.Actions, opt => opt.Ignore());
+            CreateMap<Project, ReminderCommitteeViewModel>()
+                .ForMember(dest => dest.Actions, opt => opt.Ignore());
 
             CreateMap<VoteStatus, KeyValuePair<string, string>>()
                 .ConstructUsing((opt, c) => new KeyValuePair<string, string>(opt.ToString(), c.Mapper.Map<string>(opt)));
 
             CreateMap<Vote, VoteViewModel>()
+                .ForMember(dest => dest.Actions, opt => opt.Ignore())
                 .ForMember(dest => dest.ID, opt => opt.MapFrom(src => src.Project.ID))
                 .ForMember(dest => dest.Tenant, opt => opt.MapFrom(src => src.Project.Tenant))
                 .ForMember(dest => dest.PublicID, opt => opt.MapFrom(src => src.Project.PublicID))
@@ -110,6 +118,7 @@ namespace PAP.Web.Models.Profiles
                 ;
 
             CreateMap<Vote, CreateVoteViewModel>()
+                .ForMember(dest => dest.Actions, opt => opt.Ignore())
                 .ForMember(dest => dest.Status, opt => opt.MapFrom(src => Enum.Parse(typeof(VoteStatus), src.Status.ToString())))
                 .ForMember(dest => dest.CommitteeMember, opt => opt.MapFrom(src => src.Person.FullName))
                 .ForMember(dest => dest.CommitteePersonId, opt => opt.MapFrom(src => src.PersonID))
@@ -134,6 +143,7 @@ namespace PAP.Web.Models.Profiles
 
             CreateMap<Vote, ReminderVoteViewModel>()
                 .IncludeBase<Vote, VoteViewModel>()
+                .ForMember(dest => dest.Actions, opt => opt.Ignore())
                 .ForMember(dest => dest.ID, opt => opt.MapFrom(src => src.Project.ID))
                 .ForMember(dest => dest.Tenant, opt => opt.MapFrom(src => src.Project.Tenant))
                 .ForMember(dest => dest.PublicID, opt => opt.MapFrom(src => src.Project.PublicID))

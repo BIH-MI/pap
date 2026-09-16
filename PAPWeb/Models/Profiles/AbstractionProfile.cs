@@ -34,6 +34,7 @@ namespace PAP.Web.Models.Profiles
                 ;
 
             CreateMap<Project, IndexAbstractionViewModel>()
+                .ForMember(dest => dest.Actions, opt => opt.Ignore())
                 .ForMember(dest => dest.Abstractions, opt => opt.MapFrom(src => src.MaterialAbstractions))
                 .ForMember(dest => dest.ReportFileID, opt => opt.MapFrom(
                         src => src.Files.Where(x => x.FileType == FileType.AbstractionReport)
