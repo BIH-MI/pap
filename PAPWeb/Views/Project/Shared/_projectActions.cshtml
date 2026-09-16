@@ -9,30 +9,29 @@
 @* language governing permissions and limitations under the License. *@
 
 @using PAP.Web.Shared.Projects;
-@model List<ProjectMachine.ProjectTriggers>
-@inject IAuthorizationService _authService
+@using PAP.Web.Models.ViewModels.Project;
+@model List<ProjectActionViewModel>
 
 @{
-    var userIsProjectCoordinator = (ViewData["UserIsProjectCoordinator"] as bool?) ?? false;
-    var requesterIsServicePrincipal = (ViewData["RequesterIsServicePrincipal"] as bool?) ?? false;
-
-    var userIsRequester = (ViewData["UserIsRequester"] as bool?) ?? false;
-
-    var canUpdateRequests = await _authService.AuthorizePermissionAsync(
-        User,
-        PAPPermissions.NameFor(PAPResource.Requests, PAPAction.Update),
-        ViewData["TenantId"] as string
-    );
-
-    var canUpdateStatusAll = (await _authService.AuthorizePermissionAsync(
-        User,
-        PAPPermissions.NameFor(PAPResource.Status, PAPAction.UpdateAll),
-        ViewData["TenantId"] as string
-    )) && userIsProjectCoordinator;
-
     for (int i = 0; i < Model.Count; i++)
     {
-        var triggerEnum = Model[i];
+        var action = Model[i];
+        if (action.Type == ProjectActionType.CurrentCommitteeVote)
+        {
+            <a asp-controller="Committee" asp-action="Details" asp-route-id="@action.ProjectId"
+               asp-route-returnUrl="@Context.Request.Path.Value"
+               class="btn btn-warning">
+                @Localizer["OpenCommitteeVote"]
+            </a>
+            continue;
+        }
+
+        if (!action.Trigger.HasValue)
+        {
+            continue;
+        }
+
+        var triggerEnum = action.Trigger.Value;
         var tag = triggerEnum switch
         {
             ProjectMachine.ProjectTriggers.BeginReview => "primary",
@@ -47,25 +46,19 @@
         };
         var trigger = triggerEnum.ToString();
 
-        var isBeginReview = triggerEnum == ProjectMachine.ProjectTriggers.BeginReview;
-        var isReopen = triggerEnum == ProjectMachine.ProjectTriggers.Reopen;
-        var isEditableStateTransition = isBeginReview || (isReopen && userIsRequester);
-
-        var hasPermission = canUpdateRequests || (userIsProjectCoordinator && requesterIsServicePrincipal);
-
-        // --- Authorization logic ---
-        if (isBeginReview && (!userIsRequester && !(userIsProjectCoordinator && requesterIsServicePrincipal)))
-        {
-            continue; // Do not show button
-        }
-
-        if (isEditableStateTransition && hasPermission)
+        if (triggerEnum == ProjectMachine.ProjectTriggers.BeginReview)
         {
             <button type="button" class="btn btn-@tag modalbtn" Trigger="@trigger">
                 @triggerEnum.GetDisplayName()
             </button>
         }
-        else if (!isBeginReview && !isReopen && canUpdateStatusAll)
+        else if (triggerEnum == ProjectMachine.ProjectTriggers.Reopen)
+        {
+            <button type="button" class="btn btn-@tag modalbtn" Trigger="@trigger">
+                @triggerEnum.GetDisplayName()
+            </button>
+        }
+        else
         {
             <button type="button" class="btn btn-@tag modalbtn" data-extra="@Localizer["ActionsExtraText"]" Trigger="@trigger">
                 @triggerEnum.GetDisplayName()

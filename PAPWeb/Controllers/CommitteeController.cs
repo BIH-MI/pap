@@ -43,6 +43,7 @@ namespace PAP.Web.Controllers
         IStringLocalizer<Resource> localizer,
         IAuthorizationService authService, 
         PersonManager personManager,
+        ProjectActionEvaluator projectActionEvaluator,
         ILogger<CommitteeController> logger) : BaseController<CommitteeController>(logger)
     {
         private readonly ProjectManager _projectManager = projectManager;
@@ -50,6 +51,7 @@ namespace PAP.Web.Controllers
         private readonly IMapper _mapper = mapper;
         private readonly IAuthorizationService _authService = authService;
         private readonly PersonManager _personManager = personManager;
+        private readonly ProjectActionEvaluator _projectActionEvaluator = projectActionEvaluator;
 
         // GET: /Committee/
         [Permission(PAPPermissions.ViewVotes, PAPPermissions.ViewAllVotes)]
@@ -204,6 +206,7 @@ namespace PAP.Web.Controllers
             var person = await _personManager.GetByUserIdAsync(user!.Id);
 
             var model = _mapper.Map<DetailsCommitteeViewModel>(project);
+            model.Actions = await _projectActionEvaluator.EvaluateAsync(id, User);
             var votes = await _projectManager.GetVotesForPersonAsync(project!.ID, person!.ID);
             var userVote = _mapper.Map<CreateVoteViewModel>(votes.OrderBy(d => d.DateCreated).LastOrDefault()); // vote of a user
             var options = _mapper.Map<IDictionary<string, string>>(Enum.GetValues(typeof(VoteStatus)));
@@ -452,6 +455,11 @@ namespace PAP.Web.Controllers
         [Permission(PAPPermissions.AssignActors)]
         public async Task<ActionResult> Reminder(int id)
         {
+            if (!await _projectActionEvaluator.CanSendReminderAsync(id, User))
+            {
+                return Forbid();
+            }
+
             var project = await _projectManager.GetAsync(id);
             var model = _mapper.Map<ReminderCommitteeViewModel>(project);
 
@@ -465,6 +473,11 @@ namespace PAP.Web.Controllers
         [Permission(PAPPermissions.AssignActors)]
         public async Task<ActionResult> Reminder(int id, ReminderCommitteeViewModel model, [FromServices] IEmailService emailService)
         {
+            if (!await _projectActionEvaluator.CanSendReminderAsync(id, User))
+            {
+                return Forbid();
+            }
+
             var project = await _projectManager.GetAsync(id);
 
             foreach (var voterId in model.LastVotes.Where(v => v.Selected).Select(vote => vote.VoterId))

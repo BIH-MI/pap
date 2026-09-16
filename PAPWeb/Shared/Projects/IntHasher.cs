@@ -11,7 +11,6 @@
 // limitations under the License.
 
 using System.Security.Cryptography;
-using System.Text;
 
 namespace PAP.Web.Shared.Projects
 {

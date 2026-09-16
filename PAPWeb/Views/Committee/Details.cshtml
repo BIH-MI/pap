@@ -9,6 +9,7 @@
 @* language governing permissions and limitations under the License. *@
 
 @using PAP.Web.Models.ViewModels.Committee;
+@using PAP.Web.Models.ViewModels.Project;
 @using PAP.Web.Shared.Projects
 @using System.Text.Json
 @model DetailsCommitteeViewModel
@@ -63,16 +64,7 @@
         <div class="me-auto p-2 align-self-end">
         <i class="bi bi-calendar3"></i>
         <strong>@Localizer["Opened"]</strong> @Html.DisplayFor(model => model.DateInCommittee)
-        @if (await _authService.AuthorizePermissionAsync(User, PAPPermissions.UpdateAllProjects)
-        && Model.OpenAnswers > 0 && Model.Status == PAP.Domain.Models.PAP.Request.ProjectStatus.InCommittee && await _projectManager.UserIsCoordinatorForProject(User.Identity?.Name!, Model.ID))
-        {
-            <a asp-action="Reminder" asp-controller="Committee" asp-route-id=@Model.ID class="btn btn-outline-warning mx-5">
-                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" class="bi bi-bell" viewBox="0 0 16 16">
-                  <path d="M8 16a2 2 0 0 0 2-2H6a2 2 0 0 0 2 2M8 1.918l-.797.161A4 4 0 0 0 4 6c0 .628-.134 2.197-.459 3.742-.16.767-.376 1.566-.663 2.258h10.244c-.287-.692-.502-1.49-.663-2.258C12.134 8.197 12 6.628 12 6a4 4 0 0 0-3.203-3.92zM14.22 12c.223.447.481.801.78 1H1c.299-.199.557-.553.78-1C2.68 10.2 3 6.88 3 6c0-2.42 1.72-4.44 4.005-4.901a1 1 0 1 1 1.99 0A5 5 0 0 1 13 6c0 .88.32 4.2 1.22 6"/>
-                </svg>
-                @Localizer["SendReminder"]
-            </a>
-        }
+        
         @if (Model.VoteDeadline.HasValue) 
         {
             <i class="bi bi-calendar3"></i>
@@ -91,15 +83,22 @@
                         <path d="M3 0h10a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2v-1h1v1a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V2a1 1 0 0 0-1-1H3a1 1 0 0 0-1 1v1H1V2a2 2 0 0 1 2-2" />
                         <path d="M1 5v-.5a.5.5 0 0 1 1 0V5h.5a.5.5 0 0 1 0 1h-2a.5.5 0 0 1 0-1zm0 3v-.5a.5.5 0 0 1 1 0V8h.5a.5.5 0 0 1 0 1h-2a.5.5 0 0 1 0-1zm0 3v-.5a.5.5 0 0 1 1 0v.5h.5a.5.5 0 0 1 0 1h-2a.5.5 0 0 1 0-1z" />
                     </svg>
-                    @Localizer["ProjectDetails"]
+                    @Localizer["PossibleActions"]
                 </button>
             </h2>
             <div id="projectDetailsContent" class="accordion-collapse collapse show" aria-labelledby="projectDetailsHeader" data-bs-parent="#committeeArea">
-                <div class="accordion-body">
-                    <a style="display: flex;flex-direction: column;" class="ps-3 btn btn-secondary w-50" asp-controller="Project" asp-action="Details" asp-route-id="@Model.ID" asp-route-returnUrl="@responseUrl">
+                        <div class="accordion-body d-flex gap-2 align-items-center">
+                            <a class="ps-3 btn btn-secondary w-50" asp-controller="Project" asp-action="Details" asp-route-id="@Model.ID" asp-route-returnUrl="@responseUrl">
                         
                         @Localizer["ViewProjectDetails"]
                     </a>
+                    @if (Model.Actions.Any(a => a.Type == ProjectActionType.SendReminder))
+                    {
+                            <a asp-action="Reminder" asp-controller="Committee" asp-route-id="@Model.ID" class="btn btn-warning">
+                            <i class="bi bi-bell me-1"></i>
+                            @Localizer["SendReminder"]
+                        </a>
+                    }
                 </div>
             </div>
         </div>

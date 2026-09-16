@@ -29,5 +29,7 @@ namespace PAP.Web.Models.ViewModels.Project
 
         [Display(Name = "Tenant", ResourceType = typeof(Resources.Resource))]
         public string Tenant { get; set; } = string.Empty;
+
+        public List<ProjectActionViewModel> Actions { get; set; } = [];
     }
 }
