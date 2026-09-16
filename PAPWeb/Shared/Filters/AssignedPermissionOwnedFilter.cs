@@ -80,10 +80,11 @@ namespace PAP.Web.Shared.Filters
             var isRequester = EqEmail(project.Requester?.Email, username);
             var isPrimary = EqEmail(project.PrimaryCoordinator?.Email, username);
             var isSecondary = EqEmail(project.SecondaryCoordinator?.Email, username);
+            var isCommitteeMember = project.CommitteeMembers?.Any(m => EqEmail(m?.Email, username)) == true;
 
             var hasPermission = await _authService.AuthorizePermissionsAsync(context.HttpContext.User!, project.Tenant, _permissions);
 
-            var authorized = hasVoted || isRequester || isPrimary || isSecondary || hasPermission;
+            var authorized = isCommitteeMember || hasVoted || isRequester || isPrimary || isSecondary || hasPermission;
 
             if (!authorized)
             {

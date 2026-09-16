@@ -64,11 +64,6 @@ namespace PAP.Web.Shared.Filters
             }
 
             await base.OnActionExecutionAsync(context, next);
-
-            if (context.Result == null)
-            {
-                await next();
-            }
         }
     }
 }

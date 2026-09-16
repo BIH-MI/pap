@@ -31,5 +31,6 @@ namespace PAP.Web.Models.ViewModels.Committee
         public string CommitteeComment { get; set; }
 
         public ProjectStatus Status { get; set; }
+
     }
 }

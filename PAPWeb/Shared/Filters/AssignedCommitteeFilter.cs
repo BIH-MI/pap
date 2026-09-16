@@ -49,7 +49,8 @@ namespace PAP.Web.Shared.Filters
                         );
                     }
 
-                    if (project.CommitteeMembers != null && !project.CommitteeMembers.Union(project.Coordinators).Any(c => c.Email.Equals(context?.HttpContext?.User?.Identity?.Name)))
+                     if (project.CommitteeMembers != null && !project.CommitteeMembers.Union(project.Coordinators).Any(c =>
+                         string.Equals(c.Email, context.HttpContext.User?.Identity?.Name, StringComparison.OrdinalIgnoreCase)))
                     {
                         controller.AddNotification(Resource.MessageProjectCommitteeOpenNotAuthorized, NotificationType.Warning);
                         context.Result = new RedirectToRouteResult(

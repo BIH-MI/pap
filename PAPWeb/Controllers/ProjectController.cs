@@ -41,6 +41,7 @@ namespace PAP.Web.Controllers
         UserManager userManager,
         PersonManager personManager,
         IAuthorizationService authService,
+        ProjectActionEvaluator projectActionEvaluator,
         ILogger<ProjectController> logger) : BaseController<ProjectController>(logger)
     {
         // GET: Project/Initiate
@@ -311,6 +312,7 @@ namespace PAP.Web.Controllers
             }
 
             var model = mapper.Map<DetailsProjectViewModel>(project);
+            model.Actions = await projectActionEvaluator.EvaluateAsync(id, User);
             return View(nameof(Details), model);
         }
 
@@ -393,8 +395,18 @@ namespace PAP.Web.Controllers
         // GET and POST
         [TypeFilter<ProjectFoundFilter>(Arguments = [nameof(id)])]
         [Permission(PAPPermissions.UpdateStatus, PAPPermissions.UpdateAllStatus)]
-        public async Task<ActionResult> SetStatus(int id, SetProjectStatusViewModel model, [FromServices] ProjectMachine projectMachine)
+        public async Task<ActionResult> SetStatus(
+            int id,
+            SetProjectStatusViewModel model,
+            [FromServices] ProjectMachine projectMachine,
+            [FromServices] ProjectActionEvaluator projectActionEvaluator)
         {
+            if (!await projectActionEvaluator.CanExecuteStatusTransitionAsync(id, User, model.Trigger))
+            {
+                this.AddNotification(localizer["StatusChangeInvalid"], NotificationType.Warning);
+                return RedirectToAction(nameof(Details), new { id });
+            }
+
             projectMachine.InitializeMachine(id);
 
             if (projectMachine.IstriggerAllowed(model.Trigger))

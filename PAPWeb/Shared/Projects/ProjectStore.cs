@@ -701,7 +701,8 @@ namespace PAP.Web.Shared.Projects
             var project = await Projects.FindAsync([projectId, cancellationToken], cancellationToken: cancellationToken) ??
                 throw new ArgumentNullException(nameof(projectId));
 
-            return await Task.FromResult(project.Coordinators.Any(m => m.Email.Equals(email, StringComparison.Ordinal)));
+            return await Task.FromResult(project.Coordinators.Any(m =>
+                m.Email.Equals(email, StringComparison.OrdinalIgnoreCase)));
         }
 
         public async Task<List<Project>> GetProjectsInCommitteeForMemberAsync(int personId, CancellationToken cancellationToken = default)
