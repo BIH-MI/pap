@@ -306,6 +306,9 @@
   <data name="datacategory_medication" xml:space="preserve">
     <value>Medication</value>
   </data>
+  <data name="datacategory_microbiology" xml:space="preserve">
+    <value>Microbiology</value>
+  </data>
   <data name="datacategory_omics" xml:space="preserve">
     <value>OMICS</value>
   </data>

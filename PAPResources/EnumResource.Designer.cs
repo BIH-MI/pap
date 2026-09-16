@@ -214,6 +214,15 @@ namespace PAP.Resources {
         }
         
         /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Mikrobiologie ähnelt.
+        /// </summary>
+        public static string datacategory_microbiology {
+            get {
+                return ResourceManager.GetString("datacategory_microbiology", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die OMICS ähnelt.
         /// </summary>
         public static string datacategory_omics {
