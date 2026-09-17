@@ -266,5 +266,9 @@ div.dataTables_wrapper div.dataTables_paginate ul.pagination {
     margin: 2px 0 0 0;
 }
 
+.formatted-text {
+    white-space: pre-wrap;
+}
+
 
     

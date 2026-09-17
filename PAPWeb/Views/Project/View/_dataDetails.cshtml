@@ -72,9 +72,7 @@
         </div>
         <div class="card-body">
             <h5 class="card-title">@Html.DisplayNameForInnerType((IndexDataRequestViewModel m) => m.DataDescription)</h5>
-            <p class="card-text">
-                @Html.DisplayFor(m => m[i].DataDescription)
-            </p>
+            <p class="card-text formatted-text">@Html.DisplayFor(m => m[i].DataDescription)</p>
             <div>
                 <h5 class="card-title"><label asp-for="@Model[i].DataCategory"></label></h5>
                 <ul class="list-group w-50 pb-3 list-group-flush">
@@ -107,21 +105,16 @@
                             <td style="width:1px;"><h5 class="card-title">@Html.DisplayNameForInnerType((IndexDataRequestViewModel m) => m.Pseudonymization)</h5></td>
                             <td><span class="badge text-bg-info">@Html.DisplayFor(model => model[i].Pseudonymization)</span></td>
                         </tr>
-                        @* <tr>
-                            <td><h5 class="card-title">@Html.DisplayNameForInnerType((IndexDataRequestViewModel m) => m.EthicsApplication)</h5></td>
-                            <td><span class="badge text-bg-info">@Html.DisplayFor(model => model[0].EthicsApplication)</span></td>
-                        </tr> *@
                     </tbody>
                 </table>
             </div>
-            <div class="pb-3 w-50 text-wrap">
-                <h5 class="card-title pe-3" style="float:left;">@Html.DisplayNameForInnerType((IndexDataRequestViewModel m) => m.Comment)</h5>
-                <p style="font-style: italic;">@Model[i].Comment</p>
-            </div>
+                <div class="pb-3 w-50 d-flex align-items-start">
+                    <h5 class="card-title pe-3 mb-0 flex-shrink-0">@Html.DisplayNameForInnerType((IndexDataRequestViewModel m) => m.Comment)</h5>
+                    <p class="mb-0" style="font-style: italic;">@Model[i].Comment</p>
+                </div>
         </div>
         <div class="card-footer text-muted text-center">
             @Html.DisplayFor(m => m[i].Status) @Html.DisplayFor(model => model[i].DateCreated)
         </div>
     </div>
-    @* <hr class="py-3"> *@
 }

@@ -13,22 +13,21 @@
 
     <div class="container py-3 pb-5">
         @if (Model.CommitteeComments.Count < 1)
-        {
-            <div class="bd-callout bd-callout-info" id="nocomments">
-                @Localizer["NoCommitteeCommentsAvailable"]
-            </div>
-        }
-
-        <div class="row overflow-auto h-auto">
-            <ul class="list-unstyled" id="chatList">
-            
-            @foreach (var item in Model.CommitteeComments.OrderBy(x => x.DateCreated))
-                {
-                    <partial name="View/_CommitteeComment" model="@item"></partial>
-                }
-            </ul>
+    {
+        <div class="bd-callout bd-callout-info" id="nocomments">
+            @Localizer["NoCommitteeCommentsAvailable"]
         </div>
-        @if (Model?.UserVote != null)
+    }
+    <div class="row overflow-auto h-auto">
+        <ul class="list-unstyled" id="chatList">
+
+            @foreach (var item in Model.CommitteeComments.OrderBy(x => x.DateCreated))
+            {
+                <partial name="View/_CommitteeComment" model="@item"></partial>
+            }
+        </ul>
+    </div>
+    @if (Model?.UserVote != null)
         {
             <partial name="View/_CommitteeCommentForm" model="@Model.UserComment"></partial>
         }

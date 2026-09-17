@@ -45,9 +45,7 @@
         <div class="col-md-auto mb-3">
             <!-- internal comment -->
             <label asp-for="CommitteeComment" class="fs-5"></label>
-            <div class="bd-callout bd-callout-info mt-1 comment" data-maxlength="100">
-                @Html.DisplayFor(model => model.CommitteeComment)
-            </div>
+            <div class="bd-callout bd-callout-info mt-1 comment formatted-text" data-maxlength="100">@Html.DisplayFor(model => model.CommitteeComment)</div>
         </div>
     }
 
@@ -87,14 +85,14 @@
                 </button>
             </h2>
             <div id="projectDetailsContent" class="accordion-collapse collapse show" aria-labelledby="projectDetailsHeader" data-bs-parent="#committeeArea">
-                        <div class="accordion-body d-flex gap-2 align-items-center">
-                            <a class="ps-3 btn btn-secondary w-50" asp-controller="Project" asp-action="Details" asp-route-id="@Model.ID" asp-route-returnUrl="@responseUrl">
-                        
-                        @Localizer["ViewProjectDetails"]
-                    </a>
+                   <div class="accordion-body d-flex gap-2 align-items-center">
+                        <a class="ps-3 btn btn-success" asp-controller="Project" asp-action="Details" asp-route-id="@Model.ID" asp-route-returnUrl="@responseUrl">
+                            <i class="bi bi-info-circle me-1"></i>
+                            @Localizer["ViewProjectDetails"]
+                        </a>
                     @if (Model.Actions.Any(a => a.Type == ProjectActionType.SendReminder))
                     {
-                            <a asp-action="Reminder" asp-controller="Committee" asp-route-id="@Model.ID" class="btn btn-warning">
+                        <a asp-action="Reminder" asp-controller="Committee" asp-route-id="@Model.ID" class="btn btn-warning">
                             <i class="bi bi-bell me-1"></i>
                             @Localizer["SendReminder"]
                         </a>

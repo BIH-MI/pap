@@ -37,10 +37,10 @@
                     <select id="committeeSelect" asp-for="CommitteeMembers" class="form-select" multiple style="width: 100%" data-placeholder="@Localizer["chooseUserOrList"]">
                         @foreach (var list in Model.GremiumList)
                         {
-                            <!-- Dummy-Option für Gruppe -->
+                            <!-- Dummy-Option for group -->
                             <option style="cursor:pointer;" class="group-header" value="group-@list.Id" disabled>@list.Name</option>
 
-                            <!-- Mitglieder der Gruppe -->
+                            <!-- Group members -->
                             @foreach (var member in list.Members)
                             {
                                 <option value="@member.ID" data-parent="group-@list.Id">@member.FullName</option>

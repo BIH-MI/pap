@@ -49,7 +49,7 @@
 				<li @(item == Model[^1] ? "class=selected" : string.Empty) data-date="@(item.CreationDate.ToString("MM/dd/yyyy/H/m/s", System.Globalization.CultureInfo.InvariantCulture))">
                     <h3>@item.Status.GetDisplayName()</h3>
 					<em>@item.CreationDate.ToString("dd. MMMM yyyy"), @(item.Person != null ? item.Person.FullName : string.Empty)</em>
-                    <p>@item.Comment</p>
+                    <p class="formatted-text">@item.Comment</p>
                 </li>
             }
 		</ol>
