@@ -886,7 +886,7 @@ namespace PAP.Web.Areas.Identity.Controllers
 
         private bool CheckEmailAllowedViaLdap(string email)
         {
-            return ldapService.IsEmailFromLdapDomainOrSubdomain(email);
+            return ldapService.IsEmailFromAllowedDomain(email);
         }
 
         private async Task<bool> CheckUsernameAllowedViaLdap(string username)

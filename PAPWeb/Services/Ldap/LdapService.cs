@@ -1,4 +1,3 @@
-﻿
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
 // You may obtain a copy of the License at
@@ -11,12 +10,11 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-
 using Microsoft.Extensions.Options;
 using System.DirectoryServices.Protocols;
+using System.Globalization;
 using System.Net;
-using System.Security;
-using System.Text.RegularExpressions;
+using System.Text;
 
 namespace PAP.Web.Services.Ldap
 {
@@ -24,180 +22,215 @@ namespace PAP.Web.Services.Ldap
     {
         private readonly LdapOptions _ldapOptions;
         private readonly ILogger<LdapService> _logger;
-
-        private LdapConnection _connection;
+        private readonly HashSet<string> _allowedEmailDomains;
 
         public LdapService(IOptions<LdapOptions> ldapOptions, ILogger<LdapService> logger)
         {
             _ldapOptions = ldapOptions.Value;
             _logger = logger;
-
+            _allowedEmailDomains = ParseAllowedEmailDomains(_ldapOptions.AllowedEmailDomains);
             _logger.LogInformation("Initialising LdapService with server {Server} and port {Port}", _ldapOptions.Server, _ldapOptions.Port);
-
-            //_connection = new LdapConnection(new LdapDirectoryIdentifier(_ldapOptions.Server, _ldapOptions.Port))
-            //{
-            //    AuthType = AuthType.Anonymous,
-            //    SessionOptions = { ProtocolVersion = 3, SecureSocketLayer = true }
-            //};
-
-            //try
-            //{
-            //    _connection.Bind();
-            //}
-            //catch (LdapException ex)
-            //{
-            //    _logger.LogError("LDAP Error: {0} - {1}", ex.ErrorCode, ex.Message);
-            //    if (ex.InnerException != null)
-            //        _logger.LogError("Inner Exception: {0}", ex.InnerException.Message);
-            //}
-            //catch (Exception ex)
-            //{
-            //    _logger.LogError("Error while initialising LdapService: {Message}", ex.Message);
-            //}
-            //finally
-            //{
-            //    _connection.Dispose();
-            //}
-
         }
 
-
-        public Task<bool> Authenticate(string username, string password)
+        public async Task<bool> Authenticate(string username, string password)
         {
-            _logger.LogInformation("Authenticating user {Username}...", username);
+            if (string.IsNullOrWhiteSpace(username) || string.IsNullOrEmpty(password))
+                return false;
 
-            string userDN = $"uid={username},{_ldapOptions.SearchBase}";
-            var secureString = new SecureString();
-            foreach (var character in password)
-                secureString.AppendChar(character);
+            var user = await SearchUserByUsernameAsync(username);
+            if (user is null || string.IsNullOrWhiteSpace(user.DistinguishedName))
+                return false;
 
-            _connection = new LdapConnection(new LdapDirectoryIdentifier(_ldapOptions.Server, _ldapOptions.Port))
-            {
-                AuthType = AuthType.Basic,
-                Credential = new NetworkCredential(userDN, secureString),
-                SessionOptions = { ProtocolVersion = 3, SecureSocketLayer = true }
-            };
+            using var connection = CreateConnection();
+            connection.AuthType = AuthType.Basic;
+            connection.Credential = new NetworkCredential(user.DistinguishedName, password);
 
             try
             {
-                _connection.Bind();
+                connection.Bind();
+                return true;
             }
-            catch (LdapException ex) when (ex.ErrorCode == 49) // invalid credentials
+            catch (LdapException ex) when (ex.ErrorCode == 49)
             {
-                _logger.LogWarning("Invalid credentials for user {Username}", username);
-                return Task.FromResult(false);
+                _logger.LogWarning("Invalid LDAP credentials for user {Username}", username);
+                return false;
             }
-            catch (Exception ex)
+            catch (LdapException ex)
             {
-                _logger.LogError("Exception while authenticating user {Username}: {Message}", username, ex.Message);
-                return Task.FromResult(false);
+                _logger.LogError(ex, "LDAP authentication failed for user {Username}", username);
+                return false;
             }
-            finally
-            {
-                _connection.Dispose();
-            }
-
-            return Task.FromResult(true);
         }
-
 
         public Task<LdapUser?> SearchUserByEmailAsync(string email)
         {
-            string filter = $"(mail={email})";
+            if (string.IsNullOrWhiteSpace(email))
+                return Task.FromResult<LdapUser?>(null);
 
+            var filter = $"(mail={EscapeFilterValue(email.Trim())})";
             return SearchUserRequest(filter);
         }
-
 
         public Task<LdapUser?> SearchUserByUsernameAsync(string username)
         {
-            string filter = $"(uid={username})";
+            if (string.IsNullOrWhiteSpace(username))
+                return Task.FromResult<LdapUser?>(null);
 
+            var filter = $"(uid={EscapeFilterValue(username.Trim())})";
             return SearchUserRequest(filter);
         }
 
-
         private Task<LdapUser?> SearchUserRequest(string filter)
         {
-            _connection = new LdapConnection(new LdapDirectoryIdentifier(_ldapOptions.Server, _ldapOptions.Port))
+            using var connection = CreateConnection();
+
+            try
+            {
+                var searchRequest = new SearchRequest(
+                    _ldapOptions.SearchBase,
+                    filter,
+                    SearchScope.Subtree);
+
+                var searchResponse = (SearchResponse)connection.SendRequest(searchRequest);
+                if (searchResponse.Entries.Count == 0)
+                    return Task.FromResult<LdapUser?>(null);
+
+                if (searchResponse.Entries.Count > 1)
+                {
+                    _logger.LogWarning("LDAP search returned multiple users for filter {Filter}", filter);
+                    return Task.FromResult<LdapUser?>(null);
+                }
+
+                return Task.FromResult<LdapUser?>(MapUser(searchResponse.Entries[0]));
+            }
+            catch (LdapException ex)
+            {
+                _logger.LogError(ex, "Error executing LDAP search request with filter {Filter}", filter);
+                return Task.FromResult<LdapUser?>(null);
+            }
+        }
+
+        private LdapConnection CreateConnection()
+        {
+            return new LdapConnection(new LdapDirectoryIdentifier(_ldapOptions.Server, _ldapOptions.Port))
             {
                 AuthType = AuthType.Anonymous,
                 SessionOptions = { ProtocolVersion = 3, SecureSocketLayer = true }
             };
+        }
 
-            string baseDN = _ldapOptions.SearchBase;
-            SearchRequest searchRequest = new(baseDN, filter, SearchScope.Subtree);
+        private static LdapUser MapUser(SearchResultEntry entry) => new()
+        {
+            DistinguishedName = entry.DistinguishedName,
+            Street = GetAttributeValue(entry, "street"),
+            Company = GetAttributeValue(entry, "company"),
+            PostalCode = GetAttributeValue(entry, "postalcode"),
+            CommonName = GetAttributeValue(entry, "cn"),
+            Land = GetAttributeValue(entry, "l"),
+            Username = GetAttributeValue(entry, "uid"),
+            FirstName = GetAttributeValue(entry, "givenname"),
+            LastName = GetAttributeValue(entry, "sn"),
+            Email = GetAttributeValue(entry, "mail"),
+            PhoneNumber = GetAttributeValue(entry, "telephonenumber"),
+            Department = GetAttributeValue(entry, "ou"),
+            PersonalTitle = GetAttributeValue(entry, "personaltitle")
+        };
+
+        private static string GetAttributeValue(SearchResultEntry entry, string attributeName) =>
+            entry.Attributes.Contains(attributeName) && entry.Attributes[attributeName] is { Count: > 0 } values
+                ? values[0]?.ToString() ?? string.Empty
+                : string.Empty;
+
+        public bool IsEmailFromAllowedDomain(string email)
+        {
+            var emailDomain = GetNormalizedEmailDomain(email);
+            if (emailDomain is null)
+                return false;
+
+            return _allowedEmailDomains.Contains(emailDomain);
+        }
+
+        private HashSet<string> ParseAllowedEmailDomains(string configuredDomains)
+        {
+            var domains = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+
+            foreach (var configuredDomain in configuredDomains.Split(',', StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries))
+            {
+                var domain = NormalizeDomain(configuredDomain);
+                if (domain is null)
+                {
+                    _logger.LogWarning("Ignoring invalid LDAP allowed email domain configuration value");
+                    continue;
+                }
+
+                domains.Add(domain);
+            }
+
+            return domains;
+        }
+
+        private static string? GetNormalizedEmailDomain(string email)
+        {
+            if (string.IsNullOrWhiteSpace(email))
+                return null;
+
+            var value = email.Trim();
+            var atIndex = value.LastIndexOf('@');
+            if (atIndex <= 0 || atIndex == value.Length - 1 || value.IndexOf('@') != atIndex)
+                return null;
+
+            return NormalizeDomain(value[(atIndex + 1)..]);
+        }
+
+        private static string? NormalizeDomain(string? domain)
+        {
+            if (string.IsNullOrWhiteSpace(domain))
+                return null;
+
+            var value = domain.Trim().TrimEnd('.');
+            if (value.Length == 0 || value.Any(char.IsWhiteSpace))
+                return null;
 
             try
             {
-                SearchResponse searchResponse = (SearchResponse)_connection.SendRequest(searchRequest);
-                var entry = searchResponse.Entries.Cast<SearchResultEntry>().FirstOrDefault();
-
-                if (entry == null) return Task.FromResult<LdapUser?>(null);
-
-                return Task.FromResult<LdapUser?>(new LdapUser
-                {
-                    DistinguishedName = entry.DistinguishedName,
-                    Street = GetAttributeValue(entry, "street"),
-                    Company = GetAttributeValue(entry, "company"),
-                    PostalCode = GetAttributeValue(entry, "postalcode"),
-                    CommonName = GetAttributeValue(entry, "cn"),
-                    Land = GetAttributeValue(entry, "l"),
-                    Username = GetAttributeValue(entry, "uid"),
-                    FirstName = GetAttributeValue(entry, "givenname"),
-                    LastName = GetAttributeValue(entry, "sn"),
-                    Email = GetAttributeValue(entry, "mail"),
-                    PhoneNumber = GetAttributeValue(entry, "telephonenumber"),
-                    Department = GetAttributeValue(entry, "ou"),
-                    PersonalTitle = GetAttributeValue(entry, "personaltitle")
-                });
+                return new IdnMapping().GetAscii(value).ToLowerInvariant();
             }
-            catch (Exception ex)
+            catch (ArgumentException)
             {
-                _logger.LogError("Error when executing the LDAP search request with filter {Filter}: {Message}", filter, ex.Message);
+                return null;
             }
-            finally
-            {
-                _connection.Dispose();
-            }
-
-            return Task.FromResult<LdapUser?>(null);
         }
 
-        private static string GetAttributeValue(SearchResultEntry entry, string attributeName) =>
-            entry?.Attributes != null
-            && entry.Attributes.Contains(attributeName)
-            && entry.Attributes[attributeName] is { Count: > 0 } a
-                ? a[0]?.ToString() ?? string.Empty
-                : string.Empty;
-
-        public bool IsEmailFromLdapDomainOrSubdomain(string email)
+        private static string EscapeFilterValue(string value)
         {
-            if (string.IsNullOrWhiteSpace(_ldapOptions.SearchBase) || string.IsNullOrWhiteSpace(email))
-                return false;
+            var builder = new StringBuilder();
 
-            // 1. Extract domain from DN (z. B. ...dc=example.org → example.org)
-            var domainParts = new List<string>();
-            var matches = Regex.Matches(_ldapOptions.SearchBase, @"dc=([^,]+)", RegexOptions.IgnoreCase);
-
-            foreach (Match match in matches)
+            foreach (var character in Encoding.UTF8.GetBytes(value))
             {
-                if (match.Success && match.Groups.Count > 1)
-                    domainParts.Add(match.Groups[1].Value);
+                switch (character)
+                {
+                    case 0x00:
+                        builder.Append(@"\00");
+                        break;
+                    case (byte)'(':
+                        builder.Append(@"\28");
+                        break;
+                    case (byte)')':
+                        builder.Append(@"\29");
+                        break;
+                    case (byte)'*':
+                        builder.Append(@"\2a");
+                        break;
+                    case (byte)'\\':
+                        builder.Append(@"\5c");
+                        break;
+                    default:
+                        builder.Append(character is >= 0x80 ? $"\\{character:X2}" : ((char)character));
+                        break;
+                }
             }
 
-            if (domainParts.Count == 0)
-                return false;
-
-            var baseDomain = string.Join(".", domainParts).ToLowerInvariant();
-
-            // 2. Extract domain from e-mail (after the @)
-            var emailDomain = email.Split('@').LastOrDefault()?.ToLowerInvariant();
-            if (string.IsNullOrWhiteSpace(emailDomain))
-                return false;
-
-            // 3. Check whether e-mail domain is the same as or a subdomain of baseDomain
-            return (emailDomain == baseDomain || emailDomain.Contains("bih-")) && emailDomain.EndsWith(baseDomain);
+            return builder.ToString();
         }
     }
 }

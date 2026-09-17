@@ -17,5 +17,6 @@ namespace PAP.Web.Services.Ldap
         public string Server { get; set; } = default!;
         public int Port { get; set; }
         public string SearchBase { get; set; } = default!;
+        public string AllowedEmailDomains { get; set; } = string.Empty;
     }
 }

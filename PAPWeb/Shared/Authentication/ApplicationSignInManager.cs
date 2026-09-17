@@ -58,7 +58,13 @@ namespace PAP.Web.Shared.Authentication
                     return SignInResult.Failed;
                 }
 
-                userName = (await ldapService.SearchUserByUsernameAsync(userName))!.Email;
+                var ldapUser = await ldapService.SearchUserByUsernameAsync(userName);
+                if (ldapUser is null || string.IsNullOrWhiteSpace(ldapUser.Email))
+                {
+                    return SignInResult.Failed;
+                }
+
+                userName = ldapUser.Email;
             }
 
             var user = await UserManager.FindByNameAsync(userName);
