@@ -17,6 +17,6 @@ namespace PAP.Web.Services.Ldap
         Task<bool> Authenticate(string username, string password);
         Task<LdapUser?> SearchUserByEmailAsync(string email);
         Task<LdapUser?> SearchUserByUsernameAsync(string username);
-        bool IsEmailFromLdapDomainOrSubdomain(string email);
+        bool IsEmailFromAllowedDomain(string email);
     }
 }

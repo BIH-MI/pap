@@ -121,6 +121,7 @@ services:
       - LdapSettings__SearchBase=${LDAPSEARCHBASE:-}
       - LdapSettings__Server=${LDAPSERVER:-}
       - LdapSettings__Port=${LDAPPORT:-636}
+      - LdapSettings__AllowedEmailDomains=${LDAPALLOWEDEMAILDOMAINS:-}
 
       - Organisation=${ORGANISATION:-PAP}
       - PreferredCookieTimeout=${PreferredCookieTimeout:-60}
