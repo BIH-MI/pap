@@ -65,7 +65,8 @@
     </td>
 
     <td>@Html.DisplayFor(model => model.Status)</td>
-    <td class="comment" data-maxlength="50">
+    <td class="comment" data-maxlength="50"
+        data-read-more="@Localizer["ReadMore"]" data-read-less="@Localizer["ReadLess"]">
         <span>@Model.Comment</span>
     </td>
     <td>@if(!Model.VoteDate.HasValue) {

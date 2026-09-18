@@ -65,6 +65,49 @@ document.addEventListener("shown.bs.offcanvas", function (event) {
     }
 });
 
+function renderExpandableText(element, expanded) {
+    const fullText = element.dataset.fullText;
+    const maxLength = Number.parseInt(element.dataset.maxlength, 10);
+    const text = expanded ? fullText : `${fullText.substring(0, maxLength)}...`;
+    const link = document.createElement("a");
+
+    link.href = "#";
+    link.className = "read-more";
+    link.textContent = expanded
+        ? (element.dataset.readLess || "Read less")
+        : (element.dataset.readMore || "Read more");
+
+    element.replaceChildren(document.createTextNode(`${text} `), link);
+    element.dataset.expanded = expanded ? "true" : "false";
+}
+
+function initializeExpandableText(root = document) {
+    root.querySelectorAll(".comment[data-maxlength]").forEach(element => {
+        if (element.dataset.expandableInitialized === "true") return;
+
+        const maxLength = Number.parseInt(element.dataset.maxlength, 10);
+        const fullText = element.textContent.trim();
+        if (!maxLength || fullText.length <= maxLength) return;
+
+        element.dataset.fullText = fullText;
+        element.dataset.expandableInitialized = "true";
+        renderExpandableText(element, false);
+    });
+}
+
+$(function () {
+    initializeExpandableText();
+
+    $(document).on("click", ".read-more", function (event) {
+        event.preventDefault();
+
+        const element = this.closest(".comment[data-maxlength]");
+        if (!element) return;
+
+        renderExpandableText(element, element.dataset.expanded !== "true");
+    });
+});
+
 // Extends jQuery to display toast notifications.
 $.fn.Inform = function (title, message, type, placement = TOAST_PLACEMENT.TOP_RIGHT, timeout = 5000) {
     Toast.setPlacement(placement); // set userdefined placement

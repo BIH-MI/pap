@@ -424,27 +424,6 @@
         PAPAnalytics.track("pap_project_detail_view", {
             project_id_hash: "@AnalyticsHasher.HashInt(Model.ID)"
         });
-
-        $(document).ready(function() {
-            $('.comment').each(function() {
-                var fullText = $(this).text().trim();
-                var maxLength = $(this).data('maxlength');
-
-                if (fullText.length > maxLength) {
-                    var shortText = fullText.substring(0, maxLength) + '... ';
-                    var readMore = $('<a href="#" class="read-more">@(Localizer["ReadMore"])</a>');
-
-                    $(this).data('full-text', fullText);
-                    $(this).html(shortText).append(readMore);
-                }
-            });
-
-            $(document).on('click', '.read-more', function(e) {
-                e.preventDefault();
-                var parent = $(this).parent();
-                parent.text(parent.data('full-text'));
-            });
-        });
     </script>
 
 
