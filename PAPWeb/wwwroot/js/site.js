@@ -105,19 +105,22 @@ $.when($.ready).then(function () {
     });
 });
 
-// Check if the profile text is an email and animate the link
+// Check if the profile text contains an email and animate the link
 $.when($.ready).then(function () {
-    const profilText = $("a[title='Profil']").text().trim();
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    const link = $("a[title='Profil']");
+    const profilText = link.text().trim();
+
+    const emailRegex = /[^\s@]+@[^\s@]+\.[^\s@]+/;
 
     if (emailRegex.test(profilText)) {
-        const link = $("a[title='Profil']");
         startAnimation();
+
         function startAnimation() {
             link.animate({ opacity: 0.25 }, "slow", "linear");
             link.animate({ opacity: 1 }, "slow", "linear", startAnimation);
         }
-        $("#infocallout").removeClass('d-none');
+
+        $("#infocallout").removeClass("d-none");
     }
 });
 
