@@ -82,7 +82,8 @@ namespace PAP.Web.Areas.Identity.Controllers
 
             bool isEmail = IsEmail(model.Email);
             bool isPasswordMissing = string.IsNullOrEmpty(model.Password);
-            bool org = isEmail ? CheckEmailAllowedViaLdap(model.Email) : await CheckUsernameAllowedViaLdap(model.Email);
+            var ldapUser = await LdapAccountResolver.FindAsync(ldapService, model.Email);
+            bool org = ldapUser is not null;
 
             var existingUser = isEmail
                 ? await userManager.FindByEmailAsync(model.Email)
@@ -111,7 +112,7 @@ namespace PAP.Web.Areas.Identity.Controllers
                     {
                         username = user.ADUserName;
                     }
-                    else if (CheckEmailAllowedViaLdap(model.Email))
+                    else if (ldapUser is not null)
                     {
                         // Email from domain, but no AD user. It's a local account
                         org = false;
@@ -150,7 +151,7 @@ namespace PAP.Web.Areas.Identity.Controllers
             // === REGISTRATION ===
             var cultureName = Request.HttpContext.Features.Get<IRequestCultureFeature>()?.RequestCulture.Culture.Name ?? "de";
 
-            var registerResult = await RegisterUser(model.Email, model.Password, org, cultureName, configuration["StdRole"]!);
+            var registerResult = await RegisterUser(model.Email, model.Password, org, cultureName, configuration["StdRole"]!, ldapUser: ldapUser);
 
             if (!registerResult.Succeeded)
             {
@@ -207,7 +208,7 @@ namespace PAP.Web.Areas.Identity.Controllers
                 return Json(true);
             }
 
-            bool userOk = await CheckUsernameAllowedViaLdap(Email);
+            bool userOk = (await LdapAccountResolver.FindAsync(ldapService, Email)) is not null;
             if (userOk)
             {
                 return Json(true);
@@ -730,18 +731,25 @@ namespace PAP.Web.Areas.Identity.Controllers
             [FromServices] IEmailService emailService)
         {
             bool isEmail = IsEmail(model.Email);
-            bool org = isEmail ? CheckEmailAllowedViaLdap(model.Email) : await CheckUsernameAllowedViaLdap(model.Email);
+            LdapUser? ldapUser = await LdapAccountResolver.FindAsync(ldapService, model.Email);
+            bool org = ldapUser is not null;
 
             var existingUser = isEmail
                 ? await userManager.FindByEmailAsync(model.Email)
                 : await userManager.FindByADUsernameAsync(model.Email);
+
+            if (existingUser is null && ldapUser is not null)
+            {
+                existingUser = await userManager.FindByADUsernameAsync(ldapUser.Username);
+            }
 
             if (existingUser is not null)
             {
                 ModelState.AddModelError("Email", localizer["UserAlreadyExists"]);
             }
 
-            // we have an email but is not an organisational members
+            // A username must resolve to an LDAP account; an email outside the
+            // configured domains is handled as an external account.
             if (!org && !isEmail)
             {
                 ModelState.AddModelError("Email", localizer["ValidateUsernameOrEmail"]);
@@ -752,7 +760,14 @@ namespace PAP.Web.Areas.Identity.Controllers
                 return PartialView("_CreateUserFormPartial", model);
             }
 
-            var registerResult = await RegisterUser(model.Email, CreateRandomPassword(), org, string.Empty, configuration["StdRole"]!, true);
+            var registerResult = await RegisterUser(
+                model.Email,
+                CreateRandomPassword(),
+                org,
+                string.Empty,
+                configuration["StdRole"]!,
+                true,
+                ldapUser);
 
             if (!registerResult.Succeeded)
             {
@@ -760,9 +775,11 @@ namespace PAP.Web.Areas.Identity.Controllers
                 return PartialView("_CreateUserFormPartial", model);
             }
 
-            var newUser = isEmail
-                ? await userManager.FindByEmailAsync(model.Email)
-                : await userManager.FindByADUsernameAsync(model.Email);
+            var newUser = ldapUser is not null
+                ? await userManager.FindByADUsernameAsync(ldapUser.Username)
+                : isEmail
+                    ? await userManager.FindByEmailAsync(model.Email)
+                    : await userManager.FindByADUsernameAsync(model.Email);
 
             if (org)
             {
@@ -781,7 +798,14 @@ namespace PAP.Web.Areas.Identity.Controllers
             return Json(new { success = true });
         }
 
-        private async Task<IdentityResult> RegisterUser(string username, string password, bool isOrganisational, string lang, string stdRole, bool manually = false)
+        private async Task<IdentityResult> RegisterUser(
+            string username,
+            string password,
+            bool isOrganisational,
+            string lang,
+            string stdRole,
+            bool manually = false,
+            LdapUser? ldapUser = null)
         {
             lang = string.IsNullOrWhiteSpace(lang) ? "de" : lang;
             string? userId;
@@ -789,9 +813,9 @@ namespace PAP.Web.Areas.Identity.Controllers
 
             if (isOrganisational)
             {
-                var userInfo = IsEmail(username)
+                var userInfo = ldapUser ?? (IsEmail(username)
                     ? await ldapService.SearchUserByEmailAsync(username)
-                    : await ldapService.SearchUserByUsernameAsync(username);
+                    : await ldapService.SearchUserByUsernameAsync(username));
 
                 if (userInfo == null)
                 {
@@ -882,16 +906,6 @@ namespace PAP.Web.Areas.Identity.Controllers
         {
             var emailAttr = new EmailAddressAttribute();
             return emailAttr.IsValid(email);
-        }
-
-        private bool CheckEmailAllowedViaLdap(string email)
-        {
-            return ldapService.IsEmailFromAllowedDomain(email);
-        }
-
-        private async Task<bool> CheckUsernameAllowedViaLdap(string username)
-        {
-            return (await ldapService.SearchUserByUsernameAsync(username) is not null);
         }
 
         private void AddErrors(IdentityResult result)
