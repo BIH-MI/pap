@@ -18,6 +18,12 @@
     Layout = "~/Views/Shared/_Table_Layout.cshtml";
     var responseUrl = string.IsNullOrEmpty(Context.Request.Path) ? "~/" :
         $"{Context.Request.Path.Value}{Context.Request.QueryString.Value}";
+    var committeeFilter = Context.Request.Query["filter"].ToString() switch
+    {
+        "Assigned" => "assigned",
+        "My" => "my",
+        _ => "all"
+    };
 }
 
 <thead>
@@ -85,6 +91,8 @@
 @section Scripts {
     
     <script type="text/javascript">
+         PAPAnalytics.track("pap_committee_index_view", { filter: "@committeeFilter" });
+
          // reduce width of first column
          $(document).ready(function() {
             var table = $('#datatable').DataTable();

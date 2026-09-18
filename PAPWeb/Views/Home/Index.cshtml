@@ -35,7 +35,9 @@
                 <div>
                     <h3 class="fs-2">@Localizer["CreateRequest"]</h3>
                     <p>@Localizer["CreateRequestText"]</p>
-                    <a href="@Url.Action("Initiate", "Project")" class="btn btn-primary">
+                    <a href="@Url.Action("Initiate", "Project")" class="btn btn-primary"
+                       data-pap-event="pap_home_quick_jump_click"
+                       data-pap-payload-quick-jump-type="create_request">
                         @Localizer["CreateRequest"]
                     </a>
                 </div>
@@ -52,7 +54,9 @@
                 <div>
                     <h3 class="fs-2">@Localizer["OverviewRequests"]</h3>
                     <p>@Localizer["OverviewYourRequestsText"]</p>
-                    <a href="@Url.Action("Index", "Project", new { filter = ProjectViewFilter.Assigned } )" class="btn btn-primary">
+                    <a href="@Url.Action("Index", "Project", new { filter = ProjectViewFilter.Assigned } )" class="btn btn-primary"
+                       data-pap-event="pap_home_quick_jump_click"
+                       data-pap-payload-quick-jump-type="assigned_projects">
                         @Localizer["OverviewRequests"]
                     </a>
                 </div>
@@ -67,7 +71,9 @@
                 <div>
                     <h3 class="fs-2">@Localizer["OverviewVotesAsignedProjects"]</h3>
                     <p>@Localizer["OverviewVotesTextAsignedProjects"]</p>
-                    <a href="@Url.Action("Index", "Committee", new { filter = ProjectViewFilter.Assigned })" class="btn btn-primary">
+                    <a href="@Url.Action("Index", "Committee", new { filter = ProjectViewFilter.Assigned })" class="btn btn-primary"
+                       data-pap-event="pap_home_quick_jump_click"
+                       data-pap-payload-quick-jump-type="assigned_votes">
                         @Localizer["OverviewVotesButton"]
                     </a>
                 </div>
@@ -84,7 +90,9 @@
                 <div>
                     <h3 class="fs-2">@Localizer["MyRequests"]</h3>
                     <p>@Localizer["MyRequestsText"]</p>
-                    <a href="@Url.Action("Index", "Project", new { filter = ProjectViewFilter.My } )" class="btn btn-primary">
+                    <a href="@Url.Action("Index", "Project", new { filter = ProjectViewFilter.My } )" class="btn btn-primary"
+                       data-pap-event="pap_home_quick_jump_click"
+                       data-pap-payload-quick-jump-type="my_projects">
                         @Localizer["MyRequests"]
                     </a>
                 </div>
@@ -102,7 +110,9 @@
                 <div>
                     <h3 class="fs-2">@Localizer["OverviewVotes"]</h3>
                     <p>@Localizer["OverviewVotesText"]</p>
-                    <a href="@Url.Action("Index", "Committee", new { filter = ProjectViewFilter.My })" class="btn btn-primary">
+                    <a href="@Url.Action("Index", "Committee", new { filter = ProjectViewFilter.My })" class="btn btn-primary"
+                       data-pap-event="pap_home_quick_jump_click"
+                       data-pap-payload-quick-jump-type="my_votes">
                         @Localizer["OverviewVotesButton"]
                     </a>
                 </div>

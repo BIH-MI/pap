@@ -86,13 +86,19 @@
             </h2>
             <div id="projectDetailsContent" class="accordion-collapse collapse show" aria-labelledby="projectDetailsHeader" data-bs-parent="#committeeArea">
                    <div class="accordion-body d-flex gap-2 align-items-center">
-                        <a class="ps-3 btn btn-success" asp-controller="Project" asp-action="Details" asp-route-id="@Model.ID" asp-route-returnUrl="@responseUrl">
+                        <a class="ps-3 btn btn-success" asp-controller="Project" asp-action="Details" asp-route-id="@Model.ID" asp-route-returnUrl="@responseUrl"
+                           data-pap-event="pap_project_action_click"
+                           data-pap-payload-project-id-hash="@AnalyticsHasher.HashInt(Model.ID)"
+                           data-pap-payload-action-type="ViewProjectDetails">
                             <i class="bi bi-info-circle me-1"></i>
                             @Localizer["ViewProjectDetails"]
                         </a>
                     @if (Model.Actions.Any(a => a.Type == ProjectActionType.SendReminder))
                     {
-                        <a asp-action="Reminder" asp-controller="Committee" asp-route-id="@Model.ID" class="btn btn-warning">
+                        <a asp-action="Reminder" asp-controller="Committee" asp-route-id="@Model.ID" class="btn btn-warning"
+                           data-pap-event="pap_project_action_click"
+                           data-pap-payload-project-id-hash="@AnalyticsHasher.HashInt(Model.ID)"
+                           data-pap-payload-action-type="SendReminder">
                             <i class="bi bi-bell me-1"></i>
                             @Localizer["SendReminder"]
                         </a>
@@ -187,6 +193,10 @@
 
 
 <script>
+    PAPAnalytics.track("pap_committee_detail_view", {
+        project_id_hash: "@AnalyticsHasher.HashInt(Model.ID)"
+    });
+
     $(document).ready(function() {
 
         var users = @(Html.Raw(JsonSerializer.Serialize(
@@ -266,6 +276,10 @@
 
                     $.post(actionUrl, dataToSend)
                         .done(function (data) {
+                            PAPAnalytics.track("pap_committee_chat_send", {
+                                project_id_hash: "@AnalyticsHasher.HashInt(Model.ID)",
+                                mention_count: JSON.parse($('#MentionedUserIds').val() || '[]').length.toString()
+                            });
                             form[0].reset();
                             list.append(data);
                             // deactivate message no entry if visible

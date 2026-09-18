@@ -25,6 +25,7 @@
 
 @{
     string publicId = ViewData["PublicId"]?.ToString() ?? string.Empty;
+    string projectIdHash = Model.Count > 0 ? intHasher.HashInt(Model[0].ProjectId) : string.Empty;
     
     bool isRequester = string.Equals(
         (await projectManager.GetProjectByPublicIdAsync(publicId))?.Requester?.Email,
@@ -42,7 +43,10 @@
                     <div class="card-body">
                         <h5 class="card-title">GitLab</h5>
                     <p class="card-text">@Localizer["GoGitLabText"]</p>
-                    <a href="@(issue.WebUrl)" class="btn btn-primary" target="_blank">@Localizer["GoGitLab"]</a>
+                    <a href="@(issue.WebUrl)" class="btn btn-primary" target="_blank"
+                       data-pap-event="pap_external_link_click"
+                       data-pap-payload-target="gitlab"
+                       data-pap-payload-project-id-hash="@projectIdHash">@Localizer["GoGitLab"]</a>
                     </div>
                 </div>
             </div>
@@ -55,8 +59,14 @@
                 <div class="card-body">
                     <h5 class="card-title">REDCap</h5>
                     <p class="card-text">@Localizer["GoRedCapText"]</p>
-                    <a href="@(externalRedCap.GetProjectUrl(record.record_id))" class="btn btn-primary" target="_blank">@Localizer["GoRedCap"]</a>
-                    <a href="@($"{externalRedCap.GetProjectUrl(record.record_id, string.Empty)}")" class="btn btn-primary" target="_blank">@Localizer["GoRedCapServiceRequest"]</a>
+                    <a href="@(externalRedCap.GetProjectUrl(record.record_id))" class="btn btn-primary" target="_blank"
+                       data-pap-event="pap_external_link_click"
+                       data-pap-payload-target="redcap"
+                       data-pap-payload-project-id-hash="@projectIdHash">@Localizer["GoRedCap"]</a>
+                    <a href="@($"{externalRedCap.GetProjectUrl(record.record_id, string.Empty)}")" class="btn btn-primary" target="_blank"
+                       data-pap-event="pap_external_link_click"
+                       data-pap-payload-target="redcap_service_request"
+                       data-pap-payload-project-id-hash="@projectIdHash">@Localizer["GoRedCapServiceRequest"]</a>
                 </div>
             </div>
         </div>
