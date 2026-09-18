@@ -21,6 +21,7 @@ using Microsoft.AspNetCore.Http.Features;
 using Microsoft.AspNetCore.HttpOverrides;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.RateLimiting;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
 using Npgsql;
@@ -49,8 +50,12 @@ using RazorLight;
 using Serilog;
 using System.Globalization;
 using System.Reflection;
+using System.Threading.RateLimiting;
 
 var builder = WebApplication.CreateBuilder(args);
+
+static string GetClientIp(HttpContext context) =>
+    context.Connection.RemoteIpAddress?.ToString() ?? "unknown";
 
 // Logging
 builder.Host.UseSerilog((context, services, configuration) => configuration
@@ -309,6 +314,58 @@ builder.Services.AddSession();
 
 builder.Services.AddMemoryCache();
 
+// Local, single-instance request limiting. Forwarded headers are intentionally
+// not used here because this deployment is not behind a trusted proxy.
+builder.Services.AddRateLimiter(options =>
+{
+    options.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
+    options.OnRejected = (context, _) =>
+    {
+        context.HttpContext.Response.Headers.RetryAfter = "60";
+        return ValueTask.CompletedTask;
+    };
+
+    options.GlobalLimiter = PartitionedRateLimiter.Create<HttpContext, string>(context =>
+        RateLimitPartition.GetFixedWindowLimiter(
+            $"global:{GetClientIp(context)}",
+            _ => new FixedWindowRateLimiterOptions
+            {
+                PermitLimit = 300,
+                Window = TimeSpan.FromMinutes(1),
+                QueueLimit = 0,
+                AutoReplenishment = true
+            }));
+
+    options.AddPolicy("login-get", context => CreateClientPolicy(context, 60));
+    options.AddPolicy("login-post", CreateLoginPolicy);
+    options.AddPolicy("validate-username", context => CreateClientPolicy(context, 20));
+    options.AddPolicy("external-login-callback", context => CreateClientPolicy(context, 10));
+    options.AddPolicy("external-login-confirmation", context => CreateClientPolicy(context, 10));
+    options.AddPolicy("forgot-password", context => CreateClientPolicy(context, 10));
+    options.AddPolicy("reset-password", context => CreateClientPolicy(context, 10));
+});
+
+FixedWindowRateLimiterOptions CreateClientPolicyOptions(int requests) => new()
+{
+    PermitLimit = requests,
+    Window = TimeSpan.FromMinutes(1),
+    QueueLimit = 0,
+    AutoReplenishment = true
+};
+
+RateLimitPartition<string> CreateClientPolicy(HttpContext context, int requests) =>
+    RateLimitPartition.GetFixedWindowLimiter(
+        $"endpoint:{GetClientIp(context)}",
+        _ => CreateClientPolicyOptions(requests));
+
+RateLimitPartition<string> CreateLoginPolicy(HttpContext context) =>
+    RateLimitPartition.GetFixedWindowLimiter(
+        context.Items.TryGetValue(LoginRateLimitMiddleware.AccountKeyItem, out var accountKey)
+            && accountKey is string key
+            ? $"login-account:{key}"
+            : $"login-ip:{GetClientIp(context)}",
+        _ => CreateClientPolicyOptions(5));
+
 // external services / helpers
 builder.Services.AddExternalDataServices(builder.Configuration);
 builder.Services.AddSingleton<IntHasher>();
@@ -456,6 +513,9 @@ app.UseHttpsRedirection();
 app.UseStaticFiles();
 
 app.UseSession();
+app.UseMiddleware<LoginRateLimitMiddleware>();
+app.UseRouting();
+app.UseRateLimiter();
 
 app.UseAuthentication();
 app.UseMultiTenancy();

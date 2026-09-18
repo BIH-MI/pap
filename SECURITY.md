@@ -1,5 +1,12 @@
 # Security Policy
 
+## Runtime Protection
+
+Application-level request throttling is documented in
+[RATE_LIMITING.md](RATE_LIMITING.md). It describes the active login and
+endpoint limits, antiforgery behavior, deployment assumptions, and the
+remaining need for external DDoS protection in production.
+
 ## Supported Versions
 
 The following versions of this project are currently supported with security updates:

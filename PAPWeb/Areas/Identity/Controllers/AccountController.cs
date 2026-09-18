@@ -15,6 +15,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Localization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.RateLimiting;
 using Microsoft.AspNetCore.WebUtilities;
 using Microsoft.Extensions.Localization;
 using PAP.Domain.Models.Identity;
@@ -26,7 +27,6 @@ using PAP.Web.Services.Ldap;
 using PAP.Web.Shared.Authentication;
 using PAP.Web.Shared.Authorization;
 using PAP.Web.Shared.Common;
-using PAP.Web.Shared.Filters;
 using PAP.Web.Shared.Permission;
 using PAP.Web.Shared.Person;
 using PAP.Web.Shared.Tenant;
@@ -52,7 +52,7 @@ namespace PAP.Web.Areas.Identity.Controllers
         // GET: /Account/Login
         [HttpGet]
         [AllowAnonymous]
-        [AllowXRequestsEveryXSeconds(Name = "Login", Message = "XRequest_Message", Requests = 20, Seconds = 60)]
+        [EnableRateLimiting("login-get")]
         public IActionResult Login(string? email = null, string? returnUrl = null)
         {
             ViewData["ReturnUrl"] = returnUrl;
@@ -66,8 +66,7 @@ namespace PAP.Web.Areas.Identity.Controllers
         // POST: /Account/Login
         [HttpPost]
         [AllowAnonymous]
-        [IgnoreAntiforgeryToken]
-        [AllowXRequestsEveryXSeconds(Name = "Login", Message = "XRequest_Message", Requests = 20, Seconds = 60)]
+        [EnableRateLimiting("login-post")]
         public async Task<IActionResult> Login(
             LoginViewModel model,
             [FromServices] PermissionManager permissionManager,
@@ -194,7 +193,7 @@ namespace PAP.Web.Areas.Identity.Controllers
 
 
         [AllowAnonymous]
-        [AllowXRequestsEveryXSeconds(Name = "ValidateUsernameOrEmail", Message = "XRequest_Message", Requests = 20, Seconds = 60)]
+        [EnableRateLimiting("validate-username")]
         [ResponseCache(Location = ResponseCacheLocation.None, NoStore = true)]
         public async Task<JsonResult> ValidateUsernameOrEmail(string Email, [FromServices] IStringLocalizer<ValidationErrorMessageResource> validationLocalizer)
         {
@@ -248,7 +247,7 @@ namespace PAP.Web.Areas.Identity.Controllers
         // GET: /Account/ExternalLoginCallback
         [HttpGet]
         [AllowAnonymous]
-        [AllowXRequestsEveryXSeconds(Name = "ExternalLoginCallback", Message = "XRequest_Message", Requests = 10, Seconds = 60)]
+        [EnableRateLimiting("external-login-callback")]
         public async Task<IActionResult> ExternalLoginCallback(string? returnUrl = null, string? remoteError = null)
         {
             if (remoteError != null)
@@ -297,7 +296,7 @@ namespace PAP.Web.Areas.Identity.Controllers
         // POST: /Account/ExternalLoginConfirmation
         [HttpPost]
         [AllowAnonymous]
-        [AllowXRequestsEveryXSeconds(Name = "ExternalLoginConfirmation", Message = "XRequest_Message", Requests = 10, Seconds = 60)]
+        [EnableRateLimiting("external-login-confirmation")]
         public async Task<IActionResult> ExternalLoginConfirmation(ExternalLoginConfirmationViewModel model, string? returnUrl = null)
         {
             if (ModelState.IsValid)
@@ -397,7 +396,7 @@ namespace PAP.Web.Areas.Identity.Controllers
         // POST: /Account/ForgotPassword
         [HttpPost]
         [AllowAnonymous]
-        [AllowXRequestsEveryXSeconds(Name = "ForgotPassword", Message = "XRequest_Message", Requests = 10, Seconds = 60)]
+        [EnableRateLimiting("forgot-password")]
         public async Task<IActionResult> ForgotPassword(
             ForgotPasswordViewModel model,
             [FromServices] IEmailService emailService)
@@ -460,7 +459,7 @@ namespace PAP.Web.Areas.Identity.Controllers
         // POST: /Account/ResetPassword
         [HttpPost]
         [AllowAnonymous]
-        [AllowXRequestsEveryXSeconds(Name = "ResetPassword", Message = "XRequest_Message", Requests = 10, Seconds = 60)]
+        [EnableRateLimiting("reset-password")]
         public async Task<IActionResult> ResetPassword(ResetPasswordViewModel model)
         {
             if (!ModelState.IsValid)
