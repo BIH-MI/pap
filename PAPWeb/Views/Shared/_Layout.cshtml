@@ -28,6 +28,11 @@
 
     var umamiBaseUrl = Configuration["Umami:BaseUrl"];
     var umamiWebsiteId = Configuration["Umami:WebsiteId"];
+    var umamiScriptUrl = string.IsNullOrWhiteSpace(umamiBaseUrl)
+        ? string.Empty
+        : umamiBaseUrl.StartsWith("http", StringComparison.OrdinalIgnoreCase)
+            ? $"{umamiBaseUrl.TrimEnd('/')}/script.js"
+            : $"https://{umamiBaseUrl.TrimEnd('/')}/script.js";
 }
 
 <!DOCTYPE html>
@@ -49,9 +54,9 @@
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/PAPWeb.styles.css" asp-append-version="true" />
 
-    @if (!string.IsNullOrEmpty(umamiBaseUrl) && !string.IsNullOrEmpty(umamiWebsiteId))
+    @if (!string.IsNullOrEmpty(umamiScriptUrl) && !string.IsNullOrEmpty(umamiWebsiteId))
     {
-        <script async defer src="@($"https://{umamiBaseUrl}/script.js")" data-website-id="@umamiWebsiteId"></script>
+        <script async defer src="@umamiScriptUrl" data-website-id="@umamiWebsiteId"></script>
     }
 
 </head>
@@ -59,7 +64,7 @@
     <header>
         <nav class="navbar header navbar-expand-sm navbar-toggleable-sm navbar-light border-bottom box-shadow mb-3">
             <div class="container-fluid">
-                <button class="menu_button" type="button" data-bs-toggle="offcanvas" data-bs-target="#can">
+                <button class="menu_button" type="button" data-bs-toggle="offcanvas" data-bs-target="#can" aria-label="Open navigation menu">
                     <i class="navbar-toggler-icon"></i>
                 </button>
 

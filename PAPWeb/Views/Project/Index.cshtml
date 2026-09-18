@@ -18,6 +18,12 @@
     Layout = "~/Views/Shared/_Table_Layout.cshtml";
     var responseUrl = string.IsNullOrEmpty(Context.Request.Path) ? "~/" :
         $"{Context.Request.Path.Value}{Context.Request.QueryString.Value}";
+    var projectFilter = Context.Request.Query["filter"].ToString() switch
+    {
+        "Assigned" => "assigned",
+        "My" => "my",
+        _ => "all"
+    };
 }
 
 @Html.AntiForgeryToken()
@@ -98,6 +104,8 @@
 
 @section Scripts {
     <script type="text/javascript">
+        PAPAnalytics.track("pap_project_index_view", { filter: "@projectFilter" });
+
         $(function () {
             var placeholderElement = $('.deleteConfirmedButton');
                 placeholderElement.on('click', function(event) {

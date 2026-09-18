@@ -51,7 +51,9 @@ Suggest new functions here that you would like to see in the application. Enter 
 
 Here you will find general information about the project, including documentation and [Frequently asked questions (FAQs)](FAQ.md).
 
-Security and operational request limits are documented in the [Security Policy](SECURITY.md) and the [Rate Limiting Guide](RATE_LIMITING.md).
+Security, operational request limits, and usage analytics are documented in
+the [Security Policy](SECURITY.md), [Rate Limiting Guide](RATE_LIMITING.md),
+and [Umami Monitoring Guide](UMAMI_MONITORING.md).
 
 ## Roadmap
 

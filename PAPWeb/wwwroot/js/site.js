@@ -10,6 +10,61 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+const papAnalyticsQueue = [];
+
+globalThis.PAPAnalytics = {
+    track: function (eventName, payload = {}) {
+        if (globalThis.umami && typeof globalThis.umami.track === "function") {
+            globalThis.umami.track(eventName, payload);
+        } else {
+            papAnalyticsQueue.push({ eventName, payload });
+        }
+    },
+    flush: function () {
+        if (!globalThis.umami || typeof globalThis.umami.track !== "function") return false;
+
+        while (papAnalyticsQueue.length > 0) {
+            const event = papAnalyticsQueue.shift();
+            globalThis.umami.track(event.eventName, event.payload);
+        }
+        return true;
+    }
+};
+
+let papAnalyticsAttempts = 0;
+const papAnalyticsTimer = setInterval(function () {
+    if (PAPAnalytics.flush() || ++papAnalyticsAttempts >= 100) {
+        clearInterval(papAnalyticsTimer);
+    }
+}, 100);
+
+function papAnalyticsPayload(element) {
+    const payload = {};
+    Object.keys(element.dataset)
+        .filter(key => key.startsWith("papPayload"))
+        .forEach(key => {
+            const property = key.substring("papPayload".length)
+                .replace(/[A-Z]/g, letter => `_${letter.toLowerCase()}`)
+                .replace(/^_/, "");
+            payload[property] = element.dataset[key];
+        });
+    return payload;
+}
+
+document.addEventListener("click", function (event) {
+    const target = event.target instanceof Element ? event.target : event.target?.parentElement;
+    const element = target?.closest("[data-pap-event]");
+    if (!element) return;
+
+    PAPAnalytics.track(element.dataset.papEvent, papAnalyticsPayload(element));
+});
+
+document.addEventListener("shown.bs.offcanvas", function (event) {
+    if (event.target.id === "can") {
+        PAPAnalytics.track("pap_navigation_menu_open");
+    }
+});
+
 // Extends jQuery to display toast notifications.
 $.fn.Inform = function (title, message, type, placement = TOAST_PLACEMENT.TOP_RIGHT, timeout = 5000) {
     Toast.setPlacement(placement); // set userdefined placement

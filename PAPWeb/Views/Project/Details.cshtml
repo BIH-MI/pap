@@ -118,23 +118,38 @@
                     {
                         if (string.IsNullOrEmpty(Model.PrimaryCoordinatorFullname) && string.IsNullOrEmpty(Model.SecondaryCoordinatorFullName))
                         {
-                            <a asp-action="AssignCoordinators" asp-route-id=@Model.ID class="btn btn-primary">@Localizer["AssignCoordinators"]</a>
+                            <a asp-action="AssignCoordinators" asp-route-id=@Model.ID class="btn btn-primary"
+                               data-pap-event="pap_project_action_click"
+                               data-pap-payload-project-id-hash="@AnalyticsHasher.HashInt(Model.ID)"
+                               data-pap-payload-action-type="AssignCoordinators">@Localizer["AssignCoordinators"]</a>
                         }
                         else if ((!projectmachine.CommitteeAssigned() || projectmachine.Reopened()) &&  ((ViewData["UserIsProjectCoordinator"] as bool?) ?? false))
                         {
-                            <a asp-action="Assign" asp-controller="Committee" asp-route-id=@Model.ID class="btn btn-primary">@Localizer["AssignGremium"]</a>
+                            <a asp-action="Assign" asp-controller="Committee" asp-route-id=@Model.ID class="btn btn-primary"
+                               data-pap-event="pap_project_action_click"
+                               data-pap-payload-project-id-hash="@AnalyticsHasher.HashInt(Model.ID)"
+                               data-pap-payload-action-type="AssignCommitteeMembers">@Localizer["AssignGremium"]</a>
                         }
                     }
                     @if ((canCreateRequest && isRequester) || (Model.Requester.IsServicePrincipal && canUpdateProject))
                     {
                         if (projectmachine.InDraft() && projectmachine.Reopened())
                         {
-                            <a asp-action="Create" asp-controller="@tenantName" asp-route-id=@Model.ID class="btn btn-outline-success">@Localizer["AdditionalDemand"]</a>
+                            <a asp-action="Create" asp-controller="@tenantName" asp-route-id=@Model.ID class="btn btn-outline-success"
+                               data-pap-event="pap_project_action_click"
+                               data-pap-payload-project-id-hash="@AnalyticsHasher.HashInt(Model.ID)"
+                               data-pap-payload-action-type="AdditionalDemand">@Localizer["AdditionalDemand"]</a>
                         }
                         else if (projectmachine.InDraft())
                         {
-                            <a asp-action="Create" asp-controller="@tenantName" asp-route-id=@Model.ID class="btn btn-outline-success">@Localizer["RequestEdit"]</a>
-                            <a asp-controller="Project" asp-action="Edit" asp-route-id="@Model.ID" class="btn btn-outline-success" asp-route-returnUrl="@responseUrl">@Localizer["EditGeneralInformation"]</a>
+                            <a asp-action="Create" asp-controller="@tenantName" asp-route-id=@Model.ID class="btn btn-outline-success"
+                               data-pap-event="pap_project_action_click"
+                               data-pap-payload-project-id-hash="@AnalyticsHasher.HashInt(Model.ID)"
+                               data-pap-payload-action-type="RequestEdit">@Localizer["RequestEdit"]</a>
+                            <a asp-controller="Project" asp-action="Edit" asp-route-id="@Model.ID" class="btn btn-outline-success" asp-route-returnUrl="@responseUrl"
+                               data-pap-event="pap_project_action_click"
+                               data-pap-payload-project-id-hash="@AnalyticsHasher.HashInt(Model.ID)"
+                               data-pap-payload-action-type="EditGeneralInformation">@Localizer["EditGeneralInformation"]</a>
                         }
 
                         @if (Model.Status == ProjectStatus.Rejected)
@@ -406,6 +421,10 @@
 @section Scripts {
 
     <script>
+        PAPAnalytics.track("pap_project_detail_view", {
+            project_id_hash: "@AnalyticsHasher.HashInt(Model.ID)"
+        });
+
         $(document).ready(function() {
             $('.comment').each(function() {
                 var fullText = $(this).text().trim();

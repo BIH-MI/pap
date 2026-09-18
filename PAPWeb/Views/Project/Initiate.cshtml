@@ -31,7 +31,9 @@
                             <blockquote class="card-text blockquote">@Html.Raw(Localizer["startDIZText", "https://medic.charite.de/", "https://health-data.charite.de/"])</blockquote>
                         </div>
                         <div class="d-grid">
-                                <a asp-controller="Project" asp-action="Create" asp-route-module="@TenantManager.TENANT_DIZ" class="btn btn-primary">@Localizer["startDataRequest"]</a>
+                                <a asp-controller="Project" asp-action="Create" asp-route-module="@TenantManager.TENANT_DIZ" class="btn btn-primary"
+                                   data-pap-event="pap_request_create_click"
+                                   data-pap-payload-request-type="data">@Localizer["startDataRequest"]</a>
                         </div>
                     </div>
                 </div>
@@ -46,7 +48,9 @@
                             <blockquote class="card-text blockquote">@Html.Raw(Localizer["startBiobankText", "https://biobank.charite.de/"])</blockquote>
                         </div>
                         <div class="d-grid">
-                                <a asp-controller="Project" asp-action="Create" asp-route-module="@TenantManager.TENANT_BIOBANK" class="btn btn-primary">@Localizer["startBiobankRequest"]</a>
+                                <a asp-controller="Project" asp-action="Create" asp-route-module="@TenantManager.TENANT_BIOBANK" class="btn btn-primary"
+                                   data-pap-event="pap_request_create_click"
+                                   data-pap-payload-request-type="samples">@Localizer["startBiobankRequest"]</a>
                         </div>
                     </div>
                 </div>
@@ -61,7 +65,9 @@
                             <blockquote class="blockquote card-text">@Html.Raw(Localizer["startBiobankDIZText", "https://biobank.charite.de/", "https://medic.charite.de/", "https://health-data.charite.de/"])</blockquote>
                         </div>
                         <div class="d-grid">
-                                <a asp-controller="Project" asp-action="Create" asp-route-module="@TenantManager.TENANT_BIODIZ" class="btn btn-primary">@Localizer["startBiobankDIZRequest"]</a>
+                                <a asp-controller="Project" asp-action="Create" asp-route-module="@TenantManager.TENANT_BIODIZ" class="btn btn-primary"
+                                   data-pap-event="pap_request_create_click"
+                                   data-pap-payload-request-type="data_and_samples">@Localizer["startBiobankDIZRequest"]</a>
                         </div>
                     </div>
                 </div>

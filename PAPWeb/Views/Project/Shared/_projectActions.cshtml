@@ -16,11 +16,16 @@
     for (int i = 0; i < Model.Count; i++)
     {
         var action = Model[i];
+        var projectId = ViewData["ProjectId"] is int id ? id : 0;
+        var projectIdHash = AnalyticsHasher.HashInt(projectId);
         if (action.Type == ProjectActionType.CurrentCommitteeVote)
         {
             <a asp-controller="Committee" asp-action="Details" asp-route-id="@action.ProjectId"
                asp-route-returnUrl="@Context.Request.Path.Value"
-               class="btn btn-warning">
+               class="btn btn-warning"
+               data-pap-event="pap_project_action_click"
+               data-pap-payload-project-id-hash="@projectIdHash"
+               data-pap-payload-action-type="CurrentCommitteeVote">
                 @Localizer["OpenCommitteeVote"]
             </a>
             continue;
@@ -48,19 +53,28 @@
 
         if (triggerEnum == ProjectMachine.ProjectTriggers.BeginReview)
         {
-            <button type="button" class="btn btn-@tag modalbtn" Trigger="@trigger">
+            <button type="button" class="btn btn-@tag modalbtn" Trigger="@trigger"
+                    data-pap-event="pap_project_action_click"
+                    data-pap-payload-project-id-hash="@projectIdHash"
+                    data-pap-payload-action-type="@trigger">
                 @triggerEnum.GetDisplayName()
             </button>
         }
         else if (triggerEnum == ProjectMachine.ProjectTriggers.Reopen)
         {
-            <button type="button" class="btn btn-@tag modalbtn" Trigger="@trigger">
+            <button type="button" class="btn btn-@tag modalbtn" Trigger="@trigger"
+                    data-pap-event="pap_project_action_click"
+                    data-pap-payload-project-id-hash="@projectIdHash"
+                    data-pap-payload-action-type="@trigger">
                 @triggerEnum.GetDisplayName()
             </button>
         }
         else
         {
-            <button type="button" class="btn btn-@tag modalbtn" data-extra="@Localizer["ActionsExtraText"]" Trigger="@trigger">
+            <button type="button" class="btn btn-@tag modalbtn" data-extra="@Localizer["ActionsExtraText"]" Trigger="@trigger"
+                    data-pap-event="pap_project_action_click"
+                    data-pap-payload-project-id-hash="@projectIdHash"
+                    data-pap-payload-action-type="@trigger">
                 @triggerEnum.GetDisplayName()
             </button>
         }

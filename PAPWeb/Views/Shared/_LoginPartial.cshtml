@@ -25,7 +25,7 @@
 @if (SignInManager.IsSignedIn(User))
 {
     <li class="nav-item">
-            <a asp-area="Identity" asp-controller="Manage" asp-action="Index" title="Profil" class="btn p-0 px-3">@Html.RenderUsernameString((await PersonManager.GetByEmailAsync(User.Identity?.Name!))!)</a>
+            <a asp-area="Identity" asp-controller="Manage" asp-action="Index" title="Profil" class="btn p-0 px-3" data-pap-event="pap_profile_click">@Html.RenderUsernameString((await PersonManager.GetByEmailAsync(User.Identity?.Name!))!)</a>
     </li>
     <li class="nav-item">
         <div class="text-center" style="margin-top:-7px;padding-left:10px; padding-right:10px;">
@@ -38,7 +38,7 @@
     </li>
     <li class="nav-item">
         <form class="form-inline" id="logoutForm" asp-area="Identity" asp-controller="Account" asp-action="LogOff" method="post">
-            <button type="submit" class="btn p-0 pt-2" title="Logout"><i class="bi bi-box-arrow-right" style="font-size: 2rem;"></i></button>
+            <button type="submit" class="btn p-0 pt-2" title="Logout" data-pap-event="pap_logout_click"><i class="bi bi-box-arrow-right" style="font-size: 2rem;"></i></button>
         </form>
     </li>
 } else
