@@ -1,0 +1,168 @@
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+// 
+//     http://www.apache.org/licenses/LICENSE-2.0
+// 
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+using AutoMapper;
+using PAP.Domain.Models.PAP.Request;
+using PAP.Domain.Models.PAP.User;
+using PAP.Web.Models.GitLab;
+using PAP.Web.Models.RedCap;
+using PAP.Web.Shared.Projects;
+using PAP.Web.Shared.Requests;
+using PAP.Web.Shared.Tenant;
+
+namespace PAP.Web.Services.ExternalDataService
+{
+    public enum ProjectTransferTarget { RedCap, GitLab }
+    public enum ProjectTransferOutcome { Transferred, AlreadyPresent, NotApplicable, Failed, FilesIncomplete }
+
+    public class ProjectExternalTransferService(
+        ProjectManager projectManager,
+        RequestManager requestManager,
+        TenantManager tenantManager,
+        IMapper mapper,
+        IExternalService<ProjectRecord, ProjectRecord, ProjectRecord> redcap,
+        IExternalService<ProjectTemplate, UpdateIssueModel, GitLabIssue> gitlab,
+        ILogger<ProjectExternalTransferService> logger)
+    {
+        // Bounded, process-wide locks also cover retries from different request scopes.
+        // Multiple application instances require a distributed lock instead.
+        private static readonly SemaphoreSlim[] Gates = Enumerable.Range(0, 128)
+            .Select(_ => new SemaphoreSlim(1, 1)).ToArray();
+
+        public async Task TransferApprovedAsync(int projectId)
+        {
+            await TransferAsync(projectId, ProjectTransferTarget.RedCap);
+            await TransferAsync(projectId, ProjectTransferTarget.GitLab);
+        }
+
+        public async Task<ProjectTransferOutcome> TransferAsync(int projectId, ProjectTransferTarget target)
+        {
+            var gate = Gates[(int)((uint)projectId % (uint)Gates.Length)];
+            await gate.WaitAsync();
+            try
+            {
+                var project = await projectManager.GetAsync(projectId);
+                if (project is null || project.Status != ProjectStatus.Approved
+                    || project.Requester.PrincipalType == PrincipalType.ServicePrincipal)
+                    return ProjectTransferOutcome.NotApplicable;
+
+                var tenant = await tenantManager.GetByIdAsync(project.Tenant);
+                if (tenant?.Name != TenantManager.TENANT_DIZ && tenant?.Name != TenantManager.TENANT_BIODIZ)
+                    return ProjectTransferOutcome.NotApplicable;
+
+                var dataRequests = await requestManager.GetDataRequestsForProjectAsync(projectId);
+                var request = dataRequests.OrderByDescending(r => r.ID).FirstOrDefault();
+                if (request is null)
+                    return ProjectTransferOutcome.NotApplicable;
+
+                // The initial data request is covered by REDCap; only follow-ups need a GitLab comment.
+                if (target == ProjectTransferTarget.GitLab && dataRequests.Count < 2)
+                    return ProjectTransferOutcome.NotApplicable;
+
+                switch (target)
+                {
+                    case ProjectTransferTarget.RedCap:
+                        return await TransferRedCapAsync(project, request);
+                    case ProjectTransferTarget.GitLab:
+                        return await TransferGitLabAsync(request);
+                    default:
+                        throw new ArgumentOutOfRangeException(nameof(target));
+                }
+            }
+            catch (Exception exception)
+            {
+                // External outages must not interrupt approval or its timeline entry.
+                logger.LogError(exception, "{Service} transfer failed for approved project {ProjectId}", target, projectId);
+                return ProjectTransferOutcome.Failed;
+            }
+            finally
+            {
+                gate.Release();
+            }
+        }
+
+        private async Task<ProjectTransferOutcome> TransferRedCapAsync(Project project, DataRequest request)
+        {
+            if (redcap is not IExternalRecordLookup lookup)
+                throw new InvalidOperationException("REDCap record lookup is unavailable.");
+
+            var record = mapper.Map<ProjectRecord>(request);
+            if (await lookup.RecordExistsAsync(record.record_id))
+                return ProjectTransferOutcome.AlreadyPresent;
+
+            var result = await redcap.CreateProjectAsync(record);
+            if (!result.Success)
+                throw new InvalidOperationException($"REDCap import failed: {result.ErrorMessage}");
+
+            if (redcap is not IExternalFileUploadService upload)
+                return ProjectTransferOutcome.Transferred;
+
+            // Existing records, including partially uploaded records, are never changed by retries.
+            var filesUploaded = true;
+            var ethicsFile = project.EthicsFiles.OrderBy(f => f.ID).FirstOrDefault();
+            if (ethicsFile is not null)
+                filesUploaded &= await UploadAsync(upload, project.ID, record.record_id, "ethics_clearance_upload2", ethicsFile.Content, ethicsFile.FileName);
+
+            var files = project.DescriptionFiles.OrderBy(f => f.ID).Take(3).ToList();
+            for (var i = 0; i < files.Count; i++)
+                filesUploaded &= await UploadAsync(upload, project.ID, record.record_id, $"doc_upload{(i == 0 ? "" : (i + 1).ToString())}", files[i].Content, files[i].FileName);
+            return filesUploaded ? ProjectTransferOutcome.Transferred : ProjectTransferOutcome.FilesIncomplete;
+        }
+
+        private async Task<bool> UploadAsync(IExternalFileUploadService upload, int projectId, string recordId,
+            string field, byte[] content, string fileName)
+        {
+            try
+            {
+                if (!await upload.UploadFileAsync(recordId, field, content, fileName))
+                    throw new InvalidOperationException("REDCap file upload was rejected.");
+                return true;
+            }
+            catch (Exception exception)
+            {
+                logger.LogError(exception, "REDCap upload failed for project {ProjectId}, record {RecordId}, field {Field}",
+                    projectId, recordId, field);
+                return false;
+            }
+        }
+
+        private async Task<ProjectTransferOutcome> TransferGitLabAsync(DataRequest request)
+        {
+            var template = mapper.Map<ProjectTemplate>(request);
+            if (gitlab is not IExternalMasterIssueLookup lookup)
+                throw new InvalidOperationException("GitLab master issue lookup is unavailable.");
+            var issue = await lookup.FindMasterIssueAsync(template.RecordId)
+                ?? throw new InvalidOperationException("GitLab master issue was not found.");
+            if (gitlab is not IExternalCommentService comments)
+                throw new InvalidOperationException("GitLab comments are unavailable.");
+
+            var marker = CreateCommentMarker(template.RecordId, request.ID);
+            var issueId = issue.Iid.ToString();
+            if (await comments.HasCommentAsync(issueId, marker))
+                return ProjectTransferOutcome.AlreadyPresent;
+
+            var comment = $"Die Datenanfrage #{request.ID} wurde genehmigt. Folgende Angaben liegen vor:\n" +
+                $"Datenkategorien: {template.DataCategories}\n" +
+                $"HPC: {template.HpcNeeded}\n" +
+                $"Datenschutz: {template.PrivacyClearance}\n" +
+                $"Pseudonymisierung: {template.PseudoType}\n" +
+                $"Detaillierte Datensatzspezifikation: {template.Tbc}\n\n{marker}";
+
+            if (!await comments.AddCommentAsync(issueId, comment))
+                throw new InvalidOperationException("GitLab comment was rejected.");
+            return ProjectTransferOutcome.Transferred;
+        }
+
+        public static string CreateCommentMarker(string recordId, int requestId) =>
+            $"<!-- pap-datarequest:{recordId}:{requestId} -->";
+    }
+}

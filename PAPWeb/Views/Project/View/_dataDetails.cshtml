@@ -9,69 +9,14 @@
 @* language governing permissions and limitations under the License. *@
 
 @using PAP.Domain.Models.PAP.Request
-@using PAP.Web.Models.GitLab
-@using PAP.Web.Models.RedCap
 @using PAP.Web.Models.ViewModels.Material
-@using PAP.Web.Services.ExternalDataService
-@using PAP.Web.Services.GitLab
-@using PAP.Web.Shared.Projects
-@inject IExternalService<ProjectTemplate, UpdateIssueModel, GitLabIssue> gitlabService
-@inject IExternalService<ProjectRecord, ProjectRecord, ProjectRecord> externalRedCap
-@inject IConfiguration configuration
-@inject IntHasher intHasher
-@inject ProjectManager projectManager
 
 @model List<IndexDataRequestViewModel>
 
-@{
-    string publicId = ViewData["PublicId"]?.ToString() ?? string.Empty;
-    string projectIdHash = Model.Count > 0 ? intHasher.HashInt(Model[0].ProjectId) : string.Empty;
-    
-    bool isRequester = string.Equals(
-        (await projectManager.GetProjectByPublicIdAsync(publicId))?.Requester?.Email,
-        User.Identity?.Name,
-        StringComparison.OrdinalIgnoreCase
-    );
+@if (Model.Count > 0)
+{
+    @await Component.InvokeAsync("ProjectExternalCards", new { projectId = Model[0].ProjectId })
 }
-
-<div class="row row-cols-1 row-cols-md-2 g-4 mb-3">
-    @if (isRequester && Model.Count > 0 && await gitlabService.FindProjectAsync(intHasher.HashInt(Model[0].ProjectId)) is GitLabIssue issue)
-    {
-            <div class="col">
-            <div class="card h-100">
-                    <img src="~/images/gitlab-logo-100-rgb.png" class="card-img-top p-3" style="width: 36%;" alt="GitLab-Logo">
-                    <div class="card-body">
-                        <h5 class="card-title">GitLab</h5>
-                    <p class="card-text">@Localizer["GoGitLabText"]</p>
-                    <a href="@(issue.WebUrl)" class="btn btn-primary" target="_blank"
-                       data-pap-event="pap_external_link_click"
-                       data-pap-payload-target="gitlab"
-                       data-pap-payload-project-id-hash="@projectIdHash">@Localizer["GoGitLab"]</a>
-                    </div>
-                </div>
-            </div>
-    }
-    @if (isRequester && Model.Count > 0 && await externalRedCap.FindProjectAsync(intHasher.HashInt(Model[0].ProjectId)) is ProjectRecord record)
-    {
-        <div class="col">
-            <div class="card h-100">
-                <img src="~/images/redcap_logo_high_res_white_on_black.svg" class="card-img-top" style="width: 33%;" alt="REDCap-Logo">
-                <div class="card-body">
-                    <h5 class="card-title">REDCap</h5>
-                    <p class="card-text">@Localizer["GoRedCapText"]</p>
-                    <a href="@(externalRedCap.GetProjectUrl(record.record_id))" class="btn btn-primary" target="_blank"
-                       data-pap-event="pap_external_link_click"
-                       data-pap-payload-target="redcap"
-                       data-pap-payload-project-id-hash="@projectIdHash">@Localizer["GoRedCap"]</a>
-                    <a href="@($"{externalRedCap.GetProjectUrl(record.record_id, string.Empty)}")" class="btn btn-primary" target="_blank"
-                       data-pap-event="pap_external_link_click"
-                       data-pap-payload-target="redcap_service_request"
-                       data-pap-payload-project-id-hash="@projectIdHash">@Localizer["GoRedCapServiceRequest"]</a>
-                </div>
-            </div>
-        </div>
-    }
-</div>
 
 @for (int i = Model.Count - 1; i >= 0; i--)
 {

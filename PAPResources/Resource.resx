@@ -2005,7 +2005,7 @@
     <value>Zum REDCap Projekt</value>
   </data>
   <data name="PageInfoDIZCreate" xml:space="preserve">
-    <value>In diesem Bereich können Sie die benötigten Daten angeben. Zusätzlich oder alternativ dazu besteht die Möglichkeit, eine strukturierte Datensatzbeschreibung über ein REDCap-Formular zu hinterlegen. Das erleichtert meist die Projektbearbeitung und reduziert den Aufwand für alle Beteiligten. Nach Einreichung Ihrer Anfrage finden Sie auf der Projekt-Detailseite unter dem Reiter "Daten" den Link zum REDCap-Formular. Bitte nutzen Sie diesen, um direkt auf das System zuzugreifen.</value>
+    <value>In diesem Bereich können Sie die benötigten Daten angeben. Nach Genehmigung Ihres Projekts und erfolgreicher Übertragung nach REDCap finden Sie auf der Projekt-Detailseite unter dem Reiter "Daten" den Link zum REDCap-Formular. Dort können Sie eine strukturierte Datensatzbeschreibung einsehen.</value>
   </data>
   <data name="GoGitLabText" xml:space="preserve">
     <value>Es wurde für Sie ein GitLab Projektbereich eingerichtet. Nutzen Sie den Link, um den Bereich einzusehen.</value>
@@ -2079,4 +2079,18 @@
   <data name="PetName" xml:space="preserve">
     <value>Projektpseudonym</value>
   </data>
+  <data name="RetryRedCapTransfer" xml:space="preserve">
+    <value>REDCap-Übertragung erneut versuchen</value>
+  </data>
+  <data name="RetryGitLabTransfer" xml:space="preserve">
+    <value>GitLab-Datenanfrage erneut senden</value>
+  </data>
+  <data name="ExternalTransferComplete" xml:space="preserve"><value>Die Übertragung ist abgeschlossen oder war bereits vorhanden.</value></data>
+  <data name="ExternalTransferFailed" xml:space="preserve"><value>Die Übertragung konnte nicht bestätigt werden. Bitte prüfen Sie den Status oder versuchen Sie es erneut.</value></data>
+  <data name="ExternalTransferPending" xml:space="preserve"><value>Die Übertragung steht noch aus und kann erneut versucht werden.</value></data>
+  <data name="ExternalTransferStatusUnavailable" xml:space="preserve"><value>Der Übertragungsstatus konnte nicht ermittelt werden.</value></data>
+  <data name="ExternalTransferLinksUnavailable" xml:space="preserve"><value>Das externe Projekt ist vorhanden, aber nicht alle Links konnten geladen werden.</value></data>
+  <data name="ExternalTransferFilesIncomplete" xml:space="preserve"><value>Der REDCap-Datensatz wurde angelegt. Einige Dateien konnten nicht übertragen werden und müssen direkt in REDCap ergänzt werden.</value></data>
+  <data name="ExternalTransferNotApplicable" xml:space="preserve"><value>Für dieses Projekt ist derzeit keine Übertragung vorgesehen.</value></data>
+  <data name="ExternalTransferRefresh" xml:space="preserve"><value>Status und Links erneut laden</value></data>
 </root>

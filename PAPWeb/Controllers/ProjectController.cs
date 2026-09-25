@@ -23,6 +23,7 @@ using PAP.Web.Models.Profiles;
 using PAP.Web.Models.ViewModels.Project;
 using PAP.Web.Services.Common;
 using PAP.Web.Services.EmailService;
+using PAP.Web.Services.ExternalDataService;
 using PAP.Web.Shared.Authorization;
 using PAP.Web.Shared.Common;
 using PAP.Web.Shared.Filters;
@@ -422,6 +423,40 @@ namespace PAP.Web.Controllers
 
             this.AddNotification(localizer["StatusChangeInvalid"], NotificationType.Warning);
             return RedirectToAction(nameof(Details), new { id });
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> RetryExternalTransfer(int id, ProjectTransferTarget target,
+            [FromServices] ProjectExternalTransferService transfers,
+            [FromServices] ProjectExternalCardService cards)
+        {
+            var project = await projectManager.GetAsync(id);
+            if (project is null)
+                return NotFound();
+            if (!await cards.CanManageAsync(project, User))
+                return Forbid();
+            if (project.Status != ProjectStatus.Approved || !Enum.IsDefined(target) || !ModelState.IsValid)
+                return BadRequest();
+
+            var outcome = await transfers.TransferAsync(id, target);
+            var card = await cards.GetAsync(id, target, User, outcome);
+            if (card is null)
+                return BadRequest();
+            return PartialView("View/_externalProjectCard", card);
+        }
+
+        [HttpGet]
+        [ResponseCache(NoStore = true, Location = ResponseCacheLocation.None)]
+        public async Task<IActionResult> ExternalProjectCard(int id, ProjectTransferTarget target,
+            [FromServices] ProjectExternalCardService cards)
+        {
+            if (!Enum.IsDefined(target) || !ModelState.IsValid)
+                return BadRequest();
+            var card = await cards.GetAsync(id, target, User);
+            if (card is null)
+                return Forbid();
+            return PartialView("View/_externalProjectCard", card);
         }
 
         // GET: Project/Attachments/id
