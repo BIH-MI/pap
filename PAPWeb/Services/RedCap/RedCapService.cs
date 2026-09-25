@@ -1,4 +1,16 @@
-﻿using Microsoft.Extensions.Options;
+﻿// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+// 
+//     http://www.apache.org/licenses/LICENSE-2.0
+// 
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+using Microsoft.Extensions.Options;
 using PAP.Web.Helper;
 using PAP.Web.Models.ExtDataService;
 using PAP.Web.Models.RedCap;
@@ -8,7 +20,7 @@ using System.Text.Json;
 
 namespace PAP.Web.Services.RedCap
 {
-    public class RedCapService : ExternalServiceBase<ProjectRecord, ProjectRecord, ProjectRecord>, IExternalFileUploadService
+    public class RedCapService : ExternalServiceBase<ProjectRecord, ProjectRecord, ProjectRecord>, IExternalFileUploadService, IExternalRecordLookup, IExternalSurveyLinks
     {
         private readonly JsonSerializerOptions _jsonSerializerOptions;
 
@@ -25,7 +37,7 @@ namespace PAP.Web.Services.RedCap
         {
             var recordsJson = JsonSerializer.Serialize(Enumerable.Repeat(model, 1));
 
-            var content = new MultipartFormDataContent
+            using var content = new MultipartFormDataContent
             {
                 { new StringContent(_options.AccessToken!), "token" },
                 { new StringContent("record"), "content" },
@@ -41,7 +53,7 @@ namespace PAP.Web.Services.RedCap
                 { new StringContent(recordsJson, Encoding.UTF8, "application/json"), "data" }
             };
 
-            var response = await _httpClient.PostAsync("", content);
+            using var response = await _httpClient.PostAsync("", content);
 
             if (!response.IsSuccessStatusCode)
             {
@@ -50,9 +62,39 @@ namespace PAP.Web.Services.RedCap
             }
 
             var json = await response.Content.ReadAsStringAsync();
-            string[] elements = JsonSerializer.Deserialize<string[]>(json)!;
+            var elements = JsonSerializer.Deserialize<string[]>(json);
+            if (elements is not { Length: 1 } || elements[0] != model.record_id)
+                throw new InvalidOperationException("REDCap did not confirm the expected record ID.");
 
-            return await Task.FromResult(new ExternalProjectResult<ProjectRecord>() { Success = true, ExternalId = elements[0] });
+            return new ExternalProjectResult<ProjectRecord>() { Success = true, ExternalId = elements[0] };
+        }
+
+        public async Task<bool> RecordExistsAsync(string externalId)
+        {
+            ArgumentException.ThrowIfNullOrWhiteSpace(externalId);
+            using var content = new FormUrlEncodedContent(new Dictionary<string, string>
+            {
+                ["token"] = _options.AccessToken!,
+                ["content"] = "record",
+                ["action"] = "export",
+                ["format"] = "json",
+                ["type"] = "flat",
+                ["returnFormat"] = "json",
+                ["records[0]"] = externalId,
+                ["fields[0]"] = "record_id"
+            });
+            using var response = await _httpClient.PostAsync("", content);
+            response.EnsureSuccessStatusCode();
+            using var document = JsonDocument.Parse(await response.Content.ReadAsStringAsync());
+            if (document.RootElement.ValueKind != JsonValueKind.Array)
+                throw new InvalidOperationException("Unexpected REDCap lookup response.");
+            foreach (var record in document.RootElement.EnumerateArray())
+            {
+                if (record.GetProperty("record_id").GetString() == externalId)
+                    return true;
+                throw new InvalidOperationException("REDCap returned an unexpected record ID.");
+            }
+            return false;
         }
 
         public override async Task<ExternalProjectResult<ProjectRecord>> UpdateProjectAsync(string externalId, ProjectRecord model)
@@ -99,7 +141,7 @@ namespace PAP.Web.Services.RedCap
 
             return records != null && records.Count > 0 ? records[0] : null;
         }
-        private async Task<string> GetSurveyLinkAsync(string externalId, string instrument)
+        public async Task<string> GetSurveyLinkAsync(string externalId, string instrument)
         {
             ArgumentNullException.ThrowIfNullOrWhiteSpace(externalId);
 
@@ -113,20 +155,16 @@ namespace PAP.Web.Services.RedCap
                 { "record", externalId },
             };
 
-            var content = new FormUrlEncodedContent(parameters);
-
-            var response = await _httpClient.PostAsync("", content);
-            if (!response.IsSuccessStatusCode)
-            {
-                var errorContent = await response.Content.ReadAsStringAsync();
-                _logger.LogError("Upload-Result: {ErrorContent}", errorContent);
-
-                return await Task.FromResult(string.Empty);
-            }
-
-            var link = await response.Content.ReadAsStringAsync();
-
-            return await Task.FromResult(link ?? string.Empty);
+            using var content = new FormUrlEncodedContent(parameters);
+            using var response = await _httpClient.PostAsync("", content);
+            response.EnsureSuccessStatusCode();
+            var link = (await response.Content.ReadAsStringAsync()).Trim();
+            if (link.StartsWith('"'))
+                link = JsonSerializer.Deserialize<string>(link) ?? string.Empty;
+            if (!Uri.TryCreate(link, UriKind.Absolute, out var uri)
+                || (uri.Scheme != Uri.UriSchemeHttps && uri.Scheme != Uri.UriSchemeHttp))
+                throw new InvalidOperationException("REDCap returned an invalid survey link.");
+            return link;
         }
 
         public override string GetProjectUrl(string externalId)

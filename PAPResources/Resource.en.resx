@@ -2005,7 +2005,7 @@
     <value>Go to REDCap project</value>
   </data>
   <data name="PageInfoDIZCreate" xml:space="preserve">
-    <value>In this section, you can enter the required data. In addition or as an alternative, you can also store a structured data record description using a REDCap form. This usually makes project processing easier and reduces the workload for everyone involved. After submitting your request, you will find the link to the REDCap form on the project details page under the "Data" tab. Please use this to access the system directly.</value>
+    <value>In this section, you can enter the required data. After your project has been approved and successfully transferred to REDCap, you will find the link to the REDCap form on the project details page under the "Data" tab. There you can find a structured dataset description.</value>
   </data>
   <data name="GoGitLabText" xml:space="preserve">
     <value>A GitLab project area has been set up for you. Use the link to view the area.</value>
@@ -2076,4 +2076,18 @@
   <data name="PetName" xml:space="preserve">
     <value>Project pseudonym</value>
   </data>
+  <data name="RetryRedCapTransfer" xml:space="preserve">
+    <value>Retry REDCap transfer</value>
+  </data>
+  <data name="RetryGitLabTransfer" xml:space="preserve">
+    <value>Resend GitLab data request</value>
+  </data>
+  <data name="ExternalTransferComplete" xml:space="preserve"><value>The transfer is complete or was already present.</value></data>
+  <data name="ExternalTransferFailed" xml:space="preserve"><value>The transfer could not be confirmed. Please check the status or try again.</value></data>
+  <data name="ExternalTransferPending" xml:space="preserve"><value>The transfer is still pending and can be retried.</value></data>
+  <data name="ExternalTransferStatusUnavailable" xml:space="preserve"><value>The transfer status could not be determined.</value></data>
+  <data name="ExternalTransferLinksUnavailable" xml:space="preserve"><value>The external project exists, but some links could not be loaded.</value></data>
+  <data name="ExternalTransferFilesIncomplete" xml:space="preserve"><value>The REDCap record was created. Some files could not be uploaded and must be added directly in REDCap.</value></data>
+  <data name="ExternalTransferNotApplicable" xml:space="preserve"><value>No transfer is applicable to this project at present.</value></data>
+  <data name="ExternalTransferRefresh" xml:space="preserve"><value>Refresh status and links</value></data>
 </root>

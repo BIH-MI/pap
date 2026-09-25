@@ -230,6 +230,8 @@ namespace PAP.Web.Models.Profiles
                 {
                     Pseudonymization.AnonymousData => "AnonymousData",
                     Pseudonymization.SyntheticData => "SyntheticData",
+                    Pseudonymization.PSeudonymsCreate => string.Empty,
+                    Pseudonymization.PseudonymsDefined => string.Empty,
                     _ => "no pseudonyms"
                 },
 

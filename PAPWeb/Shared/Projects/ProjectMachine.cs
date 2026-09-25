@@ -10,11 +10,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-using AutoMapper;
-using Microsoft.CodeAnalysis;
 using PAP.Domain.Models.PAP.Request;
-using PAP.Web.Models.GitLab;
-using PAP.Web.Models.RedCap;
 using PAP.Web.Services.Common;
 using PAP.Web.Services.EmailService;
 using PAP.Web.Services.ExternalDataService;
@@ -35,10 +31,7 @@ namespace PAP.Web.Shared.Projects
         UserManager userManager,
         PermissionManager permissionManager,
         TenantManager tenantManager,
-        IExternalService<ProjectTemplate, UpdateIssueModel, GitLabIssue> gitLabService,
-        IExternalService<ProjectRecord, ProjectRecord, ProjectRecord> redcapService,
-        ILogger<ProjectMachine> logger,
-        IMapper automapper,
+        ProjectExternalTransferService externalTransfers,
         IProjectAliasService sut
         )
     {
@@ -111,6 +104,7 @@ namespace PAP.Web.Shared.Projects
 
             machine.Configure(ProjectStatus.Approved)
                 .Permit(ProjectTriggers.Complete, ProjectStatus.Completed)
+                .OnEntryFromAsync(ProjectTriggers.Accept, () => externalTransfers.TransferApprovedAsync(_projectId))
                 ;
             machine.Configure(ProjectStatus.Completed)
                 .Permit(ProjectTriggers.Close, ProjectStatus.Closed)
@@ -178,35 +172,6 @@ namespace PAP.Web.Shared.Projects
                 // it's an edit
                 await emailService.ProjectEditedAsync(p.Name, p.PublicID, p.Requester.Email);
 
-                // if we have here a data request, create a gitlab master issue for internal projects
-                if (
-                    (tenant!.Name.Equals(TenantManager.TENANT_DIZ) 
-                    || tenant!.Name.Equals(TenantManager.TENANT_BIODIZ))
-                    && p.Requester.PrincipalType != Domain.Models.PAP.User.PrincipalType.ServicePrincipal)
-                {
-                    var dataRequest = (await requestManager.GetDataRequestsForProjectAsync(_projectId, RequestStatus.Requested)).FirstOrDefault();
-
-                    if (dataRequest != null)
-                    {
-                        var template = automapper.Map<ProjectTemplate>(dataRequest);
-
-                        // check if it already exists
-                        var issue = await gitLabService.GetProjectAsync(template.RecordId);
-                        if (issue is not null && gitLabService is IExternalCommentService commentService)
-                        {
-                            var comment =
-                                $"Es gibt eine Nachforderung zu diesem Projekt. Folgende Angaben wurden dazu gemacht:\n" +
-                                $"Datenkategorien: {template.DataCategories}\n" +
-                                $"HPC: {template.HpcNeeded}\n" +
-                                $"Datenschutz: {template.PrivacyClearance}\n" +
-                                $"Pseudonymisierung: {template.PseudoType}\n" +
-                                $"Detaillierte Datensatzspezifikation: {template.Tbc}\n";
-
-                            await commentService.AddCommentAsync(issue.Iid.ToString(), comment);
-                        }
-                    }
-                }
-
                 // the content changed, inform coordinators
                 await emailService.InformCoordProjectEditedAsync(p.Name, p.PublicID, p.PrimaryCoordinator!.Email);
                 await emailService.InformCoordProjectEditedAsync(p.Name, p.PublicID, p.SecondaryCoordinator!.Email);
@@ -237,61 +202,6 @@ namespace PAP.Web.Shared.Projects
                     }
                 }
 
-                // if we have here a first data request, create a redcap project for internal requests
-                if (
-                    (tenant!.Name.Equals(TenantManager.TENANT_DIZ) 
-                    || tenant!.Name.Equals(TenantManager.TENANT_BIODIZ)) 
-                        && p.Requester.PrincipalType != Domain.Models.PAP.User.PrincipalType.ServicePrincipal)
-                {
-                    var dataRequests = await requestManager.GetDataRequestsForProjectAsync(_projectId, RequestStatus.Requested);
-
-                    if (dataRequests.Count == 1) // we say that in this case there exists no redcap project
-                    {
-                        // map project to record
-                        var model = automapper.Map<ProjectRecord>(dataRequests.FirstOrDefault());
-
-                        // create project in redcap
-                        var createdResult = await redcapService.CreateProjectAsync(model);
-
-                        if (!createdResult.Success)
-                        {
-                            logger.LogError("Could not create issue for project {ProjectId}: {ErrorMessage}", _projectId, createdResult.ErrorMessage);
-                            return;
-                        }
-
-                        if (redcapService is IExternalFileUploadService uploadService)
-                        {
-                            // are there files available for transmission?
-                            if (p.EthicsFiles.Any())
-                            {
-                                // upload file
-                                var efile = p.EthicsFiles.FirstOrDefault();
-                                if (efile != null)
-                                {
-                                    var result = await uploadService.UploadFileAsync(model.record_id,
-                                        "ethics_clearance_upload2", efile.Content, efile.FileName);
-                                    if (!result)
-                                    {
-                                        logger.LogError("Error uploading ethicsfile to redcap service for project {ProjectId}", _projectId);
-                                    }
-                                }
-                            }
-                            if (p.DescriptionFiles.Any())
-                            {
-                                var dfiles = p.DescriptionFiles.Take(3).ToList();
-                                for (int i = 1; i < dfiles.Count + 1; i++)
-                                {
-                                    var test = await uploadService.UploadFileAsync(model.record_id,
-                                       $"doc_upload{(i > 1 ? i.ToString() : "")}", dfiles[i - 1].Content, dfiles[i - 1].FileName);
-                                    if (!test)
-                                    {
-                                        logger.LogError("Error uploading description file to redcap service for project {ProjectId}", _projectId);
-                                    }
-                                }
-                            }
-                        }
-                    }
-                }
             }
         }
 

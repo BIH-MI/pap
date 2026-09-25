@@ -1897,6 +1897,78 @@ namespace PAP.Resources {
         }
         
         /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Die Übertragung ist abgeschlossen oder war bereits vorhanden. ähnelt.
+        /// </summary>
+        public static string ExternalTransferComplete {
+            get {
+                return ResourceManager.GetString("ExternalTransferComplete", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Die Übertragung konnte nicht bestätigt werden. Bitte prüfen Sie den Status oder versuchen Sie es erneut. ähnelt.
+        /// </summary>
+        public static string ExternalTransferFailed {
+            get {
+                return ResourceManager.GetString("ExternalTransferFailed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Der REDCap-Datensatz wurde angelegt. Einige Dateien konnten nicht übertragen werden und müssen direkt in REDCap ergänzt werden. ähnelt.
+        /// </summary>
+        public static string ExternalTransferFilesIncomplete {
+            get {
+                return ResourceManager.GetString("ExternalTransferFilesIncomplete", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Das externe Projekt ist vorhanden, aber nicht alle Links konnten geladen werden. ähnelt.
+        /// </summary>
+        public static string ExternalTransferLinksUnavailable {
+            get {
+                return ResourceManager.GetString("ExternalTransferLinksUnavailable", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Für dieses Projekt ist derzeit keine Übertragung vorgesehen. ähnelt.
+        /// </summary>
+        public static string ExternalTransferNotApplicable {
+            get {
+                return ResourceManager.GetString("ExternalTransferNotApplicable", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Die Übertragung steht noch aus und kann erneut versucht werden. ähnelt.
+        /// </summary>
+        public static string ExternalTransferPending {
+            get {
+                return ResourceManager.GetString("ExternalTransferPending", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Status und Links erneut laden ähnelt.
+        /// </summary>
+        public static string ExternalTransferRefresh {
+            get {
+                return ResourceManager.GetString("ExternalTransferRefresh", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Der Übertragungsstatus konnte nicht ermittelt werden. ähnelt.
+        /// </summary>
+        public static string ExternalTransferStatusUnavailable {
+            get {
+                return ResourceManager.GetString("ExternalTransferStatusUnavailable", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Faxnummer ähnelt.
         /// </summary>
         public static string FaxNumber {
@@ -3724,7 +3796,7 @@ namespace PAP.Resources {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die In diesem Bereich können Sie die benötigten Daten angeben. Zusätzlich oder alternativ dazu besteht die Möglichkeit, eine strukturierte Datensatzbeschreibung über ein REDCap-Formular zu hinterlegen. Das erleichtert meist die Projektbearbeitung und reduziert den Aufwand für alle Beteiligten. Nach Einreichung Ihrer Anfrage finden Sie auf der Projekt-Detailseite unter dem Reiter &quot;Daten&quot; den Link zum REDCap-Formular. Bitte nutzen Sie diesen, um direkt auf das System zuzugreifen. ähnelt.
+        ///   Sucht eine lokalisierte Zeichenfolge, die In diesem Bereich können Sie die benötigten Daten angeben. Nach Genehmigung Ihres Projekts und erfolgreicher Übertragung nach REDCap finden Sie auf der Projekt-Detailseite unter dem Reiter &quot;Daten&quot; den Link zum REDCap-Formular. Dort können Sie eine strukturierte Datensatzbeschreibung einsehen. ähnelt.
         /// </summary>
         public static string PageInfoDIZCreate {
             get {
@@ -4701,6 +4773,24 @@ namespace PAP.Resources {
         public static string ResetPassword {
             get {
                 return ResourceManager.GetString("ResetPassword", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die GitLab-Datenanfrage erneut senden ähnelt.
+        /// </summary>
+        public static string RetryGitLabTransfer {
+            get {
+                return ResourceManager.GetString("RetryGitLabTransfer", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die REDCap-Übertragung erneut versuchen ähnelt.
+        /// </summary>
+        public static string RetryRedCapTransfer {
+            get {
+                return ResourceManager.GetString("RetryRedCapTransfer", resourceCulture);
             }
         }
         

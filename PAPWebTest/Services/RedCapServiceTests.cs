@@ -1,4 +1,16 @@
-﻿using Microsoft.Extensions.Configuration;
+﻿// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+// 
+//     http://www.apache.org/licenses/LICENSE-2.0
+// 
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Moq;
 using Moq.Protected;
@@ -6,6 +18,7 @@ using PAP.Web.Models.ExtDataService;
 using PAP.Web.Models.RedCap;
 using PAP.Web.Services.ExternalDataService;
 using PAP.Web.Services.RedCap;
+using PAP.Web.Shared.Projects;
 using System.Net;
 
 namespace PAP.Web.Test.Services
@@ -27,7 +40,8 @@ namespace PAP.Web.Test.Services
                 ["ExternalServices:GitLab:NameSpace:Name"] = "biobank",
 
                 ["ExternalServices:Redcap:BaseUrl"] = "https://redcap.example.com/api",
-                ["ExternalServices:Redcap:AccessToken"] = "redcap-token"
+                ["ExternalServices:Redcap:AccessToken"] = "redcap-token",
+                ["Hashing:Salt"] = "q9vL8F3GZJ4h7tVnP2aK8Xr6H0dQy5tJ3bNwC6v+e8U="
             };
 
             IConfiguration configuration = new ConfigurationBuilder()
@@ -39,6 +53,8 @@ namespace PAP.Web.Test.Services
             // Options registrieren
             services.Configure<Dictionary<string, ExternalDataServiceOptions>>(
                 configuration.GetSection("ExternalServices"));
+
+            services.AddSingleton<IConfiguration>(configuration);
 
             // Mock HttpMessageHandler, damit kein echter HTTP-Call rausgeht
             var handlerMock = new Mock<HttpMessageHandler>();
@@ -64,10 +80,21 @@ namespace PAP.Web.Test.Services
             // Deinen Service registrieren
             services.AddScoped<IExternalService<ProjectRecord, ProjectRecord, ProjectRecord>, RedCapService>();
 
+            services.AddSingleton<IntHasher>();
+
             _provider = services.BuildServiceProvider();
         }
 
+        [Fact]
+        public void CreateIntHash_ShouldReturnValueNotNull()
+        {
+            var projectId = 41;
+            var intHasher = _provider.GetRequiredService<IntHasher>();
 
+            var result1 = intHasher.HashInt(projectId);
+
+            Assert.NotNull(result1);
+        }
 
         [Fact(Skip = "no test")]
         public async Task GetProjectAsync_ShouldReturnProject_WhenApiReturnsOk()

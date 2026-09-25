@@ -1,0 +1,93 @@
+@* Licensed under the Apache License, Version 2.0 (the "License"); *@
+@* you may not use this file except in compliance with the License. *@
+@* You may obtain a copy of the License at *@
+@* http://www.apache.org/licenses/LICENSE-2.0 *@
+@* Unless required by applicable law or agreed to in writing, *@
+@* software distributed under the License is distributed on an *@
+@* "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, *@
+@* either express or implied. See the License for the specific *@
+@* language governing permissions and limitations under the License. *@
+
+@using PAP.Web.Services.ExternalDataService
+@model PAP.Web.Models.ViewModels.Project.ExternalProjectCardViewModel
+@{
+    var redcap = Model.Target == ProjectTransferTarget.RedCap;
+    var name = redcap ? "REDCap" : "GitLab";
+}
+<div id="external-card-@Model.Target" class="col @(Model.Visible ? "" : "d-none")"
+     data-status-url="@Url.Action("ExternalProjectCard", "Project", new { id = Model.ProjectId, target = Model.Target })"
+     data-transfer-outcome="@Model.Outcome" data-error-message="@Localizer["ExternalTransferFailed"]">
+    <div class="card h-100">
+        <img src="@(redcap ? Url.Content("~/images/redcap_logo_high_res_white_on_black.svg") : Url.Content("~/images/gitlab-logo-100-rgb.png"))"
+             class="card-img-top p-3" style="width: 36%;" alt="@name-Logo" />
+        <div class="card-body">
+            <h5 class="card-title">@name</h5>
+            <p class="card-text">@Localizer[redcap ? "GoRedCapText" : "GoGitLabText"]</p>
+            @if (Model.ProjectUrl is not null)
+            {
+                <a href="@Model.ProjectUrl" class="btn btn-primary mb-2" target="_blank" rel="noopener noreferrer"
+                   data-pap-event="pap_external_link_click" data-pap-payload-target="@(redcap ? "redcap" : "gitlab")"
+                   data-pap-payload-project-id-hash="@Model.RecordId">@Localizer[redcap ? "GoRedCap" : "GoGitLab"]</a>
+            }
+            @if (Model.ServiceRequestUrl is not null)
+            {
+                <a href="@Model.ServiceRequestUrl" class="btn btn-primary mb-2" target="_blank" rel="noopener noreferrer"
+                   data-pap-event="pap_external_link_click" data-pap-payload-target="redcap_service_request"
+                   data-pap-payload-project-id-hash="@Model.RecordId">@Localizer["GoRedCapServiceRequest"]</a>
+            }
+            <div aria-live="polite" role="status">
+                @if (Model.Outcome is ProjectTransferOutcome.Transferred or ProjectTransferOutcome.AlreadyPresent)
+                {
+                    <p class="text-success">@Localizer["ExternalTransferComplete"]</p>
+                }
+                @if (Model.Outcome == ProjectTransferOutcome.FilesIncomplete)
+                {
+                    <p class="text-warning">@Localizer["ExternalTransferFilesIncomplete"]</p>
+                }
+                @if (Model.Outcome == ProjectTransferOutcome.Failed)
+                {
+                    <p class="text-danger">@Localizer["ExternalTransferFailed"]</p>
+                }
+                @if (Model.Outcome == ProjectTransferOutcome.NotApplicable)
+                {
+                    <p>@Localizer["ExternalTransferNotApplicable"]</p>
+                }
+                @if (Model.StatusUnavailable)
+                {
+                    <p class="text-warning">@Localizer["ExternalTransferStatusUnavailable"]</p>
+                }
+                @if (Model.LinksUnavailable)
+                {
+                    <p class="text-warning">@Localizer["ExternalTransferLinksUnavailable"]</p>
+                }
+                @if (Model.CanRetry)
+                {
+                    <p>@Localizer["ExternalTransferPending"]</p>
+                }
+            </div>
+            @if (Model.CanRetry)
+            {
+                <form asp-controller="Project" asp-action="RetryExternalTransfer" method="post" class="external-transfer-form">
+                    <input type="hidden" name="id" value="@Model.ProjectId" />
+                    <input type="hidden" name="target" value="@Model.Target" />
+                    <button type="submit" class="btn btn-outline-secondary">
+                        <span class="spinner-border spinner-border-sm d-none" aria-hidden="true"></span>
+                        @Localizer[redcap ? "RetryRedCapTransfer" : "RetryGitLabTransfer"]
+                    </button>
+                </form>
+            }
+            @if (Model.CanRefresh)
+            {
+                <form asp-controller="Project" asp-action="ExternalProjectCard" method="get" class="external-transfer-form mt-2">
+                    <input type="hidden" name="id" value="@Model.ProjectId" />
+                    <input type="hidden" name="target" value="@Model.Target" />
+                    <button type="submit" class="btn btn-outline-secondary">
+                        <span class="spinner-border spinner-border-sm d-none" aria-hidden="true"></span>
+                        @Localizer["ExternalTransferRefresh"]
+                    </button>
+                </form>
+            }
+            <p class="external-transfer-error text-danger mt-2 d-none" role="alert"></p>
+        </div>
+    </div>
+</div>

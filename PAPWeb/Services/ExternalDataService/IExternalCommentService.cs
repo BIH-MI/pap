@@ -15,5 +15,7 @@ namespace PAP.Web.Services.ExternalDataService
     public interface IExternalCommentService
     {
         Task<bool> AddCommentAsync(string externalId, string comment);
+        Task<bool> HasCommentAsync(string externalId, string marker) =>
+            throw new NotSupportedException("Comment lookup is not available.");
     }
 }

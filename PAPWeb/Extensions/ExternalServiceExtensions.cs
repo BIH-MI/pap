@@ -25,6 +25,8 @@ namespace PAP.Web.Extensions
     {
         public static IServiceCollection AddExternalDataServices(this IServiceCollection services, IConfiguration configuration)
         {
+            services.AddScoped<ProjectExternalTransferService>();
+            services.AddScoped<ProjectExternalCardService>();
 
             services.Configure<Dictionary<string, ExternalDataServiceOptions>>(
                 configuration.GetSection("ExternalServices"));

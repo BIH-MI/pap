@@ -20,7 +20,7 @@ using System.Web;
 
 namespace PAP.Web.Services.GitLab
 {
-    public class GitLabService : ExternalServiceBase<ProjectTemplate, UpdateIssueModel, GitLabIssue>, IExternalCommentService
+    public class GitLabService : ExternalServiceBase<ProjectTemplate, UpdateIssueModel, GitLabIssue>, IExternalCommentService, IExternalMasterIssueLookup
     {
         public GitLabService(HttpClient httpClient, IOptionsSnapshot<Dictionary<string, ExternalDataServiceOptions>> options, ILoggerFactory loggerFactory)
             : base(httpClient, options.Value["GitLab"], loggerFactory) { }
@@ -86,17 +86,12 @@ namespace PAP.Web.Services.GitLab
         {
             var url = $"{GetProjectApiUrl(_options.NameSpace?.ProjectId.ToString() ?? "")}/issues/{externalId}";
 
-            var response = await _httpClient.GetAsync(url);
+            using var response = await _httpClient.GetAsync(url);
 
             if (response.IsSuccessStatusCode)
             {
                 var body = await response.Content.ReadAsStringAsync();
-                var issues = JsonSerializer.Deserialize<GitLabIssue[]>(body);
-
-                if (issues != null && issues.Length > 0)
-                {
-                    return issues[0];
-                }
+                return JsonSerializer.Deserialize<GitLabIssue>(body);
             }
 
             return await Task.FromResult<GitLabIssue?>(null);
@@ -109,22 +104,50 @@ namespace PAP.Web.Services.GitLab
 
         public override async Task<GitLabIssue?> FindProjectAsync(string search)
         {
-            var url = $"{GetProjectApiUrl(_options.NameSpace?.ProjectId.ToString() ?? "")}/issues?search={search}";
-
-            var response = await _httpClient.GetAsync(url);
-
-            if (response.IsSuccessStatusCode)
+            try
             {
-                var body = await response.Content.ReadAsStringAsync();
-                var issues = JsonSerializer.Deserialize<GitLabIssue[]>(body);
-
-                if (issues != null && issues.Length > 0)
-                {
-                    return issues[0];
-                }
+                return await FindMasterIssueAsync(search);
             }
+            catch (Exception exception)
+            {
+                _logger.LogError(exception, "GitLab master issue lookup failed for record {RecordId}", search);
+                return null;
+            }
+        }
 
-            return await Task.FromResult<GitLabIssue?>(null);
+        public async Task<GitLabIssue?> FindMasterIssueAsync(string search)
+        {
+            var labels = Uri.EscapeDataString($"Project Master,{search}");
+            var url = $"{GetProjectApiUrl(_options.NameSpace?.ProjectId.ToString() ?? "")}/issues?labels={labels}&per_page=2";
+            using var response = await _httpClient.GetAsync(url);
+            response.EnsureSuccessStatusCode();
+            var issues = JsonSerializer.Deserialize<GitLabIssue[]>(await response.Content.ReadAsStringAsync())
+                ?? throw new InvalidOperationException("Unexpected GitLab issue lookup response.");
+            return issues.Length switch
+            {
+                0 => null,
+                1 => issues[0],
+                _ => throw new InvalidOperationException("Multiple GitLab master issues match the project.")
+            };
+        }
+
+        public async Task<bool> HasCommentAsync(string externalId, string marker)
+        {
+            for (var page = 1; ; page++)
+            {
+                var url = $"{GetProjectApiUrl(_options.NameSpace?.ProjectId.ToString() ?? "")}/issues/{externalId}/notes?per_page=100&page={page}";
+                using var response = await _httpClient.GetAsync(url);
+                response.EnsureSuccessStatusCode();
+                using var document = JsonDocument.Parse(await response.Content.ReadAsStringAsync());
+                var notes = document.RootElement;
+                foreach (var note in notes.EnumerateArray())
+                {
+                    if (note.GetProperty("body").GetString()?.Contains(marker, StringComparison.Ordinal) == true)
+                        return true;
+                }
+                if (notes.GetArrayLength() < 100)
+                    return false;
+            }
         }
 
         public override string GetProjectUrl(string externalId)
@@ -143,9 +166,9 @@ namespace PAP.Web.Services.GitLab
             var url = $"{GetProjectApiUrl(_options.NameSpace?.ProjectId.ToString() ?? "")}/issues/{externalId}/notes";
 
             var json = JsonSerializer.Serialize(new { body = comment });
-            var content = new StringContent(json, Encoding.UTF8, "application/json");
+            using var content = new StringContent(json, Encoding.UTF8, "application/json");
 
-            var response = await _httpClient.PostAsync(url, content);
+            using var response = await _httpClient.PostAsync(url, content);
 
             return response.IsSuccessStatusCode;
         }
