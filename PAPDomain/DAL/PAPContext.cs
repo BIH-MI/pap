@@ -38,10 +38,8 @@ namespace PAP.Domain.DAL
         public DbSet<ProjectFinanciation> Financiation { get; set; }
         public DbSet<ProjectScope> Scope { get; set; }
         public DbSet<PProjectKind> ProjectKind { get; set; }
-        public DbSet<DataAbstraction> DataAbstractions { get; set; }
         public DbSet<MaterialRequest> MaterialRequests { get; set; }
         public DbSet<Quantity> Quantity { get; set; }
-        public DbSet<MaterialAbstraction> MaterialAbstractions { get; set; }
         public DbSet<PAPFile> Files { get; set; }
         public DbSet<MaterialListRequest> MaterialListRequests { get; set; }
         public DbSet<Project> Projects { get; set; }
@@ -121,12 +119,8 @@ namespace PAP.Domain.DAL
                 .WithOne(m => m.DataRequest)
                 .HasForeignKey(f => f.DataRequestId);
 
-            /* materialrequest / abstraction properties */
+            /* materialrequest properties */
             modelBuilder.Entity<MaterialRequest>()
-                .Property(p => p.AliquotAmount)
-                .HasPrecision(9, 2);
-
-            modelBuilder.Entity<MaterialAbstraction>()
                 .Property(p => p.AliquotAmount)
                 .HasPrecision(9, 2);
 
@@ -204,11 +198,9 @@ namespace PAP.Domain.DAL
 
             VotesTrigger();
 
-            MaterialAbstractionTrigger();
             MaterialRequestTrigger();
             MaterialListRequestTrigger();
 
-            DataAbstractionTrigger();
             DataRequestTrigger();
         }
 
@@ -252,16 +244,6 @@ namespace PAP.Domain.DAL
             }
         }
 
-        public void MaterialAbstractionTrigger()
-        {
-            foreach (var entry in ChangeTracker
-            .Entries<MaterialAbstraction>()
-            .Where(e => e.State == EntityState.Added))
-            {
-                entry.Entity.DateCreated = DateTime.UtcNow;
-            }
-        }
-
         public void MaterialRequestTrigger()
         {
             foreach (var entry in ChangeTracker
@@ -281,16 +263,6 @@ namespace PAP.Domain.DAL
             {
                 entry.DateCreated = DateTime.UtcNow;
                 entry.Status = RequestStatus.Requested;
-            }
-        }
-
-        public void DataAbstractionTrigger()
-        {
-            foreach (var entry in ChangeTracker
-            .Entries<DataAbstraction>()
-            .Where(e => e.State == EntityState.Added).Select(e => e.Entity))
-            {
-                entry.DateCreated = DateTime.UtcNow;
             }
         }
 

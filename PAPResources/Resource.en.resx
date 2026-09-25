@@ -672,9 +672,6 @@
   <data name="MessageReceiverNotFound" xml:space="preserve">
     <value>Receiver not found.</value>
   </data>
-  <data name="Abstractions" xml:space="preserve">
-    <value>Deliveries</value>
-  </data>
   <data name="MessageProjectCantBeCompleted" xml:space="preserve">
     <value>This project can currently not be completed as it is not active.</value>
   </data>
@@ -682,7 +679,7 @@
     <value>Complete project request</value>
   </data>
   <data name="InfoCompleteProject" xml:space="preserve">
-    <value>This will complete the project request. Further abstractions will not be possible.</value>
+    <value>This will complete the project. Any outstanding requests will also be completed.</value>
   </data>
   <data name="Report" xml:space="preserve">
     <value>Report</value>
@@ -690,14 +687,8 @@
   <data name="NoFile" xml:space="preserve">
     <value>[no file uploaded]</value>
   </data>
-  <data name="Abstractor" xml:space="preserve">
-    <value>Abstractor</value>
-  </data>
   <data name="MessageProjectCompleteNotAuthorized" xml:space="preserve">
     <value>You are not authorized to complete this project.</value>
-  </data>
-  <data name="NoAbstractions" xml:space="preserve">
-    <value>[no abstractions]</value>
   </data>
   <data name="PrimaryCoordinator" xml:space="preserve">
     <value>Primary coordinator</value>
@@ -714,17 +705,8 @@
   <data name="MessageProjectRejectNotAuthorized" xml:space="preserve">
     <value>You are not authorized to reject the project.</value>
   </data>
-  <data name="AssignAbstractor" xml:space="preserve">
-    <value>Assign abstractor</value>
-  </data>
-  <data name="SelectAbstractor" xml:space="preserve">
-    <value>Select the abstractor.</value>
-  </data>
   <data name="Assign" xml:space="preserve">
     <value>Assign</value>
-  </data>
-  <data name="MessageProjectAssignNotAuthorized" xml:space="preserve">
-    <value>You are not authorized to assign the project to an abstractor.</value>
   </data>
   <data name="AssignCoordinators" xml:space="preserve">
     <value>Assign coordinators</value>
@@ -773,9 +755,6 @@
   </data>
   <data name="MessageProjectNotAssignedCoordinator" xml:space="preserve">
     <value>This project is not assigned to you as coordinator.</value>
-  </data>
-  <data name="MessageProjectNotAssignedAbstratcor" xml:space="preserve">
-    <value>This project is not assigned to you as abstractor.</value>
   </data>
   <data name="MessageProjectNoRequester" xml:space="preserve">
     <value>You are not the requester of this project.</value>
@@ -1032,9 +1011,6 @@
   <data name="MessageDataCreated" xml:space="preserve">
     <value>Data request created</value>
   </data>
-  <data name="AbstractionsCreate" xml:space="preserve">
-    <value>Document delivery</value>
-  </data>
   <data name="Added" xml:space="preserve">
     <value>added</value>
   </data>
@@ -1049,12 +1025,6 @@
   </data>
   <data name="RequiredField" xml:space="preserve">
     <value>That's a required field</value>
-  </data>
-  <data name="MessageDataAbstractionCreated" xml:space="preserve">
-    <value>Data request successfully documented</value>
-  </data>
-  <data name="DataAbstraction" xml:space="preserve">
-    <value>Data abstraction</value>
   </data>
   <data name="PublicId" xml:space="preserve">
     <value>Projectnumber</value>
@@ -1244,9 +1214,6 @@
   </data>
   <data name="PasswordResetConfirmationText" xml:space="preserve">
     <value>Your password has been reset.</value>
-  </data>
-  <data name="MessageProjectNotAssignedAbstractor" xml:space="preserve">
-    <value>You are not the abstractor of this project.</value>
   </data>
   <data name="MessageProjectNotRequester" xml:space="preserve">
     <value>You are not the requester of this project.</value>

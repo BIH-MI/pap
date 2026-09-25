@@ -13,23 +13,18 @@
 using AutoMapper;
 using FluentValidation;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.CodeAnalysis;
-using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Localization;
 using PAP.Domain.Models.PAP.Files;
 using PAP.Domain.Models.PAP.Request;
 using PAP.Resources;
 using PAP.Web.Extensions;
-using PAP.Web.Models.ViewModels.Abstraction;
 using PAP.Web.Models.ViewModels.Material;
 using PAP.Web.Shared.Authorization;
 using PAP.Web.Shared.Common;
 using PAP.Web.Shared.Filters;
-using PAP.Web.Shared.Person;
 using PAP.Web.Shared.Projects;
 using PAP.Web.Shared.Requests;
 using PAP.Web.Shared.Tenant;
-using PAP.Web.Shared.User;
 
 namespace PAP.Web.Controllers
 {
@@ -244,95 +239,5 @@ namespace PAP.Web.Controllers
             }
         }
 
-        // GET: BiobankController/Edit/5
-        [TypeFilter<ProjectFoundFilter>(Arguments = ["id"])]
-        [TypeFilter<AssignedCoordinatorFilter>(Arguments = ["id"])]
-        [Permission(PAPPermissions.CreateAbstractions, Tenants = [TenantManager.TENANT_BIOBANK])]
-        public async Task<ActionResult> CreateAbstraction(int id)
-        {
-            var project = await projectManager.GetAsync(id);
-            var m = new CreateMaterialAbstractionViewModel()
-            {
-                ID = project!.ID,
-                Name = project.Name,
-                PublicID = project.PublicID,
-                Abstraction = new CreateMaterialFormViewModel()
-                {
-                    Diseases = mapper.Map<Dictionary<string, int>>(await requestManager.GetDiseasesAsync()),
-                    Materials = mapper.Map<Dictionary<string, int>>(await requestManager.GetMaterialsAsync()),
-                    AliquotUnits = mapper.Map<Dictionary<string, int>>(await requestManager.GetAliquotUnitsAsync()),
-                },
-                AddedMaterials = mapper.Map<List<CreateMateriaListViewModel>>(project.OpenMaterialRequests)
-            };
-            return View(m);
-        }
-
-        // POST: BiobankController/CreateAbstraction/5
-        [HttpPost]
-        [TypeFilter<ProjectFoundFilter>(Arguments = ["id"])]
-        [TypeFilter<AssignedCoordinatorFilter>(Arguments = ["id"])]
-        [Permission(PAPPermissions.CreateAbstractions, Tenants = [TenantManager.TENANT_BIOBANK])]
-        public async Task<ActionResult> CreateAbstraction(
-            int id,
-            [Bind("MaterialRequestViewModel")] IEnumerable<CreateMateriaListViewModel> addedMaterials,
-            IFormFile ReportFile,
-            [FromServices] IStringLocalizer<Resource> localizer,
-            [FromServices] UserManager userManager,
-            [FromServices] PersonManager personManager,
-            [FromServices] TenantManager tenantManager)
-        {
-            var project = await projectManager.GetAsync(id);
-            var tenant = await tenantManager.GetByIdAsync(project!.Tenant);
-
-            var user = await userManager.FindByEmailAsync(User?.Identity!.Name!);
-            var person = await personManager.GetByUserIdAsync(user!.Id);
-
-            if (ReportFile != null)
-            {
-                var reportUpload = await projectManager.AddAbstractionReport(project, person!.ID, ReportFile);
-                if (reportUpload) this.AddNotification(localizer["Report"] + " " + localizer["Added"], NotificationType.Success);
-            }
-
-            var requestsNotAvailable = project.OpenMaterialRequests.Where(s => !addedMaterials.Any(m => m.RequestId == s.ID));
-            var requestsAvailable = project.OpenMaterialRequests.Where(s => addedMaterials.Any(m => m.RequestId == s.ID));
-
-            /** Add abstractions to project **/
-            foreach (var item in addedMaterials)
-            {
-                var materialAbstraction = mapper.Map<MaterialAbstraction>(item);
-
-                if (item.SelectedDiseaseID.HasValue)
-                {
-                    materialAbstraction.Disease = await requestManager.GetDiseaseAsync(item.SelectedDiseaseID.Value);
-                }
-                else
-                {
-                    materialAbstraction.Disease = null;
-                }
-                materialAbstraction.Material = await requestManager.GetMaterialAsync(item.SelectedMaterialID) ?? new();
-
-                await requestManager.AddMaterialAbstractionAsync(id, materialAbstraction);
-            }
-
-            /** Complete materials and project**/
-            foreach (var item in requestsNotAvailable)
-            {
-                await requestManager.SetMaterialRequestStatusAsync(item.ID, RequestStatus.NotAvailable);
-            }
-
-            /** Complete materials and project**/
-            foreach (var item in requestsAvailable)
-            {
-                await requestManager.SetMaterialRequestStatusAsync(item.ID, RequestStatus.Delivered);
-            }
-            this.AddNotification(localizer["Abstractions"] + " " + localizer["Created"], NotificationType.Success);
-
-            if (tenant != null && tenant.Name.Equals(TenantManager.TENANT_BIODIZ))
-            {
-                return RedirectToAction("CreateAbstraction", TenantManager.TENANT_DIZ, new { id });
-            }
-
-            return RedirectToAction("Details", "Project", new { id = project.ID });
-        }
     }
 }

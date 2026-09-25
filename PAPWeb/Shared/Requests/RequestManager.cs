@@ -87,16 +87,6 @@ namespace PAP.Web.Shared.Requests
             return await Store.UpdateDataRequestAsync(projectId, request);
         }
 
-        public async Task<int> AddMaterialAbstractionAsync(int projectId, MaterialAbstraction abstraction)
-        {
-            return await Store.AddMaterialAbstractionAsync(projectId, abstraction);
-        }
-
-        public async Task<int> AddDataAbstractionAsync(int projectId, DataAbstraction abstraction)
-        {
-            return await Store.AddDataAbstractionAsync(projectId, abstraction);
-        }
-
         public async Task<int> SetMaterialRequestStatusAsync(int materialRequestId, RequestStatus status)
         {
             return await Store.SetMaterialRequestStatusAsync(materialRequestId, status);

@@ -14,7 +14,6 @@ using AutoMapper;
 using PAP.Domain.Models.PAP.Files;
 using PAP.Domain.Models.PAP.Request;
 using PAP.Web.Extensions;
-using PAP.Web.Models.ViewModels.Abstraction;
 using PAP.Web.Models.ViewModels.File;
 using PAP.Web.Models.ViewModels.Material;
 using PAP.Web.Models.ViewModels.Project;
@@ -113,9 +112,7 @@ namespace PAP.Web.Models.Profiles
                 .ForMember(dest => dest.EthicsFiles, opt => opt.Ignore())
                 .ForMember(dest => dest.CommitteeMembers, opt => opt.Ignore())
                 .ForMember(dest => dest.DataRequests, opt => opt.Ignore())
-                .ForMember(dest => dest.DataAbstractions, opt => opt.Ignore())
                 .ForMember(dest => dest.MaterialRequests, opt => opt.Ignore())
-                .ForMember(dest => dest.MaterialAbstractions, opt => opt.Ignore())
                 .ForMember(dest => dest.Votes, opt => opt.Ignore())
                 .ForMember(dest => dest.LastReminder, opt => opt.Ignore())
                 .ForMember(dest => dest.Files, opt => opt.Ignore())
@@ -157,7 +154,6 @@ namespace PAP.Web.Models.Profiles
                 .ForMember(dest => dest.Messages, opt => opt.Ignore())
                 .ForMember(dest => dest.CommitteeMembers, opt => opt.Ignore())
                 .ForMember(dest => dest.MaterialRequests, opt => opt.Ignore())
-                .ForMember(dest => dest.MaterialAbstractions, opt => opt.Ignore())
                 .ForMember(dest => dest.Votes, opt => opt.Ignore())
                 .ForMember(dest => dest.LastReminder, opt => opt.Ignore())
                 .ForMember(dest => dest.Files, opt => opt.Ignore())
@@ -166,7 +162,6 @@ namespace PAP.Web.Models.Profiles
                 .ForMember(dest => dest.Requester, opt => opt.Ignore())
                 .ForMember(dest => dest.PrimaryCoordinator, opt => opt.Ignore())
                 .ForMember(dest => dest.SecondaryCoordinator, opt => opt.Ignore())
-                .ForMember(dest => dest.DataAbstractions, opt => opt.Ignore())
                 .ForMember(dest => dest.DataRequests, opt => opt.Ignore())
                 .ForMember(dest => dest.Coordinators, opt => opt.Ignore())
                 .ForMember(dest => dest.DescriptionFiles, opt => opt.Ignore())
@@ -183,8 +178,6 @@ namespace PAP.Web.Models.Profiles
 
             CreateMap<ProjectTimeline, ProjectTimelineViewModel>()
                 ;
-
-            CreateMap<PAPFile, ReportFileViewModel>();
 
             CreateMap<PAPFile, FileViewModel>()
                 .ForMember(dest => dest.Name, opt => opt.MapFrom(src => src.FileName))
@@ -207,7 +200,6 @@ namespace PAP.Web.Models.Profiles
                         src => src.Files.Where(x => x.FileType == FileType.ProjectDescription))) // => IEnumerable<FileViewModel>
                 .ForMember(dest => dest.EthicsCommitteeFiles, opt => opt.MapFrom(
                         src => src.Files.Where(x => x.FileType == FileType.EthicsCommittee))) // => IEnumerable<FileViewModel>
-                .ForMember(dest => dest.AbstractionReports, opt => opt.MapFrom(src => src.Files.Where(x => x.FileType == FileType.AbstractionReport))) // => IEnumerable<ReportFileViewModel>
                 .ForMember(dest => dest.Centrum, opt => opt.MapFrom(src => src.Centrum!.Name))
                 .ForMember(dest => dest.IsAssigned, opt => opt.MapFrom(src => src.Assigned))
                 .ForMember(dest => dest.IsAccessable, opt => opt.Ignore())
@@ -217,7 +209,6 @@ namespace PAP.Web.Models.Profiles
                 .IncludeBase<Project, InDepthProjectViewModel>()
                 .ForMember(dest => dest.Actions, opt => opt.Ignore())
 
-                .ForMember(dest => dest.AbstractionReports, opt => opt.Ignore())
                 .ForMember(dest => dest.DescriptionFiles, opt => opt.Ignore())
                 .ForMember(dest => dest.EthicsCommitteeFiles, opt => opt.Ignore())
                 .ForMember(dest => dest.RequesterPersonFullName, opt => opt.MapFrom(src => src.Requester.FullName))
@@ -232,12 +223,6 @@ namespace PAP.Web.Models.Profiles
                 && src.Timeline.Count < 2
                 && src.Requester.Email.Equals(context.Items[CURRENTUSEREMAIL])
                 ))
-                ;
-
-            CreateMap<Project, AssignAbstractorProjectViewModel>()
-                .ForMember(dest => dest.Actions, opt => opt.Ignore())
-                .ForMember(dest => dest.Abstractors, opt => opt.Ignore())
-                .ForMember(dest => dest.SelectedAbstractorID, opt => opt.Ignore())
                 ;
 
             CreateMap<Project, AssignCoordinatorsProjectViewModel>()
@@ -268,8 +253,6 @@ namespace PAP.Web.Models.Profiles
                 .ForMember(dest => dest.Position, opt => opt.MapFrom(src => src.Position))
                 .ForMember(dest => dest.LegalBasis, opt => opt.MapFrom(s => s.LegalBasis))
                 .ForMember(dest => dest.Data, opt => opt.MapFrom(src => src.DataRequests))
-                .ForMember(dest => dest.DataAbstraction, opt => opt.MapFrom(src => src.DataAbstractions))
-                .ForMember(dest => dest.Abstractions, opt => opt.MapFrom(src => src.MaterialAbstractions))
 
                 .ForMember(dest => dest.VotesCluster, opt => opt.MapFrom((src, dest, _, ctx) => src.ToVotesCluster(ctx.Mapper)))
 

@@ -101,10 +101,8 @@ namespace PAP.Domain.Models.PAP.Request
         public IEnumerable<Person> CommitteeMembers => GetCurrentCommitteeMembers();
 
         public virtual ICollection<DataRequest> DataRequests { get; set; }
-        public virtual ICollection<DataAbstraction> DataAbstractions { get; set; }
         public virtual ICollection<MaterialRequest> MaterialRequests { get; set; }
         public virtual ICollection<MaterialListRequest> MaterialListRequests { get; set; }
-        public virtual ICollection<MaterialAbstraction> MaterialAbstractions { get; set; }
         public virtual ICollection<Vote> Votes { get; set; }
         public virtual ICollection<PersonLabel> PersonLabels { get; set; }
         public virtual ICollection<Reminder> LastReminder { get; set; }
@@ -126,10 +124,8 @@ namespace PAP.Domain.Models.PAP.Request
         public Project()
         {
             MaterialRequests = [];
-            MaterialAbstractions = [];
             MaterialListRequests = [];
             DataRequests = [];
-            DataAbstractions = [];
 
             Votes = [];
             LastReminder = [];

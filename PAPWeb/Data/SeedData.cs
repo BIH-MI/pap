@@ -687,9 +687,6 @@ namespace PAP.Web.Data
 
             PAPPermissions.AllPermissions.Single(r => PAPPermissions.NameFor(PAPResource.Actors, PAPAction.Assign).Equals(r)),
 
-            PAPPermissions.AllPermissions.Single(r => PAPPermissions.NameFor(PAPResource.Abstractions, PAPAction.Create).Equals(r)),
-            PAPPermissions.AllPermissions.Single(r => PAPPermissions.NameFor(PAPResource.Abstractions, PAPAction.Delete).Equals(r)),
-            PAPPermissions.AllPermissions.Single(r => PAPPermissions.NameFor(PAPResource.Abstractions, PAPAction.View).Equals(r)),
 
             PAPPermissions.AllPermissions.Single(r => PAPPermissions.NameFor(PAPResource.Status, PAPAction.UpdateAll).Equals(r)),
             PAPPermissions.AllPermissions.Single(r => PAPPermissions.NameFor(PAPResource.Status, PAPAction.Update).Equals(r)),

@@ -31,7 +31,6 @@ namespace PAP.Web.Test
 
                     cfg.AddProfile<PersonProfile>();
                     cfg.AddProfile<MaterialProfile>();
-                    cfg.AddProfile<AbstractionProfile>();
                     cfg.AddProfile<ProjectProfile>();
 
                     cfg.AddProfile<UserProfile>();

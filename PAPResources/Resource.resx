@@ -690,9 +690,6 @@
   <data name="NotificationExtension_GetNotificationKeyByType_Key_is_invalid" xml:space="preserve">
     <value>Schlüssel ist invalid.</value>
   </data>
-  <data name="Abstractions" xml:space="preserve">
-    <value>Lieferungen</value>
-  </data>
   <data name="MessageProjectCantBeCompleted" xml:space="preserve">
     <value>Die Projektanfrage kann jetzt nicht fertiggestellt werden, da sie nicht aktiv ist.</value>
   </data>
@@ -700,7 +697,7 @@
     <value>Projektanfrage fertigstellen</value>
   </data>
   <data name="InfoCompleteProject" xml:space="preserve">
-    <value>Dies wird die Projektanfrage fertigstellen. Es können dann keine weiteren Abgaben mehr getätigt werden.</value>
+    <value>Dies wird die Projektanfrage fertigstellen. Noch offene Anfragen werden dabei abgeschlossen.</value>
   </data>
   <data name="Report" xml:space="preserve">
     <value>Report</value>
@@ -708,14 +705,8 @@
   <data name="NoFile" xml:space="preserve">
     <value>[Keine Datei hochgeladen]</value>
   </data>
-  <data name="Abstractor" xml:space="preserve">
-    <value>Abgebender</value>
-  </data>
   <data name="MessageProjectCompleteNotAuthorized" xml:space="preserve">
     <value>Sie sind nicht authorisiert die Projektanfrage fertigzustellen.</value>
-  </data>
-  <data name="NoAbstractions" xml:space="preserve">
-    <value>[keine Abgaben]</value>
   </data>
   <data name="PrimaryCoordinator" xml:space="preserve">
     <value>Verantwortlicher Koordinator</value>
@@ -732,17 +723,8 @@
   <data name="MessageProjectRejectNotAuthorized" xml:space="preserve">
     <value>Sie sind nicht authorisiert das Projekt abzulehnen.</value>
   </data>
-  <data name="AssignAbstractor" xml:space="preserve">
-    <value>Weise Abgebenden zu</value>
-  </data>
-  <data name="SelectAbstractor" xml:space="preserve">
-    <value>Wähle den Abgebenden aus.</value>
-  </data>
   <data name="Assign" xml:space="preserve">
     <value>Zuweisen</value>
-  </data>
-  <data name="MessageProjectAssignNotAuthorized" xml:space="preserve">
-    <value>Sie sind nicht authorisiert das Projekt einem Assistenten zuzuweisen.</value>
   </data>
   <data name="AssignCoordinators" xml:space="preserve">
     <value>Weise Koordinatoren zu</value>
@@ -791,9 +773,6 @@
   </data>
   <data name="MessageProjectNotAssignedCoordinator" xml:space="preserve">
     <value>Dieses Projekt ist Ihnen nicht als Koordinator zugewiesen.</value>
-  </data>
-  <data name="MessageProjectNotAssignedAbstractor" xml:space="preserve">
-    <value>Dieses Projekt ist Ihnen nicht als Abgebender zugewiesen.</value>
   </data>
   <data name="MessageProjectNotRequester" xml:space="preserve">
     <value>Sie sind nicht der Anfragestellende dieses Projektes.</value>
@@ -1050,9 +1029,6 @@
   <data name="MessageDataCreated" xml:space="preserve">
     <value>Datenanfrage erfolgreich erstellt</value>
   </data>
-  <data name="AbstractionsCreate" xml:space="preserve">
-    <value>Lieferung dokumentieren</value>
-  </data>
   <data name="Added" xml:space="preserve">
     <value>hinzugefügt</value>
   </data>
@@ -1067,12 +1043,6 @@
   </data>
   <data name="RequiredField" xml:space="preserve">
     <value>Dieses Feld ist ein Pflichtfeld</value>
-  </data>
-  <data name="MessageDataAbstractionCreated" xml:space="preserve">
-    <value>Datenausgabe erfolgreich dokumentiert</value>
-  </data>
-  <data name="DataAbstraction" xml:space="preserve">
-    <value>Datenherausgabe</value>
   </data>
   <data name="PublicId" xml:space="preserve">
     <value>Projektnummer</value>
@@ -1268,9 +1238,6 @@
   </data>
   <data name="MessageProjectNoRequester" xml:space="preserve">
     <value>Sie sind nicht der Anfragende für dieses Projekt.</value>
-  </data>
-  <data name="MessageProjectNotAssignedAbstratcor" xml:space="preserve">
-    <value>Dieses Projekt wurde Ihnen nicht zugewiesen.</value>
   </data>
   <data name="WriteCommitteeComment" xml:space="preserve">
     <value>Fügen Sie einen Kommentar für die Gremiumsmitglieder hinzu.</value>

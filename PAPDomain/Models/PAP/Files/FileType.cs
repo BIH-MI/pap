@@ -14,10 +14,9 @@ namespace PAP.Domain.Models.PAP.Files
 {
     public enum FileType : byte
     {
-        ProjectDescription,
-        ProjectAttachment,
-        EthicsCommittee,
-        AbstractionReport,
-        MaterialList
+        ProjectDescription = 0,
+        ProjectAttachment = 1,
+        EthicsCommittee = 2,
+        MaterialList = 4
     }
 }

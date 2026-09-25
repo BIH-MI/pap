@@ -28,7 +28,6 @@ namespace PAP.Web.Shared.Requests
         private DbSet<MaterialListRequest> MaterialListRequests => Context.Set<MaterialListRequest>();
         private DbSet<Quantity> Quantities => Context.Set<Quantity>();
         private DbSet<DataRequest> DataRequests => Context.Set<DataRequest>();
-        private DbSet<DataAbstraction> DataAbstractions => Context.Set<DataAbstraction>();
 
         public async Task<List<Disease>> GetDiseasesAsync(CancellationToken cancellationToken = default)
         {
@@ -177,31 +176,6 @@ namespace PAP.Web.Shared.Requests
 
             // r.EthicsApplication = request.EthicsApplication;
             r.Pseudonymization = request.Pseudonymization;
-
-            return await SaveChangesAsync(cancellationToken);
-        }
-
-        public async Task<int> AddMaterialAbstractionAsync(int projectId, MaterialAbstraction abstraction, CancellationToken cancellationToken = default)
-        {
-            cancellationToken.ThrowIfCancellationRequested();
-
-            var p = await Projects.FindAsync([projectId, cancellationToken], cancellationToken: cancellationToken) ?? throw new ArgumentNullException(nameof(projectId));
-
-            // abstraction.ID = 0;
-            p.MaterialAbstractions.Add(abstraction);
-
-            return await SaveChangesAsync(cancellationToken);
-        }
-
-        public async Task<int> AddDataAbstractionAsync(int projectId, DataAbstraction abstraction, CancellationToken cancellationToken = default)
-        {
-            cancellationToken.ThrowIfCancellationRequested();
-
-            var p = await Projects.FindAsync([projectId, cancellationToken], cancellationToken: cancellationToken) ?? throw new ArgumentNullException(nameof(projectId));
-
-            abstraction.Project = p;
-            abstraction.ID = 0;
-            await DataAbstractions.AddAsync(abstraction, cancellationToken);
 
             return await SaveChangesAsync(cancellationToken);
         }

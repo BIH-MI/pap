@@ -184,34 +184,6 @@ namespace PAP.Domain.Migrations
                     b.ToTable("Centrums", "PAP");
                 });
 
-            modelBuilder.Entity("PAP.Domain.Models.PAP.Request.DataAbstraction", b =>
-                {
-                    b.Property<int>("ID")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("integer");
-
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("ID"));
-
-                    b.Property<string>("Comment")
-                        .HasColumnType("text");
-
-                    b.Property<string>("DataDescription")
-                        .IsRequired()
-                        .HasColumnType("text");
-
-                    b.Property<DateTimeOffset>("DateCreated")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.Property<int>("ProjectID")
-                        .HasColumnType("integer");
-
-                    b.HasKey("ID");
-
-                    b.HasIndex("ProjectID");
-
-                    b.ToTable("DataAbstractions", "PAP");
-                });
-
             modelBuilder.Entity("PAP.Domain.Models.PAP.Request.DataCategory", b =>
                 {
                     b.Property<int>("DataRequestId")
@@ -312,50 +284,6 @@ namespace PAP.Domain.Migrations
                     b.HasKey("ID");
 
                     b.ToTable("Materials", "PAP");
-                });
-
-            modelBuilder.Entity("PAP.Domain.Models.PAP.Request.MaterialAbstraction", b =>
-                {
-                    b.Property<int>("ID")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("integer");
-
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("ID"));
-
-                    b.Property<decimal?>("AliquotAmount")
-                        .HasPrecision(9, 2)
-                        .HasColumnType("numeric(9,2)");
-
-                    b.Property<string>("Comment")
-                        .HasColumnType("text");
-
-                    b.Property<DateTimeOffset>("DateCreated")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.Property<int?>("DiseaseID")
-                        .HasColumnType("integer");
-
-                    b.Property<int>("MaterialID")
-                        .HasColumnType("integer");
-
-                    b.Property<int?>("NumCases")
-                        .HasColumnType("integer");
-
-                    b.Property<int?>("NumSamples")
-                        .HasColumnType("integer");
-
-                    b.Property<int>("ProjectID")
-                        .HasColumnType("integer");
-
-                    b.HasKey("ID");
-
-                    b.HasIndex("DiseaseID");
-
-                    b.HasIndex("MaterialID");
-
-                    b.HasIndex("ProjectID");
-
-                    b.ToTable("MaterialAbstractions", "PAP");
                 });
 
             modelBuilder.Entity("PAP.Domain.Models.PAP.Request.MaterialListRequest", b =>
@@ -843,17 +771,6 @@ namespace PAP.Domain.Migrations
                     b.Navigation("UploaderPerson");
                 });
 
-            modelBuilder.Entity("PAP.Domain.Models.PAP.Request.DataAbstraction", b =>
-                {
-                    b.HasOne("PAP.Domain.Models.PAP.Request.Project", "Project")
-                        .WithMany("DataAbstractions")
-                        .HasForeignKey("ProjectID")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.Navigation("Project");
-                });
-
             modelBuilder.Entity("PAP.Domain.Models.PAP.Request.DataCategory", b =>
                 {
                     b.HasOne("PAP.Domain.Models.PAP.Request.DataRequest", "DataRequest")
@@ -872,31 +789,6 @@ namespace PAP.Domain.Migrations
                         .HasForeignKey("ProjectID")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
-
-                    b.Navigation("Project");
-                });
-
-            modelBuilder.Entity("PAP.Domain.Models.PAP.Request.MaterialAbstraction", b =>
-                {
-                    b.HasOne("PAP.Domain.Models.PAP.Request.Disease", "Disease")
-                        .WithMany()
-                        .HasForeignKey("DiseaseID");
-
-                    b.HasOne("PAP.Domain.Models.PAP.Request.Material", "Material")
-                        .WithMany()
-                        .HasForeignKey("MaterialID")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.HasOne("PAP.Domain.Models.PAP.Request.Project", "Project")
-                        .WithMany("MaterialAbstractions")
-                        .HasForeignKey("ProjectID")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.Navigation("Disease");
-
-                    b.Navigation("Material");
 
                     b.Navigation("Project");
                 });
@@ -1098,8 +990,6 @@ namespace PAP.Domain.Migrations
                 {
                     b.Navigation("CommitteeComments");
 
-                    b.Navigation("DataAbstractions");
-
                     b.Navigation("DataRequests");
 
                     b.Navigation("Files");
@@ -1109,8 +999,6 @@ namespace PAP.Domain.Migrations
                     b.Navigation("LastReminder");
 
                     b.Navigation("LegalBasis");
-
-                    b.Navigation("MaterialAbstractions");
 
                     b.Navigation("MaterialListRequests");
 

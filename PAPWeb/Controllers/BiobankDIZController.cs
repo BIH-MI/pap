@@ -33,16 +33,5 @@ namespace PAP.Web.Controllers
             return RedirectToAction("Create", TenantManager.TENANT_BIOBANK, new { id });
         }
 
-        // GET: BiobankDIZController/Edit/5
-        [TypeFilter<ProjectFoundFilter>(Arguments = new object[] { "id" })]
-        [TypeFilter<AssignedCoordinatorFilter>(Arguments = new object[] { "id" })]
-        [Permission(PAPPermissions.CreateAbstractions, Tenants = [TenantManager.TENANT_BIODIZ])]
-        public ActionResult CreateAbstraction(int id)
-        {
-            Logger.LogInformation("Redirect to Biobank createAbstraction page.");
-
-            // go to biobank abstraction page first
-            return RedirectToAction("CreateAbstraction", TenantManager.TENANT_BIOBANK, new { id });
-        }
     }
 }

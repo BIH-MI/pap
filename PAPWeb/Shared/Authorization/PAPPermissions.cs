@@ -43,7 +43,6 @@ namespace PAP.Web.Shared.Authorization
         public const string Actors = nameof(Actors);
         public const string TimeLine = nameof(TimeLine);
         public const string TimeLineComment = nameof(TimeLineComment);
-        public const string Abstractions = nameof(Abstractions);
         public const string Permissions = nameof(Permissions);
     }
 
@@ -64,12 +63,6 @@ namespace PAP.Web.Shared.Authorization
         public const string CreateFiles = $"{PAPClaimTypes.Permission}.{PAPResource.Files}.{PAPAction.Create}";
         public const string ViewFiles = $"{PAPClaimTypes.Permission}.{PAPResource.Files}.{PAPAction.View}";
         public const string DeleteFiles = $"{PAPClaimTypes.Permission}.{PAPResource.Files}.{PAPAction.Delete}";
-
-
-        /** abstractions rights **/
-        public const string CreateAbstractions = $"{PAPClaimTypes.Permission}.{PAPResource.Abstractions}.{PAPAction.Create}";
-        public const string ViewAbstractions = $"{PAPClaimTypes.Permission}.{PAPResource.Abstractions}.{PAPAction.View}";
-        public const string DeleteAbstractions = $"{PAPClaimTypes.Permission}.{PAPResource.Abstractions}.{PAPAction.Delete}";
 
 
         /** requests rights **/

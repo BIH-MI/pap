@@ -70,33 +70,6 @@ namespace PAP.Resources {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Lieferungen ähnelt.
-        /// </summary>
-        public static string Abstractions {
-            get {
-                return ResourceManager.GetString("Abstractions", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Lieferung dokumentieren ähnelt.
-        /// </summary>
-        public static string AbstractionsCreate {
-            get {
-                return ResourceManager.GetString("AbstractionsCreate", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Abgebender ähnelt.
-        /// </summary>
-        public static string Abstractor {
-            get {
-                return ResourceManager.GetString("Abstractor", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Akademischer Titel ähnelt.
         /// </summary>
         public static string AcademicTitle {
@@ -516,15 +489,6 @@ namespace PAP.Resources {
         public static string Assign {
             get {
                 return ResourceManager.GetString("Assign", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Weise Abgebenden zu ähnelt.
-        /// </summary>
-        public static string AssignAbstractor {
-            get {
-                return ResourceManager.GetString("AssignAbstractor", resourceCulture);
             }
         }
         
@@ -1371,15 +1335,6 @@ namespace PAP.Resources {
         public static string Data {
             get {
                 return ResourceManager.GetString("Data", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Datenherausgabe ähnelt.
-        /// </summary>
-        public static string DataAbstraction {
-            get {
-                return ResourceManager.GetString("DataAbstraction", resourceCulture);
             }
         }
         
@@ -2275,7 +2230,7 @@ namespace PAP.Resources {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Dies wird die Projektanfrage fertigstellen. Es können dann keine weiteren Abgaben mehr getätigt werden. ähnelt.
+        ///   Sucht eine lokalisierte Zeichenfolge, die Dies wird die Projektanfrage fertigstellen. Noch offene Anfragen werden dabei abgeschlossen. ähnelt.
         /// </summary>
         public static string InfoCompleteProject {
             get {
@@ -2707,15 +2662,6 @@ namespace PAP.Resources {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Datenausgabe erfolgreich dokumentiert ähnelt.
-        /// </summary>
-        public static string MessageDataAbstractionCreated {
-            get {
-                return ResourceManager.GetString("MessageDataAbstractionCreated", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Datenanfrage erfolgreich erstellt ähnelt.
         /// </summary>
         public static string MessageDataCreated {
@@ -2932,15 +2878,6 @@ namespace PAP.Resources {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Sie sind nicht authorisiert das Projekt einem Assistenten zuzuweisen. ähnelt.
-        /// </summary>
-        public static string MessageProjectAssignNotAuthorized {
-            get {
-                return ResourceManager.GetString("MessageProjectAssignNotAuthorized", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Die Projektanfrage kann jetzt nicht geschlossen werden, da sie nicht fertiggestellt ist. ähnelt.
         /// </summary>
         public static string MessageProjectCantBeClosed {
@@ -3045,24 +2982,6 @@ namespace PAP.Resources {
         public static string MessageProjectNoRequester {
             get {
                 return ResourceManager.GetString("MessageProjectNoRequester", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Dieses Projekt ist Ihnen nicht als Abgebender zugewiesen. ähnelt.
-        /// </summary>
-        public static string MessageProjectNotAssignedAbstractor {
-            get {
-                return ResourceManager.GetString("MessageProjectNotAssignedAbstractor", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Dieses Projekt wurde Ihnen nicht zugewiesen. ähnelt.
-        /// </summary>
-        public static string MessageProjectNotAssignedAbstratcor {
-            get {
-                return ResourceManager.GetString("MessageProjectNotAssignedAbstratcor", resourceCulture);
             }
         }
         
@@ -3387,15 +3306,6 @@ namespace PAP.Resources {
         public static string No {
             get {
                 return ResourceManager.GetString("No", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die [keine Abgaben] ähnelt.
-        /// </summary>
-        public static string NoAbstractions {
-            get {
-                return ResourceManager.GetString("NoAbstractions", resourceCulture);
             }
         }
         
@@ -4953,15 +4863,6 @@ namespace PAP.Resources {
         public static string SecVoteForGremium {
             get {
                 return ResourceManager.GetString("SecVoteForGremium", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Wähle den Abgebenden aus. ähnelt.
-        /// </summary>
-        public static string SelectAbstractor {
-            get {
-                return ResourceManager.GetString("SelectAbstractor", resourceCulture);
             }
         }
         

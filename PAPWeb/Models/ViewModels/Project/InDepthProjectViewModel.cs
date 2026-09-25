@@ -12,7 +12,6 @@
 
 using PAP.Domain.Models.PAP.Request;
 using PAP.Resources;
-using PAP.Web.Models.ViewModels.Abstraction;
 using PAP.Web.Models.ViewModels.File;
 using System.ComponentModel.DataAnnotations;
 
@@ -64,9 +63,6 @@ namespace PAP.Web.Models.ViewModels.Project
 
         [Display(Name = "LastStatusChangeDate", ResourceType = typeof(Resource))]
         public DateTimeOffset LastStatusChangeDate { get; set; }
-
-        [Display(Name = "Reports", ResourceType = typeof(Resource))]
-        public IEnumerable<ReportFileViewModel> AbstractionReports { get; set; } = [];
 
         [Display(Name = "DescriptionFiles", ResourceType = typeof(Resource))]
         public List<FileViewModel> DescriptionFiles { get; set; } = [];
