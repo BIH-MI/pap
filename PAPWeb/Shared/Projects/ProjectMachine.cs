@@ -120,7 +120,7 @@ namespace PAP.Web.Shared.Projects
 
         private async Task OnEntryCompleteAsync()
         {
-            // get the material / data requests that are still requested and set them to open
+            // Complete all outstanding sample, data and sample-list requests.
             var materialRequests = await requestManager.GetMaterialRequestsForProjectAsync(_projectId, RequestStatus.Requested);
             var dataRequests = await requestManager.GetDataRequestsForProjectAsync(_projectId, RequestStatus.Requested);
             var materialListRequests = await requestManager.GetMaterialListRequestsForProjectAsync(_projectId, RequestStatus.Requested);
@@ -144,10 +144,6 @@ namespace PAP.Web.Shared.Projects
 
 
         public bool CommitteeAssigned() => projectManager.Get(_projectId)!.CommitteeMembers.Any();
-
-
-        public bool AbstractionsExist() => projectManager.Get(_projectId)!.DataAbstractions.Count != 0
-            || projectManager.Get(_projectId)!.MaterialAbstractions.Count != 0;
 
 
         private async Task OnEntryReviewAsync()

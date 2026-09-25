@@ -16,7 +16,6 @@ using Microsoft.Extensions.Localization;
 using PAP.Domain.Models.PAP.Request;
 using PAP.Resources;
 using PAP.Web.Extensions;
-using PAP.Web.Models.ViewModels.Abstraction;
 using PAP.Web.Models.ViewModels.Material;
 using PAP.Web.Shared.Authorization;
 using PAP.Web.Shared.Common;
@@ -92,46 +91,5 @@ namespace PAP.Web.Controllers
             return RedirectToAction("Details", "Project", new { id });
         }
 
-        // GET: DIZController/CreateAbstraction/5
-        [TypeFilter<ProjectFoundFilter>(Arguments = ["id"])]
-        [TypeFilter<AssignedCoordinatorFilter>(Arguments = ["id"])]
-        [Permission(PAPPermissions.CreateAbstractions, Tenants = [TenantManager.TENANT_DIZ])]
-        public async Task<ActionResult> CreateAbstraction(int id, [FromServices] IStringLocalizer<Resource> localizer)
-        {
-            var project = await _projectManager.GetAsync(id);
-
-            if (project!.DataRequests.Count != 0)
-            {
-                var dataAbstractionModel = _mapper.Map<DataAbstractionViewModel>(project);
-                return View(dataAbstractionModel);
-            }
-
-            this.AddNotification(localizer["MessageNoDataRequest"], NotificationType.Success);
-
-            return RedirectToAction("Details", "Project", new { id });
-        }
-
-        // POST: DIZController/Delete/5
-        [HttpPost]
-        [TypeFilter<ProjectFoundFilter>(Arguments = ["id"])]
-        [TypeFilter<AssignedCoordinatorFilter>(Arguments = ["id"])]
-        [Permission(PAPPermissions.CreateAbstractions, Tenants = [TenantManager.TENANT_DIZ])]
-        public async Task<ActionResult> CreateAbstraction(int id, DataAbstractionViewModel model, [FromServices] IStringLocalizer<Resource> localizer)
-        {
-            var project = await _projectManager.GetAsync(id);
-            var abstraction = _mapper.Map<DataAbstraction>(model);
-
-            await _requestManager.AddDataAbstractionAsync(project!.ID, abstraction);
-
-            /** Complete materials and project, we have no deltion here like in Biobank **/
-            foreach (var item in project.OpenDataRequests.Where(d => d.Status == RequestStatus.Requested))
-            {
-                await _requestManager.SetDataRequestStatusAsync(item.ID, RequestStatus.Delivered);
-            }
-
-            this.AddNotification(localizer["MessageDataAbstractionCreated"], NotificationType.Success);
-
-            return RedirectToAction("Details", "Project", new { id });
-        }
     }
 }

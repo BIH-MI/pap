@@ -235,11 +235,6 @@ namespace PAP.Web.Shared.Projects
             return await Store.AddFile(project, personId, FileType.EthicsCommittee, file) != 0;
         }
 
-        public async Task<bool> AddAbstractionReport(Project project, int personId, IFormFile file)
-        {
-            return await Store.AddFile(project, personId, FileType.AbstractionReport, file) != 0;
-        }
-
         public async Task<int> AddProjectMessage(Project project, int personId, IFormFile file)
         {
             return await Store.AddFile(project, personId, FileType.ProjectAttachment, file);

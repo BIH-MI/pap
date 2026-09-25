@@ -10,7 +10,6 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-using PAP.Web.Models.ViewModels.Abstraction;
 using PAP.Web.Models.ViewModels.Committee;
 using PAP.Web.Models.ViewModels.Material;
 using System.ComponentModel.DataAnnotations;
@@ -36,13 +35,6 @@ namespace PAP.Web.Models.ViewModels.Project
 
         [Display(Name = "DataRequest", ResourceType = typeof(Resources.Resource))]
         public List<IndexDataRequestViewModel> Data { get; set; }
-
-        /** Abstractions **/
-        [Display(Name = "Abstractions", ResourceType = typeof(Resources.Resource))]
-        public List<MaterialAbstractionViewModel> Abstractions { get; set; }
-
-        [Display(Name = "Abstractions", ResourceType = typeof(Resources.Resource))]
-        public List<DataAbstractionViewModel> DataAbstraction { get; set; }
 
         /** Timeline **/
         [Display(Name = "ProjectTimeline", ResourceType = typeof(Resources.Resource))]
