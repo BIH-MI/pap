@@ -45,6 +45,9 @@ namespace PAP.Domain.Migrations.Staging
                     b.Property<string>("LastError")
                         .HasColumnType("text");
 
+                    b.Property<int?>("PapProjectId")
+                        .HasColumnType("integer");
+
                     b.Property<string>("PayloadJson")
                         .IsRequired()
                         .HasColumnType("jsonb");

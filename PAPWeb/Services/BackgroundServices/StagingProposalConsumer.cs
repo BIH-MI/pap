@@ -1,4 +1,16 @@
-﻿using AutoMapper;
+﻿// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+// 
+//     http://www.apache.org/licenses/LICENSE-2.0
+// 
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+using AutoMapper;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
 using PAP.Domain.DAL;
@@ -67,11 +79,27 @@ namespace PAP.Web.Services.BackgroundServices
             {
                 using (SerilogCorrelationScope.Begin(stagingProposal.CorrelationId!, stagingProposal.ExternalRequestId))
                 {
+                    // Claim the entry atomically so that two consumers cannot import it concurrently.
+                    var startedAt = DateTimeOffset.UtcNow;
+                    var claimed = await _stagingContext.StagingProposals
+                        .Where(x => x.Id == stagingProposal.Id && x.Status == IntegrationInboxStatus.New)
+                        .ExecuteUpdateAsync(setters => setters
+                            .SetProperty(x => x.Status, IntegrationInboxStatus.Processing)
+                            .SetProperty(x => x.Attempts, x => x.Attempts + 1)
+                            .SetProperty(x => x.ProcessingStartedAtUtc, startedAt), cancellationToken);
+
+                    if (claimed == 0)
+                    {
+                        continue;
+                    }
+
+                    // ExecuteUpdate bypasses the change tracker; keep its values in sync.
+                    stagingProposal.Status = IntegrationInboxStatus.Processing;
+                    stagingProposal.Attempts++;
+                    stagingProposal.ProcessingStartedAtUtc = startedAt;
+
                     try
                     {
-                        stagingProposal.Status = IntegrationInboxStatus.Processing;
-                        await _stagingContext.SaveChangesAsync(cancellationToken);
-
                         var executionContext = await _executionScopeFactory.CreateAsync(
                             _options.Value.ServicePrincipalClientId,
                             stagingProposal.TenantId.ToString(),
@@ -116,6 +144,21 @@ namespace PAP.Web.Services.BackgroundServices
             StagingProposal stagingProposal,
             CancellationToken cancellationToken)
         {
+            if (stagingProposal.PapProjectId is int projectId)
+            {
+                var existingProject = await _papContext.Projects
+                    .AsNoTracking()
+                    .SingleOrDefaultAsync(x => x.ID == projectId, cancellationToken);
+
+                if (existingProject is null || existingProject.Tenant != stagingProposal.TenantId.ToString())
+                {
+                    throw new InvalidOperationException($"PAP project {projectId} for staging proposal {stagingProposal.Id} was not found in the expected tenant.");
+                }
+
+                await BeginReviewIfDraftAsync(existingProject, cancellationToken);
+                return;
+            }
+
             await using var transaction = await _papContext.Database.BeginTransactionAsync(cancellationToken);
 
             var payload = IntegrationJsonSerializer.Deserialize<ProposalImportPayload>(stagingProposal.PayloadJson);
@@ -158,7 +201,26 @@ namespace PAP.Web.Services.BackgroundServices
 
             await transaction.CommitAsync(cancellationToken);
 
-            _projectMachine.InitializeMachine(project.ID);
+            // Record the PAP database key before any further steps that might fail.
+            stagingProposal.PapProjectId = project.ID;
+            await _stagingContext.SaveChangesAsync(cancellationToken);
+
+            await BeginReviewIfDraftAsync(project, cancellationToken);
+        }
+
+        private async Task BeginReviewIfDraftAsync(Project project, CancellationToken cancellationToken)
+        {
+            if (project.Status != ProjectStatus.Draft)
+            {
+                return;
+            }
+
+            cancellationToken.ThrowIfCancellationRequested();
+            if (!_projectMachine.InitializeMachine(project.ID))
+            {
+                throw new InvalidOperationException($"PAP project {project.ID} could not be initialized for review.");
+            }
+
             await _projectMachine.SetTriggerAsync(ProjectMachine.ProjectTriggers.BeginReview);
         }
 

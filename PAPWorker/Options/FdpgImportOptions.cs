@@ -18,7 +18,7 @@ namespace PAPWorker.Options
     public sealed class FdpgImportOptions
     {
         public Guid TenantId { get; set; }
-        public PanelQuery PanelQuery { get; set; } = PanelQuery.DIZ_PENDING;
+        public PanelQuery PanelQuery { get; set; } = PanelQuery.DIZ_REQUESTED;
 
         public ProposalDto.LocationStateEnum? LocationState { get; set; } = null;
     }
