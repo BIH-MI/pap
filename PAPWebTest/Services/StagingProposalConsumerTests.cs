@@ -10,6 +10,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+using AutoMapper;
 using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
@@ -22,8 +23,13 @@ using PAP.Domain.DAL;
 using PAP.Domain.Models.PAP.Request;
 using PAP.Domain.Models.PAP.User;
 using PAP.Domain.Models.Staging;
+using PAP.Web.Models.Profiles;
 using PAP.Web.Services.BackgroundServices;
 using PAP.Web.Shared.Claims;
+using PAP.Web.Shared.Person;
+using PAP.Web.Shared.Projects;
+using PAPIntegration.Contracts;
+using PAPIntegration.Serialization;
 
 namespace PAP.Web.Test.Services
 {
@@ -71,7 +77,7 @@ namespace PAP.Web.Test.Services
                 .UseInMemoryDatabase(Guid.NewGuid().ToString()).Options;
             await using var pap = new PAPContext(papOptions, null!);
             var consumer = new StagingProposalConsumer(
-                staging, pap, null!, scopes.Object, null!, null!,
+                staging, pap, null!, null!, scopes.Object, null!, null!,
                 Options.Create(new StagingConsumerOptions()),
                 NullLogger<StagingProposalConsumer>.Instance, null!);
 
@@ -148,7 +154,7 @@ namespace PAP.Web.Test.Services
             accessor.Setup(x => x.BeginScope(It.IsAny<ClaimsPrincipal>(), It.IsAny<string>()))
                 .Returns(new Mock<IDisposable>().Object);
             var consumer = new StagingProposalConsumer(
-                staging, pap, null!, scopes.Object, null!, null!,
+                staging, pap, null!, null!, scopes.Object, null!, null!,
                 Options.Create(new StagingConsumerOptions()),
                 NullLogger<StagingProposalConsumer>.Instance, accessor.Object);
 
@@ -159,6 +165,91 @@ namespace PAP.Web.Test.Services
             Assert.Equal(42, proposal.PapProjectId);
             Assert.Equal(1, proposal.Attempts);
             Assert.NotNull(proposal.ProcessedAtUtc);
+        }
+
+        [Fact]
+        public async Task NewProposal_SavesDraftPublicIdBeforeProjectReview()
+        {
+            await using var stagingConnection = new SqliteConnection("Data Source=:memory:");
+            await stagingConnection.OpenAsync();
+            await using var staging = new SqliteStagingContext(
+                new DbContextOptionsBuilder<StagingContext>().UseSqlite(stagingConnection).Options);
+            await staging.Database.EnsureCreatedAsync();
+
+            await using var papConnection = new SqliteConnection("Data Source=:memory:");
+            await papConnection.OpenAsync();
+            await using var pap = new PAPContext(new DbContextOptionsBuilder<PAPContext>()
+                .UseSqlite(papConnection).Options, null!);
+            await pap.Database.EnsureCreatedAsync();
+
+            var person = new Person("importer", "importer@example.org")
+            {
+                FirstName = "Import",
+                LastName = "Service"
+            };
+            pap.Persons.Add(person);
+            await pap.SaveChangesAsync();
+
+            var tenantId = Guid.NewGuid();
+            var proposal = new StagingProposal
+            {
+                Id = Guid.NewGuid(),
+                TenantId = tenantId,
+                SourceSystem = "FDPG",
+                ExternalRequestId = "proposal-new",
+                PayloadType = nameof(ProposalImportPayload),
+                PayloadJson = IntegrationJsonSerializer.Serialize(new ProposalImportPayload
+                {
+                    TenantId = tenantId,
+                    SourceSystem = "FDPG",
+                    ExternalRequestId = "proposal-new",
+                    RawProposalId = "proposal-new",
+                    Project = new ProjectImportPayload
+                    {
+                        Name = "Imported project",
+                        Financiation = [],
+                        ProjectKind = []
+                    },
+                    DataRequest = new DataRequestImportPayload
+                    {
+                        CtoNo = "pending",
+                        DataDescription = "Requested data"
+                    }
+                }),
+                ReceivedAtUtc = DateTimeOffset.UtcNow
+            };
+            staging.StagingProposals.Add(proposal);
+            await staging.SaveChangesAsync();
+
+            var scopes = new Mock<IServicePrincipalExecutionScopeFactory>();
+            scopes.Setup(x => x.CreateAsync(It.IsAny<string>(), It.IsAny<string>(), It.IsAny<CancellationToken>()))
+                .ReturnsAsync(new ServicePrincipalExecutionContext
+                {
+                    Principal = new ClaimsPrincipal(),
+                    TenantId = tenantId.ToString()
+                });
+            var accessor = new Mock<IBackgroundExecutionContextAccessor>();
+            accessor.Setup(x => x.BeginScope(It.IsAny<ClaimsPrincipal>(), It.IsAny<string>()))
+                .Returns(new Mock<IDisposable>().Object);
+            var personResolver = new Mock<IPersonResolver>();
+            personResolver.Setup(x => x.GetCurrentPersonAsync(It.IsAny<CancellationToken>()))
+                .ReturnsAsync(person);
+            var mapper = new MapperConfiguration(
+                cfg => cfg.AddProfile<StagingImportProfile>(),
+                NullLoggerFactory.Instance).CreateMapper();
+            var consumer = new StagingProposalConsumer(
+                staging, pap, null!, new ProjectManager(new ProjectStore(pap)), scopes.Object,
+                personResolver.Object, mapper, Options.Create(new StagingConsumerOptions()),
+                NullLogger<StagingProposalConsumer>.Instance, accessor.Object);
+
+            // The review transition has no machine in this test. The project must already
+            // have been saved with a non-null draft ID when that step is reached.
+            Assert.Equal(1, await consumer.ProcessBatchAsync(CancellationToken.None));
+            var savedProject = await pap.Projects.SingleAsync();
+            Assert.False(string.IsNullOrWhiteSpace(savedProject.PublicID));
+            Assert.Equal(savedProject.ID, proposal.PapProjectId);
+            Assert.Equal(IntegrationInboxStatus.Failed, proposal.Status);
+            Assert.DoesNotContain("PublicID", proposal.LastError ?? string.Empty);
         }
 
         // SQLite cannot order DateTimeOffset directly; PostgreSQL supports this in production.

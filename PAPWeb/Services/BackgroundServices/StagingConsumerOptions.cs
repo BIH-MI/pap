@@ -2,7 +2,7 @@
 {
     public class StagingConsumerOptions
     {
-        public bool Enabled { get; set; } = true;
+        public bool Enabled { get; set; } = false;
         public int BatchSize { get; set; } = 10;
         public int PollIntervalSeconds { get; set; } = 30;
 

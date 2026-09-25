@@ -31,6 +31,7 @@ namespace PAP.Web.Services.BackgroundServices
         private readonly StagingContext _stagingContext;
         private readonly PAPContext _papContext;
         private readonly ProjectMachine _projectMachine;
+        private readonly ProjectManager _projectManager;
         private readonly IServicePrincipalExecutionScopeFactory _executionScopeFactory;
         private readonly IPersonResolver _personResolver;
         private readonly IMapper _mapper;
@@ -42,6 +43,7 @@ namespace PAP.Web.Services.BackgroundServices
             StagingContext stagingContext,
             PAPContext papContext,
             ProjectMachine projectMachine,
+            ProjectManager projectManager,
             IServicePrincipalExecutionScopeFactory executionScopeFactory,
             IPersonResolver personResolver,
             IMapper mapper,
@@ -53,6 +55,7 @@ namespace PAP.Web.Services.BackgroundServices
             _stagingContext = stagingContext;
             _papContext = papContext;
             _projectMachine = projectMachine;
+            _projectManager = projectManager;
             _executionScopeFactory = executionScopeFactory;
             _personResolver = personResolver;
             _mapper = mapper;
@@ -169,6 +172,8 @@ namespace PAP.Web.Services.BackgroundServices
             var project = _mapper.Map<Project>(payload.Project);
             project.Tenant = stagingProposal.TenantId.ToString();
             project.Requester = currentPerson;
+            project.PublicID = await _projectManager.CreateDraftIdAsync(
+                currentPerson.PrincipalId, project.Tenant, cancellationToken);
 
             var dataRequest = _mapper.Map<DataRequest>(payload.DataRequest);
 
