@@ -22,6 +22,7 @@ namespace PAP.Domain.Models.Staging
 
         public required string SourceSystem { get; set; }
         public required string ExternalRequestId { get; set; }
+        public int? PapProjectId { get; set; }
 
         public required string PayloadType { get; set; }
         public int SchemaVersion { get; set; }
