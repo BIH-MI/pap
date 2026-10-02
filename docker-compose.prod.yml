@@ -2,7 +2,7 @@ services:
   pap2:
     restart: always
     environment:
-      - ASPNETCORE_ENVIRONMENT=Development
+      - ASPNETCORE_ENVIRONMENT=Production
   papworker:
     restart: always
     environment:

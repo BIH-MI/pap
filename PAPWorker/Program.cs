@@ -44,10 +44,8 @@ var stagingConnectionString = new NpgsqlConnectionStringBuilder(builder.Configur
 };
 
 // Add Db Contexts
-builder.Services.AddDbContext<StagingContext>(options => options
-    .UseNpgsql(stagingConnectionString.ConnectionString)
-    .UseLoggerFactory(LoggerFactory.Create(logging => logging.AddSerilog()))
-    );
+builder.Services.AddDbContext<StagingContext>(options =>
+    options.UseNpgsql(stagingConnectionString.ConnectionString));
 
 // Tenant support
 builder.Services.AddSingleton<ITenantAccessor<string>, PAPTenantAccessor>();
