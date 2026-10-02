@@ -183,7 +183,7 @@ namespace PAP.Web.Test.Services
                 record_id = "hash", title = "Test", akronym = "test", short_desc = "",
                 contact_email = "coord1@charite.de", contact2_email = "coord2@charite.de",
                 org_other = "", legal_basis_other = "", financing_other = "", scope_other = "",
-                type_other = "", data_categories_other = "", contact_pi_email = ""
+                type_other = "", data_categories_other = "", contact_pi_email = "coord1@charite.de"
             });
             await service.TransferApprovedAsync(project.ID);
             Assert.True(recordExists);
@@ -238,13 +238,18 @@ namespace PAP.Web.Test.Services
 
             project.SuperiorEmail = null;
             record = converter.Convert(project.DataRequests.First(), null!, null!);
-            Assert.Equal("", record.contact_pi_email);
-            Assert.Equal("Research Lead", record.contact_pi);
+            Assert.Equal("coord1@charite.de", record.contact_pi_email);
+            Assert.Equal("Primary Coordinator", record.contact_pi);
 
             project.Superior = null;
             record = converter.Convert(project.DataRequests.First(), null!, null!);
-            Assert.Equal("", record.contact_pi_email);
-            Assert.Equal("", record.contact_pi);
+            Assert.Equal("coord1@charite.de", record.contact_pi_email);
+            Assert.Equal("Primary Coordinator", record.contact_pi);
+
+            project.SuperiorEmail = "pi@charite.de";
+            record = converter.Convert(project.DataRequests.First(), null!, null!);
+            Assert.Equal("coord1@charite.de", record.contact_pi_email);
+            Assert.Equal("Primary Coordinator", record.contact_pi);
         }
 
         [Fact]

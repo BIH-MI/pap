@@ -189,6 +189,8 @@ namespace PAP.Web.Models.Profiles
             var external = src.Project.Requester.PrincipalType == PrincipalType.ServicePrincipal;
             var primaryCoordinator = src.Project.PrimaryCoordinator;
             var secondaryCoordinator = src.Project.SecondaryCoordinator;
+            var hasExternalPi = !string.IsNullOrWhiteSpace(src.Project.Superior)
+                && !string.IsNullOrWhiteSpace(src.Project.SuperiorEmail);
 
             return new ProjectRecord
             {
@@ -199,9 +201,9 @@ namespace PAP.Web.Models.Profiles
                 short_desc = desc.Length > 255 ? "Siehe Beschreibung!" : desc,
                 desc = desc.Length <= 255 ? "" : desc,
 
-                contact_pi_email = external ? (string.IsNullOrWhiteSpace(src.Project.SuperiorEmail) ? "" : src.Project.SuperiorEmail)
+                contact_pi_email = external ? (hasExternalPi ? src.Project.SuperiorEmail! : primaryCoordinator?.Email ?? "")
                     : src.Project.SuperiorEmail ?? src.Project.Requester.Email,
-                contact_pi = external ? src.Project.Superior ?? ""
+                contact_pi = external ? (hasExternalPi ? src.Project.Superior! : primaryCoordinator?.FullName ?? "")
                     : src.Project.SuperiorEmail ?? src.Project.Requester.FullName,
                 org_other = src.Project.Centrum != null ? src.Project.Centrum.Name : src.Project.CentrumOther ?? "",
                 contact_email = external ? primaryCoordinator?.Email ?? "" : src.Project.Requester.Email,
