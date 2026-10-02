@@ -174,6 +174,8 @@ namespace PAP.Web.Services.BackgroundServices
             project.Requester = currentPerson;
             project.PublicID = await _projectManager.CreateDraftIdAsync(
                 currentPerson.PrincipalId, project.Tenant, cancellationToken);
+            project.PetName = await _projectManager.GetAvailablePetNameAsync(project.PetName,
+                cancellationToken: cancellationToken);
 
             var dataRequest = _mapper.Map<DataRequest>(payload.DataRequest);
 

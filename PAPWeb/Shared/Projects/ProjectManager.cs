@@ -210,6 +210,26 @@ namespace PAP.Web.Shared.Projects
             return await Store.PetnameExistsAsync(petname, id, cancellationToken);
         }
 
+        public async Task<string?> GetAvailablePetNameAsync(string? rawPetName, int excludeProjectId = 0,
+            CancellationToken cancellationToken = default)
+        {
+            var normalized = ProjectPetName.Normalize(rawPetName);
+            if (normalized is null)
+                return null;
+
+            if (!await PetnameExistsAsync(normalized, excludeProjectId, cancellationToken))
+                return normalized;
+
+            for (var number = 2; number < int.MaxValue; number++)
+            {
+                var candidate = ProjectPetName.WithSuffix(normalized, number);
+                if (!await PetnameExistsAsync(candidate, excludeProjectId, cancellationToken))
+                    return candidate;
+            }
+
+            throw new InvalidOperationException("No unique project pet name could be generated.");
+        }
+
         public async Task SetPetnameAsync(int projectId, string petname, CancellationToken cancellationToken = default)
         {
             await Store.SetPetnameAsync(projectId, petname, cancellationToken);

@@ -11,6 +11,7 @@
 // limitations under the License.
 
 using AutoMapper;
+using System.ComponentModel.DataAnnotations;
 using PAP.Domain.Models.PAP.Request;
 using PAP.Domain.Models.PAP.User;
 using PAP.Web.Models.GitLab;
@@ -18,6 +19,7 @@ using PAP.Web.Models.RedCap;
 using PAP.Web.Shared.Projects;
 using PAP.Web.Shared.Requests;
 using PAP.Web.Shared.Tenant;
+using PAP.Web.Services.Ldap;
 
 namespace PAP.Web.Services.ExternalDataService
 {
@@ -31,6 +33,7 @@ namespace PAP.Web.Services.ExternalDataService
         IMapper mapper,
         IExternalService<ProjectRecord, ProjectRecord, ProjectRecord> redcap,
         IExternalService<ProjectTemplate, UpdateIssueModel, GitLabIssue> gitlab,
+        ILdapService ldapService,
         ILogger<ProjectExternalTransferService> logger)
     {
         // Bounded, process-wide locks also cover retries from different request scopes.
@@ -51,8 +54,7 @@ namespace PAP.Web.Services.ExternalDataService
             try
             {
                 var project = await projectManager.GetAsync(projectId);
-                if (project is null || project.Status != ProjectStatus.Approved
-                    || project.Requester.PrincipalType == PrincipalType.ServicePrincipal)
+                if (project is null || project.Status != ProjectStatus.Approved)
                     return ProjectTransferOutcome.NotApplicable;
 
                 var tenant = await tenantManager.GetByIdAsync(project.Tenant);
@@ -99,6 +101,20 @@ namespace PAP.Web.Services.ExternalDataService
             if (await lookup.RecordExistsAsync(record.record_id))
                 return ProjectTransferOutcome.AlreadyPresent;
 
+            if (project.Requester.PrincipalType == PrincipalType.ServicePrincipal)
+            {
+                ValidateContactEmail(record.contact_email, nameof(record.contact_email));
+                ValidateContactEmail(record.contact2_email, nameof(record.contact2_email));
+                if (!string.IsNullOrWhiteSpace(record.contact_pi_email))
+                    ValidateContactEmail(record.contact_pi_email, nameof(record.contact_pi_email));
+
+                var petName = await projectManager.GetAvailablePetNameAsync(project.PetName ?? project.PublicID, project.ID)
+                    ?? throw new InvalidOperationException("No valid REDCap project pet name could be generated.");
+                if (project.PetName != petName)
+                    await projectManager.SetPetnameAsync(project.ID, petName);
+                record.akronym = petName;
+            }
+
             var result = await redcap.CreateProjectAsync(record);
             if (!result.Success)
                 throw new InvalidOperationException($"REDCap import failed: {result.ErrorMessage}");
@@ -116,6 +132,14 @@ namespace PAP.Web.Services.ExternalDataService
             for (var i = 0; i < files.Count; i++)
                 filesUploaded &= await UploadAsync(upload, project.ID, record.record_id, $"doc_upload{(i == 0 ? "" : (i + 1).ToString())}", files[i].Content, files[i].FileName);
             return filesUploaded ? ProjectTransferOutcome.Transferred : ProjectTransferOutcome.FilesIncomplete;
+        }
+
+        private void ValidateContactEmail(string? email, string field)
+        {
+            if (string.IsNullOrWhiteSpace(email)
+                || !new EmailAddressAttribute().IsValid(email)
+                || !ldapService.IsEmailFromAllowedDomain(email))
+                throw new InvalidOperationException($"REDCap contact field {field} requires an email address from an allowed domain.");
         }
 
         private async Task<bool> UploadAsync(IExternalFileUploadService upload, int projectId, string recordId,

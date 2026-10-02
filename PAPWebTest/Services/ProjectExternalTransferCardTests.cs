@@ -85,6 +85,18 @@ namespace PAP.Web.Test.Services
         }
 
         [Fact]
+        public async Task Cards_ExternalProjectCoordinatorCanSeeRedCapTransfer()
+        {
+            var cards = CreateCards();
+            project.Requester.PrincipalType = PrincipalType.ServicePrincipal;
+
+            var card = await cards.GetAsync(project.ID, ProjectTransferTarget.RedCap, User("coord@example.test"));
+
+            Assert.NotNull(card);
+            Assert.True(card.CanRetry);
+        }
+
+        [Fact]
         public async Task Cards_ExistingGitLabIssueShowsLinkAndRetryUntilLatestCommentExists()
         {
             var cards = CreateCards();

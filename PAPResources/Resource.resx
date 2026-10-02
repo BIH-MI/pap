@@ -999,6 +999,9 @@
   <data name="BeginReview" xml:space="preserve">
     <value>Anfrage einreichen</value>
   </data>
+  <data name="SubmitRequiresRequest" xml:space="preserve">
+    <value>Zum Einreichen muss mindestens eine Daten-, Material- oder Materiallistenanfrage angelegt sein.</value>
+  </data>
   <data name="ChangedNeeded" xml:space="preserve">
     <value>Korrektur anfordern</value>
   </data>
@@ -2052,12 +2055,31 @@
   <data name="RetryGitLabTransfer" xml:space="preserve">
     <value>GitLab-Datenanfrage erneut senden</value>
   </data>
-  <data name="ExternalTransferComplete" xml:space="preserve"><value>Die Übertragung ist abgeschlossen oder war bereits vorhanden.</value></data>
-  <data name="ExternalTransferFailed" xml:space="preserve"><value>Die Übertragung konnte nicht bestätigt werden. Bitte prüfen Sie den Status oder versuchen Sie es erneut.</value></data>
-  <data name="ExternalTransferPending" xml:space="preserve"><value>Die Übertragung steht noch aus und kann erneut versucht werden.</value></data>
-  <data name="ExternalTransferStatusUnavailable" xml:space="preserve"><value>Der Übertragungsstatus konnte nicht ermittelt werden.</value></data>
-  <data name="ExternalTransferLinksUnavailable" xml:space="preserve"><value>Das externe Projekt ist vorhanden, aber nicht alle Links konnten geladen werden.</value></data>
-  <data name="ExternalTransferFilesIncomplete" xml:space="preserve"><value>Der REDCap-Datensatz wurde angelegt. Einige Dateien konnten nicht übertragen werden und müssen direkt in REDCap ergänzt werden.</value></data>
-  <data name="ExternalTransferNotApplicable" xml:space="preserve"><value>Für dieses Projekt ist derzeit keine Übertragung vorgesehen.</value></data>
-  <data name="ExternalTransferRefresh" xml:space="preserve"><value>Status und Links erneut laden</value></data>
+  <data name="ExternalTransferComplete" xml:space="preserve">
+    <value>Die Übertragung ist abgeschlossen oder war bereits vorhanden.</value>
+  </data>
+  <data name="ExternalTransferFailed" xml:space="preserve">
+    <value>Die Übertragung konnte nicht bestätigt werden. Bitte prüfen Sie den Status oder versuchen Sie es erneut.</value>
+  </data>
+  <data name="ExternalTransferPending" xml:space="preserve">
+    <value>Die Übertragung steht noch aus und kann erneut versucht werden.</value>
+  </data>
+  <data name="ExternalTransferStatusUnavailable" xml:space="preserve">
+    <value>Der Übertragungsstatus konnte nicht ermittelt werden.</value>
+  </data>
+  <data name="ExternalTransferLinksUnavailable" xml:space="preserve">
+    <value>Das externe Projekt ist vorhanden, aber nicht alle Links konnten geladen werden.</value>
+  </data>
+  <data name="ExternalTransferFilesIncomplete" xml:space="preserve">
+    <value>Der REDCap-Datensatz wurde angelegt. Einige Dateien konnten nicht übertragen werden und müssen direkt in REDCap ergänzt werden.</value>
+  </data>
+  <data name="ExternalTransferNotApplicable" xml:space="preserve">
+    <value>Für dieses Projekt ist derzeit keine Übertragung vorgesehen.</value>
+  </data>
+  <data name="ExternalTransferRefresh" xml:space="preserve">
+    <value>Status und Links erneut laden</value>
+  </data>
+  <data name="PageInfoInitiateRequest" xml:space="preserve">
+    <value>Bitte reichen Sie eine Anfrage zur Nutzung von Bioproben und Daten im Projektanfrageportal erst ein, wenn die grundsätzliche Machbarkeit Ihres Forschungsvorhabens geklärt ist und alle formalen Voraussetzungen, insbesondere die ethischen und datenschutzrechtlichen Anforderungen, erfüllt sind.</value>
+  </data>
 </root>

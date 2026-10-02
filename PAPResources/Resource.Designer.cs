@@ -3724,6 +3724,15 @@ namespace PAP.Resources {
         }
         
         /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Bitte reichen Sie eine Anfrage zur Nutzung von Bioproben und Daten im Projektanfrageportal erst ein, wenn die grundsätzliche Machbarkeit Ihres Forschungsvorhabens geklärt ist und alle formalen Voraussetzungen, insbesondere die ethischen und datenschutzrechtlichen Anforderungen, erfüllt sind. ähnelt.
+        /// </summary>
+        public static string PageInfoInitiateRequest {
+            get {
+                return ResourceManager.GetString("PageInfoInitiateRequest", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Auf dieser Seite werden nur neue, kürzlich registrierte Benutzer angezeigt. Nach Auswahl eines Benutzers können deren Details angezeigt und im Freigabeprozess ein Mandant sowie eine oder mehrere Rollen zugewiesen werden. ähnelt.
         /// </summary>
         public static string PageInfoNewUsers {
@@ -5187,6 +5196,15 @@ namespace PAP.Resources {
         public static string Submit {
             get {
                 return ResourceManager.GetString("Submit", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Zum Einreichen muss mindestens eine Daten-, Material- oder Materiallistenanfrage angelegt sein. ähnelt.
+        /// </summary>
+        public static string SubmitRequiresRequest {
+            get {
+                return ResourceManager.GetString("SubmitRequiresRequest", resourceCulture);
             }
         }
         

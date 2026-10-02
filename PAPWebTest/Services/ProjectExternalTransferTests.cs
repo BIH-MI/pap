@@ -12,6 +12,7 @@
 
 using AutoMapper;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Logging.Abstractions;
 using Moq;
 using PAP.Domain.DAL;
@@ -20,9 +21,11 @@ using PAP.Domain.Models.PAP.Files;
 using PAP.Domain.Models.PAP.Request;
 using PAP.Domain.Models.PAP.User;
 using PAP.Web.Models.GitLab;
+using PAP.Web.Models.Profiles;
 using PAP.Web.Models.RedCap;
 using PAP.Web.Services.EmailService;
 using PAP.Web.Services.ExternalDataService;
+using PAP.Web.Services.Ldap;
 using PAP.Web.Shared.Projects;
 using PAP.Web.Shared.Requests;
 using PAP.Web.Shared.Tenant;
@@ -39,6 +42,7 @@ namespace PAP.Web.Test.Services
         private readonly Mock<IExternalService<ProjectRecord, ProjectRecord, ProjectRecord>> redcap = new();
         private readonly Mock<IExternalService<ProjectTemplate, UpdateIssueModel, GitLabIssue>> gitlab = new();
         private readonly Mock<IMapper> mapper = new();
+        private readonly Mock<ILdapService> ldap = new();
         private readonly Project project;
         private readonly ProjectManager projects;
         private readonly RequestManager requests;
@@ -86,7 +90,8 @@ namespace PAP.Web.Test.Services
                 contact_pi_email = "pi@example.test", contact_email = "requester@example.test", org_other = "",
                 legal_basis_other = "", financing_other = "", scope_other = "", type_other = "", data_categories_other = ""
             });
-            service = new(projects, requests, tenants, mapper.Object, redcap.Object, gitlab.Object,
+            ldap.Setup(x => x.IsEmailFromAllowedDomain(It.IsAny<string>())).Returns(true);
+            service = new(projects, requests, tenants, mapper.Object, redcap.Object, gitlab.Object, ldap.Object,
                 NullLogger<ProjectExternalTransferService>.Instance);
         }
 
@@ -169,12 +174,77 @@ namespace PAP.Web.Test.Services
         }
 
         [Fact]
-        public async Task ServicePrincipal_DoesNotTransfer()
+        public async Task ServicePrincipal_TransfersOnApproval()
         {
             project.Requester.PrincipalType = PrincipalType.ServicePrincipal;
+            project.PetName = "Bad Name/2026";
+            mapper.Setup(x => x.Map<ProjectRecord>(It.IsAny<object>())).Returns(new ProjectRecord
+            {
+                record_id = "hash", title = "Test", akronym = "test", short_desc = "",
+                contact_email = "coord1@charite.de", contact2_email = "coord2@charite.de",
+                org_other = "", legal_basis_other = "", financing_other = "", scope_other = "",
+                type_other = "", data_categories_other = "", contact_pi_email = ""
+            });
             await service.TransferApprovedAsync(project.ID);
-            Assert.False(recordExists);
-            Assert.Empty(comments);
+            Assert.True(recordExists);
+            Assert.Single(comments);
+            Assert.Equal("bad-name-2026", project.PetName);
+            redcap.Verify(x => x.CreateProjectAsync(It.Is<ProjectRecord>(r => r.akronym == "bad-name-2026")), Times.Once);
+        }
+
+        [Theory]
+        [InlineData("contact_email")]
+        [InlineData("contact2_email")]
+        [InlineData("contact_pi_email")]
+        public async Task ServicePrincipal_RejectsDisallowedContactDomain(string field)
+        {
+            project.Requester.PrincipalType = PrincipalType.ServicePrincipal;
+            var record = new ProjectRecord
+            {
+                record_id = "hash", title = "Test", akronym = "test", short_desc = "",
+                contact_email = "coord1@charite.de", contact2_email = "coord2@charite.de",
+                contact_pi_email = "pi@charite.de", org_other = "", legal_basis_other = "",
+                financing_other = "", scope_other = "", type_other = "", data_categories_other = ""
+            };
+            mapper.Setup(x => x.Map<ProjectRecord>(It.IsAny<object>())).Returns(record);
+            ldap.Setup(x => x.IsEmailFromAllowedDomain(It.IsAny<string>())).Returns<string>(email => !email.EndsWith("@other.de"));
+            if (field == "contact_email") record.contact_email = "coord1@other.de";
+            if (field == "contact2_email") record.contact2_email = "coord2@other.de";
+            if (field == "contact_pi_email") record.contact_pi_email = "pi@other.de";
+
+            Assert.Equal(ProjectTransferOutcome.Failed, await service.TransferAsync(project.ID, ProjectTransferTarget.RedCap));
+            redcap.Verify(x => x.CreateProjectAsync(It.IsAny<ProjectRecord>()), Times.Never);
+        }
+
+        [Fact]
+        public void ServicePrincipal_MapsCoordinatorsAndOptionalPiToRedCap()
+        {
+            project.Requester.PrincipalType = PrincipalType.ServicePrincipal;
+            project.PrimaryCoordinator = new Person("coord1", "coord1@charite.de") { FirstName = "Primary", LastName = "Coordinator" };
+            project.SecondaryCoordinator = new Person("coord2", "coord2@charite.de") { FirstName = "Secondary", LastName = "Coordinator" };
+            project.SuperiorEmail = "pi@charite.de";
+            project.Superior = "Research Lead";
+            var configuration = new ConfigurationBuilder().AddInMemoryCollection(new Dictionary<string, string?>
+                { ["Hashing:Salt"] = Convert.ToBase64String([1, 2, 3]) }).Build();
+            var converter = new DataRequestToProjectRecordConverter(new IntHashResolver(new IntHasher(configuration)));
+
+            var record = converter.Convert(project.DataRequests.First(), null!, null!);
+            Assert.Equal("coord1@charite.de", record.contact_email);
+            Assert.Equal("Primary Coordinator", record.contact);
+            Assert.Equal("coord2@charite.de", record.contact2_email);
+            Assert.Equal("Secondary Coordinator", record.contact2);
+            Assert.Equal("pi@charite.de", record.contact_pi_email);
+            Assert.Equal("Research Lead", record.contact_pi);
+
+            project.SuperiorEmail = null;
+            record = converter.Convert(project.DataRequests.First(), null!, null!);
+            Assert.Equal("", record.contact_pi_email);
+            Assert.Equal("Research Lead", record.contact_pi);
+
+            project.Superior = null;
+            record = converter.Convert(project.DataRequests.First(), null!, null!);
+            Assert.Equal("", record.contact_pi_email);
+            Assert.Equal("", record.contact_pi);
         }
 
         [Fact]

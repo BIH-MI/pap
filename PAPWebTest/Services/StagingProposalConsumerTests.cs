@@ -191,6 +191,12 @@ namespace PAP.Web.Test.Services
             await pap.SaveChangesAsync();
 
             var tenantId = Guid.NewGuid();
+            pap.Projects.Add(new Project
+            {
+                Tenant = tenantId.ToString(), Name = "Existing", PublicID = "existing-1",
+                PetName = "foo-bar-2026", Requester = person, Status = ProjectStatus.Review
+            });
+            await pap.SaveChangesAsync();
             var proposal = new StagingProposal
             {
                 Id = Guid.NewGuid(),
@@ -207,6 +213,7 @@ namespace PAP.Web.Test.Services
                     Project = new ProjectImportPayload
                     {
                         Name = "Imported project",
+                        Petname = "Foo Bar_2026",
                         Financiation = [],
                         ProjectKind = []
                     },
@@ -245,8 +252,9 @@ namespace PAP.Web.Test.Services
             // The review transition has no machine in this test. The project must already
             // have been saved with a non-null draft ID when that step is reached.
             Assert.Equal(1, await consumer.ProcessBatchAsync(CancellationToken.None));
-            var savedProject = await pap.Projects.SingleAsync();
+            var savedProject = await pap.Projects.SingleAsync(x => x.Name == "Imported project");
             Assert.False(string.IsNullOrWhiteSpace(savedProject.PublicID));
+            Assert.Equal("foo-bar-2026-2", savedProject.PetName);
             Assert.Equal(savedProject.ID, proposal.PapProjectId);
             Assert.Equal(IntegrationInboxStatus.Failed, proposal.Status);
             Assert.DoesNotContain("PublicID", proposal.LastError ?? string.Empty);
