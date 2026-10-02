@@ -86,7 +86,7 @@ namespace PAP.Web.Test.Services
             mapper.Setup(x => x.Map<ProjectTemplate>(It.IsAny<object>())).Returns(new ProjectTemplate { RecordId = "hash" });
             mapper.Setup(x => x.Map<ProjectRecord>(It.IsAny<object>())).Returns(new ProjectRecord
             {
-                record_id = "hash", title = "Test", akronym = "test", short_desc = "",
+                record_id = "hash", title = "Test", akronym = "test", short_desc = "Test description",
                 contact_pi_email = "pi@example.test", contact_email = "requester@example.test", org_other = "",
                 legal_basis_other = "", financing_other = "", scope_other = "", type_other = "", data_categories_other = ""
             });
@@ -180,7 +180,7 @@ namespace PAP.Web.Test.Services
             project.PetName = "Bad Name/2026";
             mapper.Setup(x => x.Map<ProjectRecord>(It.IsAny<object>())).Returns(new ProjectRecord
             {
-                record_id = "hash", title = "Test", akronym = "test", short_desc = "",
+                record_id = "hash", title = "Test", akronym = "test", short_desc = "Test description",
                 contact_email = "coord1@charite.de", contact2_email = "coord2@charite.de",
                 org_other = "", legal_basis_other = "", financing_other = "", scope_other = "",
                 type_other = "", data_categories_other = "", contact_pi_email = "coord1@charite.de"
@@ -201,7 +201,7 @@ namespace PAP.Web.Test.Services
             project.Requester.PrincipalType = PrincipalType.ServicePrincipal;
             var record = new ProjectRecord
             {
-                record_id = "hash", title = "Test", akronym = "test", short_desc = "",
+                record_id = "hash", title = "Test", akronym = "test", short_desc = "Test description",
                 contact_email = "coord1@charite.de", contact2_email = "coord2@charite.de",
                 contact_pi_email = "pi@charite.de", org_other = "", legal_basis_other = "",
                 financing_other = "", scope_other = "", type_other = "", data_categories_other = ""
@@ -250,6 +250,85 @@ namespace PAP.Web.Test.Services
             record = converter.Convert(project.DataRequests.First(), null!, null!);
             Assert.Equal("coord1@charite.de", record.contact_pi_email);
             Assert.Equal("Primary Coordinator", record.contact_pi);
+        }
+
+        [Theory]
+        [InlineData(255, false)]
+        [InlineData(256, false)]
+        [InlineData(0, true)]
+        [InlineData(0, false)]
+        public void DescriptionFields_HandleTextAndDocuments(int length, bool hasDocument)
+        {
+            project.Description = length == 0 ? null : new string('x', length);
+            if (hasDocument)
+                project.Files.Add(new PAPFile
+                {
+                    FileType = FileType.ProjectDescription, FileName = "description.pdf",
+                    ContentType = "application/pdf", Content = [1], Project = project,
+                    UploaderPerson = project.Requester
+                });
+
+            var configuration = new ConfigurationBuilder().AddInMemoryCollection(new Dictionary<string, string?>
+                { ["Hashing:Salt"] = Convert.ToBase64String([1, 2, 3]) }).Build();
+            var converter = new DataRequestToProjectRecordConverter(new IntHashResolver(new IntHasher(configuration)));
+            var record = converter.Convert(project.DataRequests.First(), null!, null!);
+
+            Assert.Equal(length > 255 ? "Siehe Beschreibung!" : hasDocument ? "Siehe beigefügte Projektbeschreibung."
+                : project.Description ?? "", record.short_desc);
+            Assert.Equal(length > 255 ? project.Description : "", record.desc);
+        }
+
+        [Fact]
+        public async Task NoDescriptionOrDocument_RejectsRedCapTransfer()
+        {
+            mapper.Setup(x => x.Map<ProjectRecord>(It.IsAny<object>())).Returns(new ProjectRecord
+            {
+                record_id = "hash", title = "Test", akronym = "test", short_desc = "",
+                contact_pi_email = "pi@example.test", contact_email = "requester@example.test", org_other = "",
+                legal_basis_other = "", financing_other = "", scope_other = "", type_other = "", data_categories_other = ""
+            });
+
+            Assert.Equal(ProjectTransferOutcome.Failed, await service.TransferAsync(project.ID, ProjectTransferTarget.RedCap));
+            redcap.Verify(x => x.CreateProjectAsync(It.IsAny<ProjectRecord>()), Times.Never);
+        }
+
+        [Fact]
+        public void WhitespaceDescription_UsesDocumentReference()
+        {
+            project.Description = " \n ";
+            project.Files.Add(new PAPFile
+            {
+                FileType = FileType.ProjectDescription, FileName = "description.pdf",
+                ContentType = "application/pdf", Content = [1], Project = project,
+                UploaderPerson = project.Requester
+            });
+            var configuration = new ConfigurationBuilder().AddInMemoryCollection(new Dictionary<string, string?>
+                { ["Hashing:Salt"] = Convert.ToBase64String([1, 2, 3]) }).Build();
+            var converter = new DataRequestToProjectRecordConverter(new IntHashResolver(new IntHasher(configuration)));
+
+            var record = converter.Convert(project.DataRequests.First(), null!, null!);
+            Assert.Equal("Siehe beigefügte Projektbeschreibung.", record.short_desc);
+            Assert.Equal("", record.desc);
+        }
+
+        [Fact]
+        public void ExternalProjectWithOnlyGenericAttachmentNote_UsesDocumentReference()
+        {
+            project.Requester.PrincipalType = PrincipalType.ServicePrincipal;
+            project.Description = "\n\nSiehe Anlage Projektantrag";
+            project.Files.Add(new PAPFile
+            {
+                FileType = FileType.ProjectDescription, FileName = "description.pdf",
+                ContentType = "application/pdf", Content = [1], Project = project,
+                UploaderPerson = project.Requester
+            });
+            var configuration = new ConfigurationBuilder().AddInMemoryCollection(new Dictionary<string, string?>
+                { ["Hashing:Salt"] = Convert.ToBase64String([1, 2, 3]) }).Build();
+            var converter = new DataRequestToProjectRecordConverter(new IntHashResolver(new IntHasher(configuration)));
+
+            var record = converter.Convert(project.DataRequests.First(), null!, null!);
+            Assert.Equal("Siehe beigefügte Projektbeschreibung.", record.short_desc);
+            Assert.Equal("", record.desc);
         }
 
         [Fact]

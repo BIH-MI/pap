@@ -185,8 +185,10 @@ namespace PAP.Web.Models.Profiles
 
         public ProjectRecord Convert(DataRequest src, ProjectRecord dest, ResolutionContext context)
         {
-            var desc = string.IsNullOrEmpty(src.Project.Description) ? string.Empty : src.Project.Description;
             var external = src.Project.Requester.PrincipalType == PrincipalType.ServicePrincipal;
+            var desc = string.IsNullOrWhiteSpace(src.Project.Description)
+                || (external && src.Project.Description.Trim() == "Siehe Anlage Projektantrag")
+                ? string.Empty : src.Project.Description;
             var primaryCoordinator = src.Project.PrimaryCoordinator;
             var secondaryCoordinator = src.Project.SecondaryCoordinator;
             var hasExternalPi = !string.IsNullOrWhiteSpace(src.Project.Superior)
@@ -198,7 +200,9 @@ namespace PAP.Web.Models.Profiles
 
                 title = src.Project.Name[..Math.Min(src.Project.Name.Length, 255)],
                 akronym = src.Project.PetName!,
-                short_desc = desc.Length > 255 ? "Siehe Beschreibung!" : desc,
+                short_desc = desc.Length > 255 ? "Siehe Beschreibung!"
+                    : desc.Length > 0 ? desc
+                    : src.Project.DescriptionFiles.Any() ? "Siehe beigefügte Projektbeschreibung." : string.Empty,
                 desc = desc.Length <= 255 ? "" : desc,
 
                 contact_pi_email = external ? (hasExternalPi ? src.Project.SuperiorEmail! : primaryCoordinator?.Email ?? "")

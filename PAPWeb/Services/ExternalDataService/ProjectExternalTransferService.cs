@@ -101,6 +101,9 @@ namespace PAP.Web.Services.ExternalDataService
             if (await lookup.RecordExistsAsync(record.record_id))
                 return ProjectTransferOutcome.AlreadyPresent;
 
+            if (string.IsNullOrWhiteSpace(record.short_desc))
+                throw new InvalidOperationException("REDCap import requires a project description or a description document.");
+
             if (project.Requester.PrincipalType == PrincipalType.ServicePrincipal)
             {
                 ValidateContactEmail(record.contact_email, nameof(record.contact_email));
