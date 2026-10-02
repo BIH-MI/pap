@@ -981,6 +981,9 @@
   <data name="BeginReview" xml:space="preserve">
     <value>Submit request</value>
   </data>
+  <data name="SubmitRequiresRequest" xml:space="preserve">
+    <value>To submit this project, add at least one data, material, or material list request.</value>
+  </data>
   <data name="ChangedNeeded" xml:space="preserve">
     <value>Request correction</value>
   </data>
@@ -2049,12 +2052,31 @@
   <data name="RetryGitLabTransfer" xml:space="preserve">
     <value>Resend GitLab data request</value>
   </data>
-  <data name="ExternalTransferComplete" xml:space="preserve"><value>The transfer is complete or was already present.</value></data>
-  <data name="ExternalTransferFailed" xml:space="preserve"><value>The transfer could not be confirmed. Please check the status or try again.</value></data>
-  <data name="ExternalTransferPending" xml:space="preserve"><value>The transfer is still pending and can be retried.</value></data>
-  <data name="ExternalTransferStatusUnavailable" xml:space="preserve"><value>The transfer status could not be determined.</value></data>
-  <data name="ExternalTransferLinksUnavailable" xml:space="preserve"><value>The external project exists, but some links could not be loaded.</value></data>
-  <data name="ExternalTransferFilesIncomplete" xml:space="preserve"><value>The REDCap record was created. Some files could not be uploaded and must be added directly in REDCap.</value></data>
-  <data name="ExternalTransferNotApplicable" xml:space="preserve"><value>No transfer is applicable to this project at present.</value></data>
-  <data name="ExternalTransferRefresh" xml:space="preserve"><value>Refresh status and links</value></data>
+  <data name="ExternalTransferComplete" xml:space="preserve">
+    <value>The transfer is complete or was already present.</value>
+  </data>
+  <data name="ExternalTransferFailed" xml:space="preserve">
+    <value>The transfer could not be confirmed. Please check the status or try again.</value>
+  </data>
+  <data name="ExternalTransferPending" xml:space="preserve">
+    <value>The transfer is still pending and can be retried.</value>
+  </data>
+  <data name="ExternalTransferStatusUnavailable" xml:space="preserve">
+    <value>The transfer status could not be determined.</value>
+  </data>
+  <data name="ExternalTransferLinksUnavailable" xml:space="preserve">
+    <value>The external project exists, but some links could not be loaded.</value>
+  </data>
+  <data name="ExternalTransferFilesIncomplete" xml:space="preserve">
+    <value>The REDCap record was created. Some files could not be uploaded and must be added directly in REDCap.</value>
+  </data>
+  <data name="ExternalTransferNotApplicable" xml:space="preserve">
+    <value>No transfer is applicable to this project at present.</value>
+  </data>
+  <data name="ExternalTransferRefresh" xml:space="preserve">
+    <value>Refresh status and links</value>
+  </data>
+  <data name="PageInfoInitiateRequest" xml:space="preserve">
+    <value>Please do not submit a request to use biological samples and data via the project enquiry portal until the general feasibility of your research project has been established and all formal requirements – in particular the ethical and data protection requirements – have been met.</value>
+  </data>
 </root>

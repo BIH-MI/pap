@@ -72,7 +72,7 @@ namespace PAP.Web.Shared.Projects
             machine = new StateMachine<ProjectStatus, ProjectTriggers>(() => projectManager.Get(projectId)!.Status, s => { projectManager.SetStatus(projectId, s).Wait(); });
 
             machine.Configure(ProjectStatus.Draft)
-                .Permit(ProjectTriggers.BeginReview, ProjectStatus.Review)
+                .PermitIf(ProjectTriggers.BeginReview, ProjectStatus.Review, HasAnyRequests)
                 .OnEntryFromAsync(ProjectTriggers.ChangedNeeded, OnEntryFromChangeNeeded)
                 .OnEntryFromAsync(ProjectTriggers.Reopen, OnEntryFromReopened)
                 ;
@@ -275,6 +275,12 @@ namespace PAP.Web.Shared.Projects
         public bool InActive() => machine.IsInState(ProjectStatus.Approved);
 
         public bool InDraft() => machine.IsInState(ProjectStatus.Draft);
+
+        public bool HasAnyRequests()
+        {
+            var project = projectManager.Get(_projectId)!;
+            return project.DataRequests.Any() || project.MaterialRequests.Any() || project.MaterialListRequests.Any();
+        }
 
         public bool Reopened() => projectManager.Get(_projectId)!.Timeline.Any(t => t.Status == ProjectStatus.Completed);
 

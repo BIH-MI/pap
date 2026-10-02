@@ -1,0 +1,120 @@
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+// 
+//     http://www.apache.org/licenses/LICENSE-2.0
+// 
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+using System.Security.Claims;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.EntityFrameworkCore;
+using Moq;
+using PAP.Domain.DAL;
+using PAP.Domain.Models.PAP.Files;
+using PAP.Domain.Models.PAP.Request;
+using PAP.Domain.Models.PAP.User;
+using PAP.Web.Shared.Authorization;
+using PAP.Web.Shared.Projects;
+
+namespace PAP.Web.Test.Shared.Projects
+{
+    public class ProjectActionEvaluatorTests
+    {
+        [Theory]
+        [InlineData("first@example.test", true)]
+        [InlineData("second@example.test", true)]
+        [InlineData("outsider@example.test", false)]
+        public async Task ExternalDraft_CoordinatorsCanSubmitWithoutRequestUpdatePermission(string email, bool expected)
+        {
+            await using var context = new PAPContext(new DbContextOptionsBuilder<PAPContext>()
+                .UseInMemoryDatabase(Guid.NewGuid().ToString()).Options, null!);
+            var project = new Project
+            {
+                PublicID = "draft-1", Name = "External", Tenant = "tenant", Status = ProjectStatus.Draft,
+                Requester = new Person("external", "external@example.test")
+                {
+                    FirstName = "External", LastName = "Requester", PrincipalType = PrincipalType.ServicePrincipal
+                },
+                PrimaryCoordinator = new Person("first", "first@example.test") { FirstName = "First", LastName = "Coordinator" },
+                SecondaryCoordinator = new Person("second", "second@example.test") { FirstName = "Second", LastName = "Coordinator" },
+                DataRequests = [new DataRequest { DataDescription = "Requested data", Status = RequestStatus.Requested }]
+            };
+            context.Projects.Add(project);
+            await context.SaveChangesAsync();
+
+            var auth = new Mock<IAuthorizationService>();
+            auth.Setup(x => x.AuthorizeAsync(It.IsAny<ClaimsPrincipal>(), It.IsAny<object>(), It.IsAny<IEnumerable<IAuthorizationRequirement>>()))
+                .ReturnsAsync((ClaimsPrincipal _, object _, IEnumerable<IAuthorizationRequirement> requirements) =>
+                    requirements.OfType<PermissionRequirement>().Any(r => r.Permission == PAPPermissions.UpdateAllStatus)
+                        ? AuthorizationResult.Success() : AuthorizationResult.Failed());
+            var manager = new ProjectManager(new ProjectStore(context));
+            var machine = new ProjectMachine(manager, null!, null!, null!, null!, null!, null!, null!);
+            var evaluator = new ProjectActionEvaluator(manager, machine, auth.Object);
+            var user = new ClaimsPrincipal(new ClaimsIdentity([new Claim(ClaimTypes.Name, email)], "Test"));
+
+            Assert.Equal(expected, await evaluator.CanExecuteStatusTransitionAsync(
+                project.ID, user, ProjectMachine.ProjectTriggers.BeginReview));
+        }
+
+        [Theory]
+        [InlineData("none", false)]
+        [InlineData("data", true)]
+        [InlineData("material", true)]
+        [InlineData("material-list", true)]
+        public async Task Draft_CanOnlyBeSubmittedWithARequest(string requestType, bool expected)
+        {
+            await using var context = new PAPContext(new DbContextOptionsBuilder<PAPContext>()
+                .UseInMemoryDatabase(Guid.NewGuid().ToString()).Options, null!);
+            var requester = new Person("requester", "requester@example.test")
+            {
+                FirstName = "Test", LastName = "Requester"
+            };
+            var project = new Project
+            {
+                PublicID = "draft-1", Name = "Test", Tenant = "tenant", Status = ProjectStatus.Draft,
+                Requester = requester
+            };
+            context.Projects.Add(project);
+            switch (requestType)
+            {
+                case "data":
+                    project.DataRequests.Add(new DataRequest { DataDescription = "Requested data" });
+                    break;
+                case "material":
+                    project.MaterialRequests.Add(new MaterialRequest
+                    {
+                        Material = new Material { Name = "Sample", Description = "Sample" }
+                    });
+                    break;
+                case "material-list":
+                    project.MaterialListRequests.Add(new MaterialListRequest
+                    {
+                        File = new PAPFile
+                        {
+                            FileName = "samples.csv", ContentType = "text/csv", Content = [1],
+                            UploaderPerson = requester, Project = project
+                        }
+                    });
+                    break;
+            }
+            await context.SaveChangesAsync();
+
+            var manager = new ProjectManager(new ProjectStore(context));
+            var machine = new ProjectMachine(manager, null!, null!, null!, null!, null!, null!, null!);
+            Assert.True(machine.InitializeMachine(project.ID));
+            Assert.Equal(expected, machine.IstriggerAllowed(ProjectMachine.ProjectTriggers.BeginReview));
+            Assert.Equal(expected, machine.GetPermittedTriggers().Contains(ProjectMachine.ProjectTriggers.BeginReview));
+
+            if (!expected)
+            {
+                await Assert.ThrowsAsync<InvalidOperationException>(() => machine.SetTriggerAsync(ProjectMachine.ProjectTriggers.BeginReview));
+                Assert.Equal(ProjectStatus.Draft, project.Status);
+            }
+        }
+    }
+}

@@ -13,7 +13,6 @@
 using System.Security.Claims;
 using Microsoft.AspNetCore.Authorization;
 using PAP.Domain.Models.PAP.Request;
-using PAP.Domain.Models.PAP.User;
 using PAP.Web.Models.GitLab;
 using PAP.Web.Models.RedCap;
 using PAP.Web.Models.ViewModels.Project;
@@ -51,8 +50,7 @@ namespace PAP.Web.Services.ExternalDataService
                 return null;
 
             var tenant = await tenants.GetByIdAsync(project.Tenant);
-            if (project.Requester.PrincipalType == PrincipalType.ServicePrincipal
-                || (tenant?.Name != TenantManager.TENANT_DIZ && tenant?.Name != TenantManager.TENANT_BIODIZ))
+            if (tenant?.Name != TenantManager.TENANT_DIZ && tenant?.Name != TenantManager.TENANT_BIODIZ)
                 return null;
             var dataRequests = await requests.GetDataRequestsForProjectAsync(projectId);
             var latest = dataRequests.OrderByDescending(r => r.ID).FirstOrDefault();

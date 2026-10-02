@@ -75,7 +75,8 @@ namespace PAP.Web.Shared.Projects
                 var allowed = trigger switch
                 {
                     ProjectMachine.ProjectTriggers.BeginReview =>
-                        canUpdateRequests && (isRequester || (isCoordinator && requesterIsServicePrincipal)),
+                        (canUpdateRequests && isRequester)
+                        || (canUpdateAllStatus && isCoordinator && requesterIsServicePrincipal),
                     ProjectMachine.ProjectTriggers.Reopen =>
                         canUpdateRequests && isRequester,
                     _ => canUpdateAllStatus && isCoordinator

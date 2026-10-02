@@ -12,6 +12,7 @@
 
 using AutoMapper;
 using PAP.Domain.Models.PAP.Request;
+using PAP.Domain.Models.PAP.User;
 using PAP.Web.Extensions;
 using PAP.Web.Models.GitLab;
 using PAP.Web.Models.RedCap;
@@ -185,6 +186,9 @@ namespace PAP.Web.Models.Profiles
         public ProjectRecord Convert(DataRequest src, ProjectRecord dest, ResolutionContext context)
         {
             var desc = string.IsNullOrEmpty(src.Project.Description) ? string.Empty : src.Project.Description;
+            var external = src.Project.Requester.PrincipalType == PrincipalType.ServicePrincipal;
+            var primaryCoordinator = src.Project.PrimaryCoordinator;
+            var secondaryCoordinator = src.Project.SecondaryCoordinator;
 
             return new ProjectRecord
             {
@@ -195,11 +199,15 @@ namespace PAP.Web.Models.Profiles
                 short_desc = desc.Length > 255 ? "Siehe Beschreibung!" : desc,
                 desc = desc.Length <= 255 ? "" : desc,
 
-                contact_pi_email = src.Project.SuperiorEmail ?? src.Project.Requester.Email,
-                contact_pi = src.Project.SuperiorEmail ?? src.Project.Requester.FullName,
+                contact_pi_email = external ? (string.IsNullOrWhiteSpace(src.Project.SuperiorEmail) ? "" : src.Project.SuperiorEmail)
+                    : src.Project.SuperiorEmail ?? src.Project.Requester.Email,
+                contact_pi = external ? src.Project.Superior ?? ""
+                    : src.Project.SuperiorEmail ?? src.Project.Requester.FullName,
                 org_other = src.Project.Centrum != null ? src.Project.Centrum.Name : src.Project.CentrumOther ?? "",
-                contact_email = src.Project.Requester.Email,
-                contact = src.Project.Requester.FullName,
+                contact_email = external ? primaryCoordinator?.Email ?? "" : src.Project.Requester.Email,
+                contact = external ? primaryCoordinator?.FullName ?? "" : src.Project.Requester.FullName,
+                contact2_email = external ? secondaryCoordinator?.Email ?? "" : "",
+                contact2 = external ? secondaryCoordinator?.FullName ?? "" : "",
 
                 // Datenschutz & Ethik
                 legal_basis_other = string.IsNullOrEmpty(src.Project.LegalBasisOther)

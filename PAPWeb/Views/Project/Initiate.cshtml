@@ -20,6 +20,8 @@
 <div class="container py-4 ">
     <partial name="_HeadingBanner" model="@(Localizer["ChooseRequestKind"].Value)">
 
+        <partial name="_Callout" model="@(Localizer["PageInfoInitiateRequest"]?.ToString())" view-data='@(new ViewDataDictionary(ViewData) { { "calloutType", "info" } })' />
+
         <div class="row row-cols-1 row-cols-md-3 g-4">
             @if (tenants!.Any(t => t == TenantManager.TENANT_DIZ))
             {

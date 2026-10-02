@@ -331,7 +331,8 @@ namespace PAP.Web.Shared.Projects
             if (string.IsNullOrEmpty(petname)) return false;
             petname = petname.ToLower();
 
-            return await Projects.AnyAsync(p => p.PetName == petname && p.ID != id, cancellationToken: cancellationToken);
+            return await Projects.AnyAsync(p => p.PetName != null && p.PetName.ToLower() == petname && p.ID != id,
+                cancellationToken: cancellationToken);
         }
 
         public async Task SetPetnameAsync(int projectId, string petname,

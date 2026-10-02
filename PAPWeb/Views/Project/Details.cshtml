@@ -114,6 +114,14 @@
 
                     <partial name="Shared/_projectActions" model="Model.Actions" view-data="ViewData"></partial>
 
+                    @if (projectmachine.InDraft() && !projectmachine.HasAnyRequests()
+                        && ((canCreateRequest && isRequester) || (Model.Requester.IsServicePrincipal && canUpdateProject)))
+                    {
+                        <div class="bd-callout bd-callout-warning mt-3 mb-3">
+                            @Localizer["SubmitRequiresRequest"]
+                        </div>
+                    }
+
                     @if (canUpdateProject && projectmachine.InReview())
                     {
                         if (string.IsNullOrEmpty(Model.PrimaryCoordinatorFullname) && string.IsNullOrEmpty(Model.SecondaryCoordinatorFullName))

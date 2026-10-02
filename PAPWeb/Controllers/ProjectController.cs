@@ -32,7 +32,6 @@ using PAP.Web.Shared.Person;
 using PAP.Web.Shared.Projects;
 using PAP.Web.Shared.Tenant;
 using PAP.Web.Shared.User;
-using System.Text.RegularExpressions;
 
 namespace PAP.Web.Controllers
 {
@@ -488,8 +487,7 @@ namespace PAP.Web.Controllers
             PetName = PetName.ToLower();
 
             // validate format: max 20 letters, a-z, 0-9, -
-            var regex = PetnameRegex();
-            if (!regex.IsMatch(PetName))
+            if (!ProjectPetName.IsValid(PetName))
             {
                 return Json(validationLocalizer["PetNameFormat"].Value);
             }
@@ -517,7 +515,5 @@ namespace PAP.Web.Controllers
             }
         }
 
-        [GeneratedRegex("^[a-z0-9-]{1,20}$")]
-        private static partial Regex PetnameRegex();
     }
 }
