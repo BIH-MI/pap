@@ -312,6 +312,9 @@ namespace PAP.Web.Controllers
             }
 
             var model = mapper.Map<DetailsProjectViewModel>(project);
+            ViewData["StatusTimelineId"] = project!.Timeline
+                .OrderByDescending(x => x.CreationDate).ThenByDescending(x => x.ID)
+                .Select(x => x.ID).FirstOrDefault();
             model.Actions = await projectActionEvaluator.EvaluateAsync(id, User);
             return View(nameof(Details), model);
         }
@@ -401,26 +404,24 @@ namespace PAP.Web.Controllers
             [FromServices] ProjectMachine projectMachine,
             [FromServices] ProjectActionEvaluator projectActionEvaluator)
         {
-            if (!await projectActionEvaluator.CanExecuteStatusTransitionAsync(id, User, model.Trigger))
+            var result = await projectManager.TryChangeStatusAsync(id, model, User,
+                projectMachine, projectActionEvaluator, HttpContext.RequestAborted);
+            return result.Outcome switch
             {
-                this.AddNotification(localizer["StatusChangeInvalid"], NotificationType.Warning);
-                return RedirectToAction(nameof(Details), new { id });
-            }
+                ProjectStatusChangeOutcome.Changed => StatusChangeResponse(true, localizer["StatusChanged"], id),
+                ProjectStatusChangeOutcome.Conflict => StatusChangeResponse(false,
+                    ProjectStatusConflict.Describe(result.CurrentStatus!.Value, result.LastChange, localizer), id),
+                ProjectStatusChangeOutcome.NotAllowed => StatusChangeResponse(false,
+                    ProjectStatusConflict.NotAllowed(result.CurrentStatus!.Value, localizer), id),
+                _ => NotFound()
+            };
+        }
 
-            projectMachine.InitializeMachine(id);
-
-            if (projectMachine.IstriggerAllowed(model.Trigger))
-            {
-                await projectMachine.SetTriggerAsync(model.Trigger);
-
-                await projectManager.AddTimeLineEntry(id, projectMachine.GetStatus(), User.Identity!.Name!, model.Comment!);
-
-                this.AddNotification(localizer["StatusChanged"], NotificationType.Success);
-
-                return RedirectToAction("Details", new { id });
-            }
-
-            this.AddNotification(localizer["StatusChangeInvalid"], NotificationType.Warning);
+        private ActionResult StatusChangeResponse(bool success, string message, int id)
+        {
+            this.AddNotification(message, success ? NotificationType.Success : NotificationType.Warning);
+            if (Request.Headers.XRequestedWith == "XMLHttpRequest")
+                return Json(new { success, message });
             return RedirectToAction(nameof(Details), new { id });
         }
 

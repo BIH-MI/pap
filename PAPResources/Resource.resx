@@ -1020,6 +1020,15 @@
   <data name="StatusChanged" xml:space="preserve">
     <value>Der Status wurde erfolgreich geändert.</value>
   </data>
+  <data name="StatusChangeConflict" xml:space="preserve">
+    <value>Der Statuswechsel wurde nicht ausgeführt. {0} hat den Status am {1} bereits auf „{2}“ geändert. Bitte prüfen Sie den aktuellen Stand.</value>
+  </data>
+  <data name="StatusChangeConflictUnknownActor" xml:space="preserve">
+    <value>Der Statuswechsel wurde nicht ausgeführt, da der Antrag zwischenzeitlich geändert wurde. Aktueller Status: {0}. Bitte prüfen Sie den aktuellen Stand.</value>
+  </data>
+  <data name="StatusChangeNotAllowed" xml:space="preserve">
+    <value>Der gewünschte Statuswechsel ist im aktuellen Status „{0}“ nicht erlaubt. Bitte prüfen Sie Ihre Berechtigungen und die Voraussetzungen für diese Aktion.</value>
+  </data>
   <data name="Attachments" xml:space="preserve">
     <value>Anlagen</value>
   </data>

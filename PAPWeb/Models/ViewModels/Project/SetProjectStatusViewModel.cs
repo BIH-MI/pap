@@ -11,6 +11,7 @@
 // limitations under the License.
 
 using static PAP.Web.Shared.Projects.ProjectMachine;
+using PAP.Domain.Models.PAP.Request;
 
 namespace PAP.Web.Models.ViewModels.Project
 {
@@ -18,5 +19,7 @@ namespace PAP.Web.Models.ViewModels.Project
     {
         public ProjectTriggers Trigger { get; set; }
         public string? Comment { get; set; }
+        public ProjectStatus? ExpectedStatus { get; set; }
+        public int? ExpectedTimelineId { get; set; }
     }
 }

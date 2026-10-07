@@ -5146,6 +5146,24 @@ namespace PAP.Resources {
         }
         
         /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Der Statuswechsel wurde nicht ausgeführt. {0} hat den Status am {1} bereits auf „{2}“ geändert. Bitte prüfen Sie den aktuellen Stand. ähnelt.
+        /// </summary>
+        public static string StatusChangeConflict {
+            get {
+                return ResourceManager.GetString("StatusChangeConflict", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Der Statuswechsel wurde nicht ausgeführt, da der Antrag zwischenzeitlich geändert wurde. Aktueller Status: {0}. Bitte prüfen Sie den aktuellen Stand. ähnelt.
+        /// </summary>
+        public static string StatusChangeConflictUnknownActor {
+            get {
+                return ResourceManager.GetString("StatusChangeConflictUnknownActor", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Der Status wurde erfolgreich geändert. ähnelt.
         /// </summary>
         public static string StatusChanged {
@@ -5163,6 +5181,15 @@ namespace PAP.Resources {
             }
         }
         
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Der gewünschte Statuswechsel ist im aktuellen Status „{0}“ nicht erlaubt. Bitte prüfen Sie Ihre Berechtigungen und die Voraussetzungen für diese Aktion. ähnelt.
+        /// </summary>
+        public static string StatusChangeNotAllowed {
+            get {
+                return ResourceManager.GetString("StatusChangeNotAllowed", resourceCulture);
+            }
+        }
+
         /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Straße ähnelt.
         /// </summary>

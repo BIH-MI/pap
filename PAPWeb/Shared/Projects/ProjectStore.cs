@@ -407,6 +407,34 @@ namespace PAP.Web.Shared.Projects
             return await SaveChangesAsync();
         }
 
+        public async Task<ProjectStatusChangeResult> ExecuteStatusChangeAsync(
+            int projectId,
+            Func<Project, ProjectTimeline?, Task<ProjectStatusChangeResult>> changeStatus,
+            CancellationToken cancellationToken = default)
+        {
+            await using var transaction = await Context.Database.BeginTransactionAsync(cancellationToken);
+            // Keep the lock until both the status and its timeline entry have been committed.
+            if (Context.Database.IsNpgsql())
+                await Context.Database.ExecuteSqlInterpolatedAsync(
+                    $"SELECT 1 FROM \"PAP\".\"Projects\" WHERE \"ID\" = {projectId} FOR UPDATE", cancellationToken);
+
+            var project = await GetInternalAsync(projectId, cancellationToken);
+            if (project is null)
+                return new(ProjectStatusChangeOutcome.NotFound);
+
+            await Context.Entry(project).ReloadAsync(cancellationToken);
+            var lastChange = await Context.ProjectTimeline.AsNoTracking().Include(x => x.Person)
+                .Where(x => x.Project.ID == projectId)
+                .OrderByDescending(x => x.CreationDate).ThenByDescending(x => x.ID)
+                .FirstOrDefaultAsync(cancellationToken);
+
+            var result = await changeStatus(project, lastChange);
+            if (result.Outcome == ProjectStatusChangeOutcome.Changed)
+                await transaction.CommitAsync(cancellationToken);
+
+            return result;
+        }
+
         public async Task<bool> AddCoordinatorAsync(
             int projectId,
             int personId,

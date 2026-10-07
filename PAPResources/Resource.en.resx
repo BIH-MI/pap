@@ -1002,6 +1002,15 @@
   <data name="StatusChanged" xml:space="preserve">
     <value>The status has been successfully changed.</value>
   </data>
+  <data name="StatusChangeConflict" xml:space="preserve">
+    <value>The status change was not performed. {0} already changed the status to "{2}" on {1}. Please review the current state.</value>
+  </data>
+  <data name="StatusChangeConflictUnknownActor" xml:space="preserve">
+    <value>The status change was not performed because the project has changed in the meantime. Current status: {0}. Please review the current state.</value>
+  </data>
+  <data name="StatusChangeNotAllowed" xml:space="preserve">
+    <value>The requested status change is not allowed in the current status "{0}". Please check your permissions and the prerequisites for this action.</value>
+  </data>
   <data name="Attachments" xml:space="preserve">
     <value>Attachments</value>
   </data>

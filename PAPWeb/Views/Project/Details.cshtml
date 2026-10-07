@@ -386,6 +386,8 @@
 
                     <form id="triggerform" asp-controller="Project" asp-action="SetStatus" asp-route-id=@Model.ID method="post">
                         <input type="hidden" id="Trigger" name="Trigger" value="">
+                        <input type="hidden" name="ExpectedStatus" value="@Model.Status">
+                        <input type="hidden" name="ExpectedTimelineId" value="@ViewData["StatusTimelineId"]">
                         <div class="modal-body">
                         @Localizer["ModalStatusQuestion"]
                         <div class="form-floating mb-3">
@@ -455,7 +457,6 @@
                         },
                         async: true,
                         success: function (result) {
-                            $.fn.Inform('@Localizer["Success"]', '@Localizer["SuccessStatusChanged"]', "success");
                             location.reload(false);
                         },
                         error: function () {

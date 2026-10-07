@@ -11,6 +11,8 @@
 // limitations under the License.
 
 using Microsoft.EntityFrameworkCore;
+using System.Security.Claims;
+using PAP.Web.Models.ViewModels.Project;
 using PAP.Domain.DAL;
 using PAP.Domain.Models.Identity;
 using PAP.Domain.Models.PAP.Committee;
@@ -125,6 +127,34 @@ namespace PAP.Web.Shared.Projects
         public async Task<int> SetStatus(int projectId, ProjectStatus status)
         {
             return await Store.SetStatus(projectId, status);
+        }
+
+        public Task<ProjectStatusChangeResult> TryChangeStatusAsync(
+            int projectId,
+            SetProjectStatusViewModel expected,
+            ClaimsPrincipal user,
+            ProjectMachine machine,
+            ProjectActionEvaluator evaluator,
+            CancellationToken cancellationToken = default)
+        {
+            // Method parameters avoid circular constructor dependencies on this manager.
+            return Store.ExecuteStatusChangeAsync(projectId, async (project, lastChange) =>
+            {
+                if (ProjectStatusConflict.IsStale(expected, project.Status, lastChange?.ID ?? 0))
+                    return new(ProjectStatusChangeOutcome.Conflict, project.Status, lastChange);
+
+                if (!await evaluator.CanExecuteStatusTransitionAsync(projectId, user, expected.Trigger, cancellationToken))
+                    return new(ProjectStatusChangeOutcome.NotAllowed, project.Status);
+
+                if (!machine.InitializeMachine(projectId) || !machine.IstriggerAllowed(expected.Trigger))
+                    return new(ProjectStatusChangeOutcome.NotAllowed, project.Status);
+
+                cancellationToken.ThrowIfCancellationRequested();
+                await machine.SetTriggerAsync(expected.Trigger);
+                await Store.AddTimeLineEntry(projectId, machine.GetStatus(), user.Identity!.Name!,
+                    expected.Comment ?? string.Empty, cancellationToken);
+                return new(ProjectStatusChangeOutcome.Changed, machine.GetStatus());
+            }, cancellationToken);
         }
 
         public async Task<bool> AddCoordinatorAsync(int projectId, int personId, bool isPrimary)
