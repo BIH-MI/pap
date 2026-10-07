@@ -2061,6 +2061,9 @@
   <data name="RetryRedCapTransfer" xml:space="preserve">
     <value>REDCap-Übertragung erneut versuchen</value>
   </data>
+  <data name="TransferToRedCap" xml:space="preserve">
+    <value>An REDCap übertragen</value>
+  </data>
   <data name="RetryGitLabTransfer" xml:space="preserve">
     <value>GitLab-Datenanfrage erneut senden</value>
   </data>

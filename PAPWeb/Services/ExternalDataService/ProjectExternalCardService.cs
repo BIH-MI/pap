@@ -13,6 +13,7 @@
 using System.Security.Claims;
 using Microsoft.AspNetCore.Authorization;
 using PAP.Domain.Models.PAP.Request;
+using PAP.Domain.Models.PAP.User;
 using PAP.Web.Models.GitLab;
 using PAP.Web.Models.RedCap;
 using PAP.Web.Models.ViewModels.Project;
@@ -61,9 +62,13 @@ namespace PAP.Web.Services.ExternalDataService
             {
                 ProjectId = projectId, Target = target, RecordId = hasher.HashInt(projectId),
                 CanManage = canManage, Outcome = outcome,
+                ManualRedCapTransfer = target == ProjectTransferTarget.RedCap
+                    && project.Requester.PrincipalType == PrincipalType.ServicePrincipal,
                 PrerequisiteSatisfied = target != ProjectTransferTarget.GitLab,
-                TransferApplicable = project.Status == ProjectStatus.Approved
-                    && (target == ProjectTransferTarget.RedCap || dataRequests.Count > 1)
+                TransferApplicable = ProjectExternalTransferService.IsTransferStatusAllowed(project.Status, target)
+                    && (target == ProjectTransferTarget.RedCap
+                        ? project.Requester.PrincipalType != PrincipalType.ServicePrincipal || project.Assigned
+                        : dataRequests.Count > 1)
             };
 
             try

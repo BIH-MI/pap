@@ -206,9 +206,9 @@ namespace PAP.Web.Models.Profiles
                 desc = desc.Length <= 255 ? "" : desc,
 
                 contact_pi_email = external ? (hasExternalPi ? src.Project.SuperiorEmail! : primaryCoordinator?.Email ?? "")
-                    : src.Project.SuperiorEmail ?? src.Project.Requester.Email,
+                    : src.Project.RequesterIsPI ? src.Project.Requester.Email : src.Project.SuperiorEmail ?? "",
                 contact_pi = external ? (hasExternalPi ? src.Project.Superior! : primaryCoordinator?.FullName ?? "")
-                    : src.Project.SuperiorEmail ?? src.Project.Requester.FullName,
+                    : src.Project.RequesterIsPI ? src.Project.Requester.FullName : src.Project.Superior ?? "",
                 org_other = src.Project.Centrum != null ? src.Project.Centrum.Name : src.Project.CentrumOther ?? "",
                 contact_email = external ? primaryCoordinator?.Email ?? "" : src.Project.Requester.Email,
                 contact = external ? primaryCoordinator?.FullName ?? "" : src.Project.Requester.FullName,

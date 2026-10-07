@@ -436,7 +436,7 @@ namespace PAP.Web.Controllers
                 return NotFound();
             if (!await cards.CanManageAsync(project, User))
                 return Forbid();
-            if (project.Status != ProjectStatus.Approved || !Enum.IsDefined(target) || !ModelState.IsValid)
+            if (!ProjectExternalTransferService.IsTransferStatusAllowed(project.Status, target) || !ModelState.IsValid)
                 return BadRequest();
 
             var outcome = await transfers.TransferAsync(id, target);

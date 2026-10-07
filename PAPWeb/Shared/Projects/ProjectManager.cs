@@ -129,7 +129,7 @@ namespace PAP.Web.Shared.Projects
             return await Store.SetStatus(projectId, status);
         }
 
-        public Task<ProjectStatusChangeResult> TryChangeStatusAsync(
+        public async Task<ProjectStatusChangeResult> TryChangeStatusAsync(
             int projectId,
             SetProjectStatusViewModel expected,
             ClaimsPrincipal user,
@@ -138,7 +138,7 @@ namespace PAP.Web.Shared.Projects
             CancellationToken cancellationToken = default)
         {
             // Method parameters avoid circular constructor dependencies on this manager.
-            return Store.ExecuteStatusChangeAsync(projectId, async (project, lastChange) =>
+            var result = await Store.ExecuteStatusChangeAsync(projectId, async (project, lastChange) =>
             {
                 if (ProjectStatusConflict.IsStale(expected, project.Status, lastChange?.ID ?? 0))
                     return new(ProjectStatusChangeOutcome.Conflict, project.Status, lastChange);
@@ -155,6 +155,11 @@ namespace PAP.Web.Shared.Projects
                     expected.Comment ?? string.Empty, cancellationToken);
                 return new(ProjectStatusChangeOutcome.Changed, machine.GetStatus());
             }, cancellationToken);
+
+            // The store has committed and released the project lock before external I/O.
+            if (result.Outcome == ProjectStatusChangeOutcome.Changed)
+                await machine.OnStatusChangeCommittedAsync(expected.Trigger);
+            return result;
         }
 
         public async Task<bool> AddCoordinatorAsync(int projectId, int personId, bool isPrimary)

@@ -22,6 +22,7 @@ namespace PAP.Web.Models.ViewModels.Project
         public bool? Exists { get; set; }
         public bool? Transferred { get; set; }
         public bool TransferApplicable { get; set; }
+        public bool ManualRedCapTransfer { get; set; }
         public bool CanManage { get; set; }
         public bool PrerequisiteSatisfied { get; set; } = true;
         public bool StatusUnavailable { get; set; }

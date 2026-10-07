@@ -72,7 +72,10 @@
                     <input type="hidden" name="target" value="@Model.Target" />
                     <button type="submit" class="btn btn-outline-secondary">
                         <span class="spinner-border spinner-border-sm d-none" aria-hidden="true"></span>
-                        @Localizer[redcap ? "RetryRedCapTransfer" : "RetryGitLabTransfer"]
+                        @Localizer[redcap
+                            ? (Model.ManualRedCapTransfer && Model.Outcome != ProjectTransferOutcome.Failed
+                                ? "TransferToRedCap" : "RetryRedCapTransfer")
+                            : "RetryGitLabTransfer"]
                     </button>
                 </form>
             }

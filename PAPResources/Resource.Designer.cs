@@ -5515,6 +5515,15 @@ namespace PAP.Resources {
         }
         
         /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die An REDCap übertragen ähnelt.
+        /// </summary>
+        public static string TransferToRedCap {
+            get {
+                return ResourceManager.GetString("TransferToRedCap", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Zwei-Faktor Authentifizierung ähnelt.
         /// </summary>
         public static string TwoFactorAuthentication {

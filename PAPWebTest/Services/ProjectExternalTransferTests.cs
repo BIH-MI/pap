@@ -11,6 +11,9 @@
 // limitations under the License.
 
 using AutoMapper;
+using Microsoft.Data.Sqlite;
+using Microsoft.AspNetCore.Authorization;
+using System.Security.Claims;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Logging.Abstractions;
@@ -98,7 +101,9 @@ namespace PAP.Web.Test.Services
         [Fact]
         public async Task RepeatedTransfer_CreatesOneRecordAndOneCommentForLatestRequest()
         {
+            await service.TransferAsync(project.ID, ProjectTransferTarget.RedCap);
             await service.TransferApprovedAsync(project.ID);
+            await service.TransferAsync(project.ID, ProjectTransferTarget.RedCap);
             await service.TransferApprovedAsync(project.ID);
             redcap.Verify(x => x.CreateProjectAsync(It.IsAny<ProjectRecord>()), Times.Once);
             Assert.Contains("<!-- pap-datarequest:hash:20 -->", Assert.Single(comments));
@@ -108,6 +113,7 @@ namespace PAP.Web.Test.Services
         [Fact]
         public async Task NewDataRequest_ProducesNewCommentWithoutOverwritingRedCap()
         {
+            await service.TransferAsync(project.ID, ProjectTransferTarget.RedCap);
             await service.TransferApprovedAsync(project.ID);
             context.Set<DataRequest>().Add(new() { ID = 30, Project = project, DataDescription = "Follow-up", Status = RequestStatus.Requested });
             await context.SaveChangesAsync();
@@ -144,7 +150,7 @@ namespace PAP.Web.Test.Services
                 .ThrowsAsync(new HttpRequestException());
             await service.TransferApprovedAsync(project.ID);
             Assert.Empty(comments);
-            Assert.True(recordExists);
+            Assert.False(recordExists);
             Assert.Equal(ProjectStatus.Approved, project.Status);
         }
 
@@ -154,7 +160,9 @@ namespace PAP.Web.Test.Services
             project.Files.Add(new PAPFile { FileName = "ethics.pdf", Content = [1], FileType = FileType.EthicsCommittee });
             redcap.As<IExternalFileUploadService>().Setup(x => x.UploadFileAsync("hash", It.IsAny<string>(), It.IsAny<byte[]>(), It.IsAny<string>()))
                 .ThrowsAsync(new HttpRequestException());
+            await service.TransferAsync(project.ID, ProjectTransferTarget.RedCap);
             await service.TransferApprovedAsync(project.ID);
+            await service.TransferAsync(project.ID, ProjectTransferTarget.RedCap);
             await service.TransferApprovedAsync(project.ID);
             redcap.As<IExternalFileUploadService>().Verify(x => x.UploadFileAsync("hash", "ethics_clearance_upload2", It.IsAny<byte[]>(), "ethics.pdf"), Times.Once);
             Assert.Single(comments);
@@ -174,7 +182,7 @@ namespace PAP.Web.Test.Services
         }
 
         [Fact]
-        public async Task ServicePrincipal_TransfersOnApproval()
+        public async Task ServicePrincipal_TransfersOnlyManually()
         {
             project.Requester.PrincipalType = PrincipalType.ServicePrincipal;
             project.PetName = "Bad Name/2026";
@@ -185,7 +193,10 @@ namespace PAP.Web.Test.Services
                 org_other = "", legal_basis_other = "", financing_other = "", scope_other = "",
                 type_other = "", data_categories_other = "", contact_pi_email = "coord1@charite.de"
             });
+            await service.TransferSubmittedAsync(project.ID);
             await service.TransferApprovedAsync(project.ID);
+            Assert.False(recordExists);
+            await service.TransferAsync(project.ID, ProjectTransferTarget.RedCap);
             Assert.True(recordExists);
             Assert.Single(comments);
             Assert.Equal("bad-name-2026", project.PetName);
@@ -342,18 +353,148 @@ namespace PAP.Web.Test.Services
         }
 
         [Fact]
-        public async Task ReviewEntry_DoesNotTransfer_ApprovalDoes()
+        public async Task InternalReviewEntry_TransfersToRedCap_ApprovalOnlyPostsGitLabComment()
         {
             project.Status = ProjectStatus.Draft;
             var machine = new ProjectMachine(projects, requests, Mock.Of<IEmailService>(), null!, null!, tenants, service, null!);
             Assert.True(machine.InitializeMachine(project.ID));
             await machine.SubmitDraftAsync();
-            Assert.False(recordExists);
+            Assert.True(recordExists);
             Assert.Empty(comments);
             await machine.AcceptRequestAsync();
             Assert.True(recordExists);
             Assert.Single(comments);
             Assert.Equal(ProjectStatus.Approved, project.Status);
+            redcap.Verify(x => x.CreateProjectAsync(It.IsAny<ProjectRecord>()), Times.Once);
+        }
+
+        [Fact]
+        public async Task ExternalReviewEntry_DoesNotAutomaticallyTransferToRedCap()
+        {
+            project.Requester.PrincipalType = PrincipalType.ServicePrincipal;
+            project.Status = ProjectStatus.Draft;
+            var machine = new ProjectMachine(projects, requests, Mock.Of<IEmailService>(), null!, null!, tenants, service, null!);
+            Assert.True(machine.InitializeMachine(project.ID));
+
+            await machine.SubmitDraftAsync();
+
+            Assert.Equal(ProjectStatus.Review, project.Status);
+            redcap.Verify(x => x.CreateProjectAsync(It.IsAny<ProjectRecord>()), Times.Never);
+            Assert.Empty(comments);
+        }
+
+        [Theory]
+        [InlineData(ProjectStatus.Review)]
+        [InlineData(ProjectStatus.InCommittee)]
+        [InlineData(ProjectStatus.Approved)]
+        public async Task ExternalProject_ManualRedCapTransferAllowedInSubmittedStates(ProjectStatus status)
+        {
+            project.Status = status;
+            project.Requester.PrincipalType = PrincipalType.ServicePrincipal;
+            mapper.Setup(x => x.Map<ProjectRecord>(It.IsAny<object>())).Returns(new ProjectRecord
+            {
+                record_id = "hash", title = "Test", akronym = "test", short_desc = "Test description",
+                contact_email = "coord1@charite.de", contact2_email = "coord2@charite.de", contact_pi_email = "coord1@charite.de",
+                org_other = "", legal_basis_other = "", financing_other = "", scope_other = "", type_other = "", data_categories_other = ""
+            });
+
+            Assert.Equal(ProjectTransferOutcome.Transferred, await service.TransferAsync(project.ID, ProjectTransferTarget.RedCap));
+            Assert.Empty(comments);
+        }
+
+        [Fact]
+        public async Task ExternalProject_RequiresBothCoordinatorsBeforeManualTransfer()
+        {
+            project.Status = ProjectStatus.Review;
+            project.Requester.PrincipalType = PrincipalType.ServicePrincipal;
+            project.SecondaryCoordinator = null;
+
+            Assert.Equal(ProjectTransferOutcome.NotApplicable, await service.TransferAsync(project.ID, ProjectTransferTarget.RedCap));
+            redcap.Verify(x => x.CreateProjectAsync(It.IsAny<ProjectRecord>()), Times.Never);
+        }
+
+        [Fact]
+        public async Task InternalSubmission_OutageDoesNotPreventReview()
+        {
+            project.Status = ProjectStatus.Draft;
+            redcap.As<IExternalRecordLookup>().Setup(x => x.RecordExistsAsync("hash")).ThrowsAsync(new HttpRequestException());
+            var machine = new ProjectMachine(projects, requests, Mock.Of<IEmailService>(), null!, null!, tenants, service, null!);
+            machine.InitializeMachine(project.ID);
+
+            await machine.SubmitDraftAsync();
+
+            Assert.Equal(ProjectStatus.Review, project.Status);
+            Assert.Empty(comments);
+        }
+
+        [Fact]
+        public async Task InternalSubmission_RedCapRunsAfterStatusAndTimelineCommit()
+        {
+            await using var connection = new SqliteConnection("Data Source=:memory:");
+            await connection.OpenAsync();
+            await using var pap = new SqliteTransferContext(new DbContextOptionsBuilder<PAPContext>()
+                .UseSqlite(connection).Options);
+            await pap.Database.EnsureCreatedAsync();
+            var actor = new Person("local", "local@example.test") { FirstName = "Local", LastName = "User" };
+            var submitted = new Project
+            {
+                Name = "Local", PublicID = "local-1", Tenant = "Test", Status = ProjectStatus.Draft,
+                Requester = actor, RequesterIsPI = true, PrimaryCoordinator = actor, SecondaryCoordinator = actor,
+                DataRequests = [new DataRequest { DataDescription = "Data", Status = RequestStatus.Requested }]
+            };
+            pap.Projects.Add(submitted);
+            await pap.SaveChangesAsync();
+            var localProjects = new ProjectManager(new ProjectStore(pap));
+            var localRequests = new RequestManager(new RequestStore(pap));
+            var transfers = new ProjectExternalTransferService(localProjects, localRequests, tenants,
+                mapper.Object, redcap.Object, gitlab.Object, ldap.Object, NullLogger<ProjectExternalTransferService>.Instance);
+            var committedStateObserved = false;
+            redcap.Setup(x => x.CreateProjectAsync(It.IsAny<ProjectRecord>()))
+                .Callback(() =>
+                {
+                    Assert.Null(pap.Database.CurrentTransaction);
+                    Assert.Equal(ProjectStatus.Review, pap.Projects.AsNoTracking().Single().Status);
+                    Assert.Equal(ProjectStatus.Review, pap.ProjectTimeline.AsNoTracking().Single().Status);
+                    committedStateObserved = true;
+                })
+                .ReturnsAsync(new ExternalProjectResult<ProjectRecord> { Success = true, ExternalId = "hash" });
+            var machine = new ProjectMachine(localProjects, localRequests, Mock.Of<IEmailService>(),
+                null!, null!, tenants, transfers, null!);
+            var authorization = new Mock<IAuthorizationService>();
+            authorization.Setup(x => x.AuthorizeAsync(It.IsAny<ClaimsPrincipal>(), It.IsAny<object>(), It.IsAny<IEnumerable<IAuthorizationRequirement>>()))
+                .ReturnsAsync(AuthorizationResult.Success());
+            var evaluator = new ProjectActionEvaluator(localProjects, machine, authorization.Object);
+            var user = new ClaimsPrincipal(new ClaimsIdentity([new Claim(ClaimTypes.Name, actor.Email)], "Test"));
+
+            var result = await localProjects.TryChangeStatusAsync(submitted.ID,
+                new PAP.Web.Models.ViewModels.Project.SetProjectStatusViewModel
+                {
+                    ExpectedStatus = ProjectStatus.Draft, ExpectedTimelineId = 0,
+                    Trigger = ProjectMachine.ProjectTriggers.BeginReview
+                }, user, machine, evaluator);
+
+            Assert.Equal(ProjectStatusChangeOutcome.Changed, result.Outcome);
+            Assert.True(committedStateObserved);
+            redcap.Verify(x => x.CreateProjectAsync(It.IsAny<ProjectRecord>()), Times.Once);
+            Assert.Empty(comments);
+        }
+
+        [Theory]
+        [InlineData(true, "requester@example.test", "Test User")]
+        [InlineData(false, "pi@charite.de", "Research Lead")]
+        public void InternalProject_MapsRequesterOrNamedPi(bool requesterIsPi, string email, string name)
+        {
+            project.RequesterIsPI = requesterIsPi;
+            project.SuperiorEmail = "pi@charite.de";
+            project.Superior = "Research Lead";
+            var configuration = new ConfigurationBuilder().AddInMemoryCollection(new Dictionary<string, string?>
+                { ["Hashing:Salt"] = Convert.ToBase64String([1, 2, 3]) }).Build();
+            var converter = new DataRequestToProjectRecordConverter(new IntHashResolver(new IntHasher(configuration)));
+
+            var record = converter.Convert(project.DataRequests.First(), null!, null!);
+            Assert.Equal(email, record.contact_pi_email);
+            Assert.Equal(name, record.contact_pi);
+            Assert.Equal("requester@example.test", record.contact_email);
         }
 
         [Theory]
@@ -406,6 +547,9 @@ namespace PAP.Web.Test.Services
             project.DataRequests.Single(r => r.ID == 10).Status = RequestStatus.Requested;
             await context.SaveChangesAsync();
 
+            project.Status = ProjectStatus.Review;
+            await service.TransferSubmittedAsync(project.ID);
+            project.Status = ProjectStatus.Approved;
             await service.TransferApprovedAsync(project.ID);
             await service.TransferAsync(project.ID, ProjectTransferTarget.GitLab);
 
@@ -425,6 +569,16 @@ namespace PAP.Web.Test.Services
         {
             context.Dispose();
             identity.Dispose();
+        }
+
+        private sealed class SqliteTransferContext(DbContextOptions<PAPContext> options) : PAPContext(options, null!)
+        {
+            protected override void OnModelCreating(ModelBuilder modelBuilder)
+            {
+                base.OnModelCreating(modelBuilder);
+                modelBuilder.Entity<ProjectTimeline>().Property(x => x.CreationDate)
+                    .HasConversion(x => x.UtcDateTime, x => new DateTimeOffset(x, TimeSpan.Zero));
+            }
         }
     }
 }

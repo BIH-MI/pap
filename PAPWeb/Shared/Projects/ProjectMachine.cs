@@ -301,7 +301,16 @@ namespace PAP.Web.Shared.Projects
 
         public List<ProjectTriggers> GetPermittedTriggers() => [.. machine.PermittedTriggers];
 
-        public async Task SubmitDraftAsync() => await machine.FireAsync(ProjectTriggers.BeginReview);
+        public async Task SubmitDraftAsync()
+        {
+            await machine.FireAsync(ProjectTriggers.BeginReview);
+            await OnStatusChangeCommittedAsync(ProjectTriggers.BeginReview);
+        }
+
+        public Task OnStatusChangeCommittedAsync(ProjectTriggers trigger) =>
+            trigger == ProjectTriggers.BeginReview
+                ? externalTransfers.TransferSubmittedAsync(_projectId)
+                : Task.CompletedTask;
 
         public async Task ChangeDraftAsync() => await machine.FireAsync(ProjectTriggers.ChangedNeeded);
 

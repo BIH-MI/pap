@@ -43,9 +43,23 @@ namespace PAP.Web.Services.ExternalDataService
 
         public async Task TransferApprovedAsync(int projectId)
         {
-            await TransferAsync(projectId, ProjectTransferTarget.RedCap);
             await TransferAsync(projectId, ProjectTransferTarget.GitLab);
         }
+
+        public async Task TransferSubmittedAsync(int projectId)
+        {
+            var project = await projectManager.GetAsync(projectId);
+            if (project?.Status == ProjectStatus.Review
+                && project.Requester.PrincipalType != PrincipalType.ServicePrincipal)
+                await TransferAsync(projectId, ProjectTransferTarget.RedCap);
+        }
+
+        public static bool IsTransferStatusAllowed(ProjectStatus status, ProjectTransferTarget target) => target switch
+        {
+            ProjectTransferTarget.RedCap => status is ProjectStatus.Review or ProjectStatus.InCommittee or ProjectStatus.Approved,
+            ProjectTransferTarget.GitLab => status == ProjectStatus.Approved,
+            _ => false
+        };
 
         public async Task<ProjectTransferOutcome> TransferAsync(int projectId, ProjectTransferTarget target)
         {
@@ -54,7 +68,11 @@ namespace PAP.Web.Services.ExternalDataService
             try
             {
                 var project = await projectManager.GetAsync(projectId);
-                if (project is null || project.Status != ProjectStatus.Approved)
+                if (project is null || !IsTransferStatusAllowed(project.Status, target))
+                    return ProjectTransferOutcome.NotApplicable;
+
+                if (target == ProjectTransferTarget.RedCap
+                    && project.Requester.PrincipalType == PrincipalType.ServicePrincipal && !project.Assigned)
                     return ProjectTransferOutcome.NotApplicable;
 
                 var tenant = await tenantManager.GetByIdAsync(project.Tenant);
@@ -70,20 +88,17 @@ namespace PAP.Web.Services.ExternalDataService
                 if (target == ProjectTransferTarget.GitLab && dataRequests.Count < 2)
                     return ProjectTransferOutcome.NotApplicable;
 
-                switch (target)
+                return target switch
                 {
-                    case ProjectTransferTarget.RedCap:
-                        return await TransferRedCapAsync(project, request);
-                    case ProjectTransferTarget.GitLab:
-                        return await TransferGitLabAsync(request);
-                    default:
-                        throw new ArgumentOutOfRangeException(nameof(target));
-                }
+                    ProjectTransferTarget.RedCap => await TransferRedCapAsync(project, request),
+                    ProjectTransferTarget.GitLab => await TransferGitLabAsync(request),
+                    _ => throw new ArgumentOutOfRangeException(nameof(target)),
+                };
             }
             catch (Exception exception)
             {
-                // External outages must not interrupt approval or its timeline entry.
-                logger.LogError(exception, "{Service} transfer failed for approved project {ProjectId}", target, projectId);
+                // External outages must not interrupt the project workflow.
+                logger.LogError(exception, "{Service} transfer failed for project {ProjectId}", target, projectId);
                 return ProjectTransferOutcome.Failed;
             }
             finally
@@ -104,12 +119,15 @@ namespace PAP.Web.Services.ExternalDataService
             if (string.IsNullOrWhiteSpace(record.short_desc))
                 throw new InvalidOperationException("REDCap import requires a project description or a description document.");
 
+            if (string.IsNullOrWhiteSpace(record.contact_email) || !new EmailAddressAttribute().IsValid(record.contact_email)
+                || string.IsNullOrWhiteSpace(record.contact_pi_email) || !new EmailAddressAttribute().IsValid(record.contact_pi_email))
+                throw new InvalidOperationException("REDCap import requires valid contact and PI email addresses.");
+
             if (project.Requester.PrincipalType == PrincipalType.ServicePrincipal)
             {
                 ValidateContactEmail(record.contact_email, nameof(record.contact_email));
                 ValidateContactEmail(record.contact2_email, nameof(record.contact2_email));
-                if (!string.IsNullOrWhiteSpace(record.contact_pi_email))
-                    ValidateContactEmail(record.contact_pi_email, nameof(record.contact_pi_email));
+                ValidateContactEmail(record.contact_pi_email, nameof(record.contact_pi_email));
 
                 var petName = await projectManager.GetAvailablePetNameAsync(project.PetName ?? project.PublicID, project.ID)
                     ?? throw new InvalidOperationException("No valid REDCap project pet name could be generated.");

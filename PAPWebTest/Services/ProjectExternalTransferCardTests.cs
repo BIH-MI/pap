@@ -89,11 +89,54 @@ namespace PAP.Web.Test.Services
         {
             var cards = CreateCards();
             project.Requester.PrincipalType = PrincipalType.ServicePrincipal;
+            project.Status = ProjectStatus.Review;
 
             var card = await cards.GetAsync(project.ID, ProjectTransferTarget.RedCap, User("coord@example.test"));
 
             Assert.NotNull(card);
             Assert.True(card.CanRetry);
+            Assert.True(card.ManualRedCapTransfer);
+        }
+
+        [Fact]
+        public async Task Cards_ExternalDraftCannotTransferToRedCap()
+        {
+            var cards = CreateCards();
+            project.Requester.PrincipalType = PrincipalType.ServicePrincipal;
+            project.Status = ProjectStatus.Draft;
+            var card = await cards.GetAsync(project.ID, ProjectTransferTarget.RedCap, User("coord@example.test"));
+            Assert.False(card!.CanRetry);
+        }
+
+        [Fact]
+        public async Task Cards_GitLabLinkRemainsVisibleBeforeApproval_WithoutCommentRetry()
+        {
+            var cards = CreateCards();
+            project.Status = ProjectStatus.Review;
+            recordExists = true;
+            var card = await cards.GetAsync(project.ID, ProjectTransferTarget.GitLab, User("coord@example.test"));
+            Assert.True(card!.Visible);
+            Assert.NotNull(card.ProjectUrl);
+            Assert.False(card.CanRetry);
+        }
+
+        [Fact]
+        public async Task AjaxRetry_ExternalProjectCanTransferDuringReview()
+        {
+            var cards = CreateCards();
+            project.Requester.PrincipalType = PrincipalType.ServicePrincipal;
+            project.Status = ProjectStatus.Review;
+            mapper.Setup(x => x.Map<PAP.Web.Models.RedCap.ProjectRecord>(It.IsAny<object>())).Returns(new PAP.Web.Models.RedCap.ProjectRecord
+            {
+                record_id = "hash", title = "Test", akronym = "test", short_desc = "Test description",
+                contact_email = "coord@example.test", contact2_email = "coord@example.test", contact_pi_email = "coord@example.test",
+                org_other = "", legal_basis_other = "", financing_other = "", scope_other = "", type_other = "", data_categories_other = ""
+            });
+            var controller = CreateController(User("coord@example.test"));
+            var response = Assert.IsType<PartialViewResult>(await controller.RetryExternalTransfer(project.ID, ProjectTransferTarget.RedCap, service, cards));
+            var card = Assert.IsType<ExternalProjectCardViewModel>(response.Model);
+            Assert.Equal(ProjectTransferOutcome.Transferred, card.Outcome);
+            Assert.False(card.CanRetry);
         }
 
         [Fact]
@@ -244,12 +287,12 @@ namespace PAP.Web.Test.Services
         }
 
         [Fact]
-        public async Task AjaxRetry_RejectsNonApprovedProjectAndInvalidTarget()
+        public async Task AjaxRetry_RejectsDraftProjectAndInvalidTarget()
         {
             var cards = CreateCards();
             var controller = CreateController(User("coord@example.test"));
             Assert.IsType<BadRequestResult>(await controller.RetryExternalTransfer(project.ID, (ProjectTransferTarget)99, service, cards));
-            project.Status = ProjectStatus.Review;
+            project.Status = ProjectStatus.Draft;
             Assert.IsType<BadRequestResult>(await controller.RetryExternalTransfer(project.ID, ProjectTransferTarget.RedCap, service, cards));
             Assert.False(recordExists);
         }
