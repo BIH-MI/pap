@@ -58,8 +58,6 @@ services:
       postgres:
         condition: service_healthy
     volumes:
-      - /etc/timezone:/etc/timezone:ro
-      - /etc/localtime:/etc/localtime:ro
       - ${WORKER_LOGDIR:-./logs/worker}:/app/logs
     ports:
       - "8081:80"
@@ -94,8 +92,6 @@ services:
         condition: service_healthy
     volumes:
       - ${CERTFOLDER:-./certs}:/https:ro
-      - /etc/timezone:/etc/timezone:ro
-      - /etc/localtime:/etc/localtime:ro
       - ${EMAILPICKUPDIR:-./emails}:/tmp/emails
       - ${LOGDIR:-./logs}:/app/logs
     environment:

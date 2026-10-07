@@ -8,13 +8,14 @@ EXPOSE 80
 EXPOSE 443
 
 # Set timezone in your docker image - for Ubuntu images
-RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install tzdata
 ENV TZ=Europe/Berlin
-RUN ln -snf /usr/share/zoneinfo/$TZ /etc/localtime && echo $TZ > /etc/timezone
-RUN dpkg-reconfigure --frontend noninteractive tzdata
-
-# Install libldap-2.5-0 and remove the package lists to keep the image small
-RUN apt-get update && apt-get install -y libldap-2.5-0 ldap-utils \
+RUN apt-get update \
+    && DEBIAN_FRONTEND=noninteractive apt-get install -y \
+        tzdata \
+        libldap-2.5-0 \
+        ldap-utils \
+    && ln -snf /usr/share/zoneinfo/$TZ /etc/localtime \
+    && echo $TZ > /etc/timezone \
     && rm -rf /var/lib/apt/lists/*
 
 # build stage -> https://github.com/dotnet/dotnet-docker/blob/main/README.sdk.md
