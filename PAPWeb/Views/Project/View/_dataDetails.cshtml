@@ -21,14 +21,26 @@
         || (ViewData["UserIsProjectCoordinator"] is true
             && await authorization.AuthorizePermissionAsync(User, PAPPermissions.UpdateAllStatus, ViewData["TenantId"] as string))))
 {
-    <div id="project-external-cards" data-url="@Url.Action("ExternalProjectCards", "Project", new { id = Model[0].ProjectId })">
-        <div class="external-cards-loading d-none m-2" role="status">
-            <span class="spinner-border text-secondary spinner-border-sm ps-2" aria-hidden="true"></span>
+    <div id="project-external-cards"
+         data-url="@Url.Action("ExternalProjectCards", "Project", new { id = Model[0].ProjectId })">
+
+        <div class="external-cards-loading d-none bd-callout bd-callout-info mt-1"
+             role="status">
+            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="currentColor" class="bi bi-info" viewBox="0 0 16 16">
+                <path d="m8.93 6.588-2.29.287-.082.38.45.083c.294.07.352.176.288.469l-.738 3.468c-.194.897.105 1.319.808 1.319.545 0 1.178-.252 1.465-.598l.088-.416c-.2.176-.492.246-.686.246-.275 0-.375-.193-.304-.533zM9 4.5a1 1 0 1 1-2 0 1 1 0 0 1 2 0" />
+            </svg>
             @Localizer["ExternalCardsLoading"]
+            <span class="spinner-border spinner-border-sm text-secondary me-2"
+                  aria-hidden="true"></span>
         </div>
-        <div class="external-cards-error d-none" role="alert">
+
+        <div class="external-cards-error d-none bd-callout bd-callout-warning mt-2"
+             role="alert">
             @Localizer["ExternalTransferStatusUnavailable"]
-            <button type="button" class="btn btn-outline-secondary external-cards-retry">@Localizer["ExternalTransferRefresh"]</button>
+            <button type="button"
+                    class="btn btn-outline-secondary btn-sm ms-2 external-cards-retry">
+                @Localizer["ExternalTransferRefresh"]
+            </button>
         </div>
     </div>
 }
