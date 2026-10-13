@@ -11,6 +11,8 @@
 // limitations under the License.
 
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Authorization;
+using PAP.Domain.Models.PAP.Files;
 using PAP.Web.Models.ViewModels.File;
 using PAP.Web.Models.ViewModels.Project;
 using PAP.Web.Shared.Authorization;
@@ -41,12 +43,15 @@ namespace PAP.Web.Controllers
         // POST: FileController/Delete/5
         [HttpPost]
         [Permission(PAPPermissions.DeleteFiles)]
-        public async Task<JsonResult> Delete(int id)
+        public async Task<IActionResult> Delete(int id, [FromServices] IAuthorizationService authorization)
         {
             var file = await projectManager.GetFileAsync(id);
 
             if (file is null)
                 return new JsonResult(0);
+            if (file.FileType == FileType.ProjectAttachment
+                && !await ProjectAttachmentAccess.CanManageAsync(file.Project, User, authorization))
+                return Forbid();
             await projectManager.DeleteFileAsync(id);
 
             return new JsonResult(id);
@@ -55,11 +60,15 @@ namespace PAP.Web.Controllers
         // POST: FileController/Create/5
         [HttpPost]
         [Permission(PAPPermissions.CreateFiles)]
-        public async Task<ActionResult> Create(int id, AttachmentViewModel model)
+        public async Task<ActionResult> Create(int id, AttachmentViewModel model, [FromServices] IAuthorizationService authorization)
         {
             var project = await projectManager.GetAsync(id);
             if (project is null)
                 return BadRequest($"Project with id {id} not found.");
+
+            if (model.FileType == FileType.ProjectAttachment
+                && !await ProjectAttachmentAccess.CanManageAsync(project, User, authorization))
+                return Forbid();
 
             if (User?.Identity?.Name is null) return BadRequest($"User object is null.");
 

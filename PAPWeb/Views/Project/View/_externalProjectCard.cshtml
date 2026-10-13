@@ -17,7 +17,7 @@
 <div id="external-card-@Model.Target" class="col @(Model.Visible ? "" : "d-none")"
      data-status-url="@Url.Action("ExternalProjectCard", "Project", new { id = Model.ProjectId, target = Model.Target })"
      data-transfer-outcome="@Model.Outcome" data-error-message="@Localizer["ExternalTransferFailed"]">
-    <div class="card h-100 @(Model.GitLabUnavailable ? "bg-light border-secondary" : "")">
+    <div class="card h-100 @(Model.GitLabUnavailable ? "bg-light" : "")">
         <img src="@(redcap ? Url.Content("~/images/redcap_logo_high_res_white_on_black.svg") : Url.Content("~/images/gitlab-logo-100-rgb.png"))"
              class="card-img-top p-3 @(Model.GitLabUnavailable ? "opacity-50" : "")" style="width: 36%;" alt="@name-Logo" />
         <div class="card-body">

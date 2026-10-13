@@ -12,60 +12,128 @@
 @using PAP.Web.Shared.Projects
 @model DetailsProjectViewModel
 @inject IAuthorizationService _authService
-@inject ProjectManager _projectManager
 
 @{
     var isProjectCoordinator = (ViewData["UserIsProjectCoordinator"] as bool?) ?? false;
+    var canViewProjectAttachments = await _authService.AuthorizePermissionAsync(User, PAPPermissions.UpdateAllProjects, Model.Tenant)
+        && await _authService.AuthorizePermissionAsync(User, PAPPermissions.ViewFiles, Model.Tenant);
+    var canManageProjectAttachments = canViewProjectAttachments && Model.IsAssigned && isProjectCoordinator
+        && await _authService.AuthorizePermissionAsync(User, PAPPermissions.CreateFiles, Model.Tenant);
 }
 
-<table class="table table-borderless table-hover">
-    <thead>
-    </thead>
+<table class="table table-sm table-borderless table-hover
+    project-attachments mb-0">
     <tbody>
         <tr>
-            <th><label asp-for="DescriptionFiles"></label></th>
-            @if (Model.DescriptionFiles.Count < 1)
-            {
-                <td>@Localizer["NoFile"]</td>
-            }
+            <th scope="row">
+                <label asp-for="DescriptionFiles"></label>
+            </th>
             <td>
-                <ul class="list-unstyled">
-            @foreach (var item in Model.DescriptionFiles)
-            {
-                <li>
-                    @Html.ActionLink(item.Name, "Show", "File", new { id = item.Id }, new { target = "_blank" })
-                </li>
-            }
-                </ul>
-            </td>
-        </tr>
-        <tr>
-            <th><label asp-for="EthicsCommitteeFiles"></label></th>
-            @if (Model.EthicsCommitteeFiles.Count < 1)
-            {
-                <td>@Localizer["NoFile"]</td>
-            }
-            <td>
-                <ul class="list-unstyled">
-                @foreach (var item in Model.EthicsCommitteeFiles)
+                @if (Model.DescriptionFiles.Count == 0)
                 {
-                    <li>
-                        @Html.ActionLink(item.Name, "Show", "File", new { id = item.Id }, new { target = "_blank" })
-                    </li>
+                    <span class="text-muted">
+                        @Localizer["NoFile"]
+                    </span>
                 }
-                </ul>
+                else
+                {
+                    <ul class="list-unstyled mb-0">
+                        @foreach (var item in Model.DescriptionFiles)
+                        {
+                            <li>
+                                @Html.ActionLink(
+                                    item.Name,
+                                    "Show",
+                                    "File",
+                                    new { id = item.Id },
+                                    new
+                                    {
+                                        target = "_blank",
+                                        rel = "noopener noreferrer"
+                                    })
+                            </li>
+                        }
+                    </ul>
+                }
             </td>
         </tr>
-       
-        @if (await _authService.AuthorizePermissionAsync(User, PAPPermissions.NameFor(PAPResource.Projects, PAPAction.UpdateAll),
-                ViewData["TenantId"] as string)
-                && isProjectCoordinator)
+
+        <tr>
+            <th scope="row">
+                <label asp-for="EthicsCommitteeFiles"></label>
+            </th>
+            <td>
+                @if (Model.EthicsCommitteeFiles.Count == 0)
+                {
+                    <span class="text-muted">
+                        @Localizer["NoFile"]
+                    </span>
+                }
+                else
+                {
+                    <ul class="list-unstyled mb-0">
+                        @foreach (var item in Model.EthicsCommitteeFiles)
+                        {
+                            <li>
+                                @Html.ActionLink(
+                                    item.Name,
+                                    "Show",
+                                    "File",
+                                    new { id = item.Id },
+                                    new
+                                    {
+                                        target = "_blank",
+                                        rel = "noopener noreferrer"
+                                    })
+                            </li>
+                        }
+                    </ul>
+                }
+            </td>
+        </tr>
+
+        @if (canViewProjectAttachments)
         {
             <tr>
-                <th><strong><label asp-for="MessagesCount"></label></strong></th>
+                <th scope="row">
+                    <label asp-for="ProjectAttachments"></label>
+                </th>
                 <td>
-                    <span>@Model.MessagesCount.ToString() @Localizer["Attachments"]</span>
-                    <a class="btn btn-primary ms-2" asp-controller="Project" asp-action="Attachments" asp-route-id="@Model.ID">@Localizer["ManageAttachments"]</a>
+                    @if (Model.ProjectAttachments.Count == 0)
+                    {
+                        <span class="text-muted">
+                            @Localizer["NoFile"]
+                        </span>
+                    }
+                    else
+                    {
+                        <ul class="list-unstyled mb-0">
+                            @foreach (var attachment in Model.ProjectAttachments)
+                            {
+                                <li>
+                                    <a asp-controller="File"
+                                       asp-action="Show"
+                                       asp-route-id="@attachment.ID"
+                                       target="_blank"
+                                       rel="noopener noreferrer">
+                                        @attachment.FileName
+                                    </a>
+                                </li>
+                            }
+                        </ul>
+                    }
+
+                    @if (canManageProjectAttachments)
+                    {
+                        <div class="mt-2">
+                            <a class="btn btn-primary btn-sm"
+                               asp-controller="Project"
+                               asp-action="Attachments"
+                               asp-route-id="@Model.ID">
+                                @Localizer["ManageAttachments"]
+                            </a>
+                        </div>
+                    }
                 </td>
             </tr>
         }

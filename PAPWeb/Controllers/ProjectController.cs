@@ -471,6 +471,10 @@ namespace PAP.Web.Controllers
         public async Task<IActionResult> Attachments(int id, [FromServices] ProjectManager projectManager)
         {
             var project = await projectManager.GetAsync(id);
+            if (project is null)
+                return NotFound();
+            if (!await ProjectAttachmentAccess.CanManageAsync(project, User, authService))
+                return Forbid();
 
             var model = mapper.Map<DetailsProjectAttachmentViewModel>(project);
             return View(model);

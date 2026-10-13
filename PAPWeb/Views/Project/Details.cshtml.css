@@ -9,3 +9,35 @@
 .accordion-button:not(.collapsed)::after {
     color:none;
 }
+
+
+/* PAP – attachments */
+.project-attachments {
+    width: 100%;
+    table-layout: fixed;
+}
+
+    .project-attachments th {
+        width: 25%;
+        font-weight: 600;
+        vertical-align: top;
+    }
+
+    .project-attachments td {
+        vertical-align: top;
+        overflow-wrap: anywhere;
+    }
+
+    .project-attachments th,
+    .project-attachments td {
+        padding: 0.65rem 0.5rem;
+    }
+
+    .project-attachments li {
+        margin-bottom: 0.25rem;
+    }
+
+        .project-attachments li:last-child {
+            margin-bottom: 0;
+        }
+

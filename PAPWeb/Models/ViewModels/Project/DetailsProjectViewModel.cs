@@ -36,6 +36,9 @@ namespace PAP.Web.Models.ViewModels.Project
         [Display(Name = "DataRequest", ResourceType = typeof(Resources.Resource))]
         public List<IndexDataRequestViewModel> Data { get; set; }
 
+        [Display(Name = "Attachments", ResourceType = typeof(Resources.Resource))]
+        public List<AttachmentViewModel> ProjectAttachments { get; set; } = [];
+
         /** Timeline **/
         [Display(Name = "ProjectTimeline", ResourceType = typeof(Resources.Resource))]
         public List<ProjectTimelineViewModel> Timeline { get; set; }

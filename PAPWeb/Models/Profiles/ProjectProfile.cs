@@ -253,6 +253,7 @@ namespace PAP.Web.Models.Profiles
                 .ForMember(dest => dest.Position, opt => opt.MapFrom(src => src.Position))
                 .ForMember(dest => dest.LegalBasis, opt => opt.MapFrom(s => s.LegalBasis))
                 .ForMember(dest => dest.Data, opt => opt.MapFrom(src => src.DataRequests))
+                .ForMember(dest => dest.ProjectAttachments, opt => opt.MapFrom(src => src.Files.Where(x => x.FileType == FileType.ProjectAttachment)))
 
                 .ForMember(dest => dest.VotesCluster, opt => opt.MapFrom((src, dest, _, ctx) => src.ToVotesCluster(ctx.Mapper)))
 
