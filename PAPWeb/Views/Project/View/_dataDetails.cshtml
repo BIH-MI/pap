@@ -10,12 +10,27 @@
 
 @using PAP.Domain.Models.PAP.Request
 @using PAP.Web.Models.ViewModels.Material
+@using PAP.Web.Services.ExternalDataService
+@inject ExternalIntegrationAvailability externalIntegrations
+@inject IAuthorizationService authorization
 
 @model List<IndexDataRequestViewModel>
 
-@if (Model.Count > 0)
+@if (Model.Count > 0 && externalIntegrations.RedCapEnabled
+    && (ViewData["UserIsRequester"] is true
+        || (ViewData["UserIsProjectCoordinator"] is true
+            && await authorization.AuthorizePermissionAsync(User, PAPPermissions.UpdateAllStatus, ViewData["TenantId"] as string))))
 {
-    @await Component.InvokeAsync("ProjectExternalCards", new { projectId = Model[0].ProjectId })
+    <div id="project-external-cards" data-url="@Url.Action("ExternalProjectCards", "Project", new { id = Model[0].ProjectId })">
+        <div class="external-cards-loading d-none m-2" role="status">
+            <span class="spinner-border text-secondary spinner-border-sm ps-2" aria-hidden="true"></span>
+            @Localizer["ExternalCardsLoading"]
+        </div>
+        <div class="external-cards-error d-none" role="alert">
+            @Localizer["ExternalTransferStatusUnavailable"]
+            <button type="button" class="btn btn-outline-secondary external-cards-retry">@Localizer["ExternalTransferRefresh"]</button>
+        </div>
+    </div>
 }
 
 @for (int i = Model.Count - 1; i >= 0; i--)

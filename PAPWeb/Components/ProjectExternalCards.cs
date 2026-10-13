@@ -20,14 +20,7 @@ namespace PAP.Web.Components
     {
         public async Task<IViewComponentResult> InvokeAsync(int projectId)
         {
-            var models = new List<ExternalProjectCardViewModel>();
-            foreach (var target in Enum.GetValues<ProjectTransferTarget>())
-            {
-                var card = await cards.GetAsync(projectId, target, HttpContext.User);
-                if (card is not null)
-                    models.Add(card);
-            }
-            return View(models);
+            return View(await cards.GetCardsAsync(projectId, HttpContext.User));
         }
     }
 }

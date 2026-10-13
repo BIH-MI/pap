@@ -13,6 +13,32 @@
 (function ($) {
     "use strict";
 
+    function loadExternalCards() {
+        const $container = $("#project-external-cards");
+        if (!$container.length || $container.data("loaded") || $container.data("loading")) return;
+
+        $container.data("loading", true);
+        $container.find(".external-cards-loading").removeClass("d-none");
+        $container.find(".external-cards-error").addClass("d-none");
+        $.ajax({ url: $container.attr("data-url"), type: "GET", dataType: "html" })
+            .done(function (html) {
+                const $content = $($.parseHTML(html)).filter(function () { return this.id === "project-external-cards-content"; });
+                if ($content.length !== 1) {
+                    $container.find(".external-cards-error").removeClass("d-none");
+                    return;
+                }
+                $container.data("loaded", true).empty().append($content);
+            }).fail(function () {
+                $container.find(".external-cards-error").removeClass("d-none");
+            }).always(function () {
+                $container.data("loading", false);
+                $container.find(".external-cards-loading").addClass("d-none");
+            });
+    }
+
+    $(document).on("shown.bs.collapse", "#collapse6", loadExternalCards);
+    $(document).on("click", "#project-external-cards .external-cards-retry", loadExternalCards);
+
     $(document).on("submit", ".external-transfer-form", function (event) {
         event.preventDefault();
         const $form = $(this);

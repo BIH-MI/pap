@@ -37,13 +37,27 @@ namespace PAP.Web.Services.ExternalDataService
     {
         public bool IsEnabled(ProjectTransferTarget target) => availability.IsEnabled(target);
 
+        public async Task<List<ExternalProjectCardViewModel>> GetCardsAsync(int projectId, ClaimsPrincipal user)
+        {
+            var result = new List<ExternalProjectCardViewModel>();
+            var redCapCard = await GetAsync(projectId, ProjectTransferTarget.RedCap, user);
+            if (redCapCard is not null)
+                result.Add(redCapCard);
+
+            // Share the REDCap lookup with the GitLab card; a failed lookup is not "record missing".
+            var gitLabCard = await GetAsync(projectId, ProjectTransferTarget.GitLab, user, redCapCard: redCapCard);
+            if (gitLabCard is not null)
+                result.Add(gitLabCard);
+            return result;
+        }
+
         public async Task<bool> CanManageAsync(Project project, ClaimsPrincipal user) =>
             !string.IsNullOrWhiteSpace(user.Identity?.Name)
             && project.Coordinators.Any(c => string.Equals(c?.Email, user.Identity.Name, StringComparison.OrdinalIgnoreCase))
             && await authorization.AuthorizePermissionAsync(user, PAPPermissions.UpdateAllStatus, project.Tenant);
 
         public async Task<ExternalProjectCardViewModel?> GetAsync(int projectId, ProjectTransferTarget target,
-            ClaimsPrincipal user, ProjectTransferOutcome? outcome = null)
+            ClaimsPrincipal user, ProjectTransferOutcome? outcome = null, ExternalProjectCardViewModel? redCapCard = null)
         {
             var project = await projects.GetAsync(projectId);
             if (project is null || string.IsNullOrWhiteSpace(user.Identity?.Name) || !availability.IsEnabled(target))
@@ -86,10 +100,23 @@ namespace PAP.Web.Services.ExternalDataService
                 else
                 {
                     // GitLab is provisioned asynchronously by a worker after the REDCap import.
-                    var redcapLookup = redcap as IExternalRecordLookup
-                        ?? throw new InvalidOperationException("REDCap lookup is unavailable.");
-                    if (!await redcapLookup.RecordExistsAsync(model.RecordId))
-                        return model;
+                    if (redCapCard is not null)
+                    {
+                        if (redCapCard.StatusUnavailable && redCapCard.Exists != true)
+                        {
+                            model.StatusUnavailable = true;
+                            return model;
+                        }
+                        if (redCapCard.Exists != true)
+                            return model;
+                    }
+                    else
+                    {
+                        var redcapLookup = redcap as IExternalRecordLookup
+                            ?? throw new InvalidOperationException("REDCap lookup is unavailable.");
+                        if (!await redcapLookup.RecordExistsAsync(model.RecordId))
+                            return model;
+                    }
                     model.PrerequisiteSatisfied = true;
                     var lookup = gitlab as IExternalMasterIssueLookup
                         ?? throw new InvalidOperationException("GitLab lookup is unavailable.");

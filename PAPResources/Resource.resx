@@ -2091,6 +2091,9 @@
   <data name="ExternalTransferRefresh" xml:space="preserve">
     <value>Status und Links erneut laden</value>
   </data>
+  <data name="ExternalCardsLoading" xml:space="preserve">
+    <value>Externe Projekte werden geladen …</value>
+  </data>
   <data name="GitLabWaitingForRedCap" xml:space="preserve">
     <value>GitLab wird nach der Übertragung nach REDCap verfügbar.</value>
   </data>

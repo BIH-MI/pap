@@ -452,6 +452,21 @@ namespace PAP.Web.Controllers
 
         [HttpGet]
         [ResponseCache(NoStore = true, Location = ResponseCacheLocation.None)]
+        public async Task<IActionResult> ExternalProjectCards(int id,
+            [FromServices] ProjectExternalCardService cards)
+        {
+            var project = await projectManager.GetAsync(id);
+            if (project is null)
+                return NotFound();
+            if (!string.Equals(project.Requester?.Email, User.Identity?.Name, StringComparison.OrdinalIgnoreCase)
+                && !await cards.CanManageAsync(project, User))
+                return Forbid();
+
+            return ViewComponent("ProjectExternalCards", new { projectId = id });
+        }
+
+        [HttpGet]
+        [ResponseCache(NoStore = true, Location = ResponseCacheLocation.None)]
         public async Task<IActionResult> ExternalProjectCard(int id, ProjectTransferTarget target,
             [FromServices] ProjectExternalCardService cards)
         {

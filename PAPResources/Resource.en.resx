@@ -2088,6 +2088,9 @@
   <data name="ExternalTransferRefresh" xml:space="preserve">
     <value>Refresh status and links</value>
   </data>
+  <data name="ExternalCardsLoading" xml:space="preserve">
+    <value>Loading external projects…</value>
+  </data>
   <data name="GitLabWaitingForRedCap" xml:space="preserve">
     <value>GitLab will become available after the transfer to REDCap.</value>
   </data>

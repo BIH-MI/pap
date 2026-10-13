@@ -56,6 +56,60 @@ namespace PAP.Web.Test.Services
             };
 
         [Theory]
+        [InlineData(false)]
+        [InlineData(true)]
+        public async Task Cards_InitialLoadChecksRedCapOnlyOnce(bool exists)
+        {
+            var cards = CreateCards();
+            recordExists = exists;
+
+            var result = await cards.GetCardsAsync(project.ID, User("coord@example.test"));
+
+            Assert.Equal(2, result.Count);
+            redcap.As<IExternalRecordLookup>().Verify(x => x.RecordExistsAsync(It.IsAny<string>()), Times.Once);
+            gitlab.As<IExternalMasterIssueLookup>().Verify(x => x.FindMasterIssueAsync(It.IsAny<string>()),
+                exists ? Times.Once() : Times.Never());
+        }
+
+        [Fact]
+        public async Task Cards_InitialLoadDoesNotRetryFailedRedCapLookupForGitLab()
+        {
+            var cards = CreateCards();
+            redcap.As<IExternalRecordLookup>().Setup(x => x.RecordExistsAsync(It.IsAny<string>()))
+                .ThrowsAsync(new HttpRequestException());
+
+            var result = await cards.GetCardsAsync(project.ID, User("coord@example.test"));
+
+            Assert.Equal(2, result.Count);
+            Assert.All(result, card => Assert.True(card.StatusUnavailable));
+            redcap.As<IExternalRecordLookup>().Verify(x => x.RecordExistsAsync(It.IsAny<string>()), Times.Once);
+            gitlab.As<IExternalMasterIssueLookup>().Verify(x => x.FindMasterIssueAsync(It.IsAny<string>()), Times.Never);
+        }
+
+        [Fact]
+        public async Task Cards_DeferredEndpointDoesNotQueryExternalServicesUntilRendered()
+        {
+            var cards = CreateCards();
+            var controller = CreateController(User("coord@example.test"));
+
+            var result = Assert.IsType<ViewComponentResult>(await controller.ExternalProjectCards(project.ID, cards));
+
+            Assert.Equal("ProjectExternalCards", result.ViewComponentName);
+            redcap.As<IExternalRecordLookup>().Verify(x => x.RecordExistsAsync(It.IsAny<string>()), Times.Never);
+            gitlab.As<IExternalMasterIssueLookup>().Verify(x => x.FindMasterIssueAsync(It.IsAny<string>()), Times.Never);
+        }
+
+        [Fact]
+        public async Task Cards_DeferredEndpointRejectsUnrelatedUsers()
+        {
+            var cards = CreateCards();
+            var controller = CreateController(User("outsider@example.test"));
+
+            Assert.IsType<ForbidResult>(await controller.ExternalProjectCards(project.ID, cards));
+            redcap.As<IExternalRecordLookup>().Verify(x => x.RecordExistsAsync(It.IsAny<string>()), Times.Never);
+        }
+
+        [Theory]
         [InlineData(false, false)]
         [InlineData(false, true)]
         [InlineData(true, false)]

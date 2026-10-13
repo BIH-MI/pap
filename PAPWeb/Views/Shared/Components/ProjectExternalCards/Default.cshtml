@@ -10,7 +10,7 @@
 
 @model List<PAP.Web.Models.ViewModels.Project.ExternalProjectCardViewModel>
 
-<div class="row row-cols-1 row-cols-md-2 g-4 mb-3">
+<div id="project-external-cards-content" class="row row-cols-1 row-cols-md-2 g-4 mb-3">
     @foreach (var card in Model)
     {
         <partial name="~/Views/Project/View/_externalProjectCard.cshtml" model="card" />
