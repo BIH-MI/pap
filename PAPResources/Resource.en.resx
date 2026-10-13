@@ -2088,6 +2088,15 @@
   <data name="ExternalTransferRefresh" xml:space="preserve">
     <value>Refresh status and links</value>
   </data>
+  <data name="GitLabWaitingForRedCap" xml:space="preserve">
+    <value>GitLab will become available after the transfer to REDCap.</value>
+  </data>
+  <data name="GitLabWaitingForWorker" xml:space="preserve">
+    <value>The GitLab project will be provisioned automatically after the REDCap transfer.</value>
+  </data>
+  <data name="GitLabAvailabilityUnavailable" xml:space="preserve">
+    <value>GitLab availability could not be checked at this time.</value>
+  </data>
   <data name="PageInfoInitiateRequest" xml:space="preserve">
     <value>Please do not submit a request to use biological samples and data via the project enquiry portal until the general feasibility of your research project has been established and all formal requirements – in particular the ethical and data protection requirements – have been met.</value>
   </data>

@@ -21,7 +21,7 @@ namespace PAP.Web.Services.GitLab
     public class DefaultGitLabService : ExternalServiceBase<ProjectTemplate, UpdateIssueModel, GitLabIssue>, IExternalCommentService
     {
         public DefaultGitLabService(HttpClient httpClient, IOptionsSnapshot<Dictionary<string, ExternalDataServiceOptions>> options, ILoggerFactory loggerFactory)
-            : base(httpClient, options.Value["GitLab"], loggerFactory) { }
+            : base(httpClient, options.Value.GetValueOrDefault("GitLab") ?? new ExternalDataServiceOptions { BaseUrl = "http://localhost/" }, loggerFactory) { }
 
         public override async Task<ExternalProjectResult<GitLabIssue>> CreateProjectAsync(ProjectTemplate model)
         {

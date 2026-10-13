@@ -30,12 +30,14 @@ namespace PAP.Web.Models.ViewModels.Project
         public string? ProjectUrl { get; set; }
         public string? ServiceRequestUrl { get; set; }
         public ProjectTransferOutcome? Outcome { get; set; }
-        public bool CanRetry => PrerequisiteSatisfied && CanManage && TransferApplicable && Transferred == false
+        public bool GitLabUnavailable => Target == ProjectTransferTarget.GitLab
+            && (!PrerequisiteSatisfied || Exists != true || StatusUnavailable);
+        public bool CanRetry => !GitLabUnavailable && PrerequisiteSatisfied && CanManage && TransferApplicable && Transferred == false
             && (Target != ProjectTransferTarget.RedCap || Exists == false)
             && (Target != ProjectTransferTarget.GitLab || Exists == true);
-        public bool CanRefresh => (Target != ProjectTransferTarget.RedCap || Exists != true)
+        public bool CanRefresh => !GitLabUnavailable && (Target != ProjectTransferTarget.RedCap || Exists != true)
             && (StatusUnavailable || LinksUnavailable);
-        public bool Visible => PrerequisiteSatisfied && (Target != ProjectTransferTarget.GitLab || Exists != false)
-            && (Exists == true || CanRetry || StatusUnavailable || Outcome.HasValue);
+        public bool Visible => Target == ProjectTransferTarget.GitLab
+            || Exists == true || CanRetry || StatusUnavailable || Outcome.HasValue;
     }
 }

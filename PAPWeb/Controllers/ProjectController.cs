@@ -436,7 +436,11 @@ namespace PAP.Web.Controllers
                 return NotFound();
             if (!await cards.CanManageAsync(project, User))
                 return Forbid();
-            if (!ProjectExternalTransferService.IsTransferStatusAllowed(project.Status, target) || !ModelState.IsValid)
+            if (!Enum.IsDefined(target) || !ModelState.IsValid)
+                return BadRequest();
+            if (!cards.IsEnabled(target))
+                return NotFound();
+            if (!ProjectExternalTransferService.IsTransferStatusAllowed(project.Status, target))
                 return BadRequest();
 
             var outcome = await transfers.TransferAsync(id, target);
@@ -453,6 +457,8 @@ namespace PAP.Web.Controllers
         {
             if (!Enum.IsDefined(target) || !ModelState.IsValid)
                 return BadRequest();
+            if (!cards.IsEnabled(target))
+                return NotFound();
             var card = await cards.GetAsync(id, target, User);
             if (card is null)
                 return Forbid();

@@ -34,6 +34,7 @@ namespace PAP.Web.Services.ExternalDataService
         IExternalService<ProjectRecord, ProjectRecord, ProjectRecord> redcap,
         IExternalService<ProjectTemplate, UpdateIssueModel, GitLabIssue> gitlab,
         ILdapService ldapService,
+        ExternalIntegrationAvailability availability,
         ILogger<ProjectExternalTransferService> logger)
     {
         // Bounded, process-wide locks also cover retries from different request scopes.
@@ -63,6 +64,9 @@ namespace PAP.Web.Services.ExternalDataService
 
         public async Task<ProjectTransferOutcome> TransferAsync(int projectId, ProjectTransferTarget target)
         {
+            if (!availability.IsEnabled(target))
+                return ProjectTransferOutcome.NotApplicable;
+
             var gate = Gates[(int)((uint)projectId % (uint)Gates.Length)];
             await gate.WaitAsync();
             try

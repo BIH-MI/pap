@@ -95,7 +95,28 @@ namespace PAP.Web.Test.Services
             });
             ldap.Setup(x => x.IsEmailFromAllowedDomain(It.IsAny<string>())).Returns(true);
             service = new(projects, requests, tenants, mapper.Object, redcap.Object, gitlab.Object, ldap.Object,
+                new ExternalIntegrationAvailability(true, true),
                 NullLogger<ProjectExternalTransferService>.Instance);
+        }
+
+        [Theory]
+        [InlineData(false, false)]
+        [InlineData(false, true)]
+        [InlineData(true, false)]
+        public async Task DisabledIntegrations_AreSkippedWithoutCallingExternalServices(bool redCapEnabled, bool gitLabEnabled)
+        {
+            var transfers = new ProjectExternalTransferService(projects, requests, tenants,
+                mapper.Object, redcap.Object, gitlab.Object, ldap.Object,
+                new ExternalIntegrationAvailability(redCapEnabled, gitLabEnabled),
+                NullLogger<ProjectExternalTransferService>.Instance);
+
+            if (!redCapEnabled)
+                Assert.Equal(ProjectTransferOutcome.NotApplicable,
+                    await transfers.TransferAsync(project.ID, ProjectTransferTarget.RedCap));
+            Assert.Equal(ProjectTransferOutcome.NotApplicable,
+                await transfers.TransferAsync(project.ID, ProjectTransferTarget.GitLab));
+            redcap.As<IExternalRecordLookup>().Verify(x => x.RecordExistsAsync(It.IsAny<string>()), Times.Never);
+            gitlab.As<IExternalMasterIssueLookup>().Verify(x => x.FindMasterIssueAsync(It.IsAny<string>()), Times.Never);
         }
 
         [Fact]
@@ -447,7 +468,8 @@ namespace PAP.Web.Test.Services
             var localProjects = new ProjectManager(new ProjectStore(pap));
             var localRequests = new RequestManager(new RequestStore(pap));
             var transfers = new ProjectExternalTransferService(localProjects, localRequests, tenants,
-                mapper.Object, redcap.Object, gitlab.Object, ldap.Object, NullLogger<ProjectExternalTransferService>.Instance);
+                mapper.Object, redcap.Object, gitlab.Object, ldap.Object, new ExternalIntegrationAvailability(true, true),
+                NullLogger<ProjectExternalTransferService>.Instance);
             var committedStateObserved = false;
             redcap.Setup(x => x.CreateProjectAsync(It.IsAny<ProjectRecord>()))
                 .Callback(() =>

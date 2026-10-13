@@ -32,10 +32,15 @@ namespace PAP.Web.Extensions
                 configuration.GetSection("ExternalServices"));
 
             var externalOptions = configuration.GetSection("ExternalServices")
-                .Get<Dictionary<string, ExternalDataServiceOptions>>();
+                .Get<Dictionary<string, ExternalDataServiceOptions>>() ?? new();
 
-            if (externalOptions!.TryGetValue("GitLab", out var gitLabOptions) &&
-                !string.IsNullOrEmpty(gitLabOptions.AccessToken))
+            var gitLabConfigured = externalOptions.TryGetValue("GitLab", out var gitLabOptions)
+                && !string.IsNullOrWhiteSpace(gitLabOptions.AccessToken);
+            var redCapConfigured = externalOptions.TryGetValue("Redcap", out var redcapOptions)
+                && !string.IsNullOrWhiteSpace(redcapOptions.AccessToken);
+            services.AddSingleton(new ExternalIntegrationAvailability(redCapConfigured, gitLabConfigured));
+
+            if (gitLabConfigured && redCapConfigured)
             {
                 services.AddHttpClient<IExternalService<ProjectTemplate, UpdateIssueModel, GitLabIssue>, GitLabService>();
             }
@@ -44,8 +49,7 @@ namespace PAP.Web.Extensions
                 services.AddHttpClient<IExternalService<ProjectTemplate, UpdateIssueModel, GitLabIssue>, DefaultGitLabService>();
             }
 
-            if (externalOptions.TryGetValue("Redcap", out var redcapOptions) &&
-                !string.IsNullOrEmpty(redcapOptions.AccessToken))
+            if (redCapConfigured)
             {
                 services.AddHttpClient<IExternalService<ProjectRecord, ProjectRecord, ProjectRecord>, RedCapService>();
             }

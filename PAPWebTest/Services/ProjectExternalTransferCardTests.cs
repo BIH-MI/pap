@@ -32,7 +32,7 @@ namespace PAP.Web.Test.Services
         private static ClaimsPrincipal User(string email) =>
             new(new ClaimsIdentity([new Claim(ClaimTypes.Name, email)], "Test"));
 
-        private ProjectExternalCardService CreateCards(bool permitted = true)
+        private ProjectExternalCardService CreateCards(bool permitted = true, ExternalIntegrationAvailability? availability = null)
         {
             var authorization = new Mock<IAuthorizationService>();
             authorization.Setup(x => x.AuthorizeAsync(It.IsAny<ClaimsPrincipal>(), It.IsAny<object>(), It.IsAny<IEnumerable<IAuthorizationRequirement>>()))
@@ -45,6 +45,7 @@ namespace PAP.Web.Test.Services
             project.PrimaryCoordinator = project.SecondaryCoordinator = new Person("coord", "coord@example.test")
                 { FirstName = "Coordinator", LastName = "Test" };
             return new(projects, requests, tenants, new IntHasher(configuration), authorization.Object, redcap.Object, gitlab.Object,
+                availability ?? new ExternalIntegrationAvailability(true, true),
                 NullLogger<ProjectExternalCardService>.Instance);
         }
 
@@ -53,6 +54,38 @@ namespace PAP.Web.Test.Services
             {
                 ControllerContext = new ControllerContext { HttpContext = new DefaultHttpContext { User = user } }
             };
+
+        [Theory]
+        [InlineData(false, false)]
+        [InlineData(false, true)]
+        [InlineData(true, false)]
+        public async Task Cards_DisabledIntegrationsDoNotLookUpExternalProjects(bool redCapEnabled, bool gitLabEnabled)
+        {
+            var cards = CreateCards(availability: new ExternalIntegrationAvailability(redCapEnabled, gitLabEnabled));
+            var user = User("coord@example.test");
+
+            Assert.Equal(redCapEnabled, (await cards.GetAsync(project.ID, ProjectTransferTarget.RedCap, user)) is not null);
+            Assert.Null(await cards.GetAsync(project.ID, ProjectTransferTarget.GitLab, user));
+            redcap.As<IExternalRecordLookup>().Verify(x => x.RecordExistsAsync(It.IsAny<string>()),
+                redCapEnabled ? Times.Once() : Times.Never());
+            gitlab.As<IExternalMasterIssueLookup>().Verify(x => x.FindMasterIssueAsync(It.IsAny<string>()), Times.Never);
+        }
+
+        [Theory]
+        [InlineData(ProjectTransferTarget.RedCap, false, true)]
+        [InlineData(ProjectTransferTarget.GitLab, true, false)]
+        [InlineData(ProjectTransferTarget.GitLab, false, true)]
+        public async Task Ajax_DisabledIntegrationCannotBeRetriedOrRefreshed(
+            ProjectTransferTarget target, bool redCapEnabled, bool gitLabEnabled)
+        {
+            var cards = CreateCards(availability: new ExternalIntegrationAvailability(redCapEnabled, gitLabEnabled));
+            var controller = CreateController(User("coord@example.test"));
+
+            Assert.IsType<NotFoundResult>(await controller.ExternalProjectCard(project.ID, target, cards));
+            Assert.IsType<NotFoundResult>(await controller.RetryExternalTransfer(project.ID, target, service, cards));
+            redcap.Verify(x => x.CreateProjectAsync(It.IsAny<PAP.Web.Models.RedCap.ProjectRecord>()), Times.Never);
+            gitlab.As<IExternalCommentService>().Verify(x => x.AddCommentAsync(It.IsAny<string>(), It.IsAny<string>()), Times.Never);
+        }
 
         [Fact]
         public async Task Cards_RequesterSeesLinksButCannotRetry()
@@ -147,6 +180,7 @@ namespace PAP.Web.Test.Services
             var user = User("coord@example.test");
             var pending = await cards.GetAsync(project.ID, ProjectTransferTarget.GitLab, user);
             Assert.NotNull(pending!.ProjectUrl);
+            Assert.False(pending.GitLabUnavailable);
             Assert.True(pending.CanRetry);
             gitlab.As<IExternalCommentService>().Verify(x => x.HasCommentAsync("42",
                 $"<!-- pap-datarequest:{pending.RecordId}:20 -->"), Times.Once);
@@ -310,35 +344,81 @@ namespace PAP.Web.Test.Services
             var redcapCard = await cards.GetAsync(project.ID, ProjectTransferTarget.RedCap, user);
             Assert.True(redcapCard!.CanRetry);
             var beforeRedCap = await cards.GetAsync(project.ID, ProjectTransferTarget.GitLab, user);
-            Assert.False(beforeRedCap!.Visible);
+            Assert.True(beforeRedCap!.Visible);
+            Assert.True(beforeRedCap.GitLabUnavailable);
+            Assert.Null(beforeRedCap.ProjectUrl);
             Assert.False(beforeRedCap.CanRetry);
+            Assert.False(beforeRedCap.CanRefresh);
             gitlab.As<IExternalMasterIssueLookup>().Verify(x => x.FindMasterIssueAsync(It.IsAny<string>()), Times.Never);
 
             recordExists = true;
             gitlab.As<IExternalMasterIssueLookup>().Setup(x => x.FindMasterIssueAsync(It.IsAny<string>()))
                 .ReturnsAsync((GitLabIssue?)null);
             var waitingForWorker = await cards.GetAsync(project.ID, ProjectTransferTarget.GitLab, user);
-            Assert.False(waitingForWorker!.Visible);
+            Assert.True(waitingForWorker!.Visible);
+            Assert.True(waitingForWorker.PrerequisiteSatisfied);
+            Assert.True(waitingForWorker.GitLabUnavailable);
+            Assert.Null(waitingForWorker.ProjectUrl);
             Assert.False(waitingForWorker.CanRetry);
+            Assert.False(waitingForWorker.CanRefresh);
 
             gitlab.As<IExternalMasterIssueLookup>().Setup(x => x.FindMasterIssueAsync(It.IsAny<string>()))
                 .ReturnsAsync(new GitLabIssue { Iid = 42, WebUrl = "https://gitlab.example.test/issues/42" });
             var ready = await cards.GetAsync(project.ID, ProjectTransferTarget.GitLab, user);
             Assert.True(ready!.Visible);
+            Assert.False(ready.GitLabUnavailable);
             Assert.NotNull(ready.ProjectUrl);
             Assert.True(ready.CanRetry);
         }
 
         [Fact]
-        public async Task Cards_GitLabRemainsHiddenWhenRedCapExistenceCannotBeConfirmed()
+        public async Task Cards_GitLabIsInactiveWhenRedCapExistenceCannotBeConfirmed()
         {
             var cards = CreateCards();
             redcap.As<IExternalRecordLookup>().Setup(x => x.RecordExistsAsync(It.IsAny<string>()))
                 .ThrowsAsync(new HttpRequestException());
             var card = await cards.GetAsync(project.ID, ProjectTransferTarget.GitLab, User("coord@example.test"));
-            Assert.False(card!.Visible);
+            Assert.True(card!.Visible);
+            Assert.True(card.GitLabUnavailable);
+            Assert.True(card.StatusUnavailable);
             Assert.False(card.CanRetry);
+            Assert.False(card.CanRefresh);
             gitlab.As<IExternalMasterIssueLookup>().Verify(x => x.FindMasterIssueAsync(It.IsAny<string>()), Times.Never);
+        }
+
+        [Fact]
+        public async Task Cards_GitLabIsInactiveWhenIssueLookupFails()
+        {
+            var cards = CreateCards();
+            recordExists = true;
+            gitlab.As<IExternalMasterIssueLookup>().Setup(x => x.FindMasterIssueAsync(It.IsAny<string>()))
+                .ThrowsAsync(new HttpRequestException());
+
+            var card = await cards.GetAsync(project.ID, ProjectTransferTarget.GitLab, User("coord@example.test"));
+
+            Assert.True(card!.Visible);
+            Assert.True(card.PrerequisiteSatisfied);
+            Assert.True(card.GitLabUnavailable);
+            Assert.True(card.StatusUnavailable);
+            Assert.Null(card.ProjectUrl);
+            Assert.False(card.CanRetry);
+            Assert.False(card.CanRefresh);
+        }
+
+        [Fact]
+        public async Task Cards_GitLabDoesNotOfferActionsWhenCommentLookupFails()
+        {
+            var cards = CreateCards();
+            recordExists = true;
+            gitlab.As<IExternalCommentService>().Setup(x => x.HasCommentAsync(It.IsAny<string>(), It.IsAny<string>()))
+                .ThrowsAsync(new HttpRequestException());
+
+            var card = await cards.GetAsync(project.ID, ProjectTransferTarget.GitLab, User("coord@example.test"));
+
+            Assert.True(card!.GitLabUnavailable);
+            Assert.True(card.StatusUnavailable);
+            Assert.False(card.CanRetry);
+            Assert.False(card.CanRefresh);
         }
     }
 }

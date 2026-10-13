@@ -17,24 +17,35 @@
 <div id="external-card-@Model.Target" class="col @(Model.Visible ? "" : "d-none")"
      data-status-url="@Url.Action("ExternalProjectCard", "Project", new { id = Model.ProjectId, target = Model.Target })"
      data-transfer-outcome="@Model.Outcome" data-error-message="@Localizer["ExternalTransferFailed"]">
-    <div class="card h-100">
+    <div class="card h-100 @(Model.GitLabUnavailable ? "bg-light border-secondary" : "")">
         <img src="@(redcap ? Url.Content("~/images/redcap_logo_high_res_white_on_black.svg") : Url.Content("~/images/gitlab-logo-100-rgb.png"))"
-             class="card-img-top p-3" style="width: 36%;" alt="@name-Logo" />
+             class="card-img-top p-3 @(Model.GitLabUnavailable ? "opacity-50" : "")" style="width: 36%;" alt="@name-Logo" />
         <div class="card-body">
             <h5 class="card-title">@name</h5>
-            <p class="card-text">@Localizer[redcap ? "GoRedCapText" : "GoGitLabText"]</p>
-            @if (Model.ProjectUrl is not null)
+            @if (Model.GitLabUnavailable)
+            {
+                <p class="card-text text-secondary" role="status">@Localizer[Model.StatusUnavailable
+                    ? "GitLabAvailabilityUnavailable"
+                    : !Model.PrerequisiteSatisfied ? "GitLabWaitingForRedCap" : "GitLabWaitingForWorker"]</p>
+            }
+            else
+            {
+                <p class="card-text">@Localizer[redcap ? "GoRedCapText" : "GoGitLabText"]</p>
+            }
+            @if (!Model.GitLabUnavailable && Model.ProjectUrl is not null)
             {
                 <a href="@Model.ProjectUrl" class="btn btn-primary mb-2" target="_blank" rel="noopener noreferrer"
                    data-pap-event="pap_external_link_click" data-pap-payload-target="@(redcap ? "redcap" : "gitlab")"
                    data-pap-payload-project-id-hash="@Model.RecordId">@Localizer[redcap ? "GoRedCap" : "GoGitLab"]</a>
             }
-            @if (Model.ServiceRequestUrl is not null)
+            @if (!Model.GitLabUnavailable && Model.ServiceRequestUrl is not null)
             {
                 <a href="@Model.ServiceRequestUrl" class="btn btn-primary mb-2" target="_blank" rel="noopener noreferrer"
                    data-pap-event="pap_external_link_click" data-pap-payload-target="redcap_service_request"
                    data-pap-payload-project-id-hash="@Model.RecordId">@Localizer["GoRedCapServiceRequest"]</a>
             }
+            @if (!Model.GitLabUnavailable)
+            {
             <div aria-live="polite" role="status">
                 @if (Model.Outcome is ProjectTransferOutcome.Transferred or ProjectTransferOutcome.AlreadyPresent)
                 {
@@ -65,6 +76,7 @@
                     <p>@Localizer["ExternalTransferPending"]</p>
                 }
             </div>
+            }
             @if (Model.CanRetry)
             {
                 <form asp-controller="Project" asp-action="RetryExternalTransfer" method="post" class="external-transfer-form">

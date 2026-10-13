@@ -32,8 +32,11 @@ namespace PAP.Web.Services.ExternalDataService
         IAuthorizationService authorization,
         IExternalService<ProjectRecord, ProjectRecord, ProjectRecord> redcap,
         IExternalService<ProjectTemplate, UpdateIssueModel, GitLabIssue> gitlab,
+        ExternalIntegrationAvailability availability,
         ILogger<ProjectExternalCardService> logger)
     {
+        public bool IsEnabled(ProjectTransferTarget target) => availability.IsEnabled(target);
+
         public async Task<bool> CanManageAsync(Project project, ClaimsPrincipal user) =>
             !string.IsNullOrWhiteSpace(user.Identity?.Name)
             && project.Coordinators.Any(c => string.Equals(c?.Email, user.Identity.Name, StringComparison.OrdinalIgnoreCase))
@@ -43,7 +46,7 @@ namespace PAP.Web.Services.ExternalDataService
             ClaimsPrincipal user, ProjectTransferOutcome? outcome = null)
         {
             var project = await projects.GetAsync(projectId);
-            if (project is null || string.IsNullOrWhiteSpace(user.Identity?.Name) || !Enum.IsDefined(target))
+            if (project is null || string.IsNullOrWhiteSpace(user.Identity?.Name) || !availability.IsEnabled(target))
                 return null;
             var canManage = await CanManageAsync(project, user);
             var isRequester = string.Equals(project.Requester.Email, user.Identity.Name, StringComparison.OrdinalIgnoreCase);

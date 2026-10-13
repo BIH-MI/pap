@@ -2091,6 +2091,15 @@
   <data name="ExternalTransferRefresh" xml:space="preserve">
     <value>Status und Links erneut laden</value>
   </data>
+  <data name="GitLabWaitingForRedCap" xml:space="preserve">
+    <value>GitLab wird nach der Übertragung nach REDCap verfügbar.</value>
+  </data>
+  <data name="GitLabWaitingForWorker" xml:space="preserve">
+    <value>Das GitLab-Projekt wird nach der REDCap-Übertragung automatisch bereitgestellt.</value>
+  </data>
+  <data name="GitLabAvailabilityUnavailable" xml:space="preserve">
+    <value>Die GitLab-Verfügbarkeit konnte derzeit nicht geprüft werden.</value>
+  </data>
   <data name="PageInfoInitiateRequest" xml:space="preserve">
     <value>Bitte reichen Sie eine Anfrage zur Nutzung von Bioproben und Daten im Projektanfrageportal erst ein, wenn die grundsätzliche Machbarkeit Ihres Forschungsvorhabens geklärt ist und alle formalen Voraussetzungen, insbesondere die ethischen und datenschutzrechtlichen Anforderungen, erfüllt sind.</value>
   </data>
