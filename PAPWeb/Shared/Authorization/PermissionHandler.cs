@@ -12,6 +12,7 @@
 
 using Microsoft.AspNetCore.Authorization;
 using PAP.Domain.Tenant;
+using PAP.Web.Shared.Claims;
 
 namespace PAP.Web.Shared.Authorization
 {
@@ -21,32 +22,31 @@ namespace PAP.Web.Shared.Authorization
         private readonly ITenantAccessor<string> _tenantAcessor = tenantAcessor;
         protected override Task HandleRequirementAsync(AuthorizationHandlerContext context, PermissionRequirement requirement)
         {
-            // permissions separated by commas
+            // permissions separated by commas (any of them)
             var permissions = requirement.Permission.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
-            var tenantIds = _tenantAcessor.Tenants;
 
-            if (tenantIds is null || tenantIds!.Count == 0) return Task.CompletedTask;
+            // tenants of the checked principal; the request tenants only apply if the principal has none (background scope)
+            var tenantIds = context.User.FindAll(PAPClaimTypes.TenantKey).Select(c => c.Value).ToList();
+            if (tenantIds.Count == 0)
+                tenantIds = [.. _tenantAcessor.Tenants ?? []];
 
-            // check if the user has at least one of the permissions for its tenants
-            // if no tenantId is specified, check for permissions without tenantId
-            if (string.IsNullOrEmpty(requirement.TenantId) &&
-                permissions.Any(permission => AuthorizationHelper.ContextHasPermission(context.User, permission)))
-            {
-                context.Succeed(requirement);
-                return Task.CompletedTask;
-            }
+            if (tenantIds.Count == 0) return Task.CompletedTask;
 
-            var matchingTenant = tenantIds
-                .FirstOrDefault(tenantId => permissions.Any(permission => AuthorizationHelper.ContextHasPermission(context.User, permission, tenantId)));
+            // with a tenant: exactly this tenant, the principal must be member of it.
+            // without a tenant: the permission in at least one of the principal's tenants (coarse endpoint checks only)
+            var candidateTenants = string.IsNullOrEmpty(requirement.TenantId)
+                ? tenantIds
+                : tenantIds.Where(t => string.Equals(t, requirement.TenantId, StringComparison.OrdinalIgnoreCase)).ToList();
 
-            if (matchingTenant != null)
+            if (candidateTenants.Any(tenantId => permissions.Any(permission => AuthorizationHelper.ContextHasPermission(context.User, permission, tenantId))))
             {
                 context.Succeed(requirement);
                 return Task.CompletedTask;
             }
 
             // if none of the authorisations match, log which ones were checked
-            string errorMessage = $"Authorization failed. Checked permissions: {string.Join(", ", permissions)}";
+            string errorMessage = $"Authorization failed. Checked permissions: {string.Join(", ", permissions)}" +
+                (string.IsNullOrEmpty(requirement.TenantId) ? string.Empty : $" in tenant {requirement.TenantId}");
 
             // write errormessage to log
             _logger.LogWarning("{ErrorMessage}", errorMessage);

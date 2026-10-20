@@ -40,7 +40,8 @@ namespace PAP.Web.Controllers
         // GET: DIZController/Create
         [TypeFilter<ProjectFoundFilter>(Arguments = ["id"])]
         [TypeFilter<ProjectOwnerFilter>(Arguments = ["id"])]
-        [Permission(PAPPermissions.CreateRequests, PAPPermissions.UpdateProjects, Tenants = [TenantManager.TENANT_DIZ])]
+        [TypeFilter<ProjectTenantPermissionFilter>(Arguments = ["id", new[] { TenantManager.TENANT_DIZ, TenantManager.TENANT_BIODIZ }, new[] { PAPPermissions.CreateRequests, PAPPermissions.UpdateProjects }])]
+        [Permission(PAPPermissions.CreateRequests, PAPPermissions.UpdateProjects)]
         public async Task<ActionResult> Create(int id)
         {
             var existingRequests = await _requestManager.GetDataRequestsForProjectAsync(id, RequestStatus.Created, RequestStatus.Requested);
@@ -65,7 +66,8 @@ namespace PAP.Web.Controllers
         [HttpPost]
         [TypeFilter<ProjectFoundFilter>(Arguments = ["id"])]
         [TypeFilter<ProjectOwnerFilter>(Arguments = ["id"])]
-        [Permission(PAPPermissions.CreateRequests, PAPPermissions.UpdateProjects, Tenants = [TenantManager.TENANT_DIZ])]
+        [TypeFilter<ProjectTenantPermissionFilter>(Arguments = ["id", new[] { TenantManager.TENANT_DIZ, TenantManager.TENANT_BIODIZ }, new[] { PAPPermissions.CreateRequests, PAPPermissions.UpdateProjects }])]
+        [Permission(PAPPermissions.CreateRequests, PAPPermissions.UpdateProjects)]
         public async Task<ActionResult> Create(int id, DataRequestViewModel model, [FromServices] IStringLocalizer<Resource> localizer)
         {
             if (!ModelState.IsValid)

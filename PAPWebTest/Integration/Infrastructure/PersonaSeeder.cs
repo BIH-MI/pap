@@ -45,6 +45,9 @@ namespace PAP.Web.Test.Integration.Infrastructure
         public PersonaUser CommitteeMemberA { get; init; } = default!;
         public PersonaUser UninvolvedA { get; init; } = default!;
 
+        /// <summary>Requester in tenant A and coordinator in tenant B (permissions of B must not apply in A).</summary>
+        public PersonaUser RequesterACoordinatorB { get; init; } = default!;
+
         /// <summary>Draft of <see cref="Requester"/> in tenant A.</summary>
         public int DraftProjectA { get; init; }
 
@@ -53,6 +56,11 @@ namespace PAP.Web.Test.Integration.Infrastructure
 
         /// <summary>InCommittee in tenant B, coordinated by <see cref="CoordinatorB"/>.</summary>
         public int CommitteeProjectB { get; init; }
+
+        /// <summary>Own project of <see cref="RequesterACoordinatorB"/> in tenant A (Review) with an internal comment.</summary>
+        public int MixedOwnProjectA { get; init; }
+
+        public const string InternalCommentMarker = "INTERNAL-COMMENT-MARKER";
     }
 
     public static class PersonaSeeder
@@ -89,6 +97,7 @@ namespace PAP.Web.Test.Integration.Infrastructure
             var k2 = await CreateUserAsync(services, pap, "k2.a@pap.test", true, (RoleCoordinator, a));
             var kb = await CreateUserAsync(services, pap, "k.b@pap.test", true, (RoleCoordinator, b));
             var g = await CreateUserAsync(services, pap, "g.a@pap.test", true, (RoleVoter, a));
+            var mixed = await CreateUserAsync(services, pap, "requester.a.coordinator.b@pap.test", true, (RoleRequester, a), (RoleCoordinator, b));
 
             return new Personas
             {
@@ -106,9 +115,12 @@ namespace PAP.Web.Test.Integration.Infrastructure
                 UninvolvedA = await CreateUserAsync(services, pap, "uninvolved.a@pap.test", true, (RoleVoter, a)),
                 DraftProjectA = await AddProjectAsync(pap, "Draft A", a, requester.PersonId, ProjectStatus.Draft),
                 CommitteeProjectA = await AddProjectAsync(pap, "Committee A", a, requester.PersonId, ProjectStatus.InCommittee,
-                    k1.PersonId, k2.PersonId, g.PersonId),
+                    k1.PersonId, k2.PersonId, [g.PersonId]),
                 CommitteeProjectB = await AddProjectAsync(pap, "Committee B", b, requester.PersonId, ProjectStatus.InCommittee,
                     kb.PersonId, kb.PersonId),
+                RequesterACoordinatorB = mixed,
+                MixedOwnProjectA = await AddProjectAsync(pap, "Mixed own A", a, mixed.PersonId, ProjectStatus.Review,
+                    k1.PersonId, k2.PersonId, internalComment: Personas.InternalCommentMarker),
             };
         }
 
@@ -154,7 +166,7 @@ namespace PAP.Web.Test.Integration.Infrastructure
         }
 
         private static async Task<int> AddProjectAsync(PAPContext pap, string name, string tenant, int requesterId, ProjectStatus status,
-            int? primaryId = null, int? secondaryId = null, params int[] committeeMemberIds)
+            int? primaryId = null, int? secondaryId = null, int[]? committeeMemberIds = null, string? internalComment = null)
         {
             var requester = await pap.Persons.SingleAsync(p => p.ID == requesterId);
             var now = DateTimeOffset.UtcNow;
@@ -170,6 +182,7 @@ namespace PAP.Web.Test.Integration.Infrastructure
                 Requester = requester,
                 PrimaryCoordinator = primaryId is null ? null : await pap.Persons.SingleAsync(p => p.ID == primaryId),
                 SecondaryCoordinator = secondaryId is null ? null : await pap.Persons.SingleAsync(p => p.ID == secondaryId),
+                InternalComment = internalComment,
             };
 
             project.Timeline.Add(new ProjectTimeline { Status = ProjectStatus.Draft, CreationDate = now.AddDays(-3), Person = requester });
@@ -178,7 +191,7 @@ namespace PAP.Web.Test.Integration.Infrastructure
             if (status is ProjectStatus.InCommittee)
                 project.Timeline.Add(new ProjectTimeline { Status = ProjectStatus.InCommittee, CreationDate = now.AddDays(-1), Person = project.PrimaryCoordinator });
 
-            foreach (var memberId in committeeMemberIds)
+            foreach (var memberId in committeeMemberIds ?? [])
             {
                 project.Votes.Add(new Vote
                 {
