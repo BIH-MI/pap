@@ -71,7 +71,12 @@ namespace PAP.Web.Shared.Tenant
                             continue;
                         }
 
-                        claims.Add(new Claim(roleClaim.ClaimType, roleClaim.ClaimValue));
+                        // permissions are bound to the tenant of the role assignment, same format as for users
+                        var value = roleClaim.ClaimType == PAPClaimTypes.Permission
+                            ? $"{roleTenant.TenantId}:{roleClaim.ClaimValue}"
+                            : roleClaim.ClaimValue;
+
+                        claims.Add(new Claim(roleClaim.ClaimType, value));
                     }
                 }
             }
