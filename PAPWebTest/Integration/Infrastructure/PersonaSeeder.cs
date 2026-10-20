@@ -16,6 +16,7 @@ using Microsoft.Extensions.DependencyInjection;
 using PAP.Domain.DAL;
 using PAP.Domain.Models.Identity;
 using PAP.Domain.Models.PAP.Committee;
+using PAP.Domain.Models.PAP.Files;
 using PAP.Domain.Models.PAP.Request;
 using PAP.Domain.Models.PAP.User;
 using PAP.Web.Data;
@@ -187,6 +188,28 @@ namespace PAP.Web.Test.Integration.Infrastructure
             var pap = scope.ServiceProvider.GetRequiredService<PAPContext>();
             pap.DisableTenantFilter = true;
             return await AddProjectAsync(pap, name, tenant, requesterId, status, primaryId, secondaryId, committeeMemberIds);
+        }
+
+        /// <summary>Adds a file of the given type to a project and returns its id.</summary>
+        public static async Task<int> CreateFileAsync(IServiceProvider rootServices, int projectId, FileType type, int uploaderPersonId)
+        {
+            using var scope = rootServices.CreateScope();
+            var pap = scope.ServiceProvider.GetRequiredService<PAPContext>();
+            pap.DisableTenantFilter = true;
+
+            var file = new PAPFile
+            {
+                FileName = $"{type}.txt",
+                ContentType = "text/plain",
+                Content = "test"u8.ToArray(),
+                FileType = type,
+                UploadDate = DateTimeOffset.UtcNow,
+                Project = await pap.Projects.SingleAsync(p => p.ID == projectId),
+                UploaderPerson = await pap.Persons.SingleAsync(p => p.ID == uploaderPersonId)
+            };
+            pap.Files.Add(file);
+            await pap.SaveChangesAsync();
+            return file.ID;
         }
 
         private static async Task<int> AddProjectAsync(PAPContext pap, string name, string tenant, int requesterId, ProjectStatus status,

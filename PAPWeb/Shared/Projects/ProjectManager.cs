@@ -85,7 +85,7 @@ namespace PAP.Web.Shared.Projects
             return Store.GetVotedForStatus(user, status);
         }
 
-        public async Task<PAPFile> GetFileAsync(int id)
+        public async Task<PAPFile?> GetFileAsync(int id)
         {
             return await Store.GetFileAsync(id);
         }

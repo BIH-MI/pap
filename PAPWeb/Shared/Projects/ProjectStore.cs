@@ -202,14 +202,12 @@ namespace PAP.Web.Shared.Projects
         }
 
 
-        public async Task<PAPFile> GetFileAsync(int id, CancellationToken cancellationToken = default)
+        /// <summary>Returns the file or null if it does not exist or belongs to a project outside the current tenants.</summary>
+        public async Task<PAPFile?> GetFileAsync(int id, CancellationToken cancellationToken = default)
         {
             cancellationToken.ThrowIfCancellationRequested();
 
-            var file = await Files.FindAsync([id], cancellationToken: cancellationToken);
-            ArgumentNullException.ThrowIfNull(file);
-
-            return file;
+            return await Files.FindAsync([id], cancellationToken: cancellationToken);
         }
 
         public async Task<bool> DeleteFileAsync(int id, CancellationToken cancellationToken = default)
