@@ -150,7 +150,9 @@ namespace PAP.Web.Areas.Identity.Controllers
             // === REGISTRATION ===
             var cultureName = Request.HttpContext.Features.Get<IRequestCultureFeature>()?.RequestCulture.Culture.Name ?? "de";
 
-            var registerResult = await RegisterUser(model.Email, model.Password, org, cultureName, configuration["StdRole"]!, ldapUser: ldapUser);
+            // organisational accounts are requesters in all tenants; external accounts get the role on approval (F20)
+            var stdRoleTenants = org ? (await tenantManager.GetAllAsync()).Select(t => t.Id).ToList() : [];
+            var registerResult = await RegisterUser(model.Email, model.Password, org, cultureName, configuration["StdRole"]!, stdRoleTenants, ldapUser: ldapUser);
 
             if (!registerResult.Succeeded)
             {
@@ -759,12 +761,14 @@ namespace PAP.Web.Areas.Identity.Controllers
                 return PartialView("_CreateUserFormPartial", model);
             }
 
+            // the standard role only in the tenants in which the creator may create users (F25)
             var registerResult = await RegisterUser(
                 model.Email,
                 CreateRandomPassword(),
                 org,
                 string.Empty,
                 configuration["StdRole"]!,
+                User.GetTenantsWithAnyPermission(PAPPermissions.CreateUsers),
                 true,
                 ldapUser);
 
@@ -803,6 +807,7 @@ namespace PAP.Web.Areas.Identity.Controllers
             bool isOrganisational,
             string lang,
             string stdRole,
+            IEnumerable<string> stdRoleTenantIds,
             bool manually = false,
             LdapUser? ldapUser = null)
         {
@@ -890,12 +895,10 @@ namespace PAP.Web.Areas.Identity.Controllers
                 Logger.LogInformation(3, "User created a new local account with password.");
             }
 
-            // set standard tenants and roles
-            // add standard role and all tenants to user
-            var tenants = await tenantManager.GetAllAsync();
-            foreach (var tenant in tenants)
+            // standard role in the given tenants
+            foreach (var tenantId in stdRoleTenantIds.Distinct())
             {
-                await userRoleTenantManager.AssignRoleToUserInTenantAsync(user, stdRole, tenant.Id);
+                await userRoleTenantManager.AssignRoleToUserInTenantAsync(user, stdRole, tenantId);
             }
 
             return IdentityResult.Success;

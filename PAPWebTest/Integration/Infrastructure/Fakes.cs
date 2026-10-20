@@ -73,9 +73,27 @@ namespace PAP.Web.Test.Integration.Infrastructure
     /// <summary>LDAP without directory: no organisational accounts unless a test registers one.</summary>
     public class FakeLdapService : ILdapService
     {
-        public Task<bool> Authenticate(string username, string password) => Task.FromResult(false);
-        public Task<LdapUser?> SearchUserByEmailAsync(string email) => Task.FromResult<LdapUser?>(null);
-        public Task<LdapUser?> SearchUserByUsernameAsync(string username) => Task.FromResult<LdapUser?>(null);
-        public bool IsEmailFromAllowedDomain(string email) => false;
+        public const string Domain = "org.pap.test";
+
+        private static readonly ConcurrentDictionary<string, (LdapUser User, string Password)> Accounts = new(StringComparer.OrdinalIgnoreCase);
+
+        /// <summary>Registers an organisational account with the e-mail <c>{username}@{Domain}</c>.</summary>
+        public static LdapUser Register(string username, string password)
+        {
+            var user = new LdapUser { Username = username, Email = $"{username}@{Domain}", FirstName = "Org", LastName = username };
+            Accounts[username] = (user, password);
+            return user;
+        }
+
+        public Task<bool> Authenticate(string username, string password) =>
+            Task.FromResult(Accounts.TryGetValue(username, out var a) && a.Password == password);
+
+        public Task<LdapUser?> SearchUserByEmailAsync(string email) =>
+            Task.FromResult(Accounts.Values.Select(a => a.User).FirstOrDefault(u => string.Equals(u.Email, email, StringComparison.OrdinalIgnoreCase)));
+
+        public Task<LdapUser?> SearchUserByUsernameAsync(string username) =>
+            Task.FromResult(Accounts.TryGetValue(username, out var a) ? a.User : null);
+
+        public bool IsEmailFromAllowedDomain(string email) => email.EndsWith("@" + Domain, StringComparison.OrdinalIgnoreCase);
     }
 }

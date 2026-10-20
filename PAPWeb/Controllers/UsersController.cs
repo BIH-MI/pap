@@ -138,7 +138,6 @@ namespace PAP.Web.Controllers
         public async Task<IActionResult> Approve(
             string id,
             ApproveModel model,
-            [FromServices] ApplicationSignInManager signInManager,
             [FromServices] IEmailService emailService,
             [FromServices] IUserRoleTenantManager userRoleTenantManager)
         {
@@ -153,10 +152,28 @@ namespace PAP.Web.Controllers
                 return NotFound();
             }
 
-            if (model.Tenants.TrueForAll(t => t is null))
+            // the approver acts only in the tenants in which he may approve users; posted tenants outside are ignored
+            var approverTenants = User.GetTenantsWithAnyPermission(PAPPermissions.ApproveUsers);
+            model.Tenants = [.. model.Tenants.Where(t => t is not null && approverTenants.Contains(t.TenantId, StringComparer.OrdinalIgnoreCase))];
+
+            if (model.Tenants.Count == 0)
             {
                 this.AddNotification(localizer["MessageUserHasToHaveMinOneTenant"], NotificationType.Warning);
                 return RedirectToAction(nameof(Details), new { id });
+            }
+
+            // roles that allow assigning all user roles are reserved to administrators of that tenant
+            var sensitiveRoleIds = await roleManager.Roles
+                .Where(r => r.RoleClaims.Any(c => c.ClaimType == PAPClaimTypes.Permission && c.ClaimValue == PAPPermissions.UpdateAllUserRoles))
+                .Select(r => r.Id)
+                .ToListAsync();
+            foreach (var tenant in model.Tenants.Where(t => t.IsSelected))
+            {
+                if ((tenant.SelectedRoleIds ?? []).Any(sensitiveRoleIds.Contains)
+                    && !await authService.AuthorizePermissionInTenantAsync(User, tenant.TenantId, PAPPermissions.UpdateAllUserRoles))
+                {
+                    return Forbid();
+                }
             }
 
             if (!applicationUser.IsApproved)
@@ -211,8 +228,8 @@ namespace PAP.Web.Controllers
 
                 this.AddNotification(localizer["MessageRolesAssigned"], NotificationType.Success);
 
+                // invalidates the sessions of the changed user; the approver's own session must not be refreshed with it
                 await userManager.UpdateSecurityStampAsync(applicationUser);
-                await signInManager.RefreshSignInAsync(applicationUser); // immediate reload
             }
 
             return RedirectToAction(nameof(Details), new { id });
