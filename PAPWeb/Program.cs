@@ -314,6 +314,8 @@ builder.Services.AddSession();
 
 builder.Services.AddMemoryCache();
 
+var globalPermitLimit = builder.Configuration.GetValue("RateLimiting:GlobalPermitLimit", 300);
+
 // Local, single-instance request limiting. Forwarded headers are intentionally
 // not used here because this deployment is not behind a trusted proxy.
 builder.Services.AddRateLimiter(options =>
@@ -330,7 +332,7 @@ builder.Services.AddRateLimiter(options =>
             $"global:{GetClientIp(context)}",
             _ => new FixedWindowRateLimiterOptions
             {
-                PermitLimit = 300,
+                PermitLimit = globalPermitLimit,
                 Window = TimeSpan.FromMinutes(1),
                 QueueLimit = 0,
                 AutoReplenishment = true
@@ -535,3 +537,5 @@ app.MapControllerRoute(
     pattern: "{controller=Home}/{action=Index}/{id?}");
 
 await app.RunAsync();
+
+public partial class Program;
