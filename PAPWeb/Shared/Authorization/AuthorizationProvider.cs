@@ -29,8 +29,10 @@ namespace PAP.Web.Shared.Authorization
         {
             if (policyName.StartsWith(PAPClaimTypes.Permission, StringComparison.OrdinalIgnoreCase))
             {
-                var policy = new AuthorizationPolicyBuilder();
-                policy.AddRequirements(new PermissionRequirement(policyName));
+                // explicit policies replace the fallback policy, so they must contain its requirements as well
+                var policy = new AuthorizationPolicyBuilder()
+                    .RequireAuthenticatedUser();
+                policy.AddRequirements(new UserApprovedRequirement(), new PermissionRequirement(policyName));
 
                 return Task.FromResult<AuthorizationPolicy?>(policy.Build());
             }

@@ -48,6 +48,12 @@ namespace PAP.Web.Test.Integration.Infrastructure
         /// <summary>Requester in tenant A and coordinator in tenant B (permissions of B must not apply in A).</summary>
         public PersonaUser RequesterACoordinatorB { get; init; } = default!;
 
+        /// <summary>Coordinator in tenant A, deactivated (permanent lockout) while a session may still exist.</summary>
+        public PersonaUser DeactivatedCoordinatorA { get; init; } = default!;
+
+        /// <summary>Requester in tenant A, temporarily locked after failed logins.</summary>
+        public PersonaUser TemporarilyLockedRequesterA { get; init; } = default!;
+
         /// <summary>Draft of <see cref="Requester"/> in tenant A.</summary>
         public int DraftProjectA { get; init; }
 
@@ -119,6 +125,10 @@ namespace PAP.Web.Test.Integration.Infrastructure
                 CommitteeProjectB = await AddProjectAsync(pap, "Committee B", b, requester.PersonId, ProjectStatus.InCommittee,
                     kb.PersonId, kb.PersonId),
                 RequesterACoordinatorB = mixed,
+                DeactivatedCoordinatorA = await CreateUserAsync(services, pap, "deactivated.k.a@pap.test", true, DateTimeOffset.MaxValue,
+                    (RoleCoordinator, a)),
+                TemporarilyLockedRequesterA = await CreateUserAsync(services, pap, "locked.requester.a@pap.test", true, DateTimeOffset.UtcNow.AddHours(1),
+                    (RoleRequester, a)),
                 MixedOwnProjectA = await AddProjectAsync(pap, "Mixed own A", a, mixed.PersonId, ProjectStatus.Review,
                     k1.PersonId, k2.PersonId, internalComment: Personas.InternalCommentMarker),
             };
@@ -134,8 +144,11 @@ namespace PAP.Web.Test.Integration.Infrastructure
             await services.GetRequiredService<PermissionManager>().AddToPermissionAsync(role, permissions);
         }
 
+        private static Task<PersonaUser> CreateUserAsync(IServiceProvider services, PAPContext pap, string email, bool approved,
+            params (string Role, string TenantId)[] roles) => CreateUserAsync(services, pap, email, approved, null, roles);
+
         private static async Task<PersonaUser> CreateUserAsync(IServiceProvider services, PAPContext pap, string email, bool approved,
-            params (string Role, string TenantId)[] roles)
+            DateTimeOffset? lockoutEnd, params (string Role, string TenantId)[] roles)
         {
             var userManager = services.GetRequiredService<UserManager<ApplicationUser>>();
             var user = new ApplicationUser
@@ -143,7 +156,8 @@ namespace PAP.Web.Test.Integration.Infrastructure
                 UserName = email,
                 Email = email,
                 EmailConfirmed = true,
-                IsApproved = approved
+                IsApproved = approved,
+                LockoutEnd = lockoutEnd
             };
             var result = await userManager.CreateAsync(user, Password);
             if (!result.Succeeded)
