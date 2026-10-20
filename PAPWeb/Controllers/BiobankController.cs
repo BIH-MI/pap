@@ -58,21 +58,6 @@ namespace PAP.Web.Controllers
             return PartialView("Shared/_createMaterialRow", m);
         }
 
-        // GET: BiobankController/DeleteMaterial/3
-        [TypeFilter<ProjectFoundFilter>(Arguments = ["id"])]
-        public async Task<ActionResult> DeleteMaterial(int id)
-        {
-            var req = await requestManager.GetMaterialRequestsForProjectAsync(id);
-            if (req != null)
-            {
-                return Ok(await requestManager.DeleteMaterialRequestsByIdAsync(id) == 1);
-            }
-            else
-            {
-                return Ok(false);
-            }
-        }
-
         // GET: BiobankController/Create
         [TypeFilter<ProjectFoundFilter>(Arguments = ["id"])]
         [TypeFilter<ProjectOwnerFilter>(Arguments = ["id"])]

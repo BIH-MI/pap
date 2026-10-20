@@ -179,6 +179,16 @@ namespace PAP.Web.Test.Integration.Infrastructure
             return new PersonaUser(user.Id, person.ID, email);
         }
 
+        /// <summary>Creates a project for a single test (tests that mutate must not use the shared persona projects).</summary>
+        public static async Task<int> CreateProjectAsync(IServiceProvider rootServices, string name, string tenant, int requesterId,
+            ProjectStatus status, int? primaryId = null, int? secondaryId = null, int[]? committeeMemberIds = null)
+        {
+            using var scope = rootServices.CreateScope();
+            var pap = scope.ServiceProvider.GetRequiredService<PAPContext>();
+            pap.DisableTenantFilter = true;
+            return await AddProjectAsync(pap, name, tenant, requesterId, status, primaryId, secondaryId, committeeMemberIds);
+        }
+
         private static async Task<int> AddProjectAsync(PAPContext pap, string name, string tenant, int requesterId, ProjectStatus status,
             int? primaryId = null, int? secondaryId = null, int[]? committeeMemberIds = null, string? internalComment = null)
         {

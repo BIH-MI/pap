@@ -114,17 +114,15 @@
                 var itemId = id.substring(1, id.length);
 
                 $.ajax({
-                    beforeSend: function (xhr) {
-                            xhr.setRequestHeader("X-CSRF-TOKEN-HEADERNAME",
-                            $('input:hidden[name="AntiforgeryFieldname"]').val());
+                    type: 'POST',
+                    url: '@Url.Action("DeleteProject")/' + itemId,
+                    headers: {
+                        "X-CSRF-TOKEN-HEADERNAME": $('input:hidden[name="AntiforgeryFieldname"]').val()
                     },
                     xhrFields: {
                         withCredentials: true
-                    },
-                    async: true,
-                });
-
-                $.get('@Url.Action("DeleteProject")/' + itemId)
+                    }
+                })
                     .done(function (data) {
                         if(data) {
                             $('#datatable').DataTable().row('#' + id).remove().draw(false);

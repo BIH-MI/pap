@@ -132,7 +132,8 @@ namespace PAP.Web.Controllers
             return View(mapper.Map<Person, UserDetailsViewModel>((await personManager.GetByUserAsync(applicationUser))!, model));
         }
 
-        // GET: Users/Approve/5
+        // POST: Users/Approve/5
+        [HttpPost]
         [Permission(PAPPermissions.ApproveUsers)]
         public async Task<IActionResult> Approve(
             string id,

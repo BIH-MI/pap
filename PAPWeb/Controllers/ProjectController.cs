@@ -259,7 +259,8 @@ namespace PAP.Web.Controllers
             return View(await Task.FromResult(models));
         }
 
-        // GET: ProjectController/DeleteProject/3
+        // POST: ProjectController/DeleteProject/3
+        [HttpPost]
         [TypeFilter<ProjectFoundFilter>(Arguments = [nameof(id)])]
         [TypeFilter<ProjectOwnerFilter>(Arguments = [nameof(id)])]
         public async Task<ActionResult> DeleteProject(int id)
@@ -395,7 +396,8 @@ namespace PAP.Web.Controllers
             return RedirectToAction(nameof(Details), new { id = model.ID });
         }
 
-        // GET and POST
+        // POST: the form state (expected status and timeline entry) is mandatory to detect stale requests
+        [HttpPost]
         [TypeFilter<ProjectFoundFilter>(Arguments = [nameof(id)])]
         [Permission(PAPPermissions.UpdateStatus, PAPPermissions.UpdateAllStatus)]
         public async Task<ActionResult> SetStatus(
@@ -404,6 +406,9 @@ namespace PAP.Web.Controllers
             [FromServices] ProjectMachine projectMachine,
             [FromServices] ProjectActionEvaluator projectActionEvaluator)
         {
+            if (model.ExpectedStatus is null || model.ExpectedTimelineId is null)
+                return BadRequest();
+
             var result = await projectManager.TryChangeStatusAsync(id, model, User,
                 projectMachine, projectActionEvaluator, HttpContext.RequestAborted);
             return result.Outcome switch
