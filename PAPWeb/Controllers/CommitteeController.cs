@@ -125,12 +125,20 @@ namespace PAP.Web.Controllers
             string returnUrl = "")
         {
             var project = await _projectManager.GetAsync(id);
-            var person = await _personManager.GetByEmailAsync(User.Identity!.Name!);
+            var actor = await _personManager.GetByEmailAsync(User.Identity!.Name!);
+            if (project is null || actor is null)
+                return Forbid();
 
-            if (model.CommitteePersonId != person!.ID) // is a secondaryVote, set the right pcommitteemeber as the voting peron
-            {
-                person = await _personManager.GetByPersonIdAsync(model.CommitteePersonId);
-            }
+            // the vote is always stored for a current committee member of this project:
+            // own vote by the member itself, or a represented vote by an assigned coordinator of the project
+            var person = project.CommitteeMembers.FirstOrDefault(m => m.ID == model.CommitteePersonId);
+            var allowed = person is not null && (person.ID == actor.ID
+                ? await _authService.AuthorizePermissionInTenantAsync(User, project.Tenant, PAPPermissions.CreateVotes)
+                : ProjectParticipation.IsCoordinator(project, User)
+                    && await _authService.AuthorizePermissionInTenantAsync(User, project.Tenant, PAPPermissions.UpdateAllProjects));
+            if (!allowed)
+                return Forbid();
+
             var actualVote = _mapper.Map<Vote>(model);
 
             // option chosen?
@@ -140,7 +148,7 @@ namespace PAP.Web.Controllers
                 return RedirectToAction("Details", new { id = model.ID });
             }
 
-            var vote = await _projectManager.GetLastVoteByPersonAsync(project!.ID, person!.ID);
+            var vote = await _projectManager.GetLastVoteByPersonAsync(project.ID, person!.ID);
             if (vote != null && vote.Status == actualVote.Status && vote.Comment == actualVote.Comment)
             {
                 this.AddNotification(_localizer["MessageNoChangeOfVote"], NotificationType.Warning);
@@ -221,13 +229,21 @@ namespace PAP.Web.Controllers
         // Get: /SecondaryVoteForm
         [TypeFilter<ProjectStatusFilter>(Arguments = ["id", ProjectStatus.InCommittee])]
         [Permission(PAPPermissions.ViewAllVotes)]
-        public async Task<PartialViewResult> SecondaryVoteForm(
+        public async Task<IActionResult> SecondaryVoteForm(
             int id,
             int personId)
         {
             var project = await _projectManager.GetAsync(id);
+            if (project is null)
+                return NotFound();
 
-            var votes = await _projectManager.GetVotesForPersonAsync(project!.ID, personId);
+            // represented vote: assigned coordinator of the project for a current committee member
+            if (!ProjectParticipation.IsCoordinator(project, User)
+                || !project.CommitteeMembers.Any(m => m.ID == personId)
+                || !await _authService.AuthorizePermissionInTenantAsync(User, project.Tenant, PAPPermissions.ViewAllVotes))
+                return Forbid();
+
+            var votes = await _projectManager.GetVotesForPersonAsync(project.ID, personId);
             var userVote = _mapper.Map<CreateVoteViewModel>(votes.OrderBy(d => d.DateCreated).LastOrDefault()); // last vote of a user
             var options = _mapper.Map<IDictionary<string, string>>(Enum.GetValues(typeof(VoteStatus)));
             options.Remove(nameof(VoteStatus.Open));
@@ -243,10 +259,17 @@ namespace PAP.Web.Controllers
 
         [HttpPost]
         [Permission(PAPPermissions.AssignActors)]
-        public async Task<IActionResult> CreateCommitteeList([FromBody] CreateCommitteeListModel model)
+        public async Task<IActionResult> CreateCommitteeList([FromBody] CreateCommitteeListModel model, [FromServices] PermissionManager permissionManager)
         {
             if (!ModelState.IsValid)
                 return BadRequest("Liste oder Mitglieder fehlen");
+
+            // lists belong to a tenant; every coordinator of the tenant may use them
+            if (!await _authService.AuthorizePermissionInTenantAsync(User, model.TenantId, PAPPermissions.AssignActors))
+                return Forbid();
+
+            if (!await AreEligibleCommitteeMembersAsync(model.MemberIds, model.TenantId, permissionManager))
+                return BadRequest();
 
             var list = await _personManager.CreateGremiumListAsync(model.ListName, model.MemberIds, model.TenantId);
 
@@ -261,13 +284,19 @@ namespace PAP.Web.Controllers
 
         [HttpPost]
         [Permission(PAPPermissions.ViewAllVotes)]
-        public async Task<IActionResult> EditCommitteeList([FromBody] EditCommitteeListViewModel model)
+        public async Task<IActionResult> EditCommitteeList([FromBody] EditCommitteeListViewModel model, [FromServices] PermissionManager permissionManager)
         {
             if (!ModelState.IsValid)
                 return Json(new { success = false });
 
             var group = await _personManager.GetGremiumListAsync(model.ListId);
             if (group == null) return Json(new { success = false });
+
+            if (!await _authService.AuthorizePermissionInTenantAsync(User, group.TenantId, PAPPermissions.AssignActors))
+                return Forbid();
+
+            if (!await AreEligibleCommitteeMembersAsync(model.MemberIds, group.TenantId, permissionManager))
+                return BadRequest();
 
             var entity = await _personManager.UpdateGremiumListAsync(group.Id, model.ListName, model.MemberIds);
 
@@ -282,6 +311,9 @@ namespace PAP.Web.Controllers
         {
             var group = await _personManager.GetGremiumListAsync(id);
             if (group == null) return Json(new { success = false });
+
+            if (!await _authService.AuthorizePermissionInTenantAsync(User, group.TenantId, PAPPermissions.AssignActors))
+                return Forbid();
 
             var result = await _personManager.DeleteGremiumListAsync(id);
 
@@ -406,7 +438,7 @@ namespace PAP.Web.Controllers
         [HttpPost]
         [TypeFilter<ProjectStatusFilter>(Arguments = ["id", ProjectStatus.InCommittee])]
         [Permission(PAPPermissions.CreateVotes)]
-        public async Task<PartialViewResult> Comment(
+        public async Task<IActionResult> Comment(
             int id,
             CreateCommitteeCommentViewModel model,
             [FromServices] UserManager userManager,
@@ -423,19 +455,27 @@ namespace PAP.Web.Controllers
                 : JsonSerializer.Deserialize<List<int>>(model.MentionedUserIds);
 
             var project = await _projectManager.GetAsync(id);
-            ArgumentNullException.ThrowIfNull(project);
+            if (project is null)
+                return NotFound();
+
+            // only the current coordinators and committee members of the project take part in the discussion
+            if (!ProjectParticipation.IsCoordinator(project, User) && !ProjectParticipation.IsCommitteeMember(project, User))
+                return Forbid();
 
             var user = await userManager.FindByEmailAsync(User.Identity!.Name!);
-            var person = await _personManager.GetByUserIdAsync(user!.Id);
-            ArgumentNullException.ThrowIfNull(person);
+            var person = user is null ? null : await _personManager.GetByUserIdAsync(user.Id);
+            if (person is null)
+                return Forbid();
 
-            foreach (var mentioned in ids!)
+            var participants = project.CommitteeMembers.Concat([project.PrimaryCoordinator, project.SecondaryCoordinator])
+                .Where(p => p is not null)
+                .ToDictionary(p => p!.ID, p => p!);
+            if (ids!.Any(mentioned => !participants.ContainsKey(mentioned)))
+                return BadRequest();
+
+            foreach (var mentioned in ids!.Distinct())
             {
-                var men = await _personManager.GetByPersonIdAsync(mentioned);
-                if (men != null)
-                {
-                    await emailService.MentionedCommitteeAsync(project!.Name, project.PublicID, person!.FullName, men.Email);
-                }
+                await emailService.MentionedCommitteeAsync(project.Name, project.PublicID, person.FullName, participants[mentioned].Email);
             }
 
             await _projectManager.AddCommitteeCommentAsync(id, person!.ID, model.Text);
@@ -482,13 +522,15 @@ namespace PAP.Web.Controllers
 
             foreach (var voterId in model.LastVotes.Where(v => v.Selected).Select(vote => vote.VoterId))
             {
-                await _projectManager.AddLastReminderAsync(project!.ID, voterId);
+                // reminders only for current committee members of this project
+                var user = project!.CommitteeMembers.FirstOrDefault(p => p.ID == voterId);
+                if (user is null)
+                    continue;
 
-                var user = project.CommitteeMembers.FirstOrDefault(p => p.ID == voterId);
-                if (user != null)
+                await _projectManager.AddLastReminderAsync(project.ID, voterId);
 
-                    // send emails
-                    await emailService.RemindCommitteeAsync(project.Name, project.PublicID, user.Email);
+                // send emails
+                await emailService.RemindCommitteeAsync(project.Name, project.PublicID, user.Email);
             }
 
             this.AddNotification(_localizer["MessageReminderSent"], NotificationType.Info);
@@ -508,6 +550,10 @@ namespace PAP.Web.Controllers
             {
                 return NotFound(_localizer["PersonOrProjectNotFound"]);
             }
+
+            // labels are tags of the committee members of this project and are maintained by its assigned coordinators
+            if (!await IsLabelManagerAsync(project) || !project.CommitteeMembers.Any(m => m.ID == substituteId))
+                return Forbid();
 
             var labelText = $"{_localizer["Substitutes"]} {person.FullName}";
 
@@ -539,6 +585,9 @@ namespace PAP.Web.Controllers
                 return NotFound(_localizer["PersonOrProjectNotFound"]);
             }
 
+            if (!await IsLabelManagerAsync(project))
+                return Forbid();
+
             var success = await _personManager.DeletePersonLabelAsync(personId, labelText, LabelType.VoteSubstituteLabel, projectId);
 
             if (!success)
@@ -547,6 +596,34 @@ namespace PAP.Web.Controllers
             }
 
             return Json(true);
+        }
+
+        private async Task<bool> IsLabelManagerAsync(Project project) =>
+            ProjectParticipation.IsCoordinator(project, User)
+            && await _authService.AuthorizePermissionInTenantAsync(User, project.Tenant, PAPPermissions.ViewAllVotes);
+
+        /// <summary>Committee members must be allowed to vote in the tenant of the list or project.</summary>
+        private async Task<bool> AreEligibleCommitteeMembersAsync(IEnumerable<int>? personIds, string tenantId, PermissionManager permissionManager)
+        {
+            foreach (var personId in personIds ?? [])
+            {
+                var member = await _personManager.GetByPersonIdAsync(personId);
+                if (string.IsNullOrEmpty(member?.PrincipalId))
+                    return false;
+
+                try
+                {
+                    if (!await permissionManager.UserHasPermissionAsync(member.PrincipalId, PAPPermissions.CreateVotes, tenantId))
+                        return false;
+                }
+                catch (ArgumentNullException)
+                {
+                    // no identity for the person
+                    return false;
+                }
+            }
+
+            return true;
         }
 
     }
