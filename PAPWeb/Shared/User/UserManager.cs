@@ -179,6 +179,12 @@ namespace PAP.Web.Shared.User
         public async Task<IdentityResult> ApproveAsync(string userId)
         {
             var user = await FindByIdAsync(userId) ?? throw new InvalidOperationException($"UserId {userId} not found");
+            return await ApproveAsync(user);
+        }
+
+        /// <summary>Approves an already loaded user (also a pending registration outside the tenant filter).</summary>
+        public async Task<IdentityResult> ApproveAsync(ApplicationUser user)
+        {
             user.IsApproved = true;
             return await UpdateAsync(user);
         }
@@ -204,11 +210,32 @@ namespace PAP.Web.Shared.User
 
         public async Task<IList<ApplicationUser>> GetNotApprovedAsync()
         {
-            return await Users.Where(u => !u.IsApproved &&
+            var inTenants = await Users.Where(u => !u.IsApproved &&
             (
                 !u.LockoutEnd.HasValue ||
                 u.LockoutEnd <= DateTimeOffset.UtcNow
             )).ToListAsync();
+
+            return [.. inTenants.UnionBy(await GetPendingRegistrationsAsync(), u => u.Id)];
+        }
+
+        /// <summary>
+        /// External self registrations waiting for approval. They have no tenant yet and are therefore outside
+        /// every tenant filter; callers must ensure the current user may approve users.
+        /// </summary>
+        public async Task<List<ApplicationUser>> GetPendingRegistrationsAsync()
+        {
+            return await Users.IgnoreQueryFilters()
+                .Where(u => !u.IsApproved && !u.UserRoleTenants.Any()
+                    && (!u.LockoutEnd.HasValue || u.LockoutEnd <= DateTimeOffset.UtcNow))
+                .ToListAsync();
+        }
+
+        /// <summary>A single pending registration (see <see cref="GetPendingRegistrationsAsync"/>).</summary>
+        public async Task<ApplicationUser?> FindPendingRegistrationAsync(string userId)
+        {
+            return await Users.IgnoreQueryFilters()
+                .FirstOrDefaultAsync(u => u.Id == userId && !u.IsApproved && !u.UserRoleTenants.Any());
         }
 
         public async Task<IList<ApplicationUser>> GetUsersForTenantAsync(string tenantName)

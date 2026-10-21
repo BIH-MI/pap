@@ -22,6 +22,7 @@ using PAP.Domain.Models.Identity;
 using PAP.Resources;
 using PAP.Web.Areas.Identity.Models.AccountViewModels;
 using PAP.Web.Extensions;
+using PAP.Web.Shared.Filters;
 using PAP.Web.Services.EmailService;
 using PAP.Web.Services.Ldap;
 using PAP.Web.Shared.Authentication;
@@ -38,6 +39,7 @@ using System.Text;
 namespace PAP.Web.Areas.Identity.Controllers
 {
     [Area("Identity")]
+    [TenantFreeIdentityLookup]
     public class AccountController(UserManager userManager,
                              PersonManager personManager,
                              ApplicationSignInManager signInManager,
@@ -374,12 +376,29 @@ namespace PAP.Web.Areas.Identity.Controllers
 
             code = Encoding.UTF8.GetString(WebEncoders.Base64UrlDecode(code));
 
-            var result = await userManager.ChangeEmailAsync(user, newemail, code);
+            IdentityResult result;
+            try
+            {
+                result = await userManager.ChangeEmailAsync(user, newemail, code);
+            }
+            catch (Microsoft.EntityFrameworkCore.DbUpdateException ex)
+            {
+                // the address was taken by another account between request and confirmation (unique index)
+                Logger.LogWarning(ex, "Email change of user {UserId} failed at the database.", user.Id);
+                this.AddNotification(IdentityMessages.EmailAlreadyInUse(localizer), NotificationType.Warning);
+                return View("Error");
+            }
+
             if (result.Succeeded)
             {
                 await personManager.ChangeEmailByUserIdAsync(user.Id, newemail);
                 this.AddNotification(localizer["EmailChanged"], NotificationType.Success);
                 Logger.LogInformation(3, "User changed their email successfully.");
+            }
+            else if (IdentityMessages.IsDuplicateEmail(result))
+            {
+                this.AddNotification(IdentityMessages.EmailAlreadyInUse(localizer), NotificationType.Warning);
+                Logger.LogInformation(3, "Email change of user {UserId} rejected: address already in use.", user.Id);
             }
 
             return View(result.Succeeded ? "ConfirmEmail" : "Error");

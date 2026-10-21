@@ -58,6 +58,9 @@ namespace PAP.Web.Test.Integration.Infrastructure
 
             builder.ConfigureTestServices(services =>
             {
+                // validate the cookie on every request, so cookie based tests also exercise the security stamp check
+                services.Configure<SecurityStampValidatorOptions>(o => o.ValidationInterval = TimeSpan.Zero);
+
                 services.RemoveAll<IEmailService>();
                 services.AddSingleton<IEmailService>(Emails);
 

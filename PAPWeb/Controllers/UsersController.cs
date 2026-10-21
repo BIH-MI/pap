@@ -50,13 +50,19 @@ namespace PAP.Web.Controllers
         {
             // 1. Apply basic filter
             IQueryable<ApplicationUser> query = userManager.Users;
-            if (!string.IsNullOrEmpty(filter) && filter == "new")
+            var newUsersOnly = !string.IsNullOrEmpty(filter) && filter == "new";
+            if (newUsersOnly)
             {
                 ViewData[nameof(filter)] = "new";
                 query = query.Where(u => !u.IsApproved);
             }
 
             var users = await query.ToListAsync();
+
+            // pending registrations have no tenant yet; approvers see them
+            var pending = newUsersOnly && await authService.AuthorizePermissionAsync(User!, PAPPermissions.ApproveUsers)
+                ? await userManager.GetPendingRegistrationsAsync()
+                : [];
 
             // 2. Check whether user is allowed to see all
             if (!await authService.AuthorizePermissionAsync(User!, PAPPermissions.NameFor(PAPResource.Users, PAPAction.ViewAll)))
@@ -92,6 +98,8 @@ namespace PAP.Web.Controllers
                 users = [.. users.Where(u => !u.IsLockedOutPermanent)];
             }
 
+            users = [.. users.UnionBy(pending, u => u.Id)];
+
             // 3. Mapping into the ViewModel
             var model = mapper.Map<IEnumerable<ApplicationUser>, IEnumerable<UserViewModel>>(users);
             return model != null ? View(model) : Problem("Entity set 'IdentityContext.Users' is null.");
@@ -106,7 +114,7 @@ namespace PAP.Web.Controllers
                 return NotFound();
             }
 
-            var applicationUser = await userManager.FindByIdAsync(id);
+            var applicationUser = await FindUserForAdministrationAsync(id);
             if (applicationUser is null)
             {
                 return NotFound();
@@ -141,14 +149,15 @@ namespace PAP.Web.Controllers
             ApproveModel model,
             [FromServices] IEmailService emailService,
             [FromServices] IUserRoleTenantManager userRoleTenantManager,
-            [FromServices] RoleAssignmentPolicy roleAssignmentPolicy)
+            [FromServices] RoleAssignmentPolicy roleAssignmentPolicy,
+            [FromServices] PAP.Domain.DAL.IdentityContext identityContext)
         {
             if (id is null || userManager.Users is null)
             {
                 return NotFound();
             }
 
-            var applicationUser = await userManager.FindByIdAsync(id);
+            var (applicationUser, isPendingRegistration) = await FindUserOrPendingRegistrationAsync(id);
             if (applicationUser == null)
             {
                 return NotFound();
@@ -186,10 +195,14 @@ namespace PAP.Web.Controllers
                 }
             }
 
+            // a pending registration has no tenant yet and is invisible for the managers below until it gets its
+            // first role; all permission checks for this user and these tenants have been made above
+            using var pendingLookup = isPendingRegistration ? identityContext.BeginTenantFreeLookup() : null;
+
             if (!applicationUser.IsApproved)
             {
                 // approve user
-                await userManager.ApproveAsync(id);
+                await userManager.ApproveAsync(applicationUser);
 
                 // send confirmation email
                 await emailService.AccountApprovedAsync(applicationUser.Email);
@@ -323,6 +336,23 @@ namespace PAP.Web.Controllers
             }
 
             return View(EditUserViewModel);
+        }
+
+        /// <summary>User of the own tenants, or a pending registration without tenant for approvers.</summary>
+        private async Task<ApplicationUser?> FindUserForAdministrationAsync(string id) =>
+            (await FindUserOrPendingRegistrationAsync(id)).User;
+
+        private async Task<(ApplicationUser? User, bool IsPendingRegistration)> FindUserOrPendingRegistrationAsync(string id)
+        {
+            var user = await userManager.FindByIdAsync(id);
+            if (user is not null)
+                return (user, false);
+
+            if (!await authService.AuthorizePermissionAsync(User, PAPPermissions.ApproveUsers))
+                return (null, false);
+
+            var pending = await userManager.FindPendingRegistrationAsync(id);
+            return (pending, pending is not null);
         }
 
         private bool ApplicationUserExists(string id)

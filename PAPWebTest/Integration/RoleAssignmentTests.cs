@@ -68,6 +68,7 @@ namespace PAP.Web.Test.Integration
         public async Task InitialAdministrator_IsSystemAdmin()
         {
             using var scope = fixture.Factory.Services.CreateScope();
+            scope.ServiceProvider.GetRequiredService<IdentityContext>().DisableTenantFilter = true;
             var users = scope.ServiceProvider.GetRequiredService<UserManager<ApplicationUser>>();
             Assert.True((await users.FindByIdAsync(P.Admin.UserId))!.IsSystemAdmin);
         }

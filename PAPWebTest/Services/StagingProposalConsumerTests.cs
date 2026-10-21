@@ -76,6 +76,7 @@ namespace PAP.Web.Test.Services
             var papOptions = new DbContextOptionsBuilder<PAPContext>()
                 .UseInMemoryDatabase(Guid.NewGuid().ToString()).Options;
             await using var pap = new PAPContext(papOptions, null!);
+            pap.DisableTenantFilter = true; // logic test without tenant context
             var consumer = new StagingProposalConsumer(
                 staging, pap, null!, null!, scopes.Object, null!, null!,
                 Options.Create(new StagingConsumerOptions()),
@@ -115,6 +116,7 @@ namespace PAP.Web.Test.Services
             var tenantId = Guid.NewGuid();
             await using var pap = new PAPContext(new DbContextOptionsBuilder<PAPContext>()
                 .UseInMemoryDatabase(Guid.NewGuid().ToString()).Options, null!);
+            pap.DisableTenantFilter = true; // logic test without tenant context
             pap.Projects.Add(new Project
             {
                 ID = 42,
@@ -180,6 +182,7 @@ namespace PAP.Web.Test.Services
             await papConnection.OpenAsync();
             await using var pap = new PAPContext(new DbContextOptionsBuilder<PAPContext>()
                 .UseSqlite(papConnection).Options, null!);
+            pap.DisableTenantFilter = true; // logic test without tenant context
             await pap.Database.EnsureCreatedAsync();
 
             var person = new Person("importer", "importer@example.org")

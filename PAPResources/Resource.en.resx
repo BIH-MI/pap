@@ -1911,6 +1911,9 @@
   <data name="UserAlreadyExists" xml:space="preserve">
     <value>The user already exists.</value>
   </data>
+  <data name="EmailAlreadyInUse" xml:space="preserve">
+    <value>This email address cannot be used. Please choose a different email address.</value>
+  </data>
   <data name="UserCreated" xml:space="preserve">
     <value>The user was successfully registered.</value>
   </data>

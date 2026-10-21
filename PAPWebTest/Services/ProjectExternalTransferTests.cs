@@ -593,8 +593,11 @@ namespace PAP.Web.Test.Services
             identity.Dispose();
         }
 
-        private sealed class SqliteTransferContext(DbContextOptions<PAPContext> options) : PAPContext(options, null!)
+        private sealed class SqliteTransferContext : PAPContext
         {
+            // logic test without tenant context; the tenant query filters are fail-closed
+            public SqliteTransferContext(DbContextOptions<PAPContext> options) : base(options, null!) => DisableTenantFilter = true;
+
             protected override void OnModelCreating(ModelBuilder modelBuilder)
             {
                 base.OnModelCreating(modelBuilder);

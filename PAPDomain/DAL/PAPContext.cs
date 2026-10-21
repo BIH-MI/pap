@@ -21,14 +21,20 @@ namespace PAP.Domain.DAL
 {
     public class PAPContext : DbContext
     {
+        private readonly ITenantAccessor<string>? _tenantAccessor;
+
+        /// <summary>Only for seeding, migrations and explicitly documented system paths.</summary>
         public bool DisableTenantFilter { get; set; } = false;
-        public IReadOnlyList<string> CurrentTenants { get; }
-        private string CurrentUser { get; }
+
+        /// <summary>
+        /// Tenants of the current request or background scope. Read on every query (not cached at construction),
+        /// so a context created before the scope is set up still filters correctly. Empty means: no data.
+        /// </summary>
+        public IReadOnlyList<string> CurrentTenants => _tenantAccessor?.Tenants ?? [];
 
         public PAPContext(DbContextOptions<PAPContext> options, ITenantAccessor<string> tenantAccessor) : base(options)
         {
-            CurrentTenants = tenantAccessor?.Tenants ?? [];
-            CurrentUser = tenantAccessor?.PrincipleId ?? string.Empty;
+            _tenantAccessor = tenantAccessor;
         }
 
         public DbSet<Disease> Diseases { get; set; }
@@ -145,22 +151,22 @@ namespace PAP.Domain.DAL
             });
 
             /* Global query filter */
-            modelBuilder.Entity<Project>().HasQueryFilter(a => DisableTenantFilter || CurrentTenants.Count == 0 || CurrentTenants.Contains(a.Tenant));
+            modelBuilder.Entity<Project>().HasQueryFilter(a => DisableTenantFilter || CurrentTenants.Contains(a.Tenant));
 
             /* corresonding entities */
-            modelBuilder.Entity<CommitteeComment>().HasQueryFilter(p => DisableTenantFilter || CurrentTenants.Count == 0 || CurrentTenants.Contains(p.Project.Tenant));
-            modelBuilder.Entity<Reminder>().HasQueryFilter(p => DisableTenantFilter || CurrentTenants.Count == 0 || CurrentTenants.Contains(p.Project.Tenant));
-            modelBuilder.Entity<Vote>().HasQueryFilter(p => DisableTenantFilter || CurrentTenants.Count == 0 || CurrentTenants.Contains(p.Project.Tenant));
-            modelBuilder.Entity<PAPFile>().HasQueryFilter(p => DisableTenantFilter || CurrentTenants.Count == 0 || CurrentTenants.Contains(p.Project.Tenant));
-            modelBuilder.Entity<DataRequest>().HasQueryFilter(p => DisableTenantFilter || CurrentTenants.Count == 0 || CurrentTenants.Contains(p.Project.Tenant));
-            modelBuilder.Entity<MaterialListRequest>().HasQueryFilter(p => DisableTenantFilter || CurrentTenants.Count == 0 || CurrentTenants.Contains(p.Project.Tenant));
-            modelBuilder.Entity<MaterialRequest>().HasQueryFilter(p => DisableTenantFilter || CurrentTenants.Count == 0 || CurrentTenants.Contains(p.Project.Tenant));
-            modelBuilder.Entity<PProjectKind>().HasQueryFilter(p => DisableTenantFilter || CurrentTenants.Count == 0 || CurrentTenants.Contains(p.Project.Tenant));
-            modelBuilder.Entity<ProjectFinanciation>().HasQueryFilter(p => DisableTenantFilter || CurrentTenants.Count == 0 || CurrentTenants.Contains(p.Project.Tenant));
-            modelBuilder.Entity<ProjectLegalBasis>().HasQueryFilter(p => DisableTenantFilter || CurrentTenants.Count == 0 || CurrentTenants.Contains(p.Project.Tenant));
-            modelBuilder.Entity<ProjectScope>().HasQueryFilter(p => DisableTenantFilter || CurrentTenants.Count == 0 || CurrentTenants.Contains(p.Project.Tenant));
-            modelBuilder.Entity<ProjectTimeline>().HasQueryFilter(p => DisableTenantFilter || CurrentTenants.Count == 0 || CurrentTenants.Contains(p.Project.Tenant));
-            modelBuilder.Entity<DataCategory>().HasQueryFilter(p => DisableTenantFilter || CurrentTenants.Count == 0 || CurrentTenants.Contains(p.DataRequest.Project.Tenant));
+            modelBuilder.Entity<CommitteeComment>().HasQueryFilter(p => DisableTenantFilter || CurrentTenants.Contains(p.Project.Tenant));
+            modelBuilder.Entity<Reminder>().HasQueryFilter(p => DisableTenantFilter || CurrentTenants.Contains(p.Project.Tenant));
+            modelBuilder.Entity<Vote>().HasQueryFilter(p => DisableTenantFilter || CurrentTenants.Contains(p.Project.Tenant));
+            modelBuilder.Entity<PAPFile>().HasQueryFilter(p => DisableTenantFilter || CurrentTenants.Contains(p.Project.Tenant));
+            modelBuilder.Entity<DataRequest>().HasQueryFilter(p => DisableTenantFilter || CurrentTenants.Contains(p.Project.Tenant));
+            modelBuilder.Entity<MaterialListRequest>().HasQueryFilter(p => DisableTenantFilter || CurrentTenants.Contains(p.Project.Tenant));
+            modelBuilder.Entity<MaterialRequest>().HasQueryFilter(p => DisableTenantFilter || CurrentTenants.Contains(p.Project.Tenant));
+            modelBuilder.Entity<PProjectKind>().HasQueryFilter(p => DisableTenantFilter || CurrentTenants.Contains(p.Project.Tenant));
+            modelBuilder.Entity<ProjectFinanciation>().HasQueryFilter(p => DisableTenantFilter || CurrentTenants.Contains(p.Project.Tenant));
+            modelBuilder.Entity<ProjectLegalBasis>().HasQueryFilter(p => DisableTenantFilter || CurrentTenants.Contains(p.Project.Tenant));
+            modelBuilder.Entity<ProjectScope>().HasQueryFilter(p => DisableTenantFilter || CurrentTenants.Contains(p.Project.Tenant));
+            modelBuilder.Entity<ProjectTimeline>().HasQueryFilter(p => DisableTenantFilter || CurrentTenants.Contains(p.Project.Tenant));
+            modelBuilder.Entity<DataCategory>().HasQueryFilter(p => DisableTenantFilter || CurrentTenants.Contains(p.DataRequest.Project.Tenant));
 
         }
 
