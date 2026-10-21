@@ -251,8 +251,7 @@ namespace PAP.Web.Controllers
 
                 this.AddNotification(localizer["MessageRolesAssigned"], NotificationType.Success);
 
-                // invalidates the sessions of the changed user; the approver's own session must not be refreshed with it
-                await userManager.UpdateSecurityStampAsync(applicationUser);
+                // the changed rights apply with the next request of the user (effective access cache)
             }
 
             return RedirectToAction(nameof(Details), new { id });

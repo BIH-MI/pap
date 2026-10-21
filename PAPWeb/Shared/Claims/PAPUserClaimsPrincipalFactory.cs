@@ -22,8 +22,7 @@ namespace PAP.Web.Shared.Claims
     public class PAPUserClaimsPrincipalFactory(
         UserManager<ApplicationUser> userManager,
         RoleManager<ApplicationRole> roleManager,
-        IOptions<IdentityOptions> optionsAccessor,
-        IUserRoleTenantManager userRoleTenantManager)
+        IOptions<IdentityOptions> optionsAccessor)
         : UserClaimsPrincipalFactory<ApplicationUser, ApplicationRole>(userManager, roleManager, optionsAccessor)
     {
         protected override async Task<ClaimsIdentity> GenerateClaimsAsync(ApplicationUser user)
@@ -37,24 +36,11 @@ namespace PAP.Web.Shared.Claims
                 identity.RemoveClaim(claim);
             }
 
-            // remove all common roles
-            var existingRoleClaims = identity.FindAll(ClaimTypes.Role).ToList();
-            foreach (var claim in existingRoleClaims)
+            // roles, tenants and permissions are not stored in the cookie; they are resolved per request
+            // (PapClaimsTransformation), so changes and revocations apply with the next request
+            foreach (var claim in identity.FindAll(ClaimTypes.Role).ToList())
             {
                 identity.RemoveClaim(claim);
-            }
-
-            // add distinct roles
-            existingRoleClaims
-                .Distinct(new ClaimComparer())
-                .ToList()
-                .ForEach(role => identity.AddClaim(new Claim(ClaimTypes.Role, role.Value)));
-
-            var papClaims = await userRoleTenantManager.GetClaimsAsync(user, null, default);
-
-            foreach (var claim in papClaims)
-            {
-                identity.AddClaim(claim);
             }
 
             // principal_id

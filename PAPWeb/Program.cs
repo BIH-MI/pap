@@ -37,7 +37,9 @@ using PAP.Web.Services.Common;
 using PAP.Web.Services.EmailService;
 using PAP.Web.Services.Ldap;
 using PAP.Web.Shared.Authentication;
+using Microsoft.AspNetCore.Authentication;
 using PAP.Web.Shared.Authorization;
+using PAP.Web.Shared.Authorization.Access;
 using PAP.Web.Shared.Claims;
 using PAP.Web.Shared.Common;
 using PAP.Web.Shared.Filters;
@@ -50,6 +52,7 @@ using RazorLight;
 using Serilog;
 using System.Globalization;
 using System.Reflection;
+using System.Security.Claims;
 using System.Threading.RateLimiting;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -89,8 +92,15 @@ var stagingConnectionString = new NpgsqlConnectionStringBuilder(
 builder.Services.AddDbContext<PAPContext>(options =>
     options.UseNpgsql(papConnectionString.ConnectionString));
 
-builder.Services.AddDbContext<IdentityContext>(options =>
-    options.UseNpgsql(identityConnectionString.ConnectionString));
+// effective access per request (variant A): cache invalidated by every relevant identity change
+builder.Services.AddSingleton<AccessCacheInvalidator>();
+builder.Services.AddSingleton<IdentityAccessInterceptor>();
+builder.Services.AddScoped<EffectiveAccessResolver>();
+builder.Services.AddScoped<IClaimsTransformation, PapClaimsTransformation>();
+
+builder.Services.AddDbContext<IdentityContext>((services, options) =>
+    options.UseNpgsql(identityConnectionString.ConnectionString)
+        .AddInterceptors(services.GetRequiredService<IdentityAccessInterceptor>()));
 
 builder.Services.AddDbContext<StagingContext>(options =>
     options.UseNpgsql(stagingConnectionString.ConnectionString));
@@ -186,6 +196,26 @@ builder.Services.ConfigureApplicationCookie(options =>
     options.Cookie.SameSite = SameSiteMode.Lax;
     options.Cookie.IsEssential = true;
     options.ReturnUrlParameter = CookieAuthenticationDefaults.ReturnUrlParameter;
+
+    // security stamp check as configured by Identity, plus on every request: a deleted or deactivated
+    // account ends the cookie session immediately (effective access is cached, see EffectiveAccessResolver)
+    options.Events.OnValidatePrincipal = async context =>
+    {
+        await SecurityStampValidator.ValidatePrincipalAsync(context);
+        if (context.Principal?.Identity?.IsAuthenticated != true)
+            return;
+
+        var userId = context.Principal.FindFirstValue(ClaimTypes.NameIdentifier);
+        var access = string.IsNullOrEmpty(userId)
+            ? null
+            : await context.HttpContext.RequestServices.GetRequiredService<EffectiveAccessResolver>().GetAsync(userId);
+
+        if (access is null || access.IsLockedOutPermanent)
+        {
+            context.RejectPrincipal();
+            await context.HttpContext.SignOutAsync(IdentityConstants.ApplicationScheme);
+        }
+    };
 });
 
 // Authorization
@@ -528,8 +558,8 @@ app.UseMiddleware<LoginRateLimitMiddleware>();
 app.UseRouting();
 app.UseRateLimiter();
 
+// tenant and permission claims are resolved per request by PapClaimsTransformation
 app.UseAuthentication();
-app.UseMultiTenancy();
 app.UseAuthorization();
 
 app.UseValidateEmail();

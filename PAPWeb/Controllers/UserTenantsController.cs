@@ -149,8 +149,7 @@ namespace PAP.Web.Controllers
                         await _tenantManager.RemoveFromTenantsAsync(applicationUser.Id, tenantNamesRemove);
                     }
 
-                    // invalidates the sessions of the changed user
-                    await _userManager.UpdateSecurityStampAsync(applicationUser);
+                    // the changed rights apply with the next request of the user (effective access cache)
                 }
                 catch (DbUpdateConcurrencyException ex)
                 {

@@ -42,12 +42,12 @@ namespace PAP.Web.Test.Integration
         [Fact]
         public async Task DeactivatedCoordinator_IsDeniedOnNextRequest()
         {
+            // S9: a deactivated account loses all rights (cookie sessions are ended, see RevocationTests)
             using var client = fixture.Factory.CreateClientFor(P.DeactivatedCoordinatorA.UserId);
 
             var response = await client.GetAsync("/Project");
 
-            Assert.Equal(HttpStatusCode.Redirect, response.StatusCode);
-            Assert.StartsWith(RegistrationStatus, response.Headers.Location!.OriginalString);
+            Assert.Equal(HttpStatusCode.Forbidden, response.StatusCode);
         }
 
         [Fact]

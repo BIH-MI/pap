@@ -167,8 +167,7 @@ namespace PAP.Web.Controllers
                         }
                     }
 
-                    // invalidates the sessions of the changed user (not the current user's session)
-                    await userManager.UpdateSecurityStampAsync(applicationUser);
+                    // the changed rights apply with the next request of the user (effective access cache)
                 }
                 catch (DbUpdateConcurrencyException ex)
                 {
