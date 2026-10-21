@@ -323,44 +323,42 @@ namespace PAP.Web.Controllers
         // GET: Project/AssignCoordinators
         [TypeFilter<ProjectFoundFilter>(Arguments = [nameof(id)])]
         [Permission(PAPPermissions.AssignActors)]
-        public async Task<ActionResult> AssignCoordinators(int id, [FromServices] PermissionManager permissionManager, [FromServices] TenantManager tenantManager)
+        public async Task<ActionResult> AssignCoordinators(int id, [FromServices] CoordinatorEligibility eligibility)
         {
             var project = await projectManager.GetAsync(id);
-            var tenant = await tenantManager.GetByIdAsync(project!.Tenant);
-
-            // all users that have specific rights
-            var coordinators = await permissionManager.GetUsersForPermission(PAPPermissions.UpdateAllStatus, tenant!.Id);
-            coordinators = [.. coordinators.Where(u => !u.IsLockedOutPermanent)];
-
-            //var coordinators = usrs.Where(u => tenantManager.HasTenantAsync(u.Id, tenant!.Name).Result).ToList();
-            var persons = coordinators.Select(c => personManager.GetByUserIdAsync(c.Id).Result).ToList();
+            if (!await authService.AuthorizePermissionInTenantAsync(User, project!.Tenant, PAPPermissions.AssignActors))
+                return Forbid();
 
             var model = mapper.Map<AssignCoordinatorsProjectViewModel>(project);
-            model.Coordinator = mapper.Map<Dictionary<int, string>>(persons);
+            model.Coordinator = mapper.Map<Dictionary<int, string>>(await eligibility.GetEligibleAsync(project.Tenant));
 
             return View(model);
         }
 
+        // POST: Project/AssignCoordinators
+        // both coordinators are assigned together and only once (V05, first come, first served)
         [HttpPost]
         [TypeFilter<ProjectFoundFilter>(Arguments = [nameof(AssignCoordinatorsProjectViewModel.ID)])]
         [Permission(PAPPermissions.AssignActors)]
         public async Task<ActionResult> AssignCoordinators(
             AssignCoordinatorsProjectViewModel model,
-            [FromServices] PermissionManager permissionManager,
-            [FromServices] TenantManager tenantManager,
+            [FromServices] CoordinatorEligibility eligibility,
             [FromServices] IEmailService emailService)
         {
             var project = await projectManager.GetAsync(model.ID);
+            if (!await authService.AuthorizePermissionInTenantAsync(User, project!.Tenant, PAPPermissions.AssignActors))
+                return Forbid();
+
+            // same eligibility as the selection list, in the tenant of the project
+            var eligible = await eligibility.GetEligibleAsync(project.Tenant);
+            if (!eligible.Any(p => p.ID == model.SelectedPrimaryCoordinatorID) || !eligible.Any(p => p.ID == model.SelectedSecondaryCoordinatorID))
+            {
+                ModelState.AddModelError(string.Empty, localizer["AssignFailedUserPermission"]);
+            }
 
             if (!ModelState.IsValid)
             {
-                // all users that have specific rights
-                var coordinators = await permissionManager.GetUsersForPermission(PAPPermissions.UpdateAllStatus, project!.Tenant);
-                coordinators = [.. coordinators.Where(u => !u.IsLockedOutPermanent)];
-
-                var persons = coordinators.Select(c => personManager.GetByUserIdAsync(c.Id).Result).ToList();
-                model.Coordinator = mapper.Map<Dictionary<int, string>>(persons);
-
+                model.Coordinator = mapper.Map<Dictionary<int, string>>(eligible);
                 model.Tenant = project.Tenant;
                 model.PublicID = project.PublicID;
                 model.Name = project.Name;
@@ -368,30 +366,19 @@ namespace PAP.Web.Controllers
                 return View(model);
             }
 
-            var c1 = await personManager.GetByPersonIdAsync(model.SelectedPrimaryCoordinatorID);
-            var c2 = await personManager.GetByPersonIdAsync(model.SelectedSecondaryCoordinatorID);
-            if (c1 is null || c2 is null)
+            var result = await projectManager.AssignCoordinatorsAsync(project.ID, model.SelectedPrimaryCoordinatorID, model.SelectedSecondaryCoordinatorID);
+            if (result != CoordinatorAssignmentResult.Assigned)
             {
-                return BadRequest($"Project {project} or persons not found.");
+                var message = localizer["CoordinatorsAlreadyAssigned"];
+                this.AddNotification(message.ResourceNotFound ? localizer["NoChanges"] : message, NotificationType.Warning);
+                return RedirectToAction(nameof(Details), new { id = model.ID });
             }
 
-            var tenant = await tenantManager.GetByIdAsync(project!.Tenant);
-            if (tenant is null)
+            // inform the coordinators only after the assignment has been committed
+            foreach (var coordinator in eligible.Where(p => p.ID == model.SelectedPrimaryCoordinatorID || p.ID == model.SelectedSecondaryCoordinatorID))
             {
-                return BadRequest($"Tenant {project.Tenant} not found.");
+                await emailService.InviteCoordinatorProjectAsync(project.Name, project.PublicID, coordinator.Email);
             }
-
-            if (await permissionManager.UserHasPermissionAsync(c1.PrincipalId, PAPPermissions.NameFor(PAPResource.Status, PAPAction.Update)) &&
-                await permissionManager.UserHasPermissionAsync(c2.PrincipalId, PAPPermissions.NameFor(PAPResource.Status, PAPAction.Update)) &&
-                await tenantManager.HasTenantAsync(c1.PrincipalId, tenant.Name) && await tenantManager.HasTenantAsync(c2.PrincipalId, tenant.Name))
-            {
-                await projectManager.AddCoordinatorAsync(project.ID, c1.ID, true);
-                await projectManager.AddCoordinatorAsync(project.ID, c2.ID, false);
-            }
-
-            // send email to inform users
-            await emailService.InviteCoordinatorProjectAsync(project.Name, project.PublicID, project.PrimaryCoordinator!.Email);
-            await emailService.InviteCoordinatorProjectAsync(project.Name, project.PublicID, project.SecondaryCoordinator!.Email);
 
             return RedirectToAction(nameof(Details), new { id = model.ID });
         }

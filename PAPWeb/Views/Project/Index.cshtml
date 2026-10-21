@@ -129,6 +129,7 @@
                         }
                         placeholderElement.closest(".modal").modal('hide');
                     }).fail(function (data) {
+                        if ($.fn.papIsHandledAjaxError(data)) return; // message by the central handler (site.js)
                         $.fn.Inform('@Localizer["Error"]', 'Error retrieving new row!' + data.responseText, "warning");
                     });
             });

@@ -260,7 +260,8 @@
                             $.fn.Inform('Fehler', '@Localizer["WarningListSave"]', 'warning');
                         }
                     },
-                    error: function () {
+                    error: function (xhr) {
+                        if ($.fn.papIsHandledAjaxError(xhr)) return; // message by the central handler (site.js)
                         $.fn.Inform('Fehler', '@Localizer["WarningListSave"]', 'warning');
                     }
                 });
@@ -562,7 +563,8 @@
                             $.fn.Inform('@Localizer["Error"]', '@Localizer["ErrorDeleteList"]', "warning");
                         }
                     },
-                    error: function () {
+                    error: function (xhr) {
+                    if ($.fn.papIsHandledAjaxError(xhr)) return; // message by the central handler (site.js)
                     $.fn.Inform('@Localizer["Error"]', '@Localizer["ErrorDeleteList"]' + ' - transport', "warning");
                     }
                 });

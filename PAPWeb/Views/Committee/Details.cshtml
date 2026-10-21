@@ -287,8 +287,11 @@
                             if ($('#nocomments').length) {
                                 $('#nocomments').hide();
                             }
-                        }).fail(function() {
-                            console.log("Request failed, not valid.");
+                        }).fail(function (xhr) {
+                            // 401/403/409: message by the central handler (site.js); e.g. 400 for an invalid mention
+                            if (!$.fn.papIsHandledAjaxError(xhr)) {
+                                $.fn.Inform(globalThis.i18n.ajaxErrors.title, globalThis.i18n.ajaxErrors.badRequest, "warning");
+                            }
                         });
                 } else {
                     alert("form is not valid.");

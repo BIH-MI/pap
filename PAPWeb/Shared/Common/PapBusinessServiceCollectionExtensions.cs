@@ -43,6 +43,7 @@ namespace PAP.Web.Shared.Common
             // project workflow
             services.AddScoped<ProjectMachine>();
             services.AddScoped<ProjectActionEvaluator>();
+            services.AddScoped<CoordinatorEligibility>();
 
             return services;
         }

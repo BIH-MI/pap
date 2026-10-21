@@ -1914,6 +1914,21 @@
   <data name="EmailAlreadyInUse" xml:space="preserve">
     <value>Diese E-Mail-Adresse kann nicht verwendet werden. Bitte wählen Sie eine andere E-Mail-Adresse.</value>
   </data>
+  <data name="AjaxForbidden" xml:space="preserve">
+    <value>Sie haben für diese Aktion keine Berechtigung (mehr). Bitte laden Sie die Seite neu.</value>
+  </data>
+  <data name="AjaxSessionExpired" xml:space="preserve">
+    <value>Ihre Sitzung ist abgelaufen. Sie werden zur Anmeldung weitergeleitet.</value>
+  </data>
+  <data name="AjaxConflict" xml:space="preserve">
+    <value>Der Stand hat sich zwischenzeitlich geändert. Bitte laden Sie die Seite neu.</value>
+  </data>
+  <data name="AjaxBadRequest" xml:space="preserve">
+    <value>Die Anfrage konnte nicht verarbeitet werden. Bitte prüfen Sie Ihre Eingaben.</value>
+  </data>
+  <data name="CoordinatorsAlreadyAssigned" xml:space="preserve">
+    <value>Die Koordinatoren wurden nicht zugewiesen: Das Projekt ist bereits besetzt oder nicht mehr im Status „Prüfung“. Bitte prüfen Sie den aktuellen Stand.</value>
+  </data>
   <data name="WorkerAdministration" xml:space="preserve">
     <value>Worker-Steuerung</value>
   </data>

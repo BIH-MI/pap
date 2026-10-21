@@ -433,6 +433,45 @@ namespace PAP.Web.Shared.Projects
             return result;
         }
 
+        /// <summary>
+        /// Assigns primary and secondary coordinator together, only to a submitted project without coordinators
+        /// (first come, first served). The project row is locked, so of two concurrent requests only one wins.
+        /// </summary>
+        public async Task<CoordinatorAssignmentResult> AssignCoordinatorsAsync(
+            int projectId,
+            int primaryPersonId,
+            int secondaryPersonId,
+            CancellationToken cancellationToken = default)
+        {
+            await using var transaction = await Context.Database.BeginTransactionAsync(cancellationToken);
+            if (Context.Database.IsNpgsql())
+                await Context.Database.ExecuteSqlInterpolatedAsync(
+                    $"SELECT 1 FROM \"PAP\".\"Projects\" WHERE \"ID\" = {projectId} FOR UPDATE", cancellationToken);
+
+            var project = await GetInternalAsync(projectId, cancellationToken);
+            if (project is null)
+                return CoordinatorAssignmentResult.NotFound;
+
+            await Context.Entry(project).ReloadAsync(cancellationToken);
+            await Context.Entry(project).Reference(p => p.PrimaryCoordinator).LoadAsync(cancellationToken);
+            await Context.Entry(project).Reference(p => p.SecondaryCoordinator).LoadAsync(cancellationToken);
+
+            if (project.Status != ProjectStatus.Review || project.PrimaryCoordinator is not null || project.SecondaryCoordinator is not null)
+                return CoordinatorAssignmentResult.Conflict;
+
+            var primary = await Persons.FindAsync([primaryPersonId], cancellationToken);
+            var secondary = await Persons.FindAsync([secondaryPersonId], cancellationToken);
+            if (primary is null || secondary is null)
+                return CoordinatorAssignmentResult.NotFound;
+
+            project.PrimaryCoordinator = primary;
+            project.SecondaryCoordinator = secondary;
+            await SaveChangesAsync(cancellationToken);
+            await transaction.CommitAsync(cancellationToken);
+
+            return CoordinatorAssignmentResult.Assigned;
+        }
+
         public async Task<bool> AddCoordinatorAsync(
             int projectId,
             int personId,

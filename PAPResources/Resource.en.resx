@@ -1914,6 +1914,21 @@
   <data name="EmailAlreadyInUse" xml:space="preserve">
     <value>This email address cannot be used. Please choose a different email address.</value>
   </data>
+  <data name="AjaxForbidden" xml:space="preserve">
+    <value>You are not (or no longer) allowed to perform this action. Please reload the page.</value>
+  </data>
+  <data name="AjaxSessionExpired" xml:space="preserve">
+    <value>Your session has expired. You will be redirected to the sign-in page.</value>
+  </data>
+  <data name="AjaxConflict" xml:space="preserve">
+    <value>The data has changed in the meantime. Please reload the page.</value>
+  </data>
+  <data name="AjaxBadRequest" xml:space="preserve">
+    <value>The request could not be processed. Please check your input.</value>
+  </data>
+  <data name="CoordinatorsAlreadyAssigned" xml:space="preserve">
+    <value>The coordinators were not assigned: the project has already been assigned or is no longer in review. Please check the current state.</value>
+  </data>
   <data name="WorkerAdministration" xml:space="preserve">
     <value>Worker control</value>
   </data>

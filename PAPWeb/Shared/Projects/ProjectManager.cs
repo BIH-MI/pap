@@ -162,6 +162,9 @@ namespace PAP.Web.Shared.Projects
             return result;
         }
 
+        public Task<CoordinatorAssignmentResult> AssignCoordinatorsAsync(int projectId, int primaryPersonId, int secondaryPersonId) =>
+            Store.AssignCoordinatorsAsync(projectId, primaryPersonId, secondaryPersonId);
+
         public async Task<bool> AddCoordinatorAsync(int projectId, int personId, bool isPrimary)
         {
             return await Store.AddCoordinatorAsync(projectId, personId, isPrimary);
