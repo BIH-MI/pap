@@ -1914,6 +1914,51 @@
   <data name="EmailAlreadyInUse" xml:space="preserve">
     <value>Diese E-Mail-Adresse kann nicht verwendet werden. Bitte wählen Sie eine andere E-Mail-Adresse.</value>
   </data>
+  <data name="WorkerAdministration" xml:space="preserve">
+    <value>Worker-Steuerung</value>
+  </data>
+  <data name="WorkerNotConfigured" xml:space="preserve">
+    <value>Die Verbindung zum Worker ist nicht konfiguriert (WorkerAdmin).</value>
+  </data>
+  <data name="WorkerNotReachable" xml:space="preserve">
+    <value>Der Worker ist nicht erreichbar.</value>
+  </data>
+  <data name="WorkerStatus" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="WorkerStatePaused" xml:space="preserve">
+    <value>pausiert</value>
+  </data>
+  <data name="WorkerStateRunning" xml:space="preserve">
+    <value>läuft</value>
+  </data>
+  <data name="WorkerPause" xml:space="preserve">
+    <value>Pausieren</value>
+  </data>
+  <data name="WorkerResume" xml:space="preserve">
+    <value>Fortsetzen</value>
+  </data>
+  <data name="WorkerPaused" xml:space="preserve">
+    <value>Der Worker wurde pausiert.</value>
+  </data>
+  <data name="WorkerResumed" xml:space="preserve">
+    <value>Der Worker wurde fortgesetzt.</value>
+  </data>
+  <data name="WorkerActionFailed" xml:space="preserve">
+    <value>Die Aktion konnte nicht ausgeführt werden. Der Worker ist nicht erreichbar.</value>
+  </data>
+  <data name="AssignmentLevel" xml:space="preserve">
+    <value>Vergabestufe</value>
+  </data>
+  <data name="RoleAssignmentLevel_Process" xml:space="preserve">
+    <value>Prozessrolle (Koordinatoren und Mandanten-Admins)</value>
+  </data>
+  <data name="RoleAssignmentLevel_TenantAdmin" xml:space="preserve">
+    <value>Administrative Rolle (Mandanten-Admins)</value>
+  </data>
+  <data name="RoleAssignmentLevel_SystemOnly" xml:space="preserve">
+    <value>Nur System-Administratoren</value>
+  </data>
   <data name="UserCreated" xml:space="preserve">
     <value>Der Benutzer wurde erfolgreich registriert.</value>
   </data>

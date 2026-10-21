@@ -27,6 +27,7 @@ namespace PAP.Web.Shared.Authorization
         public const string Delete = nameof(Delete);
         public const string Approve = nameof(Approve);
         public const string Assign = nameof(Assign);
+        public const string Control = nameof(Control);
     }
 
     public static class PAPResource
@@ -44,6 +45,7 @@ namespace PAP.Web.Shared.Authorization
         public const string TimeLine = nameof(TimeLine);
         public const string TimeLineComment = nameof(TimeLineComment);
         public const string Permissions = nameof(Permissions);
+        public const string Operations = nameof(Operations);
     }
 
     public static class PAPPermissions
@@ -118,6 +120,10 @@ namespace PAP.Web.Shared.Authorization
         public const string ViewStatus = $"{PAPClaimTypes.Permission}.{PAPResource.Status}.{PAPAction.View}";
         public const string UpdateStatus = $"{PAPClaimTypes.Permission}.{PAPResource.Status}.{PAPAction.Update}";
         public const string UpdateAllStatus = $"{PAPClaimTypes.Permission}.{PAPResource.Status}.{PAPAction.UpdateAll}";
+
+        /** operations (system administrators only, effective together with the system administrator flag) **/
+        public const string ViewOperations = $"{PAPClaimTypes.Permission}.{PAPResource.Operations}.{PAPAction.View}";
+        public const string ControlOperations = $"{PAPClaimTypes.Permission}.{PAPResource.Operations}.{PAPAction.Control}";
 
         public static string[] AllPermissions
         {

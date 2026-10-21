@@ -59,8 +59,10 @@ services:
         condition: service_healthy
     volumes:
       - ${WORKER_LOGDIR:-./logs/worker}:/app/logs
-    ports:
-      - "8081:80"
+      - ${WORKER_CERTFOLDER:-./certs/worker}:/worker-certs:ro
+    # admin API (pause/resume/status) only in the internal network, mutual TLS; no published port
+    expose:
+      - "8443"
     environment:
       - HTTP_PROXY=${HTTPPROXY:-}
       - HTTPS_PROXY=${HTTPSPROXY:-}
@@ -80,6 +82,12 @@ services:
       - FdpgImport__TenantId=${FDPGIMPORT_TENANTID:-tenantHash}
       - FdpgImport__PanelQuery=${FDPGIMPORT_PANELQUERY:-DIZ_PENDING}
       - FdpgImport__LocationState=${FDPGIMPORT_LOCATIONSTATE:-}
+
+      - AdminApi__Port=8443
+      - AdminApi__ServerCertificatePath=${WORKER_SERVER_CERT:-}
+      - AdminApi__ServerCertificatePassword=${WORKER_SERVER_CERTPWD:-}
+      - AdminApi__ClientCaPath=${WORKER_CLIENT_CA:-}
+      - AdminApi__AllowedClientThumbprints__0=${WORKER_CLIENT_THUMBPRINT:-}
   pap2:
     image: ${IMAGE_REF:-${REGISTRY:-}${IMAGE_REPO:-pap-dev}:latest}
     pull_policy: always
@@ -92,6 +100,7 @@ services:
         condition: service_healthy
     volumes:
       - ${CERTFOLDER:-./certs}:/https:ro
+      - ${WORKER_CERTFOLDER:-./certs/worker}:/worker-certs:ro
       - ${EMAILPICKUPDIR:-./emails}:/tmp/emails
       - ${LOGDIR:-./logs}:/app/logs
     environment:
@@ -110,6 +119,11 @@ services:
       - EMailSettings__User=${EMAILUSERNAME:-}
       - EMailSettings__Password=${EMAILPWD:-}
       - EMailSettings__UsePickupDirectory=${USEEMAILPICKUPDIR:-true}
+
+      - WorkerAdmin__BaseUrl=${WORKER_ADMIN_URL:-}
+      - WorkerAdmin__ClientCertificatePath=${WORKER_CLIENT_CERT:-}
+      - WorkerAdmin__ClientCertificatePassword=${WORKER_CLIENT_CERTPWD:-}
+      - WorkerAdmin__CaCertificatePath=${WORKER_SERVER_CA:-}
 
       - AdminEmailAdress=${ADMINEMAIL:-admin@localhost.io}
       - InitialAdminPassword=${ADMINPWD:-admin123}

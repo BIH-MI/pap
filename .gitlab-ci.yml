@@ -156,6 +156,7 @@ test:
     - echo "Running tests..."
     - git status --porcelain || true
     - dotnet test ./pap/PAPWebTest/PAPWebTest.csproj --verbosity normal /p:PrivateBranding=false --logger "junit;LogFilePath=$CI_PROJECT_DIR/test-results/{assembly}.xml"
+    - dotnet test ./pap/PAPWorkerTest/PAPWorkerTest.csproj --verbosity normal /p:PrivateBranding=false --logger "junit;LogFilePath=$CI_PROJECT_DIR/test-results/{assembly}.xml"
   artifacts:
     when: always
     reports:

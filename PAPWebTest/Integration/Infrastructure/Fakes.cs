@@ -15,6 +15,7 @@ using System.Runtime.CompilerServices;
 using PAP.Web.Models.ViewModels.Email;
 using PAP.Web.Services.EmailService;
 using PAP.Web.Services.Ldap;
+using PAP.Web.Services.Worker;
 
 namespace PAP.Web.Test.Integration.Infrastructure
 {
@@ -95,5 +96,31 @@ namespace PAP.Web.Test.Integration.Infrastructure
             Task.FromResult(Accounts.TryGetValue(username, out var a) ? a.User : null);
 
         public bool IsEmailFromAllowedDomain(string email) => email.EndsWith("@" + Domain, StringComparison.OrdinalIgnoreCase);
+    }
+
+    /// <summary>Worker admin API without network; records the control calls.</summary>
+    public class FakeWorkerAdminClient : IWorkerAdminClient
+    {
+        public bool Paused { get; private set; }
+        public int ControlCalls { get; private set; }
+
+        public bool IsConfigured => true;
+
+        public Task<WorkerStatus> GetStatusAsync(CancellationToken cancellationToken = default) =>
+            Task.FromResult(new WorkerStatus(true, Paused));
+
+        public Task<bool> PauseAsync(CancellationToken cancellationToken = default)
+        {
+            ControlCalls++;
+            Paused = true;
+            return Task.FromResult(true);
+        }
+
+        public Task<bool> ResumeAsync(CancellationToken cancellationToken = default)
+        {
+            ControlCalls++;
+            Paused = false;
+            return Task.FromResult(true);
+        }
     }
 }

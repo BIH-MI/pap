@@ -1914,6 +1914,51 @@
   <data name="EmailAlreadyInUse" xml:space="preserve">
     <value>This email address cannot be used. Please choose a different email address.</value>
   </data>
+  <data name="WorkerAdministration" xml:space="preserve">
+    <value>Worker control</value>
+  </data>
+  <data name="WorkerNotConfigured" xml:space="preserve">
+    <value>The connection to the worker is not configured (WorkerAdmin).</value>
+  </data>
+  <data name="WorkerNotReachable" xml:space="preserve">
+    <value>The worker is not reachable.</value>
+  </data>
+  <data name="WorkerStatus" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="WorkerStatePaused" xml:space="preserve">
+    <value>paused</value>
+  </data>
+  <data name="WorkerStateRunning" xml:space="preserve">
+    <value>running</value>
+  </data>
+  <data name="WorkerPause" xml:space="preserve">
+    <value>Pause</value>
+  </data>
+  <data name="WorkerResume" xml:space="preserve">
+    <value>Resume</value>
+  </data>
+  <data name="WorkerPaused" xml:space="preserve">
+    <value>The worker has been paused.</value>
+  </data>
+  <data name="WorkerResumed" xml:space="preserve">
+    <value>The worker has been resumed.</value>
+  </data>
+  <data name="WorkerActionFailed" xml:space="preserve">
+    <value>The action could not be executed. The worker is not reachable.</value>
+  </data>
+  <data name="AssignmentLevel" xml:space="preserve">
+    <value>Assignment level</value>
+  </data>
+  <data name="RoleAssignmentLevel_Process" xml:space="preserve">
+    <value>Process role (coordinators and tenant admins)</value>
+  </data>
+  <data name="RoleAssignmentLevel_TenantAdmin" xml:space="preserve">
+    <value>Administrative role (tenant admins)</value>
+  </data>
+  <data name="RoleAssignmentLevel_SystemOnly" xml:space="preserve">
+    <value>System administrators only</value>
+  </data>
   <data name="UserCreated" xml:space="preserve">
     <value>The user was successfully registered.</value>
   </data>

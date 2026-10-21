@@ -35,6 +35,7 @@ using PAP.Web.Models.ViewModels.Email;
 using PAP.Web.Services.BackgroundServices;
 using PAP.Web.Services.Common;
 using PAP.Web.Services.EmailService;
+using PAP.Web.Services.Worker;
 using PAP.Web.Services.Ldap;
 using PAP.Web.Shared.Authentication;
 using Microsoft.AspNetCore.Authentication;
@@ -402,6 +403,17 @@ RateLimitPartition<string> CreateLoginPolicy(HttpContext context) =>
             ? $"login-account:{key}"
             : $"login-ip:{GetClientIp(context)}",
         _ => CreateClientPolicyOptions(5));
+
+// worker administration (mutual TLS to the PAPWorker admin API)
+var workerAdminOptions = builder.Configuration.GetSection(WorkerAdminOptions.Section).Get<WorkerAdminOptions>() ?? new();
+builder.Services.Configure<WorkerAdminOptions>(builder.Configuration.GetSection(WorkerAdminOptions.Section));
+builder.Services.AddHttpClient<IWorkerAdminClient, WorkerAdminClient>(client =>
+    {
+        if (workerAdminOptions.IsConfigured)
+            client.BaseAddress = new Uri(workerAdminOptions.BaseUrl!.TrimEnd('/') + "/");
+        client.Timeout = TimeSpan.FromSeconds(5);
+    })
+    .ConfigurePrimaryHttpMessageHandler(() => WorkerAdminClient.CreateHandler(workerAdminOptions));
 
 // external services / helpers
 builder.Services.AddExternalDataServices(builder.Configuration);

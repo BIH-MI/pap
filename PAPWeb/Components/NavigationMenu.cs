@@ -161,6 +161,8 @@ namespace PAP.Web.Components
                 main5.AddChild(new MenuModel() { Name = stringLocalizer["Roles"], SortOrder = 3, Controller = "Roles", Action = "Index" }.RequirePermission(PAPPermissions.NameFor(PAPResource.Roles, PAPAction.View)));
                 main5.AddChild(new MenuModel() { Name = stringLocalizer["Users"], SortOrder = 1, Controller = "Users", Action = "Index" }.RequirePermission(PAPPermissions.ViewUsers));
                 main5.AddChild(new MenuModel() { Name = stringLocalizer["Tenants"], SortOrder = 4, Controller = "Tenants", Action = "Index" }.RequirePermission(PAPPermissions.NameFor(PAPResource.Tenants, PAPAction.ViewAll)));
+                // the page additionally requires the system administrator flag
+                main5.AddChild(new MenuModel() { Name = stringLocalizer["WorkerAdministration"], SortOrder = 5, Controller = "WorkerAdmin", Action = "Index" }.RequirePermission(PAPPermissions.ViewOperations));
 
                 _menu.AddMenuItem(main5);
             }

@@ -21,6 +21,8 @@ using PAPIntegration.Dtos;
 using PAPIntegration.Serialization;
 using PAPWorker;
 using PAPWorker.Extensions;
+using PAPWorker.Options;
+using PAPWorker.Security;
 using PAPWorker.Workers;
 using Serilog;
 using System.Text.Json;
@@ -65,6 +67,13 @@ builder.Services.AddSingleton(new JsonSerializerOptionsProvider(_jsonOptions));
 builder.Services.AddFdpgImport(builder.Configuration);
 
 // Register workers
+// admin API only via mutual TLS (PAPWeb is the only caller); without configuration it is not available
+var adminApi = builder.Configuration.GetSection(AdminApiOptions.Section).Get<AdminApiOptions>() ?? new();
+if (adminApi.IsConfigured)
+{
+    builder.WebHost.ConfigureKestrel(kestrel => kestrel.ListenAdminApi(adminApi));
+}
+
 builder.Services.AddSingleton<FdpgWorker>();
 builder.Services.AddHostedService(sp => sp.GetRequiredService<FdpgWorker>());
 
@@ -118,22 +127,13 @@ mapper.ConfigurationProvider.AssertConfigurationIsValid();
 var fdpgWorker = app.Services.GetRequiredService<FdpgWorker>();
 
 // Worker API
-app.MapPost("/pause", () =>
+if (adminApi.IsConfigured)
 {
-    fdpgWorker.Pause();
-    return Results.Ok("FdpgWorker paused");
-});
-
-app.MapPost("/resume", () =>
+    app.MapAdminApi(adminApi, () => fdpgWorker.IsPaused, fdpgWorker.Pause, fdpgWorker.Resume);
+}
+else
 {
-    fdpgWorker.Resume();
-    return Results.Ok("FdpgWorker resumed");
-});
+    app.Logger.LogWarning("Admin API (pause/resume/status) is disabled: section {Section} is not configured.", AdminApiOptions.Section);
+}
 
-app.MapGet("/status", () =>
-{
-    return Results.Ok(new { Paused = fdpgWorker.IsPaused });
-});
-
-// start webserver + worker
 app.Run();

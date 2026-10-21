@@ -21,6 +21,7 @@ using Microsoft.Extensions.Hosting;
 using PAP.Web.Services.BackgroundServices;
 using PAP.Web.Services.EmailService;
 using PAP.Web.Services.Ldap;
+using PAP.Web.Services.Worker;
 
 namespace PAP.Web.Test.Integration.Infrastructure
 {
@@ -35,6 +36,7 @@ namespace PAP.Web.Test.Integration.Infrastructure
         public const string StdRole = "Requester";
 
         public RecordingEmailService Emails { get; } = new();
+        public FakeWorkerAdminClient Worker { get; } = new();
 
         protected override void ConfigureWebHost(IWebHostBuilder builder)
         {
@@ -60,6 +62,9 @@ namespace PAP.Web.Test.Integration.Infrastructure
             {
                 services.RemoveAll<IEmailService>();
                 services.AddSingleton<IEmailService>(Emails);
+
+                services.RemoveAll<IWorkerAdminClient>();
+                services.AddSingleton<IWorkerAdminClient>(Worker);
 
                 services.RemoveAll<ILdapService>();
                 services.AddScoped<ILdapService, FakeLdapService>();

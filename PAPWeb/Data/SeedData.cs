@@ -758,6 +758,8 @@ namespace PAP.Web.Data
             PAPPermissions.AllPermissions.Single(r => PAPPermissions.NameFor(PAPResource.Users, PAPAction.Create).Equals(r)),
             PAPPermissions.AllPermissions.Single(r => PAPPermissions.NameFor(PAPResource.Users, PAPAction.View).Equals(r)),
             PAPPermissions.AllPermissions.Single(r => PAPPermissions.NameFor(PAPResource.Users, PAPAction.ViewAll).Equals(r)),
+            PAPPermissions.ViewOperations,
+            PAPPermissions.ControlOperations,
             ]
         );
 
