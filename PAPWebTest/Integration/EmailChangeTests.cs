@@ -64,7 +64,7 @@ namespace PAP.Web.Test.Integration
             var page = await (await client.GetAsync("/Identity/Manage")).Content.ReadAsStringAsync();
 
             Assert.Equal(HttpStatusCode.Redirect, response.StatusCode);
-            Assert.Empty(fixture.Factory.Emails.SentTo(user.Email).Where(m => m.Kind == "ConfirmEmailChangeAsync"));
+            Assert.DoesNotContain(fixture.Factory.Emails.SentTo(user.Email), m => m.Kind == "ConfirmEmailChangeAsync");
             Assert.Contains(JavaScriptEncoder.Default.Encode(ExpectedMessage()), page);
         }
 
