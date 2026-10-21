@@ -10,6 +10,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+using Microsoft.AspNetCore.Authorization;
 using AutoMapper;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -60,6 +61,7 @@ namespace PAP.Web.Controllers
         }
 
         // GET: Roles/Create
+        [Authorize(Policy = SystemAdminRequirement.PolicyName)]
         [Permission(PAPPermissions.CreateRoles)]
         public IActionResult Create()
         {
@@ -70,6 +72,7 @@ namespace PAP.Web.Controllers
         // To protect from overposting attacks, enable the specific properties you want to bind to.
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
+        [Authorize(Policy = SystemAdminRequirement.PolicyName)]
         [Permission(PAPPermissions.CreateRoles)]
         public async Task<IActionResult> Create([Bind("Description,Id,Name,NormalizedName,ConcurrencyStamp")] ApplicationRole applicationRole)
         {
@@ -90,6 +93,7 @@ namespace PAP.Web.Controllers
         }
 
         // GET: Roles/Edit/5
+        [Authorize(Policy = SystemAdminRequirement.PolicyName)]
         [Permission(PAPPermissions.UpdateRoles)]
         public async Task<IActionResult> Edit(string id)
         {
@@ -111,6 +115,7 @@ namespace PAP.Web.Controllers
         // To protect from overposting attacks, enable the specific properties you want to bind to.
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
+        [Authorize(Policy = SystemAdminRequirement.PolicyName)]
         [Permission(PAPPermissions.UpdateRoles)]
         public async Task<IActionResult> Edit(string id, EditRoleViewModel editRoleViewModel)
         {
@@ -152,6 +157,7 @@ namespace PAP.Web.Controllers
         }
 
         // GET: Roles/Delete/5
+        [Authorize(Policy = SystemAdminRequirement.PolicyName)]
         [Permission(PAPPermissions.DeleteRoles)]
         public async Task<IActionResult> Delete(string id)
         {
@@ -172,6 +178,7 @@ namespace PAP.Web.Controllers
         // POST: Roles/Delete/5
         [HttpPost]
         [ActionName("Delete")]
+        [Authorize(Policy = SystemAdminRequirement.PolicyName)]
         [Permission(PAPPermissions.DeleteRoles)]
         public async Task<IActionResult> DeleteConfirmed(string id)
         {

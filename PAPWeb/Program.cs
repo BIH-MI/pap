@@ -195,6 +195,11 @@ builder.Services.AddAuthorization(options =>
         .RequireAuthenticatedUser()
         .AddRequirements(new UserApprovedRequirement())
         .Build();
+
+    // system functions (global roles and permissions, worker); independent of tenant permissions
+    options.AddPolicy(SystemAdminRequirement.PolicyName, policy => policy
+        .RequireAuthenticatedUser()
+        .AddRequirements(new UserApprovedRequirement(), new SystemAdminRequirement()));
 })
 .AddSingleton<IAuthorizationMiddlewareResultHandler, PAPAuthorizationMiddlewareResultHandler>();
 
@@ -462,6 +467,10 @@ using (var scope = app.Services.CreateScope())
     await SeedData.Initialize(
         services,
         string.IsNullOrWhiteSpace(initialAdminPwd) ? "admin123$" : initialAdminPwd,
+        string.IsNullOrWhiteSpace(adminEmail) ? "admin@pap.de" : adminEmail);
+
+    await SeedData.EnsureSystemAdminAsync(
+        services,
         string.IsNullOrWhiteSpace(adminEmail) ? "admin@pap.de" : adminEmail);
 
     await SeedCatalogs.Seed(services);

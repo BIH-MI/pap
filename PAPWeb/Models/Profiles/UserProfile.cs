@@ -35,6 +35,8 @@ namespace PAP.Web.Models.Profiles
                 .ForMember(dest => dest.LockoutEnd, opt => opt.MapFrom(src => src.LockoutEnd))
 
                 .ForMember(dest => dest.ADUserName, opt => opt.Ignore())
+                // the system administrator flag is never taken from a form
+                .ForMember(dest => dest.IsSystemAdmin, opt => opt.Ignore())
                 .ForMember(dest => dest.DateCreated, opt => opt.Ignore())
                 .ForMember(dest => dest.UpdatedAt, opt => opt.Ignore())
                 .ForMember(dest => dest.UpdatedBy, opt => opt.Ignore())

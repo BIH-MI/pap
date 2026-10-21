@@ -79,6 +79,12 @@ namespace PAP.Domain.Models.Identity
         public bool IsApproved { get; set; }
 
         /// <summary>
+        /// System administrator: manages global roles, role permissions and system functions in all tenants.
+        /// Grants no project rights. Set by bootstrap or by another system administrator.
+        /// </summary>
+        public bool IsSystemAdmin { get; set; }
+
+        /// <summary>
         /// 
         /// </summary>
         public string? TwoFactorMethod { get; set; }

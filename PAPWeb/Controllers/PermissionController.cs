@@ -10,6 +10,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using PAP.Web.Models.ViewModels.User;
@@ -26,6 +27,7 @@ namespace PAP.Web.Controllers
         ILogger<PermissionController> logger) : BaseController<PermissionController>(logger)
     {
         // GET: Permission/Edit/roleName
+        [Authorize(Policy = SystemAdminRequirement.PolicyName)]
         [Permission(PAPPermissions.UpdatePermissions)]
         public async Task<IActionResult> Edit(string roleName)
         {
@@ -54,6 +56,7 @@ namespace PAP.Web.Controllers
 
         // POST: Permission/Edit/5
         [HttpPost]
+        [Authorize(Policy = SystemAdminRequirement.PolicyName)]
         [Permission(PAPPermissions.UpdatePermissions)]
         public async Task<IActionResult> Edit(string id, ManageRolePermissionsViewModel manageRolePermissionsViewModel)
         {

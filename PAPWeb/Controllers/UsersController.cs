@@ -28,6 +28,7 @@ using PAP.Web.Shared.Authorization;
 using PAP.Web.Shared.Claims;
 using PAP.Web.Shared.Common;
 using PAP.Web.Shared.Person;
+using PAP.Web.Shared.Role;
 using PAP.Web.Shared.Tenant;
 using PAP.Web.Shared.User;
 
@@ -139,7 +140,8 @@ namespace PAP.Web.Controllers
             string id,
             ApproveModel model,
             [FromServices] IEmailService emailService,
-            [FromServices] IUserRoleTenantManager userRoleTenantManager)
+            [FromServices] IUserRoleTenantManager userRoleTenantManager,
+            [FromServices] RoleAssignmentPolicy roleAssignmentPolicy)
         {
             if (id is null || userManager.Users is null)
             {
@@ -162,17 +164,25 @@ namespace PAP.Web.Controllers
                 return RedirectToAction(nameof(Details), new { id });
             }
 
-            // roles that allow assigning all user roles are reserved to administrators of that tenant
-            var sensitiveRoleIds = await roleManager.Roles
-                .Where(r => r.RoleClaims.Any(c => c.ClaimType == PAPClaimTypes.Permission && c.ClaimValue == PAPPermissions.UpdateAllUserRoles))
-                .Select(r => r.Id)
-                .ToListAsync();
-            foreach (var tenant in model.Tenants.Where(t => t.IsSelected))
+            // every role that is added or removed (also by removing a tenant) must be assignable by the approver
+            foreach (var tenant in model.Tenants)
             {
-                if ((tenant.SelectedRoleIds ?? []).Any(sensitiveRoleIds.Contains)
-                    && !await authService.AuthorizePermissionInTenantAsync(User, tenant.TenantId, PAPPermissions.UpdateAllUserRoles))
+                var existingRoles = await userRoleTenantManager.GetRolesForUserInTenantAsync(applicationUser.Id, tenant.TenantId);
+                var selectedRoleIds = tenant.IsSelected ? tenant.SelectedRoleIds ?? [] : [];
+
+                var changedRoles = existingRoles.Where(r => !selectedRoleIds.Contains(r.Id)).ToList();
+                foreach (var roleId in selectedRoleIds.Except(existingRoles.Select(r => r.Id)))
                 {
-                    return Forbid();
+                    var role = await roleManager.FindByIdAsync(roleId);
+                    if (role is null)
+                        return BadRequest();
+                    changedRoles.Add(role);
+                }
+
+                foreach (var role in changedRoles)
+                {
+                    if (!await roleAssignmentPolicy.CanAssignAsync(User, applicationUser.Id, role, tenant.TenantId))
+                        return Forbid();
                 }
             }
 
@@ -250,6 +260,12 @@ namespace PAP.Web.Controllers
                 return NotFound();
             }
 
+            // system administrators are only maintained by system administrators
+            if (applicationUser.IsSystemAdmin && !await authService.IsSystemAdminAsync(User))
+            {
+                return Forbid();
+            }
+
             var model = mapper.Map<ApplicationUser, EditUserViewModel>(applicationUser);
 
             return View(mapper.Map<Person, EditUserViewModel>((await personManager.GetByUserAsync(applicationUser))!, model));
@@ -269,6 +285,11 @@ namespace PAP.Web.Controllers
             if (applicationUser == null)
             {
                 return NotFound();
+            }
+
+            if (applicationUser.IsSystemAdmin && !await authService.IsSystemAdminAsync(User))
+            {
+                return Forbid();
             }
 
             var person = await personManager.GetByUserAsync(applicationUser);

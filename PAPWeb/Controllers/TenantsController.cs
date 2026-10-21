@@ -10,6 +10,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+using Microsoft.AspNetCore.Authorization;
 using AutoMapper;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -38,6 +39,7 @@ namespace PAP.Web.Controllers
         }
 
         // GET: Tenants/Create
+        [Authorize(Policy = SystemAdminRequirement.PolicyName)]
         [Permission(PAPPermissions.CreateTenants)]
         public IActionResult Create()
         {
@@ -46,6 +48,7 @@ namespace PAP.Web.Controllers
 
         // POST: Tenants/Create
         [HttpPost]
+        [Authorize(Policy = SystemAdminRequirement.PolicyName)]
         [Permission(PAPPermissions.CreateTenants)]
         public async Task<IActionResult> Create([Bind("Name")] ApplicationTenant applicationTenant)
         {
@@ -66,6 +69,7 @@ namespace PAP.Web.Controllers
         }
 
         // GET: Tenants/Edit/5
+        [Authorize(Policy = SystemAdminRequirement.PolicyName)]
         [Permission(PAPPermissions.UpdateTenants)]
         public async Task<IActionResult> Edit(string id)
         {
@@ -85,6 +89,7 @@ namespace PAP.Web.Controllers
 
         // POST: Tenants/Edit/5
         [HttpPost]
+        [Authorize(Policy = SystemAdminRequirement.PolicyName)]
         [Permission(PAPPermissions.UpdateTenants)]
         public async Task<IActionResult> Edit(string id, EditTenantViewModel editTenantViewModel)
         {

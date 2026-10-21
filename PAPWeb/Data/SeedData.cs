@@ -68,6 +68,26 @@ namespace PAP.Web.Data
                 });
         }
 
+        /// <summary>
+        /// Idempotent: makes the configured initial administrator a system administrator as long as
+        /// no system administrator exists (runs on every start, also for existing databases).
+        /// </summary>
+        public static async Task EnsureSystemAdminAsync(IServiceProvider serviceProvider, string adminEmail)
+        {
+            var identityContext = serviceProvider.GetRequiredService<IdentityContext>();
+            identityContext.DisableTenantFilter = true;
+
+            if (await identityContext.Users.AnyAsync(u => u.IsSystemAdmin))
+                return;
+
+            var admin = await identityContext.Users.FirstOrDefaultAsync(u => u.NormalizedEmail == adminEmail.ToUpperInvariant());
+            if (admin is null)
+                return;
+
+            admin.IsSystemAdmin = true;
+            await identityContext.SaveChangesAsync();
+        }
+
         public static async Task SeedUser(IServiceProvider serviceProvider, string initialUserPwd)
         {
             var context = serviceProvider.GetRequiredService<IdentityContext>();
@@ -167,7 +187,11 @@ namespace PAP.Web.Data
 
             if (!await roleManager.RoleExistsAsync(role))
             {
-                await roleManager.CreateAsync(new ApplicationRole(role, nameof(role)));
+                await roleManager.CreateAsync(new ApplicationRole(role, nameof(role))
+                {
+                    // process roles may be assigned by coordinators, the administrator role only by administrators
+                    AssignmentLevel = role == nameof(Administrator) ? RoleAssignmentLevel.TenantAdmin : RoleAssignmentLevel.Process
+                });
 
                 // add standard rights
                 switch (role)

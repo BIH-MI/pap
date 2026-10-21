@@ -141,8 +141,18 @@ namespace PAP.Web.Test.Integration.Infrastructure
             if (await roleManager.RoleExistsAsync(role))
                 return;
 
-            await roleManager.CreateAsync(new ApplicationRole(role, role));
+            await roleManager.CreateAsync(new ApplicationRole(role, role) { AssignmentLevel = RoleAssignmentLevel.Process });
             await services.GetRequiredService<PermissionManager>().AddToPermissionAsync(role, permissions);
+        }
+
+        /// <summary>Creates an additional user (with person) for a single test.</summary>
+        public static async Task<PersonaUser> CreateTestUserAsync(IServiceProvider rootServices, string email, params (string Role, string TenantId)[] roles)
+        {
+            using var scope = rootServices.CreateScope();
+            scope.ServiceProvider.GetRequiredService<IdentityContext>().DisableTenantFilter = true;
+            var pap = scope.ServiceProvider.GetRequiredService<PAPContext>();
+            pap.DisableTenantFilter = true;
+            return await CreateUserAsync(scope.ServiceProvider, pap, email, true, roles);
         }
 
         private static Task<PersonaUser> CreateUserAsync(IServiceProvider services, PAPContext pap, string email, bool approved,

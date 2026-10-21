@@ -43,6 +43,9 @@ namespace PAP.Domain.Migrations.Identity
                     b.Property<string>("Id")
                         .HasColumnType("text");
 
+                    b.Property<byte>("AssignmentLevel")
+                        .HasColumnType("smallint");
+
                     b.Property<string>("ConcurrencyStamp")
                         .IsConcurrencyToken()
                         .HasColumnType("text");
@@ -136,6 +139,9 @@ namespace PAP.Domain.Migrations.Identity
                         .HasColumnType("boolean");
 
                     b.Property<bool>("IsApproved")
+                        .HasColumnType("boolean");
+
+                    b.Property<bool>("IsSystemAdmin")
                         .HasColumnType("boolean");
 
                     b.Property<string>("Language")
