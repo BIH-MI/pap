@@ -687,12 +687,13 @@ namespace PAP.Web.Data
         }
 
 
-        // until all checks use catalog v2 (P1-3) new installations get the legacy and the catalog v2 permissions;
-        // names unchanged in catalog v2 follow the approved set, like in the migration MigrateRoleClaimsToCatalogV2
-        public static IReadOnlyList<string> Requester => [.. RequesterLegacy.Where(p => !PAPPermissions.IsValidPermission(p)).Union(StandardRolePermissions.Requester)];
-        public static IReadOnlyList<string> Coordinator => [.. CoordinatorLegacy.Where(p => !PAPPermissions.IsValidPermission(p)).Union(StandardRolePermissions.Coordinator)];
-        public static IReadOnlyList<string> Administrator => [.. AdministratorLegacy.Where(p => !PAPPermissions.IsValidPermission(p)).Union(StandardRolePermissions.Administrator)];
-        public static IReadOnlyList<string> Voter => [.. VoterLegacy.Where(p => !PAPPermissions.IsValidPermission(p)).Union(StandardRolePermissions.Voter)];
+        // new installations get the catalog v2 permissions only; all checks use catalog v2 since P1-3
+        public static IReadOnlyList<string> Requester => StandardRolePermissions.Requester;
+        public static IReadOnlyList<string> Coordinator => StandardRolePermissions.Coordinator;
+        public static IReadOnlyList<string> Administrator => StandardRolePermissions.Administrator;
+        public static IReadOnlyList<string> Voter => StandardRolePermissions.Voter;
+
+        // permissions of the standard roles before catalog v2, kept for the tests of the role claim migration
 
         public static IReadOnlyList<string> RequesterLegacy { get; } = new ReadOnlyCollection<string>(
         [

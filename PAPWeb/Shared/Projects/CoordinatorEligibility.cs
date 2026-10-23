@@ -18,22 +18,15 @@ namespace PAP.Web.Shared.Projects
 {
     /// <summary>
     /// Persons that may be assigned as coordinators of a project in a tenant (V05). One rule for the selection
-    /// list and the POST: active, approved account with the coordinator permission in exactly this tenant.
+    /// list and the POST: approved, not locked account with the coordinator profile
+    /// (<see cref="EligibilityProfiles.Coordinator"/>) in exactly this tenant.
     /// </summary>
     public class CoordinatorEligibility(PermissionManager permissionManager, Person.PersonManager personManager)
     {
         public async Task<List<UserModels.Person>> GetEligibleAsync(string tenantId)
         {
-            var users = await permissionManager.GetUsersForPermission(LegacyPermissions.UpdateAllStatus, tenantId);
-
-            var persons = new List<UserModels.Person>();
-            foreach (var user in users.Where(u => u.IsApproved && !u.IsLockedOutPermanent))
-            {
-                if (await personManager.GetByUserIdAsync(user.Id) is { } person)
-                    persons.Add(person);
-            }
-
-            return persons;
+            var users = await permissionManager.GetUsersWithAllPermissionsAsync(EligibilityProfiles.Coordinator, tenantId);
+            return await personManager.GetByUserIdsAsync([.. users.Select(u => u.Id)]);
         }
     }
 }

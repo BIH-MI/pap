@@ -333,11 +333,10 @@ namespace PAP.Web.Controllers
         {
             var project = await _projectManager.GetAsync(id);
             var tenant = await tenantManager.GetByIdAsync(project!.Tenant);
-            var committee = await permissionManager.GetUsersForPermission(PAPPermissions.Votes.CastOwn, tenant!.Id);
+            // candidates: eligible committee members of the project tenant (approved, not locked)
+            var committee = await permissionManager.GetUsersWithAllPermissionsAsync(EligibilityProfiles.CommitteeMember, tenant!.Id);
 
-            committee = [.. committee.Where(u => !u.IsLockedOutPermanent)];
-
-            var persons = committee.Select(c => _personManager.GetByUserIdAsync(c.Id).Result).ToList();
+            var persons = await _personManager.GetByUserIdsAsync([.. committee.Select(c => c.Id)]);
 
             var model = _mapper.Map<OpenCommitteeViewModel>(project);
             var members = new List<CommitteeMemberViewModel>();
@@ -375,9 +374,8 @@ namespace PAP.Web.Controllers
             var uniqueMembers = new HashSet<int>(model.CommitteeMembers);
 
             var persons = uniqueMembers.Select(s => _personManager.GetByPersonIdAsync(s).Result);
-            // members must be allowed to vote in the project tenant
-            var check = persons.All(p => p is not null
-                && permissionManager.UserHasPermissionAsync(p.PrincipalId, PAPPermissions.Votes.CastOwn, project.Tenant).Result);
+            // members must be eligible committee members of the project tenant
+            var check = await AreEligibleCommitteeMembersAsync(uniqueMembers, project.Tenant, permissionManager);
             if (!check)
             {
                 this.AddNotification(_localizer["AssignFailedUserPermission"], NotificationType.Alert);
@@ -609,25 +607,20 @@ namespace PAP.Web.Controllers
             ProjectParticipation.IsCoordinator(project, User)
             && await _authService.AuthorizePermissionInTenantAsync(User, project.Tenant, PAPPermissions.Committee.ManageSubstitutes);
 
-        /// <summary>Committee members must be allowed to vote in the tenant of the list or project.</summary>
+        /// <summary>Committee members must be eligible (<see cref="EligibilityProfiles.CommitteeMember"/>) in the tenant of the list or project.</summary>
         private async Task<bool> AreEligibleCommitteeMembersAsync(IEnumerable<int>? personIds, string tenantId, PermissionManager permissionManager)
         {
-            foreach (var personId in personIds ?? [])
+            var ids = (personIds ?? []).Distinct().ToList();
+            if (ids.Count == 0)
+                return true;
+
+            var eligible = (await permissionManager.GetUsersWithAllPermissionsAsync(EligibilityProfiles.CommitteeMember, tenantId))
+                .Select(u => u.Id).ToHashSet();
+            foreach (var personId in ids)
             {
                 var member = await _personManager.GetByPersonIdAsync(personId);
-                if (string.IsNullOrEmpty(member?.PrincipalId))
+                if (string.IsNullOrEmpty(member?.PrincipalId) || !eligible.Contains(member.PrincipalId))
                     return false;
-
-                try
-                {
-                    if (!await permissionManager.UserHasPermissionAsync(member.PrincipalId, PAPPermissions.Votes.CastOwn, tenantId))
-                        return false;
-                }
-                catch (ArgumentNullException)
-                {
-                    // no identity for the person
-                    return false;
-                }
             }
 
             return true;

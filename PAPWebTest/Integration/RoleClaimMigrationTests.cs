@@ -195,10 +195,11 @@ namespace PAP.Web.Test.Integration
         [Fact]
         public void Seed_GivesNewInstallationsTheApprovedSets()
         {
-            Assert.Equal(StandardRolePermissions.Requester.Order(), SeedData.Requester.Where(PAPPermissions.IsValidPermission).Order());
-            Assert.Equal(StandardRolePermissions.Coordinator.Order(), SeedData.Coordinator.Where(PAPPermissions.IsValidPermission).Order());
-            Assert.Equal(StandardRolePermissions.Voter.Order(), SeedData.Voter.Where(PAPPermissions.IsValidPermission).Order());
-            Assert.Equal(StandardRolePermissions.Administrator.Order(), SeedData.Administrator.Where(PAPPermissions.IsValidPermission).Order());
+            // catalog v2 only, no legacy permissions
+            Assert.Equal(StandardRolePermissions.Requester.Order(), SeedData.Requester.Order());
+            Assert.Equal(StandardRolePermissions.Coordinator.Order(), SeedData.Coordinator.Order());
+            Assert.Equal(StandardRolePermissions.Voter.Order(), SeedData.Voter.Order());
+            Assert.Equal(StandardRolePermissions.Administrator.Order(), SeedData.Administrator.Order());
         }
 
         [Fact]

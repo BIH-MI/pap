@@ -24,8 +24,7 @@ namespace PAP.Web.Shared.Authorization
     {
         public PermissionAttribute(params string[] permissions)
         {
-            // legacy permissions are accepted until all checks use catalog v2 (P1-3)
-            if (permissions.Any(p => !PAPPermissions.IsValidPermission(p) && !LegacyPermissions.IsLegacyPermission(p)))
+            if (permissions.Any(p => !PAPPermissions.IsValidPermission(p)))
             {
                 throw new ArgumentException("Invalid permission in attribute detected.");
             }

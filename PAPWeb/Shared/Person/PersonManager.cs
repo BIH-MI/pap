@@ -40,6 +40,11 @@ namespace PAP.Web.Shared.Person
             return await Store.GetByUserIdAsync(userId);
         }
 
+        public async Task<List<UserModels.Person>> GetByUserIdsAsync(IReadOnlyCollection<string> userIds)
+        {
+            return await Store.GetByUserIdsAsync(userIds);
+        }
+
         public async Task<UserModels.Person?> GetByEmailAsync(string email)
         {
             return await Store.GetByEmailAsync(email);

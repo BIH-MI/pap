@@ -190,15 +190,10 @@ namespace PAP.Web.Shared.Projects
 
                 await emailService.ProjectCreatedAsync(p.Name, p.PublicID, p.Requester.Email);
 
-                var users = await userManager.GetUsersForTenantIdAsync(p.Tenant);
-                foreach (var user in users)
+                // eligible coordinators of the project tenant, one query (P1-4)
+                foreach (var user in await permissionManager.GetUsersWithAllPermissionsAsync(EligibilityProfiles.Coordinator, p.Tenant))
                 {
-                    var roles = await userManager.GetRolesAsync(user.Id);
-                    var permissions = roles.SelectMany(r => permissionManager.GetPermissionsAsync(r).Result);
-                    if (permissions.Any(p => p.Equals(PAPPermissions.NameFor(PAPResource.Projects, PAPAction.UpdateAll)))) // coordinators
-                    {
-                        await emailService.InformCoordProjectCreatedAsync(p.Name, p.PublicID, user.Email);
-                    }
+                    await emailService.InformCoordProjectCreatedAsync(p.Name, p.PublicID, user.Email);
                 }
 
             }
