@@ -16,7 +16,9 @@ using Moq;
 using PAP.Web.Models.ExtDataService;
 using PAP.Web.Services.GitLab;
 using PAP.Web.Services.RedCap;
+using PAP.Web.Models.RedCap;
 using System.Net;
+using System.Net.Http.Headers;
 using System.Text.Json;
 
 namespace PAP.Web.Test.Services
@@ -29,7 +31,11 @@ namespace PAP.Web.Test.Services
             options.SetupGet(o => o.Value).Returns(new Dictionary<string, ExternalDataServiceOptions>
             {
                 ["Redcap"] = new() { BaseUrl = "https://example.test/api/", AccessToken = "test" },
-                ["GitLab"] = new() { BaseUrl = "https://example.test/api/v4/", AccessToken = "test", PathSegment = "projects" }
+                ["GitLab"] = new()
+                {
+                    BaseUrl = "https://example.test/api/v4/", AccessToken = "test", PathSegment = "projects",
+                    NameSpace = new NamespaceOptions { ProjectId = 3575 }
+                }
             });
             return options.Object;
         }
@@ -144,6 +150,125 @@ namespace PAP.Web.Test.Services
             using var client = new HttpClient(handler);
             var service = new RedCapService(client, Options(), NullLoggerFactory.Instance);
             await Assert.ThrowsAnyAsync<Exception>(() => service.GetSurveyLinkAsync("hash", "neues_projekt"));
+        }
+
+        // writing calls: request contract and response handling, replaces the former tests against real systems
+
+        [Fact]
+        public async Task RedCapCreate_ImportsTheRecordAndRequiresItsConfirmation()
+        {
+            Dictionary<string, string> fields = [];
+            using var handler = new Handler(async request =>
+            {
+                Assert.Equal(HttpMethod.Post, request.Method);
+                fields = await MultipartFieldsAsync(request);
+                return Json("[\"hash\"]");
+            });
+            using var client = new HttpClient(handler);
+            var service = new RedCapService(client, Options(), NullLoggerFactory.Instance);
+
+            var result = await service.CreateProjectAsync(Record());
+
+            Assert.True(result.Success);
+            Assert.Equal("hash", result.ExternalId);
+            Assert.Equal("test", fields["token"]);
+            Assert.Equal("record", fields["content"]);
+            Assert.Equal("import", fields["action"]);
+            Assert.Equal("normal", fields["overwriteBehavior"]);
+            Assert.Equal("ids", fields["returnContent"]);
+            using var data = JsonDocument.Parse(fields["data"]);
+            Assert.Equal("hash", data.RootElement.EnumerateArray().Single().GetProperty("record_id").GetString());
+        }
+
+        [Fact]
+        public async Task RedCapCreate_ReportsRejectedImports()
+        {
+            using var handler = new Handler(_ => Task.FromResult(Json("{\"error\":\"invalid field\"}", HttpStatusCode.BadRequest)));
+            using var client = new HttpClient(handler);
+            var service = new RedCapService(client, Options(), NullLoggerFactory.Instance);
+
+            var result = await service.CreateProjectAsync(Record());
+
+            Assert.False(result.Success);
+            Assert.Contains("invalid field", result.ErrorMessage);
+        }
+
+        [Theory]
+        [InlineData("[\"other\"]")]
+        [InlineData("[]")]
+        [InlineData("[\"hash\",\"other\"]")]
+        public async Task RedCapCreate_RejectsUnconfirmedRecordIds(string body)
+        {
+            using var handler = new Handler(_ => Task.FromResult(Json(body)));
+            using var client = new HttpClient(handler);
+            var service = new RedCapService(client, Options(), NullLoggerFactory.Instance);
+
+            await Assert.ThrowsAsync<InvalidOperationException>(() => service.CreateProjectAsync(Record()));
+        }
+
+        [Theory]
+        [InlineData(HttpStatusCode.OK, true)]
+        [InlineData(HttpStatusCode.BadRequest, false)]
+        public async Task RedCapUpload_SendsTheFileForRecordAndField(HttpStatusCode status, bool expected)
+        {
+            Dictionary<string, string> fields = [];
+            string? fileName = null;
+            using var handler = new Handler(async request =>
+            {
+                fields = await MultipartFieldsAsync(request);
+                fileName = ((MultipartFormDataContent)request.Content!)
+                    .Single(p => p.Headers.ContentDisposition?.Name?.Trim('"') == "file").Headers.ContentDisposition!.FileName?.Trim('"');
+                return Json("", status);
+            });
+            using var client = new HttpClient(handler);
+            var service = new RedCapService(client, Options(), NullLoggerFactory.Instance);
+
+            Assert.Equal(expected, await service.UploadFileAsync("hash", "doc_upload", "content"u8.ToArray(), "description.pdf"));
+            Assert.Equal("test", fields["token"]);
+            Assert.Equal("file", fields["content"]);
+            Assert.Equal("import", fields["action"]);
+            Assert.Equal("hash", fields["record"]);
+            Assert.Equal("doc_upload", fields["field"]);
+            Assert.Equal("content", fields["file"]);
+            Assert.Equal("description.pdf", fileName);
+        }
+
+        [Theory]
+        [InlineData(HttpStatusCode.Created, true)]
+        [InlineData(HttpStatusCode.Forbidden, false)]
+        public async Task GitLabComment_PostsANoteToTheIssue(HttpStatusCode status, bool expected)
+        {
+            HttpRequestMessage? sent = null;
+            string? body = null;
+            using var handler = new Handler(async request =>
+            {
+                sent = request;
+                body = await request.Content!.ReadAsStringAsync();
+                return Json("{}", status);
+            });
+            using var client = new HttpClient(handler);
+            var service = new GitLabService(client, Options(), NullLoggerFactory.Instance);
+
+            Assert.Equal(expected, await service.AddCommentAsync("42", "approved"));
+            Assert.Equal(HttpMethod.Post, sent!.Method);
+            Assert.Equal("https://example.test/api/v4/projects/3575/issues/42/notes", sent.RequestUri!.ToString());
+            Assert.Equal(new AuthenticationHeaderValue("Bearer", "test"), client.DefaultRequestHeaders.Authorization);
+            Assert.Equal("approved", JsonDocument.Parse(body!).RootElement.GetProperty("body").GetString());
+        }
+
+        private static ProjectRecord Record() => new()
+        {
+            record_id = "hash", title = "Test", akronym = "test", short_desc = "Test", contact_pi_email = "pi@example.org",
+            org_other = "", contact_email = "contact@example.org", legal_basis_other = "", financing_other = "",
+            scope_other = "", type_other = "", data_categories_other = ""
+        };
+
+        private static async Task<Dictionary<string, string>> MultipartFieldsAsync(HttpRequestMessage request)
+        {
+            var fields = new Dictionary<string, string>();
+            foreach (var part in (MultipartFormDataContent)request.Content!)
+                fields[part.Headers.ContentDisposition!.Name!.Trim('"')] = await part.ReadAsStringAsync();
+            return fields;
         }
 
         private static HttpResponseMessage Json(string body, HttpStatusCode status = HttpStatusCode.OK) =>

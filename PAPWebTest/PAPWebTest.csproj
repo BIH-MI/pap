@@ -43,10 +43,4 @@
     <ProjectReference Include="..\PAPWeb\PAPWeb.csproj" />
   </ItemGroup>
 
-  <ItemGroup>
-    <None Include="appsettings.Test.json">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </None>
-  </ItemGroup>
-
 </Project>
