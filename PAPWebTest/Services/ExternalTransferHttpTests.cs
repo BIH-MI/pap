@@ -256,6 +256,17 @@ namespace PAP.Web.Test.Services
             Assert.Equal("approved", JsonDocument.Parse(body!).RootElement.GetProperty("body").GetString());
         }
 
+        [Fact]
+        public async Task GitLabCreate_IsNotSupported_AndSendsNoRequest()
+        {
+            // master issues are created outside PAP; PAP only looks them up and comments
+            using var handler = new Handler(_ => throw new InvalidOperationException("No request expected."));
+            using var client = new HttpClient(handler);
+            var service = new GitLabService(client, Options(), NullLoggerFactory.Instance);
+
+            await Assert.ThrowsAsync<NotSupportedException>(() => service.CreateProjectAsync(null!));
+        }
+
         private static ProjectRecord Record() => new()
         {
             record_id = "hash", title = "Test", akronym = "test", short_desc = "Test", contact_pi_email = "pi@example.org",

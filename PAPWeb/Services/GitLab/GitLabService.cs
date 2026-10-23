@@ -16,7 +16,6 @@ using PAP.Web.Models.GitLab;
 using PAP.Web.Services.ExternalDataService;
 using System.Text;
 using System.Text.Json;
-using System.Web;
 
 namespace PAP.Web.Services.GitLab
 {
@@ -25,62 +24,12 @@ namespace PAP.Web.Services.GitLab
         public GitLabService(HttpClient httpClient, IOptionsSnapshot<Dictionary<string, ExternalDataServiceOptions>> options, ILoggerFactory loggerFactory)
             : base(httpClient, options.Value["GitLab"], loggerFactory) { }
 
-        public override async Task<ExternalProjectResult<GitLabIssue>> CreateProjectAsync(ProjectTemplate model)
-        {
-            var filePath = HttpUtility.UrlEncode(_options.TemplateFilePath);
-
-            var templatePath = $"{GetProjectApiUrl(_options.NameSpace?.ProjectId.ToString() ?? "")}/repository/files/{filePath}/raw?ref=main";
-
-            var templateResponse = await _httpClient.GetAsync($"{templatePath}");
-            if (templateResponse.IsSuccessStatusCode)
-            {
-                var templateContent = await templateResponse.Content.ReadAsStringAsync();
-
-                templateContent = templateContent.Replace("record_id", model.RecordId)
-                                                 .Replace("title", model.Title)
-                                                 .Replace("akronym", model.Akronym)
-                                                 .Replace("short_desc", model.ShortDesc)
-                                                 .Replace("begin_date", model.BeginDate)
-                                                 .Replace("end_date", model.EndDate)
-                                                 .Replace("hdp_involvement", model.HdpInvolvement)
-                                                 .Replace("pseudo_type", model.PseudoType)
-                                                 .Replace("hpc_needed", model.HpcNeeded)
-                                                 .Replace("contact_pi", model.Contact1?.Name ?? "")
-                                                 .Replace("contact_pi_ad", model.Contact1?.AD ?? "")
-                                                 .Replace("contact_pi_email", model.Contact1?.Email ?? "")
-                                                 .Replace("contact", model.Contact2?.Name ?? "")
-                                                 .Replace("contact_ad", model.Contact2?.AD ?? "")
-                                                 .Replace("contact_email", model.Contact2?.Email ?? "")
-                                                 .Replace("legal_basis", model.LegalBasis ?? "")
-                                                 .Replace("ethics_clearance", model.EthicsClearance ?? "")
-                                                 .Replace("privacy_clearance", model.PrivacyClearance ?? "")
-                                                 .Replace("tbc", model.PrivacyClearanceCtoCode ?? "")
-                                                 .Replace("tbc", model.Tbc ?? "")
-                                                 .Replace("rcUrl", model.RcUrl ?? "")
-                                                 ;
-
-                using StringContent issueJsonContent = new(
-                   JsonSerializer.Serialize<CreateIssueModel>(new()
-                   {
-                       title = model?.Title ?? "no title",
-                       description = templateContent,
-                       labels = $"Project Master,{model?.RecordId}",
-                   }),
-                   Encoding.UTF8,
-                   "application/json");
-
-                var requestUri = $"{GetProjectUrl(_options.NameSpace?.ProjectId.ToString() ?? "")}/issues"; // API!!
-                using HttpResponseMessage response = await _httpClient.PostAsync(requestUri, issueJsonContent);
-                // READ ID from response
-
-                return await Task.FromResult(new ExternalProjectResult<GitLabIssue>() { Success = response.IsSuccessStatusCode });
-            }
-
-            _logger.LogWarning("Gitlab request failed");
-
-            // in future return project
-            return await Task.FromResult(new ExternalProjectResult<GitLabIssue>() { Success = false });
-        }
+        /// <summary>
+        /// Master issues are created outside PAP; PAP only looks them up and comments on approval
+        /// (<see cref="FindMasterIssueAsync"/>, <see cref="AddCommentAsync"/>).
+        /// </summary>
+        public override Task<ExternalProjectResult<GitLabIssue>> CreateProjectAsync(ProjectTemplate model) =>
+            throw new NotSupportedException("PAP does not create GitLab master issues.");
 
         public override async Task<GitLabIssue?> GetProjectAsync(string externalId)
         {
