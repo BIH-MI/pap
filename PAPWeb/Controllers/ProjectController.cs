@@ -478,7 +478,7 @@ namespace PAP.Web.Controllers
 
         // GET: Project/Attachments/id
         [TypeFilter<ProjectFoundFilter>(Arguments = [nameof(id)])]
-        [Permission(LegacyPermissions.CreateFiles)]
+        [Permission(PAPPermissions.ProjectAttachments.Edit)]
         public async Task<IActionResult> Attachments(int id, [FromServices] ProjectManager projectManager)
         {
             var project = await projectManager.GetAsync(id);

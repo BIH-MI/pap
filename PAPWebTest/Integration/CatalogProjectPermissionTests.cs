@@ -14,11 +14,8 @@ using System.Net;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using PAP.Domain.DAL;
-using PAP.Domain.Models.Identity;
 using PAP.Domain.Models.PAP.Request;
 using PAP.Web.Shared.Authorization;
-using PAP.Web.Shared.Permission;
-using PAP.Web.Shared.Role;
 using PAP.Web.Test.Integration.Infrastructure;
 
 namespace PAP.Web.Test.Integration
@@ -32,17 +29,8 @@ namespace PAP.Web.Test.Integration
     {
         private Personas P => fixture.Personas;
 
-        private async Task<PersonaUser> UserWithRoleAsync(params string[] permissions)
-        {
-            var role = $"P1a{Guid.NewGuid():N}";
-            using (var scope = fixture.Factory.Services.CreateScope())
-            {
-                await scope.ServiceProvider.GetRequiredService<RoleManager>()
-                    .CreateAsync(new ApplicationRole(role, role) { AssignmentLevel = RoleAssignmentLevel.Process });
-                await scope.ServiceProvider.GetRequiredService<PermissionManager>().AddToPermissionAsync(role, permissions);
-            }
-            return await PersonaSeeder.CreateTestUserAsync(fixture.Factory.Services, $"{role}@pap.test", (role, P.TenantA));
-        }
+        private Task<PersonaUser> UserWithRoleAsync(params string[] permissions) =>
+            PersonaSeeder.CreateTestUserWithPermissionsAsync(fixture.Factory.Services, P.TenantA, permissions);
 
         private async Task<bool> ProjectExistsAsync(int id)
         {

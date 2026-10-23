@@ -17,6 +17,7 @@ using Microsoft.Extensions.DependencyInjection;
 using PAP.Domain.DAL;
 using PAP.Domain.Models.PAP.Files;
 using PAP.Domain.Models.PAP.Request;
+using PAP.Web.Shared.Authorization;
 using PAP.Web.Test.Integration.Infrastructure;
 
 namespace PAP.Web.Test.Integration
@@ -109,6 +110,45 @@ namespace PAP.Web.Test.Integration
         }
 
         [Fact]
+        public async Task LegacyFilePermissions_NoLongerGrantAttachments()
+        {
+            // P1-3b: attachments are decided by ProjectAttachments.View, not by Files.View and Projects.UpdateAll
+            var fileId = await FileAsync(P.CommitteeProjectA, FileType.ProjectAttachment);
+            var legacy = await PersonaSeeder.CreateTestUserWithPermissionsAsync(fixture.Factory.Services, P.TenantA,
+                LegacyPermissions.ViewFiles, LegacyPermissions.UpdateAllProjects, LegacyPermissions.ViewProjects);
+            using var client = fixture.Factory.CreateClientFor(legacy.UserId);
+
+            Assert.Equal(HttpStatusCode.Forbidden, (await client.GetAsync($"/File/Show/{fileId}")).StatusCode);
+        }
+
+        [Fact]
+        public async Task AttachmentReadScope_CoversTheTenant()
+        {
+            var fileId = await FileAsync(P.CommitteeProjectA, FileType.ProjectAttachment);
+            var reader = await PersonaSeeder.CreateTestUserWithPermissionsAsync(fixture.Factory.Services, P.TenantA,
+                PAPPermissions.ProjectAttachments.View);
+            using var client = fixture.Factory.CreateClientFor(reader.UserId);
+
+            Assert.Equal(HttpStatusCode.OK, (await client.GetAsync($"/File/Show/{fileId}")).StatusCode);
+        }
+
+        [Fact]
+        public async Task AttachmentReadScope_DoesNotAllowChanges()
+        {
+            var id = await AssignedProjectAsync(ProjectStatus.Review);
+            var fileId = await FileAsync(id, FileType.ProjectAttachment);
+            var reader = await PersonaSeeder.CreateTestUserWithPermissionsAsync(fixture.Factory.Services, P.TenantA,
+                PAPPermissions.ProjectAttachments.View);
+            using var client = fixture.Factory.CreateClientFor(reader.UserId);
+
+            // this user cannot open the project list, so the token comes from the own account page
+            var response = await client.PostFormAsync($"/File/Delete/{fileId}", "/Identity/Manage", []);
+
+            Assert.Equal(HttpStatusCode.Forbidden, response.StatusCode);
+            Assert.True(await FileExistsAsync(fileId));
+        }
+
+        [Fact]
         public async Task FileOfOtherTenant_IsNotFound()
         {
             var fileId = await FileAsync(P.CommitteeProjectA, FileType.EthicsCommittee);
@@ -118,25 +158,25 @@ namespace PAP.Web.Test.Integration
         }
 
         [Fact]
-        public async Task Requester_CannotAddRequestDocumentViaAttachmentEndpoint()
+        public async Task RequestDocuments_CannotBeAddedViaAttachmentEndpoint()
         {
-            // request documents are only changed through the request forms
-            using var client = fixture.Factory.CreateClientFor(P.Requester.UserId);
+            // request documents are only changed through the request forms; the requester has no attachment permission
+            using var requester = fixture.Factory.CreateClientFor(P.Requester.UserId);
+            using var coordinator = fixture.Factory.CreateClientFor(P.CoordinatorA1.UserId);
 
-            var response = await UploadAsync(client, P.CommitteeProjectA, nameof(FileType.EthicsCommittee));
-
-            Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
+            Assert.Equal(HttpStatusCode.Forbidden, (await UploadAsync(requester, P.CommitteeProjectA, nameof(FileType.EthicsCommittee))).StatusCode);
+            Assert.Equal(HttpStatusCode.BadRequest, (await UploadAsync(coordinator, P.CommitteeProjectA, nameof(FileType.EthicsCommittee))).StatusCode);
         }
 
         [Fact]
-        public async Task Requester_CannotDeleteRequestDocumentViaAttachmentEndpoint()
+        public async Task RequestDocuments_CannotBeDeletedViaAttachmentEndpoint()
         {
             var fileId = await FileAsync(P.CommitteeProjectA, FileType.EthicsCommittee);
-            using var client = fixture.Factory.CreateClientFor(P.Requester.UserId);
+            using var requester = fixture.Factory.CreateClientFor(P.Requester.UserId);
+            using var coordinator = fixture.Factory.CreateClientFor(P.CoordinatorA1.UserId);
 
-            var response = await DeleteAsync(client, fileId);
-
-            Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
+            Assert.Equal(HttpStatusCode.Forbidden, (await DeleteAsync(requester, fileId)).StatusCode);
+            Assert.Equal(HttpStatusCode.BadRequest, (await DeleteAsync(coordinator, fileId)).StatusCode);
             Assert.True(await FileExistsAsync(fileId));
         }
 

@@ -145,6 +145,20 @@ namespace PAP.Web.Test.Integration.Infrastructure
             await services.GetRequiredService<PermissionManager>().AddToPermissionAsync(role, permissions);
         }
 
+        /// <summary>Creates a user (with person) whose only role in the tenant holds exactly the given permissions.</summary>
+        public static async Task<PersonaUser> CreateTestUserWithPermissionsAsync(IServiceProvider rootServices, string tenantId,
+            params string[] permissions)
+        {
+            var role = $"Test{Guid.NewGuid():N}";
+            using (var scope = rootServices.CreateScope())
+            {
+                await scope.ServiceProvider.GetRequiredService<RoleManager>()
+                    .CreateAsync(new ApplicationRole(role, role) { AssignmentLevel = RoleAssignmentLevel.Process });
+                await scope.ServiceProvider.GetRequiredService<PermissionManager>().AddToPermissionAsync(role, permissions);
+            }
+            return await CreateTestUserAsync(rootServices, $"{role}@pap.test", (role, tenantId));
+        }
+
         /// <summary>Creates an additional user (with person) for a single test.</summary>
         public static async Task<PersonaUser> CreateTestUserAsync(IServiceProvider rootServices, string email, params (string Role, string TenantId)[] roles)
         {
