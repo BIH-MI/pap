@@ -687,7 +687,14 @@ namespace PAP.Web.Data
         }
 
 
-        public static IReadOnlyList<string> Requester { get; } = new ReadOnlyCollection<string>(
+        // until all checks use catalog v2 (P1-3) new installations get the legacy and the catalog v2 permissions;
+        // names unchanged in catalog v2 follow the approved set, like in the migration MigrateRoleClaimsToCatalogV2
+        public static IReadOnlyList<string> Requester => [.. RequesterLegacy.Where(p => !PAPPermissions.IsValidPermission(p)).Union(StandardRolePermissions.Requester)];
+        public static IReadOnlyList<string> Coordinator => [.. CoordinatorLegacy.Where(p => !PAPPermissions.IsValidPermission(p)).Union(StandardRolePermissions.Coordinator)];
+        public static IReadOnlyList<string> Administrator => [.. AdministratorLegacy.Where(p => !PAPPermissions.IsValidPermission(p)).Union(StandardRolePermissions.Administrator)];
+        public static IReadOnlyList<string> Voter => [.. VoterLegacy.Where(p => !PAPPermissions.IsValidPermission(p)).Union(StandardRolePermissions.Voter)];
+
+        public static IReadOnlyList<string> RequesterLegacy { get; } = new ReadOnlyCollection<string>(
         [
             LegacyPermissions.AllPermissions.Single(r => PAPPermissions.NameFor(PAPResource.Status, PAPAction.View).Equals(r)),
             LegacyPermissions.AllPermissions.Single(r => PAPPermissions.NameFor(PAPResource.Status, PAPAction.Update).Equals(r)),
@@ -701,7 +708,7 @@ namespace PAP.Web.Data
         ]
         );
 
-        public static IReadOnlyList<string> Coordinator { get; } = new ReadOnlyCollection<string>(
+        public static IReadOnlyList<string> CoordinatorLegacy { get; } = new ReadOnlyCollection<string>(
         [
             LegacyPermissions.AllPermissions.Single(r => PAPPermissions.NameFor(PAPResource.Projects, PAPAction.View).Equals(r)),
             LegacyPermissions.AllPermissions.Single(r => PAPPermissions.NameFor(PAPResource.Projects, PAPAction.Create).Equals(r)),
@@ -739,7 +746,7 @@ namespace PAP.Web.Data
         ]
         );
 
-        public static IReadOnlyList<string> Administrator { get; } = new ReadOnlyCollection<string>(
+        public static IReadOnlyList<string> AdministratorLegacy { get; } = new ReadOnlyCollection<string>(
             [
             LegacyPermissions.AllPermissions.Single(r => PAPPermissions.NameFor(PAPResource.Permissions, PAPAction.Update).Equals(r)),
             LegacyPermissions.AllPermissions.Single(r => PAPPermissions.NameFor(PAPResource.Permissions, PAPAction.View).Equals(r)),
@@ -763,7 +770,7 @@ namespace PAP.Web.Data
             ]
         );
 
-        public static IReadOnlyList<string> Voter { get; } = new ReadOnlyCollection<string>(
+        public static IReadOnlyList<string> VoterLegacy { get; } = new ReadOnlyCollection<string>(
         [
             LegacyPermissions.AllPermissions.Single(r => PAPPermissions.NameFor(PAPResource.Projects, PAPAction.View).Equals(r)),
             LegacyPermissions.AllPermissions.Single(r => PAPPermissions.NameFor(PAPResource.Votes, PAPAction.Create).Equals(r)),
