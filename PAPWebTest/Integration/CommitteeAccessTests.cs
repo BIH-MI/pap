@@ -18,6 +18,7 @@ using PAP.Domain.DAL;
 using PAP.Domain.Models.PAP.Committee;
 using PAP.Domain.Models.PAP.Request;
 using PAP.Domain.Models.PAP.User;
+using PAP.Web.Shared.Authorization;
 using PAP.Web.Test.Integration.Infrastructure;
 
 namespace PAP.Web.Test.Integration
@@ -203,6 +204,74 @@ namespace PAP.Web.Test.Integration
         }
 
         private record CreatedList(bool Success, int ListId);
+
+        // ---- catalog v2 (P1-3c) -------------------------------------------------------------
+
+        [Fact]
+        public async Task CommitteeMemberOfTheTenant_CannotOpenForeignCommittee()
+        {
+            // before P1-3c any holder of Votes.View in the tenant could open every committee
+            var projectId = await CommitteeProjectAsync();
+            using var uninvolved = fixture.Factory.CreateClientFor(P.UninvolvedA.UserId);
+            using var member = fixture.Factory.CreateClientFor(P.CommitteeMemberA.UserId);
+
+            Assert.Equal(HttpStatusCode.Redirect, (await uninvolved.GetAsync($"/Committee/Details/{projectId}")).StatusCode);
+            Assert.Equal(HttpStatusCode.OK, (await member.GetAsync($"/Committee/Details/{projectId}")).StatusCode);
+        }
+
+        [Fact]
+        public async Task LegacyCoordinatorPermissions_NoLongerManageSubstitutes()
+        {
+            var legacy = await PersonaSeeder.CreateTestUserWithPermissionsAsync(fixture.Factory.Services, P.TenantA,
+                LegacyPermissions.ViewProjects, LegacyPermissions.UpdateAllProjects, LegacyPermissions.ViewAllVotes, LegacyPermissions.AssignActors);
+            var projectId = await PersonaSeeder.CreateProjectAsync(fixture.Factory.Services, $"Committee {Guid.NewGuid():N}", P.TenantA,
+                P.Requester.PersonId, ProjectStatus.InCommittee, legacy.PersonId, P.CoordinatorA2.PersonId, [P.CommitteeMemberA.PersonId]);
+            using var client = fixture.Factory.CreateClientFor(legacy.UserId);
+
+            var response = await client.PostFormAsync("/Committee/CreateSubstituteLabel", "/Project",
+            [
+                new("personId", P.UninvolvedA.PersonId.ToString()),
+                new("substituteId", P.CommitteeMemberA.PersonId.ToString()),
+                new("projectId", projectId.ToString())
+            ]);
+
+            Assert.Equal(HttpStatusCode.Forbidden, response.StatusCode);
+        }
+
+        [Fact]
+        public async Task InternalComment_IsSavedOnlyWithItsPermission()
+        {
+            var assigner = await PersonaSeeder.CreateTestUserWithPermissionsAsync(fixture.Factory.Services, P.TenantA,
+                PAPPermissions.Projects.View, PAPPermissions.Committee.AssignMembers);
+            var withoutPermission = await PersonaSeeder.CreateProjectAsync(fixture.Factory.Services, $"Review {Guid.NewGuid():N}", P.TenantA,
+                P.Requester.PersonId, ProjectStatus.Review, assigner.PersonId, P.CoordinatorA2.PersonId);
+            var withPermission = await PersonaSeeder.CreateProjectAsync(fixture.Factory.Services, $"Review {Guid.NewGuid():N}", P.TenantA,
+                P.Requester.PersonId, ProjectStatus.Review, P.CoordinatorA1.PersonId, P.CoordinatorA2.PersonId);
+
+            async Task AssignAsync(string userId, int projectId)
+            {
+                using var client = fixture.Factory.CreateClientFor(userId);
+                await client.PostFormAsync($"/Committee/Assign/{projectId}", $"/Committee/Assign/{projectId}",
+                [
+                    new("ID", projectId.ToString()),
+                    new("CommitteeMembers", P.CommitteeMemberA.PersonId.ToString()),
+                    new("Comment", "internal note")
+                ]);
+            }
+            async Task<string?> CommentOfAsync(int projectId)
+            {
+                using var scope = fixture.Factory.Services.CreateScope();
+                var pap = scope.ServiceProvider.GetRequiredService<PAPContext>();
+                pap.DisableTenantFilter = true;
+                return (await pap.Projects.AsNoTracking().SingleAsync(p => p.ID == projectId)).InternalComment;
+            }
+
+            await AssignAsync(assigner.UserId, withoutPermission);
+            await AssignAsync(P.CoordinatorA1.UserId, withPermission);
+
+            Assert.Null(await CommentOfAsync(withoutPermission));
+            Assert.Equal("internal note", await CommentOfAsync(withPermission));
+        }
 
         // ---- substitute labels ---------------------------------------------------------------
 

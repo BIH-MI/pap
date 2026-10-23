@@ -98,7 +98,7 @@
                 </div>
             </div>
         }
-        @if ((await _authService.AuthorizeAsync(User, PAPPermissions.NameFor(PAPResource.Votes, PAPAction.Create))).Succeeded)
+        @if ((await _authService.AuthorizeAsync(User, PAPPermissions.Votes.CastOwn)).Succeeded)
         {
             <div class="col d-flex align-items-start">
                 <div class="icon-square d-inline-flex align-items-center justify-content-center fs-4 flex-shrink-0 me-3">

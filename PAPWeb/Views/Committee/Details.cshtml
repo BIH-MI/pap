@@ -21,7 +21,7 @@
 
     ViewData["Title"] = Localizer["CommitteeVote"].Value + " - " + Model.PublicID;
 
-    ViewData["secVoteAllowed"] = (await _authService.AuthorizePermissionInTenantAsync(User, Model.Tenant, LegacyPermissions.UpdateAllProjects)
+    ViewData["secVoteAllowed"] = (await _authService.AuthorizePermissionInTenantAsync(User, Model.Tenant, PAPPermissions.Votes.CastRepresented)
         && Model.Status == PAP.Domain.Models.PAP.Request.ProjectStatus.InCommittee && await _projectManager.UserIsCoordinatorForProject(User.Identity?.Name!, Model.ID));
 
     var responseUrl = string.IsNullOrEmpty(Context.Request.Path) ? "~/" :
@@ -39,7 +39,8 @@
     <partial name="_HeadingBanner" model="@($"{Model.PublicID} - {Model.Name}")"></partial>
     <partial name="_Callout" model="@(Localizer["PageInfoCommitteeVote"]?.ToString())" view-data='@(new ViewDataDictionary(ViewData) { { "calloutType", "info" } })' />
 
-    @if (!String.IsNullOrEmpty(Model.CommitteeComment))
+    @if (!String.IsNullOrEmpty(Model.CommitteeComment)
+        && await _authService.AuthorizePermissionInTenantAsync(User, Model.Tenant, PAPPermissions.ProjectInternalComment.View))
     {
         <!-- Comment -->
         <div class="col-md-auto mb-3">
@@ -107,7 +108,7 @@
                 </div>
             </div>
         </div>
-        @if (await _authService.AuthorizePermissionInTenantAsync(User, Model.Tenant, LegacyPermissions.UpdateAllProjects))
+        @if (await _authService.AuthorizePermissionInTenantAsync(User, Model.Tenant, PAPPermissions.Votes.ViewResults))
         {
             <div class="accordion-item">
                 <h2 class="accordion-header" id="voteHistoryHeader">
@@ -126,7 +127,7 @@
             </div>
         </div>
         }
-        @if (await _authService.AuthorizePermissionInTenantAsync(User, Model.Tenant, LegacyPermissions.CreateVotes, LegacyPermissions.UpdateAllProjects))
+        @if (await _authService.AuthorizePermissionInTenantAsync(User, Model.Tenant, PAPPermissions.CommitteeComment.View))
         {
             <div class="accordion-item">
                 <h2 class="accordion-header" id="voteResultsHeader">

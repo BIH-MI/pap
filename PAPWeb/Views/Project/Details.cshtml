@@ -221,7 +221,7 @@
             </div>
         </div>
     }
-    @if (await _authService.AuthorizePermissionAsync(User, PAPPermissions.NameFor(PAPResource.Votes, PAPAction.View), Model.Tenant) && Model.VotesCluster.Any())
+    @if (await _authService.AuthorizePermissionInTenantAsync(User, Model.Tenant, PAPPermissions.Votes.ViewResults) && Model.VotesCluster.Any())
     {
         <div class="accordion-item">
             <h2 class="accordion-header" id="heading11">
