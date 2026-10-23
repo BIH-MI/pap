@@ -48,38 +48,20 @@ namespace PAP.Web.Shared.Projects
             var requesterIsServicePrincipal = project.Requester?.PrincipalType ==
                 Domain.Models.PAP.User.PrincipalType.ServicePrincipal;
 
-            var canUpdateRequests = await authorizationService.AuthorizePermissionAsync(
-                user,
-                PAPPermissions.NameFor(PAPResource.Requests, PAPAction.Update),
-                project.Tenant);
-            var canUpdateAllStatus = await authorizationService.AuthorizePermissionAsync(
-                user,
-                PAPPermissions.NameFor(PAPResource.Status, PAPAction.UpdateAll),
-                project.Tenant);
-            var canViewVotes = await authorizationService.AuthorizePermissionAsync(
-                user,
-                PAPPermissions.NameFor(PAPResource.Votes, PAPAction.View),
-                project.Tenant);
-            var canUpdateAllProjects = await authorizationService.AuthorizePermissionAsync(
-                user,
-                PAPPermissions.NameFor(PAPResource.Projects, PAPAction.UpdateAll),
-                project.Tenant);
-            var canAssignActors = await authorizationService.AuthorizePermissionAsync(
-                user,
-                PAPPermissions.NameFor(PAPResource.Actors, PAPAction.Assign),
-                project.Tenant);
+            Task<bool> Can(params string[] permissions) =>
+                authorizationService.AuthorizePermissionInTenantAsync(user, project.Tenant, permissions);
 
             var actions = new List<ProjectActionViewModel>();
             foreach (var trigger in projectMachine.GetPermittedTriggers())
             {
-                var allowed = trigger switch
+                // one permission per trigger (F06); who may use it follows from the relation to the project
+                var allowed = await Can(TransitionPermission(trigger)) && trigger switch
                 {
+                    // the requester submits; for a service principal requester one of the coordinators resubmits (T05)
                     ProjectMachine.ProjectTriggers.BeginReview =>
-                        (canUpdateRequests && isRequester)
-                        || (canUpdateAllStatus && isCoordinator && requesterIsServicePrincipal),
-                    ProjectMachine.ProjectTriggers.Reopen =>
-                        canUpdateRequests && isRequester,
-                    _ => canUpdateAllStatus && isCoordinator
+                        isRequester || (isCoordinator && requesterIsServicePrincipal),
+                    ProjectMachine.ProjectTriggers.Reopen => isRequester,
+                    _ => isCoordinator
                 };
 
                 if (allowed)
@@ -94,7 +76,8 @@ namespace PAP.Web.Shared.Projects
             }
 
             var canOpenCurrentVote = project.Status == ProjectStatus.InCommittee
-                && ((isCommitteeMember && canViewVotes) || (isCoordinator && canUpdateAllProjects));
+                && ((isCommitteeMember && await Can(PAPPermissions.Votes.CastOwn, PAPPermissions.Votes.ViewOwn))
+                    || (isCoordinator && await Can(PAPPermissions.Votes.ViewResults)));
             if (canOpenCurrentVote)
             {
                 actions.Add(new ProjectActionViewModel
@@ -107,7 +90,7 @@ namespace PAP.Web.Shared.Projects
             if (project.Status == ProjectStatus.InCommittee
                 && project.OpenAnswers > 0
                 && isCoordinator
-                && canAssignActors)
+                && await Can(PAPPermissions.Committee.SendReminder))
             {
                 actions.Add(new ProjectActionViewModel
                 {
@@ -137,6 +120,19 @@ namespace PAP.Web.Shared.Projects
             var actions = await EvaluateAsync(projectId, user, cancellationToken);
             return actions.Any(a => a.Type == ProjectActionType.StatusTransition && a.Trigger == trigger);
         }
+
+        public static string TransitionPermission(ProjectMachine.ProjectTriggers trigger) => trigger switch
+        {
+            ProjectMachine.ProjectTriggers.BeginReview => PAPPermissions.Projects.Submit,
+            ProjectMachine.ProjectTriggers.ChangedNeeded => PAPPermissions.Projects.RequestChanges,
+            ProjectMachine.ProjectTriggers.BeginVote => PAPPermissions.Projects.BeginVote,
+            ProjectMachine.ProjectTriggers.Accept => PAPPermissions.Projects.Accept,
+            ProjectMachine.ProjectTriggers.Reject => PAPPermissions.Projects.Reject,
+            ProjectMachine.ProjectTriggers.Complete => PAPPermissions.Projects.Complete,
+            ProjectMachine.ProjectTriggers.Close => PAPPermissions.Projects.Close,
+            ProjectMachine.ProjectTriggers.Reopen => PAPPermissions.Projects.Reopen,
+            _ => throw new ArgumentOutOfRangeException(nameof(trigger), trigger, "No permission for this trigger")
+        };
 
         private static bool EmailEquals(string? left, string? right) =>
             !string.IsNullOrWhiteSpace(left)

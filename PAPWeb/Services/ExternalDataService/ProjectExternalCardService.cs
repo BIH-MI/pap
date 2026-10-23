@@ -51,10 +51,18 @@ namespace PAP.Web.Services.ExternalDataService
             return result;
         }
 
+        /// <summary>Assigned coordinator who may retry a failed transfer.</summary>
         public async Task<bool> CanManageAsync(Project project, ClaimsPrincipal user) =>
             !string.IsNullOrWhiteSpace(user.Identity?.Name)
             && project.Coordinators.Any(c => string.Equals(c?.Email, user.Identity.Name, StringComparison.OrdinalIgnoreCase))
-            && await authorization.AuthorizePermissionAsync(user, LegacyPermissions.UpdateAllStatus, project.Tenant);
+            && await authorization.AuthorizePermissionInTenantAsync(user, project.Tenant, PAPPermissions.Projects.RetryExternalTransfer);
+
+        /// <summary>Requester or assigned coordinator who may see the transfer status.</summary>
+        public async Task<bool> CanViewAsync(Project project, ClaimsPrincipal user) =>
+            !string.IsNullOrWhiteSpace(user.Identity?.Name)
+            && (string.Equals(project.Requester?.Email, user.Identity.Name, StringComparison.OrdinalIgnoreCase)
+                || project.Coordinators.Any(c => string.Equals(c?.Email, user.Identity.Name, StringComparison.OrdinalIgnoreCase)))
+            && await authorization.AuthorizePermissionInTenantAsync(user, project.Tenant, PAPPermissions.Projects.ViewExternalTransfer);
 
         public async Task<ExternalProjectCardViewModel?> GetAsync(int projectId, ProjectTransferTarget target,
             ClaimsPrincipal user, ProjectTransferOutcome? outcome = null, ExternalProjectCardViewModel? redCapCard = null)
@@ -62,10 +70,9 @@ namespace PAP.Web.Services.ExternalDataService
             var project = await projects.GetAsync(projectId);
             if (project is null || string.IsNullOrWhiteSpace(user.Identity?.Name) || !availability.IsEnabled(target))
                 return null;
-            var canManage = await CanManageAsync(project, user);
-            var isRequester = string.Equals(project.Requester.Email, user.Identity.Name, StringComparison.OrdinalIgnoreCase);
-            if (!canManage && !isRequester)
+            if (!await CanViewAsync(project, user))
                 return null;
+            var canManage = await CanManageAsync(project, user);
 
             var tenant = await tenants.GetByIdAsync(project.Tenant);
             if (tenant?.Name != TenantManager.TENANT_DIZ && tenant?.Name != TenantManager.TENANT_BIODIZ)

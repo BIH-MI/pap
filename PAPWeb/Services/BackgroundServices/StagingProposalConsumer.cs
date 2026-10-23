@@ -10,7 +10,9 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+using System.Security.Claims;
 using AutoMapper;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
 using PAP.Domain.DAL;
@@ -18,6 +20,7 @@ using PAP.Domain.Models.PAP.Files;
 using PAP.Domain.Models.PAP.Request;
 using PAP.Domain.Models.PAP.User;
 using PAP.Domain.Models.Staging;
+using PAP.Web.Shared.Authorization;
 using PAP.Web.Shared.Person;
 using PAP.Web.Shared.Projects;
 using PAPIntegration.Contracts;
@@ -38,6 +41,7 @@ namespace PAP.Web.Services.BackgroundServices
         private readonly IOptions<StagingConsumerOptions> _options;
         private readonly ILogger<StagingProposalConsumer> _logger;
         private readonly IBackgroundExecutionContextAccessor _backgroundExecutionContextAccessor;
+        private readonly IAuthorizationService _authorization;
 
         public StagingProposalConsumer(
             StagingContext stagingContext,
@@ -49,7 +53,8 @@ namespace PAP.Web.Services.BackgroundServices
             IMapper mapper,
             IOptions<StagingConsumerOptions> options,
             ILogger<StagingProposalConsumer> logger,
-            IBackgroundExecutionContextAccessor backgroundExecutionContextAccessor
+            IBackgroundExecutionContextAccessor backgroundExecutionContextAccessor,
+            IAuthorizationService authorization
             )
         {
             _stagingContext = stagingContext;
@@ -62,6 +67,7 @@ namespace PAP.Web.Services.BackgroundServices
             _options = options;
             _logger = logger;
             _backgroundExecutionContextAccessor = backgroundExecutionContextAccessor;
+            _authorization = authorization;
         }
 
         public async Task<int> ProcessBatchAsync(CancellationToken cancellationToken)
@@ -112,7 +118,7 @@ namespace PAP.Web.Services.BackgroundServices
                                    executionContext.Principal,
                                    executionContext.TenantId))
                         {
-                            await ImportAsync(stagingProposal, cancellationToken);
+                            await ImportAsync(stagingProposal, executionContext.Principal, cancellationToken);
                         }
 
                         stagingProposal.Status = IntegrationInboxStatus.Processed;
@@ -145,22 +151,27 @@ namespace PAP.Web.Services.BackgroundServices
 
         private async Task ImportAsync(
             StagingProposal stagingProposal,
+            ClaimsPrincipal principal,
             CancellationToken cancellationToken)
         {
+            var tenantId = stagingProposal.TenantId.ToString();
+
             if (stagingProposal.PapProjectId is int projectId)
             {
                 var existingProject = await _papContext.Projects
                     .AsNoTracking()
                     .SingleOrDefaultAsync(x => x.ID == projectId, cancellationToken);
 
-                if (existingProject is null || existingProject.Tenant != stagingProposal.TenantId.ToString())
+                if (existingProject is null || existingProject.Tenant != tenantId)
                 {
                     throw new InvalidOperationException($"PAP project {projectId} for staging proposal {stagingProposal.Id} was not found in the expected tenant.");
                 }
 
-                await BeginReviewIfDraftAsync(existingProject, cancellationToken);
+                await BeginReviewIfDraftAsync(existingProject, principal, cancellationToken);
                 return;
             }
+
+            await RequirePermissionAsync(principal, tenantId, PAPPermissions.Integration.Create);
 
             await using var transaction = await _papContext.Database.BeginTransactionAsync(cancellationToken);
 
@@ -170,7 +181,7 @@ namespace PAP.Web.Services.BackgroundServices
                 ?? throw new InvalidOperationException("Current service principal could not be resolved to a Person.");
             
             var project = _mapper.Map<Project>(payload.Project);
-            project.Tenant = stagingProposal.TenantId.ToString();
+            project.Tenant = tenantId;
             project.Requester = currentPerson;
             project.PublicID = await _projectManager.CreateDraftIdAsync(
                 currentPerson.PrincipalId, project.Tenant, cancellationToken);
@@ -212,15 +223,17 @@ namespace PAP.Web.Services.BackgroundServices
             stagingProposal.PapProjectId = project.ID;
             await _stagingContext.SaveChangesAsync(cancellationToken);
 
-            await BeginReviewIfDraftAsync(project, cancellationToken);
+            await BeginReviewIfDraftAsync(project, principal, cancellationToken);
         }
 
-        private async Task BeginReviewIfDraftAsync(Project project, CancellationToken cancellationToken)
+        private async Task BeginReviewIfDraftAsync(Project project, ClaimsPrincipal principal, CancellationToken cancellationToken)
         {
             if (project.Status != ProjectStatus.Draft)
             {
                 return;
             }
+
+            await RequirePermissionAsync(principal, project.Tenant, PAPPermissions.Integration.Submit);
 
             cancellationToken.ThrowIfCancellationRequested();
             if (!_projectMachine.InitializeMachine(project.ID))
@@ -229,6 +242,15 @@ namespace PAP.Web.Services.BackgroundServices
             }
 
             await _projectMachine.SetTriggerAsync(ProjectMachine.ProjectTriggers.BeginReview);
+        }
+
+        // the interface role grants Integration.* per tenant; a missing permission fails the proposal
+        private async Task RequirePermissionAsync(ClaimsPrincipal principal, string tenantId, string permission)
+        {
+            if (!await _authorization.AuthorizePermissionInTenantAsync(principal, tenantId, permission))
+            {
+                throw new UnauthorizedAccessException($"Service principal lacks {permission} in tenant {tenantId}.");
+            }
         }
 
         private static PAPFile MapToPapFile(StagingProposalFile file, Person uploader)

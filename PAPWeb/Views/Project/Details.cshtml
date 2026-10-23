@@ -34,15 +34,8 @@
     var coordinatorOrRequester = string.IsNullOrEmpty(Model.PrimaryCoordinatorFullname)
         ? [Model.Requester.PersonEmail]
         : (await _projectManager.GetAsync(Model.ID))!.Coordinators.Select(c => c.Email).Append(Model.Requester.PersonEmail);
-    var canUpdateProject = await _authService.AuthorizePermissionAsync(
-        User,
-        PAPPermissions.NameFor(PAPResource.Projects, PAPAction.Update),
-        Model.Tenant);
-
-    var canCreateRequest = await _authService.AuthorizePermissionAsync(
-         User,
-         PAPPermissions.NameFor(PAPResource.Requests, PAPAction.Create),
-         Model.Tenant);
+    var canEditProject = await _authService.AuthorizePermissionInTenantAsync(User, Model.Tenant, PAPPermissions.Projects.Edit);
+    var canAssignCoordinators = await _authService.AuthorizePermissionInTenantAsync(User, Model.Tenant, PAPPermissions.Projects.AssignCoordinators);
 
     var isRequester = User.Identity?.Name?.Equals(
         Model.Requester.PersonEmail,
@@ -115,14 +108,14 @@
                     <partial name="Shared/_projectActions" model="Model.Actions" view-data="ViewData"></partial>
 
                     @if (projectmachine.InDraft() && !projectmachine.HasAnyRequests()
-                        && ((canCreateRequest && isRequester) || (Model.Requester.IsServicePrincipal && canUpdateProject)))
+                        && canEditProject && (isRequester || Model.Requester.IsServicePrincipal))
                     {
                         <div class="bd-callout bd-callout-warning mt-3 mb-3">
                             @Localizer["SubmitRequiresRequest"]
                         </div>
                     }
 
-                    @if (canUpdateProject && projectmachine.InReview())
+                    @if (canAssignCoordinators && projectmachine.InReview())
                     {
                         if (string.IsNullOrEmpty(Model.PrimaryCoordinatorFullname) && string.IsNullOrEmpty(Model.SecondaryCoordinatorFullName))
                         {
@@ -139,7 +132,7 @@
                                data-pap-payload-action-type="AssignCommitteeMembers">@Localizer["AssignGremium"]</a>
                         }
                     }
-                    @if ((canCreateRequest && isRequester) || (Model.Requester.IsServicePrincipal && canUpdateProject))
+                    @if (canEditProject && (isRequester || Model.Requester.IsServicePrincipal))
                     {
                         if (projectmachine.InDraft() && projectmachine.Reopened())
                         {
@@ -175,7 +168,7 @@
     </div>
 </div>
 <div class="accordion pt-2" id="overview2">
-    @if (await _authService.AuthorizePermissionAsync(User, PAPPermissions.NameFor(PAPResource.Requests, PAPAction.Update), Model.Tenant)
+    @if (await _authService.AuthorizePermissionInTenantAsync(User, Model.Tenant, PAPPermissions.Projects.Edit)
     && projectmachine.InDraft() && (Model.Timeline.Count > 1 
     && (Model.Timeline[Model.Timeline.Count - 2].Status == ProjectStatus.Review || Model.Timeline[Model.Timeline.Count - 2].Status == ProjectStatus.InCommittee)
      && User.Identity!.Name!.Equals(Model.Requester.PersonEmail, StringComparison.OrdinalIgnoreCase)
@@ -208,7 +201,7 @@
         </div>
     }
 
-    @if (await _authService.AuthorizePermissionAsync(User, PAPPermissions.NameFor(PAPResource.TimeLine, PAPAction.View), Model.Tenant))
+    @if (await _authService.AuthorizePermissionInTenantAsync(User, Model.Tenant, PAPPermissions.Timeline.View))
     {
         <div class="accordion-item">
             <h2 class="accordion-header" id="heading1">

@@ -11,6 +11,7 @@
 // limitations under the License.
 
 using AutoMapper;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
@@ -80,7 +81,7 @@ namespace PAP.Web.Test.Services
             var consumer = new StagingProposalConsumer(
                 staging, pap, null!, null!, scopes.Object, null!, null!,
                 Options.Create(new StagingConsumerOptions()),
-                NullLogger<StagingProposalConsumer>.Instance, null!);
+                NullLogger<StagingProposalConsumer>.Instance, null!, Authorization(true));
 
             Assert.Equal(1, await consumer.ProcessBatchAsync(CancellationToken.None));
             await staging.Entry(proposal).ReloadAsync();
@@ -158,7 +159,7 @@ namespace PAP.Web.Test.Services
             var consumer = new StagingProposalConsumer(
                 staging, pap, null!, null!, scopes.Object, null!, null!,
                 Options.Create(new StagingConsumerOptions()),
-                NullLogger<StagingProposalConsumer>.Instance, accessor.Object);
+                NullLogger<StagingProposalConsumer>.Instance, accessor.Object, Authorization(true));
 
             Assert.Equal(1, await consumer.ProcessBatchAsync(CancellationToken.None));
             Assert.Single(await pap.Projects.ToListAsync());
@@ -169,8 +170,10 @@ namespace PAP.Web.Test.Services
             Assert.NotNull(proposal.ProcessedAtUtc);
         }
 
-        [Fact]
-        public async Task NewProposal_SavesDraftPublicIdBeforeProjectReview()
+        [Theory]
+        [InlineData(true)]
+        [InlineData(false)]
+        public async Task NewProposal_SavesDraftPublicIdBeforeProjectReview(bool interfacePermissions)
         {
             await using var stagingConnection = new SqliteConnection("Data Source=:memory:");
             await stagingConnection.OpenAsync();
@@ -250,17 +253,34 @@ namespace PAP.Web.Test.Services
             var consumer = new StagingProposalConsumer(
                 staging, pap, null!, new ProjectManager(new ProjectStore(pap)), scopes.Object,
                 personResolver.Object, mapper, Options.Create(new StagingConsumerOptions()),
-                NullLogger<StagingProposalConsumer>.Instance, accessor.Object);
+                NullLogger<StagingProposalConsumer>.Instance, accessor.Object, Authorization(interfacePermissions));
+
+            Assert.Equal(1, await consumer.ProcessBatchAsync(CancellationToken.None));
+            if (!interfacePermissions)
+            {
+                // without Integration.Create in the tenant nothing is imported (P1-3a)
+                Assert.DoesNotContain(await pap.Projects.ToListAsync(), x => x.Name == "Imported project");
+                Assert.Equal(IntegrationInboxStatus.Failed, proposal.Status);
+                Assert.Contains(PAP.Web.Shared.Authorization.PAPPermissions.Integration.Create, proposal.LastError);
+                return;
+            }
 
             // The review transition has no machine in this test. The project must already
             // have been saved with a non-null draft ID when that step is reached.
-            Assert.Equal(1, await consumer.ProcessBatchAsync(CancellationToken.None));
             var savedProject = await pap.Projects.SingleAsync(x => x.Name == "Imported project");
             Assert.False(string.IsNullOrWhiteSpace(savedProject.PublicID));
             Assert.Equal("foo-bar-2026-2", savedProject.PetName);
             Assert.Equal(savedProject.ID, proposal.PapProjectId);
             Assert.Equal(IntegrationInboxStatus.Failed, proposal.Status);
             Assert.DoesNotContain("PublicID", proposal.LastError ?? string.Empty);
+        }
+
+        private static IAuthorizationService Authorization(bool allow)
+        {
+            var authorization = new Mock<IAuthorizationService>();
+            authorization.Setup(x => x.AuthorizeAsync(It.IsAny<ClaimsPrincipal>(), It.IsAny<object?>(), It.IsAny<IEnumerable<IAuthorizationRequirement>>()))
+                .ReturnsAsync(allow ? AuthorizationResult.Success() : AuthorizationResult.Failed());
+            return authorization.Object;
         }
 
         // SQLite cannot order DateTimeOffset directly; PostgreSQL supports this in production.

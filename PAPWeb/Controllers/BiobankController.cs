@@ -61,8 +61,8 @@ namespace PAP.Web.Controllers
         // GET: BiobankController/Create
         [TypeFilter<ProjectFoundFilter>(Arguments = ["id"])]
         [TypeFilter<ProjectOwnerFilter>(Arguments = ["id"])]
-        [TypeFilter<ProjectTenantPermissionFilter>(Arguments = ["id", new[] { TenantManager.TENANT_BIOBANK, TenantManager.TENANT_BIODIZ }, new[] { LegacyPermissions.CreateRequests }])]
-        [Permission(LegacyPermissions.CreateRequests)]
+        [TypeFilter<ProjectTenantPermissionFilter>(Arguments = ["id", new[] { TenantManager.TENANT_BIOBANK, TenantManager.TENANT_BIODIZ }, new[] { PAPPermissions.Projects.Edit }])]
+        [Permission(PAPPermissions.Projects.Edit)]
         public async Task<ActionResult> Create(int id)
         {
             var project = await projectManager.GetAsync(id);
@@ -90,8 +90,8 @@ namespace PAP.Web.Controllers
         [TypeFilter<ProjectFoundFilter>(Arguments = ["id"])]
         [TypeFilter<ProjectOwnerFilter>(Arguments = ["id"])]
         [TypeFilter<ProjectStatusFilter>(Arguments = ["id", ProjectStatus.Draft])]
-        [TypeFilter<ProjectTenantPermissionFilter>(Arguments = ["id", new[] { TenantManager.TENANT_BIOBANK, TenantManager.TENANT_BIODIZ }, new[] { LegacyPermissions.CreateRequests }])]
-        [Permission(LegacyPermissions.CreateRequests)]
+        [TypeFilter<ProjectTenantPermissionFilter>(Arguments = ["id", new[] { TenantManager.TENANT_BIOBANK, TenantManager.TENANT_BIODIZ }, new[] { PAPPermissions.Projects.Edit }])]
+        [Permission(PAPPermissions.Projects.Edit)]
         public async Task<ActionResult> Create(
             int id,
             CreateMaterialViewModel model,

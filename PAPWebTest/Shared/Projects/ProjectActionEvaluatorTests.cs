@@ -20,6 +20,7 @@ using PAP.Domain.Models.PAP.Request;
 using PAP.Domain.Models.PAP.User;
 using PAP.Web.Shared.Authorization;
 using PAP.Web.Shared.Projects;
+using PAP.Web.Models.ViewModels.Project;
 
 namespace PAP.Web.Test.Shared.Projects
 {
@@ -29,7 +30,7 @@ namespace PAP.Web.Test.Shared.Projects
         [InlineData("first@example.test", true)]
         [InlineData("second@example.test", true)]
         [InlineData("outsider@example.test", false)]
-        public async Task ExternalDraft_CoordinatorsCanSubmitWithoutRequestUpdatePermission(string email, bool expected)
+        public async Task ExternalDraft_AssignedCoordinatorsCanSubmit(string email, bool expected)
         {
             await using var context = new PAPContext(new DbContextOptionsBuilder<PAPContext>()
                 .UseInMemoryDatabase(Guid.NewGuid().ToString()).Options, null!);
@@ -50,7 +51,7 @@ namespace PAP.Web.Test.Shared.Projects
             var auth = new Mock<IAuthorizationService>();
             auth.Setup(x => x.AuthorizeAsync(It.IsAny<ClaimsPrincipal>(), It.IsAny<object>(), It.IsAny<IEnumerable<IAuthorizationRequirement>>()))
                 .ReturnsAsync((ClaimsPrincipal _, object _, IEnumerable<IAuthorizationRequirement> requirements) =>
-                    requirements.OfType<PermissionRequirement>().Any(r => r.Permission == LegacyPermissions.UpdateAllStatus)
+                    requirements.OfType<PermissionRequirement>().Any(r => r.Permission == PAPPermissions.Projects.Submit)
                         ? AuthorizationResult.Success() : AuthorizationResult.Failed());
             var manager = new ProjectManager(new ProjectStore(context));
             var machine = new ProjectMachine(manager, null!, null!, null!, null!, null!, null!, null!);
@@ -59,6 +60,39 @@ namespace PAP.Web.Test.Shared.Projects
 
             Assert.Equal(expected, await evaluator.CanExecuteStatusTransitionAsync(
                 project.ID, user, ProjectMachine.ProjectTriggers.BeginReview));
+        }
+
+        [Fact]
+        public async Task AssignedCoordinator_GetsOnlyTheTransitionsOfHisPermissions()
+        {
+            await using var context = new PAPContext(new DbContextOptionsBuilder<PAPContext>()
+                .UseInMemoryDatabase(Guid.NewGuid().ToString()).Options, null!);
+            var project = new Project
+            {
+                PublicID = "review-1", Name = "Review", Tenant = "tenant", Status = ProjectStatus.Review,
+                Requester = new Person("requester", "requester@example.test") { FirstName = "Test", LastName = "Requester" },
+                PrimaryCoordinator = new Person("first", "first@example.test") { FirstName = "First", LastName = "Coordinator" },
+                SecondaryCoordinator = new Person("second", "second@example.test") { FirstName = "Second", LastName = "Coordinator" },
+                DataRequests = [new DataRequest { DataDescription = "Requested data", Status = RequestStatus.Requested }]
+            };
+            context.Projects.Add(project);
+            await context.SaveChangesAsync();
+
+            // one permission per trigger (F06): this coordinator may only return the request for changes
+            var auth = new Mock<IAuthorizationService>();
+            auth.Setup(x => x.AuthorizeAsync(It.IsAny<ClaimsPrincipal>(), It.IsAny<object>(), It.IsAny<IEnumerable<IAuthorizationRequirement>>()))
+                .ReturnsAsync((ClaimsPrincipal _, object _, IEnumerable<IAuthorizationRequirement> requirements) =>
+                    requirements.OfType<PermissionRequirement>().Any(r => r.Permission == PAPPermissions.Projects.RequestChanges)
+                        ? AuthorizationResult.Success() : AuthorizationResult.Failed());
+            var manager = new ProjectManager(new ProjectStore(context));
+            var machine = new ProjectMachine(manager, null!, null!, null!, null!, null!, null!, null!);
+            var evaluator = new ProjectActionEvaluator(manager, machine, auth.Object);
+            var user = new ClaimsPrincipal(new ClaimsIdentity([new Claim(ClaimTypes.Name, "first@example.test")], "Test"));
+
+            var triggers = (await evaluator.EvaluateAsync(project.ID, user))
+                .Where(a => a.Type == ProjectActionType.StatusTransition).Select(a => a.Trigger).ToList();
+
+            Assert.Equal([ProjectMachine.ProjectTriggers.ChangedNeeded], triggers);
         }
 
         [Theory]

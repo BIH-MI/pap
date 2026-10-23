@@ -19,7 +19,7 @@
 @if (Model.Count > 0 && externalIntegrations.RedCapEnabled
     && (ViewData["UserIsRequester"] is true
         || (ViewData["UserIsProjectCoordinator"] is true
-            && await authorization.AuthorizePermissionInTenantAsync(User, ViewData["TenantId"] as string, LegacyPermissions.UpdateAllStatus))))
+            && await authorization.AuthorizePermissionInTenantAsync(User, ViewData["TenantId"] as string, PAPPermissions.Projects.ViewExternalTransfer))))
 {
     <div id="project-external-cards"
          data-url="@Url.Action("ExternalProjectCards", "Project", new { id = Model[0].ProjectId })">

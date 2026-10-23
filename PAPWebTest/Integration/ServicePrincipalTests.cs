@@ -38,7 +38,6 @@ namespace PAP.Web.Test.Integration
     public class ServicePrincipalTests(IntegrationFixture fixture)
     {
         private const string ClientId = "fdpg-import";
-        private const string InterfaceRole = "Interface";
         private static readonly SemaphoreSlim SetupLock = new(1, 1);
 
         private Personas P => fixture.Personas;
@@ -53,9 +52,12 @@ namespace PAP.Web.Test.Integration
 
             var context = await executionScopes.CreateAsync(ClientId, P.TenantA);
 
-            Assert.True(await authorization.AuthorizePermissionInTenantAsync(context.Principal, P.TenantA, LegacyPermissions.CreateRequests));
-            Assert.False(await authorization.AuthorizePermissionInTenantAsync(context.Principal, P.TenantB, LegacyPermissions.CreateRequests));
-            Assert.False(await authorization.AuthorizePermissionInTenantAsync(context.Principal, P.TenantA, LegacyPermissions.UpdateAllProjects));
+            Assert.True(await authorization.AuthorizePermissionInTenantAsync(context.Principal, P.TenantA, PAPPermissions.Integration.Create));
+            Assert.True(await authorization.AuthorizePermissionInTenantAsync(context.Principal, P.TenantA, PAPPermissions.Integration.Submit));
+            Assert.False(await authorization.AuthorizePermissionInTenantAsync(context.Principal, P.TenantB, PAPPermissions.Integration.Create));
+            // the interface role holds no permissions of human requesters or coordinators
+            Assert.False(await authorization.AuthorizePermissionInTenantAsync(context.Principal, P.TenantA, PAPPermissions.Projects.Create));
+            Assert.False(await authorization.AuthorizePermissionInTenantAsync(context.Principal, P.TenantA, PAPPermissions.Projects.RequestChanges));
         }
 
         [Fact]
@@ -122,7 +124,7 @@ namespace PAP.Web.Test.Integration
             ReceivedAtUtc = DateTimeOffset.UtcNow
         };
 
-        /// <summary>Import service principal with a role in tenant A only, plus its person.</summary>
+        /// <summary>Import service principal with the interface role in tenant A only, plus its person.</summary>
         private async Task EnsureServicePrincipalAsync()
         {
             await SetupLock.WaitAsync();
@@ -138,13 +140,8 @@ namespace PAP.Web.Test.Integration
                 if (await identity.ServicePrincipals.AnyAsync(s => s.ClientId == ClientId))
                     return;
 
-                var roleManager = services.GetRequiredService<RoleManager>();
-                if (!await roleManager.RoleExistsAsync(InterfaceRole))
-                {
-                    await roleManager.CreateAsync(new ApplicationRole(InterfaceRole, InterfaceRole));
-                    await services.GetRequiredService<PermissionManager>().AddToPermissionAsync(InterfaceRole, SeedData.Requester);
-                }
-                var role = await roleManager.FindByNameAsync(InterfaceRole);
+                // the role Integration is created by the migration MigrateRoleClaimsToCatalogV2
+                var role = await services.GetRequiredService<RoleManager>().FindByNameAsync(StandardRolePermissions.IntegrationRole);
 
                 var sp = new ServicePrincipal { ClientId = ClientId, DisplayName = "FDPG import" };
                 identity.ServicePrincipals.Add(sp);
