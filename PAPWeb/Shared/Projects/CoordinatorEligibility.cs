@@ -24,7 +24,7 @@ namespace PAP.Web.Shared.Projects
     {
         public async Task<List<UserModels.Person>> GetEligibleAsync(string tenantId)
         {
-            var users = await permissionManager.GetUsersForPermission(PAPPermissions.UpdateAllStatus, tenantId);
+            var users = await permissionManager.GetUsersForPermission(LegacyPermissions.UpdateAllStatus, tenantId);
 
             var persons = new List<UserModels.Person>();
             foreach (var user in users.Where(u => u.IsApproved && !u.IsLockedOutPermanent))

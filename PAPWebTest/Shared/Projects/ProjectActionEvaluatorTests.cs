@@ -50,7 +50,7 @@ namespace PAP.Web.Test.Shared.Projects
             var auth = new Mock<IAuthorizationService>();
             auth.Setup(x => x.AuthorizeAsync(It.IsAny<ClaimsPrincipal>(), It.IsAny<object>(), It.IsAny<IEnumerable<IAuthorizationRequirement>>()))
                 .ReturnsAsync((ClaimsPrincipal _, object _, IEnumerable<IAuthorizationRequirement> requirements) =>
-                    requirements.OfType<PermissionRequirement>().Any(r => r.Permission == PAPPermissions.UpdateAllStatus)
+                    requirements.OfType<PermissionRequirement>().Any(r => r.Permission == LegacyPermissions.UpdateAllStatus)
                         ? AuthorizationResult.Success() : AuthorizationResult.Failed());
             var manager = new ProjectManager(new ProjectStore(context));
             var machine = new ProjectMachine(manager, null!, null!, null!, null!, null!, null!, null!);

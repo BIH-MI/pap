@@ -54,7 +54,7 @@ namespace PAP.Web.Controllers
         private readonly ProjectActionEvaluator _projectActionEvaluator = projectActionEvaluator;
 
         // GET: /Committee/
-        [Permission(PAPPermissions.ViewVotes, PAPPermissions.ViewAllVotes)]
+        [Permission(LegacyPermissions.ViewVotes, LegacyPermissions.ViewAllVotes)]
         public async Task<ActionResult> Index(
             ProjectViewFilter filter,
             [FromServices] UserManager userManager,
@@ -77,7 +77,7 @@ namespace PAP.Web.Controllers
                     {
                         // get all projects that have been in Status inCommittee
                         rawProjects = await _projectManager.GetProjectsInCommitteeAsync();
-                        permittedTenants = User.GetTenantsWithAnyPermission(PAPPermissions.ViewAllVotes);
+                        permittedTenants = User.GetTenantsWithAnyPermission(LegacyPermissions.ViewAllVotes);
                     }
                     break;
 
@@ -86,20 +86,20 @@ namespace PAP.Web.Controllers
                     {
                         // get all projects in status inCommittee where current user is coordinator
                         rawProjects = await _projectManager.GetProjectsInCommitteeForCoordinatorAsync(personId);
-                        permittedTenants = User.GetTenantsWithAnyPermission(PAPPermissions.ViewAllVotes);
+                        permittedTenants = User.GetTenantsWithAnyPermission(LegacyPermissions.ViewAllVotes);
                     }
                     break;
 
                 case ProjectViewFilter.Assigned when status == ProjectStatus.Unknown:
                     // get all projects where current user is committee member
                     rawProjects = await _projectManager.GetProjectsForCommitteeMemberAsync(personId);
-                    permittedTenants = User.GetTenantsWithAnyPermission(PAPPermissions.ViewVotes);
+                    permittedTenants = User.GetTenantsWithAnyPermission(LegacyPermissions.ViewVotes);
                     break;
 
                 case ProjectViewFilter.My:
                     // get all projects where current user is a member of the committee
                     rawProjects = await _projectManager.GetProjectsInCommitteeForMemberAsync(personId);
-                    permittedTenants = User.GetTenantsWithAnyPermission(PAPPermissions.ViewVotes);
+                    permittedTenants = User.GetTenantsWithAnyPermission(LegacyPermissions.ViewVotes);
                     break;
             }
 
@@ -117,7 +117,7 @@ namespace PAP.Web.Controllers
         [TypeFilter<ProjectFoundFilter>(Arguments = ["id"])]
         [TypeFilter<AssignedCommitteeFilter>(Arguments = ["id"])]
         [TypeFilter<ProjectStatusFilter>(Arguments = ["id", ProjectStatus.InCommittee])]
-        [Permission(PAPPermissions.CreateVotes, PAPPermissions.UpdateAllProjects)]
+        [Permission(LegacyPermissions.CreateVotes, LegacyPermissions.UpdateAllProjects)]
         public async Task<ActionResult> Vote(
             int id,
             CreateVoteViewModel model,
@@ -133,9 +133,9 @@ namespace PAP.Web.Controllers
             // own vote by the member itself, or a represented vote by an assigned coordinator of the project
             var person = project.CommitteeMembers.FirstOrDefault(m => m.ID == model.CommitteePersonId);
             var allowed = person is not null && (person.ID == actor.ID
-                ? await _authService.AuthorizePermissionInTenantAsync(User, project.Tenant, PAPPermissions.CreateVotes)
+                ? await _authService.AuthorizePermissionInTenantAsync(User, project.Tenant, LegacyPermissions.CreateVotes)
                 : ProjectParticipation.IsCoordinator(project, User)
-                    && await _authService.AuthorizePermissionInTenantAsync(User, project.Tenant, PAPPermissions.UpdateAllProjects));
+                    && await _authService.AuthorizePermissionInTenantAsync(User, project.Tenant, LegacyPermissions.UpdateAllProjects));
             if (!allowed)
                 return Forbid();
 
@@ -180,7 +180,7 @@ namespace PAP.Web.Controllers
 
         // GET: /Committee/Details/publicId
         [HttpGet("Committee/Details/{publicId}")]
-        [Permission(PAPPermissions.ViewVotes, PAPPermissions.UpdateAllProjects)]
+        [Permission(LegacyPermissions.ViewVotes, LegacyPermissions.UpdateAllProjects)]
         public async Task<IActionResult> Details(string publicId)
         {
             var project = await _projectManager.GetProjectByPublicIdAsync(publicId);
@@ -197,8 +197,8 @@ namespace PAP.Web.Controllers
         [HttpGet("Committee/Details/{id:int}")]
         [TypeFilter<ProjectFoundFilter>(Arguments = [nameof(id)])]
         [TypeFilter<CommitteeExistsFilterAttribute>(Arguments = [nameof(id)])]
-        [TypeFilter<AssignedPermissionOwnedFilter>(Arguments = [nameof(id), new[] { PAPPermissions.UpdateAllProjects, PAPPermissions.ViewVotes }])]
-        [Permission(PAPPermissions.ViewVotes, PAPPermissions.UpdateAllProjects)]
+        [TypeFilter<AssignedPermissionOwnedFilter>(Arguments = [nameof(id), new[] { LegacyPermissions.UpdateAllProjects, LegacyPermissions.ViewVotes }])]
+        [Permission(LegacyPermissions.ViewVotes, LegacyPermissions.UpdateAllProjects)]
         public async Task<ActionResult> Details(
             int id,
             [FromServices] UserManager userManager,
@@ -228,7 +228,7 @@ namespace PAP.Web.Controllers
 
         // Get: /SecondaryVoteForm
         [TypeFilter<ProjectStatusFilter>(Arguments = ["id", ProjectStatus.InCommittee])]
-        [Permission(PAPPermissions.ViewAllVotes)]
+        [Permission(LegacyPermissions.ViewAllVotes)]
         public async Task<IActionResult> SecondaryVoteForm(
             int id,
             int personId)
@@ -240,7 +240,7 @@ namespace PAP.Web.Controllers
             // represented vote: assigned coordinator of the project for a current committee member
             if (!ProjectParticipation.IsCoordinator(project, User)
                 || !project.CommitteeMembers.Any(m => m.ID == personId)
-                || !await _authService.AuthorizePermissionInTenantAsync(User, project.Tenant, PAPPermissions.ViewAllVotes))
+                || !await _authService.AuthorizePermissionInTenantAsync(User, project.Tenant, LegacyPermissions.ViewAllVotes))
                 return Forbid();
 
             var votes = await _projectManager.GetVotesForPersonAsync(project.ID, personId);
@@ -258,14 +258,14 @@ namespace PAP.Web.Controllers
         }
 
         [HttpPost]
-        [Permission(PAPPermissions.AssignActors)]
+        [Permission(LegacyPermissions.AssignActors)]
         public async Task<IActionResult> CreateCommitteeList([FromBody] CreateCommitteeListModel model, [FromServices] PermissionManager permissionManager)
         {
             if (!ModelState.IsValid)
                 return BadRequest("Liste oder Mitglieder fehlen");
 
             // lists belong to a tenant; every coordinator of the tenant may use them
-            if (!await _authService.AuthorizePermissionInTenantAsync(User, model.TenantId, PAPPermissions.AssignActors))
+            if (!await _authService.AuthorizePermissionInTenantAsync(User, model.TenantId, LegacyPermissions.AssignActors))
                 return Forbid();
 
             if (!await AreEligibleCommitteeMembersAsync(model.MemberIds, model.TenantId, permissionManager))
@@ -283,7 +283,7 @@ namespace PAP.Web.Controllers
         }
 
         [HttpPost]
-        [Permission(PAPPermissions.ViewAllVotes)]
+        [Permission(LegacyPermissions.ViewAllVotes)]
         public async Task<IActionResult> EditCommitteeList([FromBody] EditCommitteeListViewModel model, [FromServices] PermissionManager permissionManager)
         {
             if (!ModelState.IsValid)
@@ -292,7 +292,7 @@ namespace PAP.Web.Controllers
             var group = await _personManager.GetGremiumListAsync(model.ListId);
             if (group == null) return Json(new { success = false });
 
-            if (!await _authService.AuthorizePermissionInTenantAsync(User, group.TenantId, PAPPermissions.AssignActors))
+            if (!await _authService.AuthorizePermissionInTenantAsync(User, group.TenantId, LegacyPermissions.AssignActors))
                 return Forbid();
 
             if (!await AreEligibleCommitteeMembersAsync(model.MemberIds, group.TenantId, permissionManager))
@@ -306,13 +306,13 @@ namespace PAP.Web.Controllers
         }
 
         [HttpPost]
-        [Permission(PAPPermissions.AssignActors)]
+        [Permission(LegacyPermissions.AssignActors)]
         public async Task<IActionResult> DeleteCommitteeList(int id)
         {
             var group = await _personManager.GetGremiumListAsync(id);
             if (group == null) return Json(new { success = false });
 
-            if (!await _authService.AuthorizePermissionInTenantAsync(User, group.TenantId, PAPPermissions.AssignActors))
+            if (!await _authService.AuthorizePermissionInTenantAsync(User, group.TenantId, LegacyPermissions.AssignActors))
                 return Forbid();
 
             var result = await _personManager.DeleteGremiumListAsync(id);
@@ -323,7 +323,7 @@ namespace PAP.Web.Controllers
         // GET: /Committee/Assign
         [TypeFilter<ProjectFoundFilter>(Arguments = ["id"])]
         [TypeFilter<AssignedCoordinatorFilter>(Arguments = ["id"])]
-        [Permission(PAPPermissions.AssignActors)]
+        [Permission(LegacyPermissions.AssignActors)]
         public async Task<ActionResult> Assign(
             int id,
             [FromServices] PermissionManager permissionManager,
@@ -331,7 +331,7 @@ namespace PAP.Web.Controllers
         {
             var project = await _projectManager.GetAsync(id);
             var tenant = await tenantManager.GetByIdAsync(project!.Tenant);
-            var committee = await permissionManager.GetUsersForPermission(PAPPermissions.CreateVotes, tenant!.Id);
+            var committee = await permissionManager.GetUsersForPermission(LegacyPermissions.CreateVotes, tenant!.Id);
 
             committee = [.. committee.Where(u => !u.IsLockedOutPermanent)];
 
@@ -354,7 +354,7 @@ namespace PAP.Web.Controllers
         [HttpPost]
         [TypeFilter<ProjectFoundFilter>(Arguments = ["id"])]
         [TypeFilter<AssignedCoordinatorFilter>(Arguments = ["id"])]
-        [Permission(PAPPermissions.AssignActors)]
+        [Permission(LegacyPermissions.AssignActors)]
         public async Task<ActionResult> Assign(
             int id,
             OpenCommitteeViewModel model,
@@ -437,7 +437,7 @@ namespace PAP.Web.Controllers
         // POST: /Committee/Comment
         [HttpPost]
         [TypeFilter<ProjectStatusFilter>(Arguments = ["id", ProjectStatus.InCommittee])]
-        [Permission(PAPPermissions.CreateVotes)]
+        [Permission(LegacyPermissions.CreateVotes)]
         public async Task<IActionResult> Comment(
             int id,
             CreateCommitteeCommentViewModel model,
@@ -492,7 +492,7 @@ namespace PAP.Web.Controllers
 
         // GET: /Committee/Reminder
         [TypeFilter<ProjectFoundFilter>(Arguments = ["id"])]
-        [Permission(PAPPermissions.AssignActors)]
+        [Permission(LegacyPermissions.AssignActors)]
         public async Task<ActionResult> Reminder(int id)
         {
             if (!await _projectActionEvaluator.CanSendReminderAsync(id, User))
@@ -510,7 +510,7 @@ namespace PAP.Web.Controllers
         // POST: /Committee/Reminder
         [HttpPost]
         [TypeFilter<ProjectFoundFilter>(Arguments = ["id"])]
-        [Permission(PAPPermissions.AssignActors)]
+        [Permission(LegacyPermissions.AssignActors)]
         public async Task<ActionResult> Reminder(int id, ReminderCommitteeViewModel model, [FromServices] IEmailService emailService)
         {
             if (!await _projectActionEvaluator.CanSendReminderAsync(id, User))
@@ -539,7 +539,7 @@ namespace PAP.Web.Controllers
         }
 
         [HttpPost]
-        [Permission(PAPPermissions.ViewAllVotes)]
+        [Permission(LegacyPermissions.ViewAllVotes)]
         public async Task<IActionResult> CreateSubstituteLabel(int personId, int substituteId, int projectId)
         {
             var project = await _projectManager.GetAsync(projectId);
@@ -574,7 +574,7 @@ namespace PAP.Web.Controllers
         }
 
         [HttpPost]
-        [Permission(PAPPermissions.ViewAllVotes)]
+        [Permission(LegacyPermissions.ViewAllVotes)]
         public async Task<IActionResult> DeleteSubstituteLabel(int personId, int projectId, string labelText)
         {
             var project = await _projectManager.GetAsync(projectId);
@@ -600,7 +600,7 @@ namespace PAP.Web.Controllers
 
         private async Task<bool> IsLabelManagerAsync(Project project) =>
             ProjectParticipation.IsCoordinator(project, User)
-            && await _authService.AuthorizePermissionInTenantAsync(User, project.Tenant, PAPPermissions.ViewAllVotes);
+            && await _authService.AuthorizePermissionInTenantAsync(User, project.Tenant, LegacyPermissions.ViewAllVotes);
 
         /// <summary>Committee members must be allowed to vote in the tenant of the list or project.</summary>
         private async Task<bool> AreEligibleCommitteeMembersAsync(IEnumerable<int>? personIds, string tenantId, PermissionManager permissionManager)
@@ -613,7 +613,7 @@ namespace PAP.Web.Controllers
 
                 try
                 {
-                    if (!await permissionManager.UserHasPermissionAsync(member.PrincipalId, PAPPermissions.CreateVotes, tenantId))
+                    if (!await permissionManager.UserHasPermissionAsync(member.PrincipalId, LegacyPermissions.CreateVotes, tenantId))
                         return false;
                 }
                 catch (ArgumentNullException)

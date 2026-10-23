@@ -23,7 +23,7 @@
     var secVoteAllowed = ViewData["secVoteAllowed"] as bool? ?? false;
     var currentUser = (await _personManager.GetByEmailAsync(User.Identity!.Name!)) ?? new PAP.Domain.Models.PAP.User.Person();
 
-    var addSubstituteAllowed = await authorizationService.AuthorizePermissionAsync(User, PAPPermissions.UpdateAllProjects, Model.Tenant) 
+    var addSubstituteAllowed = await authorizationService.AuthorizePermissionAsync(User, LegacyPermissions.UpdateAllProjects, Model.Tenant) 
         && (await _projectManager.GetAsync(Model.ID))!.Coordinators.Select(c => c.ID).Any(c => c == currentUser.ID);
 }
 

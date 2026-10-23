@@ -54,7 +54,7 @@ namespace PAP.Web.Services.ExternalDataService
         public async Task<bool> CanManageAsync(Project project, ClaimsPrincipal user) =>
             !string.IsNullOrWhiteSpace(user.Identity?.Name)
             && project.Coordinators.Any(c => string.Equals(c?.Email, user.Identity.Name, StringComparison.OrdinalIgnoreCase))
-            && await authorization.AuthorizePermissionAsync(user, PAPPermissions.UpdateAllStatus, project.Tenant);
+            && await authorization.AuthorizePermissionAsync(user, LegacyPermissions.UpdateAllStatus, project.Tenant);
 
         public async Task<ExternalProjectCardViewModel?> GetAsync(int projectId, ProjectTransferTarget target,
             ClaimsPrincipal user, ProjectTransferOutcome? outcome = null, ExternalProjectCardViewModel? redCapCard = null)

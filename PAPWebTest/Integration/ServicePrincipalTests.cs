@@ -53,9 +53,9 @@ namespace PAP.Web.Test.Integration
 
             var context = await executionScopes.CreateAsync(ClientId, P.TenantA);
 
-            Assert.True(await authorization.AuthorizePermissionInTenantAsync(context.Principal, P.TenantA, PAPPermissions.CreateRequests));
-            Assert.False(await authorization.AuthorizePermissionInTenantAsync(context.Principal, P.TenantB, PAPPermissions.CreateRequests));
-            Assert.False(await authorization.AuthorizePermissionInTenantAsync(context.Principal, P.TenantA, PAPPermissions.UpdateAllProjects));
+            Assert.True(await authorization.AuthorizePermissionInTenantAsync(context.Principal, P.TenantA, LegacyPermissions.CreateRequests));
+            Assert.False(await authorization.AuthorizePermissionInTenantAsync(context.Principal, P.TenantB, LegacyPermissions.CreateRequests));
+            Assert.False(await authorization.AuthorizePermissionInTenantAsync(context.Principal, P.TenantA, LegacyPermissions.UpdateAllProjects));
         }
 
         [Fact]

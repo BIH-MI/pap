@@ -9,11 +9,8 @@
 // WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 // See the License for the specific language governing permissions and
 // limitations under the License.
-
 using PAP.Web.Shared.Claims;
-using System;
 using System.Reflection;
-using System.Security;
 
 namespace PAP.Web.Shared.Authorization
 {
@@ -28,6 +25,30 @@ namespace PAP.Web.Shared.Authorization
         public const string Approve = nameof(Approve);
         public const string Assign = nameof(Assign);
         public const string Control = nameof(Control);
+        public const string ListTenant = nameof(ListTenant);
+        public const string Edit = nameof(Edit);
+        public const string Submit = nameof(Submit);
+        public const string RequestChanges = nameof(RequestChanges);
+        public const string BeginVote = nameof(BeginVote);
+        public const string Accept = nameof(Accept);
+        public const string Reject = nameof(Reject);
+        public const string Complete = nameof(Complete);
+        public const string Close = nameof(Close);
+        public const string Reopen = nameof(Reopen);
+        public const string AssignCoordinators = nameof(AssignCoordinators);
+        public const string RetryExternalTransfer = nameof(RetryExternalTransfer);
+        public const string ViewExternalTransfer = nameof(ViewExternalTransfer);
+        public const string Comment = nameof(Comment);
+        public const string AssignMembers = nameof(AssignMembers);
+        public const string ManageLists = nameof(ManageLists);
+        public const string ManageSubstitutes = nameof(ManageSubstitutes);
+        public const string SendReminder = nameof(SendReminder);
+        public const string ViewOwn = nameof(ViewOwn);
+        public const string ViewResults = nameof(ViewResults);
+        public const string CastOwn = nameof(CastOwn);
+        public const string CastRepresented = nameof(CastRepresented);
+        public const string AssignRoles = nameof(AssignRoles);
+        public const string AssignTenants = nameof(AssignTenants);
     }
 
     public static class PAPResource
@@ -46,96 +67,128 @@ namespace PAP.Web.Shared.Authorization
         public const string TimeLineComment = nameof(TimeLineComment);
         public const string Permissions = nameof(Permissions);
         public const string Operations = nameof(Operations);
+        public const string Integration = nameof(Integration);
+        public const string ProjectAttachments = nameof(ProjectAttachments);
+        public const string ProjectInternalComment = nameof(ProjectInternalComment);
+        public const string ProjectInternal = nameof(ProjectInternal);
+        public const string Timeline = nameof(Timeline);
+        public const string TimelineComment = nameof(TimelineComment);
+        public const string Committee = nameof(Committee);
+        public const string CommitteeComment = nameof(CommitteeComment);
     }
 
+    /// <summary>
+    /// Permission catalog v2 (F15): the only permissions the application checks and the only values a role can hold
+    /// in the role editor. Permissions describe what may be done; relation, status and tenant are checked separately.
+    /// System functions (roles, permissions, tenant description, worker) are not permissions but require the system
+    /// administrator flag.
+    /// </summary>
     public static class PAPPermissions
     {
-        /** project rights **/
-        public const string ViewProjects = $"{PAPClaimTypes.Permission}.{PAPResource.Projects}.{PAPAction.View}";
-        public const string ViewAllProjects = $"{PAPClaimTypes.Permission}.{PAPResource.Projects}.{PAPAction.ViewAll}";
-        public const string UpdateProjects = $"{PAPClaimTypes.Permission}.{PAPResource.Projects}.{PAPAction.Update}";
-        public const string UpdateAllProjects = $"{PAPClaimTypes.Permission}.{PAPResource.Projects}.{PAPAction.UpdateAll}";
-        public const string CreateProjects = $"{PAPClaimTypes.Permission}.{PAPResource.Projects}.{PAPAction.Create}";
-
-        /** actors rights **/
-        public const string AssignActors = $"{PAPClaimTypes.Permission}.{PAPResource.Actors}.{PAPAction.Assign}";
-
-
-        /** files rights **/
-        public const string CreateFiles = $"{PAPClaimTypes.Permission}.{PAPResource.Files}.{PAPAction.Create}";
-        public const string ViewFiles = $"{PAPClaimTypes.Permission}.{PAPResource.Files}.{PAPAction.View}";
-        public const string DeleteFiles = $"{PAPClaimTypes.Permission}.{PAPResource.Files}.{PAPAction.Delete}";
-
-
-        /** requests rights **/
-        public const string ViewRequests = $"{PAPClaimTypes.Permission}.{PAPResource.Requests}.{PAPAction.View}";
-        public const string ViewAllRequests = $"{PAPClaimTypes.Permission}.{PAPResource.Requests}.{PAPAction.ViewAll}";
-        public const string UpdateRequests = $"{PAPClaimTypes.Permission}.{PAPResource.Requests}.{PAPAction.Update}";
-        public const string UpdateAllRequests = $"{PAPClaimTypes.Permission}.{PAPResource.Requests}.{PAPAction.UpdateAll}";
-        public const string CreateRequests = $"{PAPClaimTypes.Permission}.{PAPResource.Requests}.{PAPAction.Create}";
-
-        /** permissions rights **/
-        public const string ViewPermissions = $"{PAPClaimTypes.Permission}.{PAPResource.Permissions}.{PAPAction.View}";
-        public const string UpdatePermissions = $"{PAPClaimTypes.Permission}.{PAPResource.Permissions}.{PAPAction.Update}";
-        public const string CreatePermissions = $"{PAPClaimTypes.Permission}.{PAPResource.Permissions}.{PAPAction.Create}";
-
-        /** tenants rights **/
-        public const string ViewTenants = $"{PAPClaimTypes.Permission}.{PAPResource.Tenants}.{PAPAction.View}";
-        public const string UpdateTenants = $"{PAPClaimTypes.Permission}.{PAPResource.Tenants}.{PAPAction.Update}";
-        public const string UpdateAllTenants = $"{PAPClaimTypes.Permission}.{PAPResource.Tenants}.{PAPAction.UpdateAll}";
-        public const string CreateTenants = $"{PAPClaimTypes.Permission}.{PAPResource.Tenants}.{PAPAction.Create}";
-
-        /** roles rights **/
-        public const string ViewRoles = $"{PAPClaimTypes.Permission}.{PAPResource.Roles}.{PAPAction.View}";
-        public const string UpdateRoles = $"{PAPClaimTypes.Permission}.{PAPResource.Roles}.{PAPAction.Update}";
-        public const string CreateRoles = $"{PAPClaimTypes.Permission}.{PAPResource.Roles}.{PAPAction.Create}";
-        public const string DeleteRoles = $"{PAPClaimTypes.Permission}.{PAPResource.Roles}.{PAPAction.Delete}";
-
-        /** userRoles rights **/
-        public const string ViewUserRoles = $"{PAPClaimTypes.Permission}.{PAPResource.UserRoles}.{PAPAction.View}";
-        public const string UpdateUserRoles = $"{PAPClaimTypes.Permission}.{PAPResource.UserRoles}.{PAPAction.Update}";
-        public const string UpdateAllUserRoles = $"{PAPClaimTypes.Permission}.{PAPResource.UserRoles}.{PAPAction.UpdateAll}";
-
-        /** users rights **/
-        public const string ViewUsers = $"{PAPClaimTypes.Permission}.{PAPResource.Users}.{PAPAction.View}";
-        public const string ViewAllUsers = $"{PAPClaimTypes.Permission}.{PAPResource.Users}.{PAPAction.ViewAll}";
-        public const string UpdateUsers = $"{PAPClaimTypes.Permission}.{PAPResource.Users}.{PAPAction.Update}";
-        public const string CreateUsers = $"{PAPClaimTypes.Permission}.{PAPResource.Users}.{PAPAction.Create}";
-        public const string ApproveUsers = $"{PAPClaimTypes.Permission}.{PAPResource.Users}.{PAPAction.Approve}";
-
-        /** timeLine rights **/
-        public const string ViewTimeLine = $"{PAPClaimTypes.Permission}.{PAPResource.TimeLine}.{PAPAction.View}";
-
-        /** timeLineComment rights **/
-        public const string ViewTimeLineComment = $"{PAPClaimTypes.Permission}.{PAPResource.TimeLineComment}.{PAPAction.View}";
-        public const string CreateTimeLineComment = $"{PAPClaimTypes.Permission}.{PAPResource.TimeLineComment}.{PAPAction.Create}";
-
-        /** votes rights **/
-        public const string ViewVotes = $"{PAPClaimTypes.Permission}.{PAPResource.Votes}.{PAPAction.View}";
-        public const string ViewAllVotes = $"{PAPClaimTypes.Permission}.{PAPResource.Votes}.{PAPAction.ViewAll}";
-        public const string UpdateVotes = $"{PAPClaimTypes.Permission}.{PAPResource.Votes}.{PAPAction.Update}";
-        public const string CreateVotes = $"{PAPClaimTypes.Permission}.{PAPResource.Votes}.{PAPAction.Create}";
-
-        /** status rights **/
-        public const string ViewStatus = $"{PAPClaimTypes.Permission}.{PAPResource.Status}.{PAPAction.View}";
-        public const string UpdateStatus = $"{PAPClaimTypes.Permission}.{PAPResource.Status}.{PAPAction.Update}";
-        public const string UpdateAllStatus = $"{PAPClaimTypes.Permission}.{PAPResource.Status}.{PAPAction.UpdateAll}";
-
-        /** operations (system administrators only, effective together with the system administrator flag) **/
-        public const string ViewOperations = $"{PAPClaimTypes.Permission}.{PAPResource.Operations}.{PAPAction.View}";
-        public const string ControlOperations = $"{PAPClaimTypes.Permission}.{PAPResource.Operations}.{PAPAction.Control}";
-
-        public static string[] AllPermissions
+        public static class Projects
         {
-            get
-            {
-                return GetAllConstants(typeof(PAPPermissions));
-            }
+            public const string View = $"{PAPClaimTypes.Permission}.{PAPResource.Projects}.{PAPAction.View}";
+            public const string ListTenant = $"{PAPClaimTypes.Permission}.{PAPResource.Projects}.{PAPAction.ListTenant}";
+            public const string Create = $"{PAPClaimTypes.Permission}.{PAPResource.Projects}.{PAPAction.Create}";
+            public const string Delete = $"{PAPClaimTypes.Permission}.{PAPResource.Projects}.{PAPAction.Delete}";
+            public const string Edit = $"{PAPClaimTypes.Permission}.{PAPResource.Projects}.{PAPAction.Edit}";
+            public const string Submit = $"{PAPClaimTypes.Permission}.{PAPResource.Projects}.{PAPAction.Submit}";
+            public const string RequestChanges = $"{PAPClaimTypes.Permission}.{PAPResource.Projects}.{PAPAction.RequestChanges}";
+            public const string BeginVote = $"{PAPClaimTypes.Permission}.{PAPResource.Projects}.{PAPAction.BeginVote}";
+            public const string Accept = $"{PAPClaimTypes.Permission}.{PAPResource.Projects}.{PAPAction.Accept}";
+            public const string Reject = $"{PAPClaimTypes.Permission}.{PAPResource.Projects}.{PAPAction.Reject}";
+            public const string Complete = $"{PAPClaimTypes.Permission}.{PAPResource.Projects}.{PAPAction.Complete}";
+            public const string Close = $"{PAPClaimTypes.Permission}.{PAPResource.Projects}.{PAPAction.Close}";
+            public const string Reopen = $"{PAPClaimTypes.Permission}.{PAPResource.Projects}.{PAPAction.Reopen}";
+            public const string AssignCoordinators = $"{PAPClaimTypes.Permission}.{PAPResource.Projects}.{PAPAction.AssignCoordinators}";
+            public const string RetryExternalTransfer = $"{PAPClaimTypes.Permission}.{PAPResource.Projects}.{PAPAction.RetryExternalTransfer}";
+            public const string ViewExternalTransfer = $"{PAPClaimTypes.Permission}.{PAPResource.Projects}.{PAPAction.ViewExternalTransfer}";
         }
+
+        public static class Integration
+        {
+            public const string Create = $"{PAPClaimTypes.Permission}.{PAPResource.Integration}.{PAPAction.Create}";
+            public const string Submit = $"{PAPClaimTypes.Permission}.{PAPResource.Integration}.{PAPAction.Submit}";
+        }
+
+        public static class ProjectAttachments
+        {
+            public const string View = $"{PAPClaimTypes.Permission}.{PAPResource.ProjectAttachments}.{PAPAction.View}";
+            public const string Edit = $"{PAPClaimTypes.Permission}.{PAPResource.ProjectAttachments}.{PAPAction.Edit}";
+        }
+
+        public static class ProjectInternalComment
+        {
+            public const string View = $"{PAPClaimTypes.Permission}.{PAPResource.ProjectInternalComment}.{PAPAction.View}";
+        }
+
+        public static class ProjectInternal
+        {
+            public const string Comment = $"{PAPClaimTypes.Permission}.{PAPResource.ProjectInternal}.{PAPAction.Comment}";
+        }
+
+        public static class Timeline
+        {
+            public const string View = $"{PAPClaimTypes.Permission}.{PAPResource.Timeline}.{PAPAction.View}";
+        }
+
+        public static class TimelineComment
+        {
+            public const string View = $"{PAPClaimTypes.Permission}.{PAPResource.TimelineComment}.{PAPAction.View}";
+        }
+
+        public static class Committee
+        {
+            public const string AssignMembers = $"{PAPClaimTypes.Permission}.{PAPResource.Committee}.{PAPAction.AssignMembers}";
+            public const string ManageLists = $"{PAPClaimTypes.Permission}.{PAPResource.Committee}.{PAPAction.ManageLists}";
+            public const string ManageSubstitutes = $"{PAPClaimTypes.Permission}.{PAPResource.Committee}.{PAPAction.ManageSubstitutes}";
+            public const string SendReminder = $"{PAPClaimTypes.Permission}.{PAPResource.Committee}.{PAPAction.SendReminder}";
+            public const string Comment = $"{PAPClaimTypes.Permission}.{PAPResource.Committee}.{PAPAction.Comment}";
+        }
+
+        public static class CommitteeComment
+        {
+            public const string View = $"{PAPClaimTypes.Permission}.{PAPResource.CommitteeComment}.{PAPAction.View}";
+        }
+
+        public static class Votes
+        {
+            public const string ViewOwn = $"{PAPClaimTypes.Permission}.{PAPResource.Votes}.{PAPAction.ViewOwn}";
+            public const string ViewResults = $"{PAPClaimTypes.Permission}.{PAPResource.Votes}.{PAPAction.ViewResults}";
+            public const string CastOwn = $"{PAPClaimTypes.Permission}.{PAPResource.Votes}.{PAPAction.CastOwn}";
+            public const string CastRepresented = $"{PAPClaimTypes.Permission}.{PAPResource.Votes}.{PAPAction.CastRepresented}";
+        }
+
+        public static class Users
+        {
+            public const string View = $"{PAPClaimTypes.Permission}.{PAPResource.Users}.{PAPAction.View}";
+            public const string Create = $"{PAPClaimTypes.Permission}.{PAPResource.Users}.{PAPAction.Create}";
+            public const string Edit = $"{PAPClaimTypes.Permission}.{PAPResource.Users}.{PAPAction.Edit}";
+            public const string Approve = $"{PAPClaimTypes.Permission}.{PAPResource.Users}.{PAPAction.Approve}";
+            public const string AssignRoles = $"{PAPClaimTypes.Permission}.{PAPResource.Users}.{PAPAction.AssignRoles}";
+            public const string AssignTenants = $"{PAPClaimTypes.Permission}.{PAPResource.Users}.{PAPAction.AssignTenants}";
+        }
+
+        public static class Tenants
+        {
+            public const string View = $"{PAPClaimTypes.Permission}.{PAPResource.Tenants}.{PAPAction.View}";
+        }
+
+        public static string[] AllPermissions { get; } = [.. typeof(PAPPermissions)
+            .GetNestedTypes(BindingFlags.Public)
+            .SelectMany(t => t.GetFields(BindingFlags.Public | BindingFlags.Static))
+            .Where(f => f.IsLiteral && f.FieldType == typeof(string))
+            .Select(f => (string)f.GetRawConstantValue()!)];
+
+        /// <summary>Resource key of the description shown in the role editor, e.g. <c>Permission_Projects_View</c>.</summary>
+        public static string DescriptionKey(string permission) => permission.Replace('.', '_');
+
+        /// <summary>Resource part of a permission, e.g. <c>Projects</c> for <c>Permission.Projects.View</c>.</summary>
+        public static string ResourceOf(string permission) => permission.Split('.')[1];
 
         public static string NameFor(string resource, string action)
         {
-            if (!IsValidResource(resource) || !IsValidAction(action))
+            if (!IsValidConstant(resource, typeof(PAPResource)) || !IsValidConstant(action, typeof(PAPAction)))
             {
                 throw new ArgumentException("Invalid resource or action");
             }
@@ -143,40 +196,17 @@ namespace PAP.Web.Shared.Authorization
             return $"{PAPClaimTypes.Permission}.{resource}.{action}";
         }
 
-        private static bool IsValidResource(string resource)
-        {
-            return IsValidConstant(resource, typeof(PAPResource));
-        }
-
-        private static bool IsValidAction(string action)
-        {
-            return IsValidConstant(action, typeof(PAPAction));
-        }
-
-        public static bool IsValidPermission(string permission)
-        {
-            return IsValidConstant(permission, typeof(PAPPermissions));
-        }
+        /// <summary>True for permissions of catalog v2 only.</summary>
+        public static bool IsValidPermission(string permission) => AllPermissions.Contains(permission);
 
         private static bool IsValidConstant(string value, Type type)
         {
             return type
-                .GetFields(BindingFlags.Public | BindingFlags.Static | BindingFlags.FlattenHierarchy)
-                .ToHashSet()
-                .Where(f => f.IsLiteral && !f.IsInitOnly && f.FieldType == typeof(string))
+                .GetFields(BindingFlags.Public | BindingFlags.Static)
+                .Where(f => f.IsLiteral && f.FieldType == typeof(string))
                 .Select(f => f.GetRawConstantValue())
-                .OfType<string>() // converts all non null objects in string
+                .OfType<string>()
                 .Contains(value);
-        }
-
-        private static string[] GetAllConstants(Type type)
-        {
-            return [.. type
-                .GetFields(BindingFlags.Public | BindingFlags.Static | BindingFlags.FlattenHierarchy)
-                .ToHashSet()
-                .Where(f => f.IsLiteral && !f.IsInitOnly && f.FieldType == typeof(string))
-                .Select(f => f.GetRawConstantValue())
-                .OfType<string>()];
         }
 
         public static string JoinPermissions(params string[] permissions)

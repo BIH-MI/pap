@@ -14,6 +14,9 @@
 @{
     ViewData["Title"] = Localizer["RightsManagement"];
     Layout = "~/Views/Shared/_Layout.cshtml";
+    // the branding package may not contain the descriptions yet
+    string Description(string permission) => Localizer[PAPPermissions.DescriptionKey(permission)] is { ResourceNotFound: false } text
+        ? text.Value : permission.Replace("Permission.", "");
 }
 
 <h1>@Localizer["Rights"] @Localizer["Role"] - @Model.RoleName</h1>
@@ -32,13 +35,19 @@
                 </tr>
             </thead>
             <tbody class="table-group-divider">
-            <tbody>
                     @for (var index = 0; index < Model.RolePermissions.Count(); index++)
                     {
+                    @if (index == 0 || Model.RolePermissions[index].Resource != Model.RolePermissions[index - 1].Resource)
+                    {
+                    <tr class="table-secondary">
+                        <th colspan="2">@Model.RolePermissions[index].Resource</th>
+                    </tr>
+                    }
                     <tr>
                         <td>
                             <label class="form-check-label" asp-for="@Model.RolePermissions[index].Selected">
-                                    @Model.RolePermissions[index].PermissionName.Replace("Permission.", "")
+                                    @Description(Model.RolePermissions[index].PermissionName)
+                                    <small class="d-block text-muted">@Model.RolePermissions[index].PermissionName.Replace("Permission.", "")</small>
                             </label>
                         </td>
                         <td>

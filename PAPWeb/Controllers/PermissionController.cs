@@ -28,7 +28,7 @@ namespace PAP.Web.Controllers
     {
         // GET: Permission/Edit/roleName
         [Authorize(Policy = SystemAdminRequirement.PolicyName)]
-        [Permission(PAPPermissions.UpdatePermissions)]
+        [Permission(LegacyPermissions.UpdatePermissions)]
         public async Task<IActionResult> Edit(string roleName)
         {
             if (string.IsNullOrWhiteSpace(roleName))
@@ -47,8 +47,9 @@ namespace PAP.Web.Controllers
             ManageRolePermissionsViewModel model = new()
             {
                 RoleName = roleName,
+                // catalog order groups the permissions by resource; legacy claims of the role are not shown
                 RolePermissions = [.. permissionManager.GetPermissions().Select(p =>
-                new RolePermissionsViewModel() { PermissionName = p, Selected = permissions.Any(rp => rp.Equals(p)) }).OrderBy(p => p.PermissionName)],
+                new RolePermissionsViewModel() { PermissionName = p, Selected = permissions.Any(rp => rp.Equals(p)) })],
             };
 
             return View(await Task.FromResult(model));
@@ -57,7 +58,7 @@ namespace PAP.Web.Controllers
         // POST: Permission/Edit/5
         [HttpPost]
         [Authorize(Policy = SystemAdminRequirement.PolicyName)]
-        [Permission(PAPPermissions.UpdatePermissions)]
+        [Permission(LegacyPermissions.UpdatePermissions)]
         public async Task<IActionResult> Edit(string id, ManageRolePermissionsViewModel manageRolePermissionsViewModel)
         {
             if (id != manageRolePermissionsViewModel.RoleName)
@@ -69,6 +70,13 @@ namespace PAP.Web.Controllers
             if (applicationRole is null)
             {
                 return NotFound();
+            }
+
+            // only catalog permissions can be granted (BR-044); legacy claims of the role stay untouched until P5
+            if (manageRolePermissionsViewModel.RolePermissions is null
+                || manageRolePermissionsViewModel.RolePermissions.Any(p => !PAPPermissions.IsValidPermission(p.PermissionName)))
+            {
+                return BadRequest();
             }
 
             if (ModelState.IsValid)

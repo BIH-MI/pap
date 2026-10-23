@@ -39,9 +39,9 @@ namespace PAP.Web.Shared.Role
             return role.AssignmentLevel switch
             {
                 RoleAssignmentLevel.Process => await authService.AuthorizePermissionInTenantAsync(actor, tenantId,
-                    PAPPermissions.UpdateUserRoles, PAPPermissions.UpdateAllUserRoles),
+                    LegacyPermissions.UpdateUserRoles, LegacyPermissions.UpdateAllUserRoles),
                 RoleAssignmentLevel.TenantAdmin => await authService.AuthorizePermissionInTenantAsync(actor, tenantId,
-                    PAPPermissions.UpdateAllUserRoles),
+                    LegacyPermissions.UpdateAllUserRoles),
                 _ => false
             };
         }

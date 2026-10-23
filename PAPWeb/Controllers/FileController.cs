@@ -29,7 +29,7 @@ namespace PAP.Web.Controllers
         ILogger<FileController> logger) : BaseController<FileController>(logger)
     {
         // GET: FileController/Show/5
-        [Permission(PAPPermissions.ViewFiles)]
+        [Permission(LegacyPermissions.ViewFiles)]
         public async Task<ActionResult> Show(int id, [FromServices] IAuthorizationService authorization)
         {
             var file = await projectManager.GetFileAsync(id);
@@ -45,7 +45,7 @@ namespace PAP.Web.Controllers
 
         // POST: FileController/Delete/5
         [HttpPost]
-        [Permission(PAPPermissions.DeleteFiles)]
+        [Permission(LegacyPermissions.DeleteFiles)]
         public async Task<IActionResult> Delete(int id, [FromServices] IAuthorizationService authorization)
         {
             var file = await projectManager.GetFileAsync(id);
@@ -66,7 +66,7 @@ namespace PAP.Web.Controllers
 
         // POST: FileController/Create/5
         [HttpPost]
-        [Permission(PAPPermissions.CreateFiles)]
+        [Permission(LegacyPermissions.CreateFiles)]
         public async Task<ActionResult> Create(int id, AttachmentViewModel model, [FromServices] IAuthorizationService authorization)
         {
             var project = await projectManager.GetAsync(id);

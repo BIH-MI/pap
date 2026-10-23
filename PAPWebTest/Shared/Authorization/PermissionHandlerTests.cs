@@ -24,8 +24,8 @@ namespace PAP.Web.Test.Shared.Authorization
     {
         private const string TenantA = "tenant-a";
         private const string TenantB = "tenant-b";
-        private const string Perm = PAPPermissions.UpdateAllProjects;
-        private const string OtherPerm = PAPPermissions.ViewProjects;
+        private const string Perm = LegacyPermissions.UpdateAllProjects;
+        private const string OtherPerm = LegacyPermissions.ViewProjects;
 
         private static ClaimsPrincipal User(string[] tenants, params string[] permissionClaims)
         {
@@ -119,9 +119,9 @@ namespace PAP.Web.Test.Shared.Authorization
         [Fact]
         public async Task PermissionNameMatchesExactly()
         {
-            var user = User([TenantA], $"{TenantA}:{PAPPermissions.ViewAllProjects}");
+            var user = User([TenantA], $"{TenantA}:{LegacyPermissions.ViewAllProjects}");
 
-            Assert.False(await Authorize(user, new PermissionRequirement(PAPPermissions.ViewProjects, TenantA), TenantA));
+            Assert.False(await Authorize(user, new PermissionRequirement(LegacyPermissions.ViewProjects, TenantA), TenantA));
         }
 
         [Theory]

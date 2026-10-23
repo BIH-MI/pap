@@ -24,8 +24,8 @@ namespace PAP.Web.Controllers
         // GET: BiobankDIZController/Create
         [TypeFilter<ProjectFoundFilter>(Arguments = new object[] { "id" })]
         [TypeFilter<ProjectOwnerFilter>(Arguments = new object[] { "id" })]
-        [TypeFilter<ProjectTenantPermissionFilter>(Arguments = ["id", new[] { TenantManager.TENANT_BIODIZ }, new[] { PAPPermissions.CreateRequests }])]
-        [Permission(PAPPermissions.CreateRequests)]
+        [TypeFilter<ProjectTenantPermissionFilter>(Arguments = ["id", new[] { TenantManager.TENANT_BIODIZ }, new[] { LegacyPermissions.CreateRequests }])]
+        [Permission(LegacyPermissions.CreateRequests)]
         public ActionResult Create(int id)
         {
             Logger.LogInformation("Redirect to Biobank create page.");

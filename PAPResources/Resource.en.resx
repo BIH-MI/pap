@@ -2166,4 +2166,127 @@
   <data name="PageInfoInitiateRequest" xml:space="preserve">
     <value>Please do not submit a request to use biological samples and data via the project enquiry portal until the general feasibility of your research project has been established and all formal requirements – in particular the ethical and data protection requirements – have been met.</value>
   </data>
+  <data name="Permission_Projects_View" xml:space="preserve">
+    <value>Read the project file (details, requirements, request documents, status, participants)</value>
+  </data>
+  <data name="Permission_Projects_ListTenant" xml:space="preserve">
+    <value>List all projects of the tenant and read other project files</value>
+  </data>
+  <data name="Permission_Projects_Create" xml:space="preserve">
+    <value>Create a project request with its requirements</value>
+  </data>
+  <data name="Permission_Projects_Delete" xml:space="preserve">
+    <value>Delete an own project request that has never been submitted</value>
+  </data>
+  <data name="Permission_Projects_Edit" xml:space="preserve">
+    <value>Edit a project request: details, requirements and request documents</value>
+  </data>
+  <data name="Permission_Projects_Submit" xml:space="preserve">
+    <value>Submit and resubmit a project request</value>
+  </data>
+  <data name="Permission_Projects_RequestChanges" xml:space="preserve">
+    <value>Return a project request for changes</value>
+  </data>
+  <data name="Permission_Projects_BeginVote" xml:space="preserve">
+    <value>Start the committee vote</value>
+  </data>
+  <data name="Permission_Projects_Accept" xml:space="preserve">
+    <value>Accept a project request</value>
+  </data>
+  <data name="Permission_Projects_Reject" xml:space="preserve">
+    <value>Reject a project request</value>
+  </data>
+  <data name="Permission_Projects_Complete" xml:space="preserve">
+    <value>Complete a project</value>
+  </data>
+  <data name="Permission_Projects_Close" xml:space="preserve">
+    <value>Close a project</value>
+  </data>
+  <data name="Permission_Projects_Reopen" xml:space="preserve">
+    <value>Reopen a completed project</value>
+  </data>
+  <data name="Permission_Projects_AssignCoordinators" xml:space="preserve">
+    <value>Assign the coordinators of a project</value>
+  </data>
+  <data name="Permission_Projects_RetryExternalTransfer" xml:space="preserve">
+    <value>Retry a failed transfer to external systems</value>
+  </data>
+  <data name="Permission_Projects_ViewExternalTransfer" xml:space="preserve">
+    <value>View the status of the transfer to external systems</value>
+  </data>
+  <data name="Permission_Integration_Create" xml:space="preserve">
+    <value>Create a project request through the interface</value>
+  </data>
+  <data name="Permission_Integration_Submit" xml:space="preserve">
+    <value>Submit a project request through the interface</value>
+  </data>
+  <data name="Permission_ProjectAttachments_View" xml:space="preserve">
+    <value>Read the coordinators' project attachments</value>
+  </data>
+  <data name="Permission_ProjectAttachments_Edit" xml:space="preserve">
+    <value>Upload and delete project attachments</value>
+  </data>
+  <data name="Permission_ProjectInternalComment_View" xml:space="preserve">
+    <value>Read the internal comment to the committee</value>
+  </data>
+  <data name="Permission_ProjectInternal_Comment" xml:space="preserve">
+    <value>Write the internal comment to the committee</value>
+  </data>
+  <data name="Permission_Timeline_View" xml:space="preserve">
+    <value>Read the status history</value>
+  </data>
+  <data name="Permission_TimelineComment_View" xml:space="preserve">
+    <value>Read comments on status changes</value>
+  </data>
+  <data name="Permission_Committee_AssignMembers" xml:space="preserve">
+    <value>Assign committee members and set the voting deadline</value>
+  </data>
+  <data name="Permission_Committee_ManageLists" xml:space="preserve">
+    <value>Create, edit and delete committee lists</value>
+  </data>
+  <data name="Permission_Committee_ManageSubstitutes" xml:space="preserve">
+    <value>Mark substitutes in the committee</value>
+  </data>
+  <data name="Permission_Committee_SendReminder" xml:space="preserve">
+    <value>Remind committee members to vote</value>
+  </data>
+  <data name="Permission_Committee_Comment" xml:space="preserve">
+    <value>Write in the committee chat</value>
+  </data>
+  <data name="Permission_CommitteeComment_View" xml:space="preserve">
+    <value>Read the committee chat</value>
+  </data>
+  <data name="Permission_Votes_ViewOwn" xml:space="preserve">
+    <value>View own vote</value>
+  </data>
+  <data name="Permission_Votes_ViewResults" xml:space="preserve">
+    <value>View the votes and result of all committee members</value>
+  </data>
+  <data name="Permission_Votes_CastOwn" xml:space="preserve">
+    <value>Cast and change own vote</value>
+  </data>
+  <data name="Permission_Votes_CastRepresented" xml:space="preserve">
+    <value>Cast a vote on behalf of a committee member</value>
+  </data>
+  <data name="Permission_Users_View" xml:space="preserve">
+    <value>View users</value>
+  </data>
+  <data name="Permission_Users_Create" xml:space="preserve">
+    <value>Create users</value>
+  </data>
+  <data name="Permission_Users_Edit" xml:space="preserve">
+    <value>Edit and deactivate users</value>
+  </data>
+  <data name="Permission_Users_Approve" xml:space="preserve">
+    <value>Approve registrations</value>
+  </data>
+  <data name="Permission_Users_AssignRoles" xml:space="preserve">
+    <value>Assign and revoke roles</value>
+  </data>
+  <data name="Permission_Users_AssignTenants" xml:space="preserve">
+    <value>Change tenant membership</value>
+  </data>
+  <data name="Permission_Tenants_View" xml:space="preserve">
+    <value>View tenants</value>
+  </data>
 </root>

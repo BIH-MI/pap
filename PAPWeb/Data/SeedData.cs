@@ -689,87 +689,87 @@ namespace PAP.Web.Data
 
         public static IReadOnlyList<string> Requester { get; } = new ReadOnlyCollection<string>(
         [
-            PAPPermissions.AllPermissions.Single(r => PAPPermissions.NameFor(PAPResource.Status, PAPAction.View).Equals(r)),
-            PAPPermissions.AllPermissions.Single(r => PAPPermissions.NameFor(PAPResource.Status, PAPAction.Update).Equals(r)),
-            PAPPermissions.AllPermissions.Single(r => PAPPermissions.NameFor(PAPResource.Projects, PAPAction.View).Equals(r)),
-            PAPPermissions.AllPermissions.Single(r => PAPPermissions.NameFor(PAPResource.Requests, PAPAction.View).Equals(r)),
-            PAPPermissions.AllPermissions.Single(r => PAPPermissions.NameFor(PAPResource.Requests, PAPAction.Create).Equals(r)),
-            PAPPermissions.AllPermissions.Single(r => PAPPermissions.NameFor(PAPResource.Requests, PAPAction.Update).Equals(r)),
-            PAPPermissions.AllPermissions.Single(r => PAPPermissions.NameFor(PAPResource.Files, PAPAction.View).Equals(r)),
-            PAPPermissions.AllPermissions.Single(r => PAPPermissions.NameFor(PAPResource.Files, PAPAction.Create).Equals(r)),
-            PAPPermissions.AllPermissions.Single(r => PAPPermissions.NameFor(PAPResource.Files, PAPAction.Delete).Equals(r)),
+            LegacyPermissions.AllPermissions.Single(r => PAPPermissions.NameFor(PAPResource.Status, PAPAction.View).Equals(r)),
+            LegacyPermissions.AllPermissions.Single(r => PAPPermissions.NameFor(PAPResource.Status, PAPAction.Update).Equals(r)),
+            LegacyPermissions.AllPermissions.Single(r => PAPPermissions.NameFor(PAPResource.Projects, PAPAction.View).Equals(r)),
+            LegacyPermissions.AllPermissions.Single(r => PAPPermissions.NameFor(PAPResource.Requests, PAPAction.View).Equals(r)),
+            LegacyPermissions.AllPermissions.Single(r => PAPPermissions.NameFor(PAPResource.Requests, PAPAction.Create).Equals(r)),
+            LegacyPermissions.AllPermissions.Single(r => PAPPermissions.NameFor(PAPResource.Requests, PAPAction.Update).Equals(r)),
+            LegacyPermissions.AllPermissions.Single(r => PAPPermissions.NameFor(PAPResource.Files, PAPAction.View).Equals(r)),
+            LegacyPermissions.AllPermissions.Single(r => PAPPermissions.NameFor(PAPResource.Files, PAPAction.Create).Equals(r)),
+            LegacyPermissions.AllPermissions.Single(r => PAPPermissions.NameFor(PAPResource.Files, PAPAction.Delete).Equals(r)),
         ]
         );
 
         public static IReadOnlyList<string> Coordinator { get; } = new ReadOnlyCollection<string>(
         [
-            PAPPermissions.AllPermissions.Single(r => PAPPermissions.NameFor(PAPResource.Projects, PAPAction.View).Equals(r)),
-            PAPPermissions.AllPermissions.Single(r => PAPPermissions.NameFor(PAPResource.Projects, PAPAction.Create).Equals(r)),
-            PAPPermissions.AllPermissions.Single(r => PAPPermissions.NameFor(PAPResource.Projects, PAPAction.Update).Equals(r)),
-            PAPPermissions.AllPermissions.Single(r => PAPPermissions.NameFor(PAPResource.Projects, PAPAction.ViewAll).Equals(r)),
-            PAPPermissions.AllPermissions.Single(r => PAPPermissions.NameFor(PAPResource.Projects, PAPAction.UpdateAll).Equals(r)),
+            LegacyPermissions.AllPermissions.Single(r => PAPPermissions.NameFor(PAPResource.Projects, PAPAction.View).Equals(r)),
+            LegacyPermissions.AllPermissions.Single(r => PAPPermissions.NameFor(PAPResource.Projects, PAPAction.Create).Equals(r)),
+            LegacyPermissions.AllPermissions.Single(r => PAPPermissions.NameFor(PAPResource.Projects, PAPAction.Update).Equals(r)),
+            LegacyPermissions.AllPermissions.Single(r => PAPPermissions.NameFor(PAPResource.Projects, PAPAction.ViewAll).Equals(r)),
+            LegacyPermissions.AllPermissions.Single(r => PAPPermissions.NameFor(PAPResource.Projects, PAPAction.UpdateAll).Equals(r)),
 
-            PAPPermissions.AllPermissions.Single(r => PAPPermissions.NameFor(PAPResource.Actors, PAPAction.Assign).Equals(r)),
+            LegacyPermissions.AllPermissions.Single(r => PAPPermissions.NameFor(PAPResource.Actors, PAPAction.Assign).Equals(r)),
 
 
-            PAPPermissions.AllPermissions.Single(r => PAPPermissions.NameFor(PAPResource.Status, PAPAction.UpdateAll).Equals(r)),
-            PAPPermissions.AllPermissions.Single(r => PAPPermissions.NameFor(PAPResource.Status, PAPAction.Update).Equals(r)),
-            PAPPermissions.AllPermissions.Single(r => PAPPermissions.NameFor(PAPResource.Status, PAPAction.View).Equals(r)),
+            LegacyPermissions.AllPermissions.Single(r => PAPPermissions.NameFor(PAPResource.Status, PAPAction.UpdateAll).Equals(r)),
+            LegacyPermissions.AllPermissions.Single(r => PAPPermissions.NameFor(PAPResource.Status, PAPAction.Update).Equals(r)),
+            LegacyPermissions.AllPermissions.Single(r => PAPPermissions.NameFor(PAPResource.Status, PAPAction.View).Equals(r)),
 
-            PAPPermissions.AllPermissions.Single(r => PAPPermissions.NameFor(PAPResource.Files, PAPAction.Delete).Equals(r)),
-            PAPPermissions.AllPermissions.Single(r => PAPPermissions.NameFor(PAPResource.Files, PAPAction.Create).Equals(r)),
-            PAPPermissions.AllPermissions.Single(r => PAPPermissions.NameFor(PAPResource.Files, PAPAction.View).Equals(r)),
+            LegacyPermissions.AllPermissions.Single(r => PAPPermissions.NameFor(PAPResource.Files, PAPAction.Delete).Equals(r)),
+            LegacyPermissions.AllPermissions.Single(r => PAPPermissions.NameFor(PAPResource.Files, PAPAction.Create).Equals(r)),
+            LegacyPermissions.AllPermissions.Single(r => PAPPermissions.NameFor(PAPResource.Files, PAPAction.View).Equals(r)),
 
-            PAPPermissions.AllPermissions.Single(r => PAPPermissions.NameFor(PAPResource.TimeLineComment, PAPAction.Create).Equals(r)),
-            PAPPermissions.AllPermissions.Single(r => PAPPermissions.NameFor(PAPResource.TimeLineComment, PAPAction.View).Equals(r)),
+            LegacyPermissions.AllPermissions.Single(r => PAPPermissions.NameFor(PAPResource.TimeLineComment, PAPAction.Create).Equals(r)),
+            LegacyPermissions.AllPermissions.Single(r => PAPPermissions.NameFor(PAPResource.TimeLineComment, PAPAction.View).Equals(r)),
 
-            PAPPermissions.AllPermissions.Single(r => PAPPermissions.NameFor(PAPResource.TimeLine, PAPAction.View).Equals(r)),
+            LegacyPermissions.AllPermissions.Single(r => PAPPermissions.NameFor(PAPResource.TimeLine, PAPAction.View).Equals(r)),
 
-            PAPPermissions.AllPermissions.Single(r => PAPPermissions.NameFor(PAPResource.Users, PAPAction.Approve).Equals(r)),
-            PAPPermissions.AllPermissions.Single(r => PAPPermissions.NameFor(PAPResource.Users, PAPAction.Create).Equals(r)),
-            PAPPermissions.AllPermissions.Single(r => PAPPermissions.NameFor(PAPResource.Users, PAPAction.View).Equals(r)),
-            PAPPermissions.AllPermissions.Single(r => PAPPermissions.NameFor(PAPResource.Users, PAPAction.ViewAll).Equals(r)),
+            LegacyPermissions.AllPermissions.Single(r => PAPPermissions.NameFor(PAPResource.Users, PAPAction.Approve).Equals(r)),
+            LegacyPermissions.AllPermissions.Single(r => PAPPermissions.NameFor(PAPResource.Users, PAPAction.Create).Equals(r)),
+            LegacyPermissions.AllPermissions.Single(r => PAPPermissions.NameFor(PAPResource.Users, PAPAction.View).Equals(r)),
+            LegacyPermissions.AllPermissions.Single(r => PAPPermissions.NameFor(PAPResource.Users, PAPAction.ViewAll).Equals(r)),
 
-            PAPPermissions.AllPermissions.Single(r => PAPPermissions.NameFor(PAPResource.UserRoles, PAPAction.View).Equals(r)),
-            PAPPermissions.AllPermissions.Single(r => PAPPermissions.NameFor(PAPResource.UserRoles, PAPAction.Update).Equals(r)),
-            PAPPermissions.AllPermissions.Single(r => PAPPermissions.NameFor(PAPResource.Tenants, PAPAction.View).Equals(r)),
-            PAPPermissions.AllPermissions.Single(r => PAPPermissions.NameFor(PAPResource.Tenants, PAPAction.Update).Equals(r)),
-            PAPPermissions.AllPermissions.Single(r => PAPPermissions.NameFor(PAPResource.Votes, PAPAction.ViewAll).Equals(r)),
-            PAPPermissions.AllPermissions.Single(r => PAPPermissions.NameFor(PAPResource.Votes, PAPAction.View).Equals(r)),
+            LegacyPermissions.AllPermissions.Single(r => PAPPermissions.NameFor(PAPResource.UserRoles, PAPAction.View).Equals(r)),
+            LegacyPermissions.AllPermissions.Single(r => PAPPermissions.NameFor(PAPResource.UserRoles, PAPAction.Update).Equals(r)),
+            LegacyPermissions.AllPermissions.Single(r => PAPPermissions.NameFor(PAPResource.Tenants, PAPAction.View).Equals(r)),
+            LegacyPermissions.AllPermissions.Single(r => PAPPermissions.NameFor(PAPResource.Tenants, PAPAction.Update).Equals(r)),
+            LegacyPermissions.AllPermissions.Single(r => PAPPermissions.NameFor(PAPResource.Votes, PAPAction.ViewAll).Equals(r)),
+            LegacyPermissions.AllPermissions.Single(r => PAPPermissions.NameFor(PAPResource.Votes, PAPAction.View).Equals(r)),
         ]
         );
 
         public static IReadOnlyList<string> Administrator { get; } = new ReadOnlyCollection<string>(
             [
-            PAPPermissions.AllPermissions.Single(r => PAPPermissions.NameFor(PAPResource.Permissions, PAPAction.Update).Equals(r)),
-            PAPPermissions.AllPermissions.Single(r => PAPPermissions.NameFor(PAPResource.Permissions, PAPAction.View).Equals(r)),
-            PAPPermissions.AllPermissions.Single(r => PAPPermissions.NameFor(PAPResource.Roles, PAPAction.Update).Equals(r)),
-            PAPPermissions.AllPermissions.Single(r => PAPPermissions.NameFor(PAPResource.Roles, PAPAction.Create).Equals(r)),
-            PAPPermissions.AllPermissions.Single(r => PAPPermissions.NameFor(PAPResource.Roles, PAPAction.Delete).Equals(r)),
-            PAPPermissions.AllPermissions.Single(r => PAPPermissions.NameFor(PAPResource.Roles, PAPAction.View).Equals(r)),
-            PAPPermissions.AllPermissions.Single(r => PAPPermissions.NameFor(PAPResource.Tenants, PAPAction.Update).Equals(r)),
-            PAPPermissions.AllPermissions.Single(r => PAPPermissions.NameFor(PAPResource.Tenants, PAPAction.UpdateAll).Equals(r)),
-            PAPPermissions.AllPermissions.Single(r => PAPPermissions.NameFor(PAPResource.Tenants, PAPAction.View).Equals(r)),
-            PAPPermissions.AllPermissions.Single(r => PAPPermissions.NameFor(PAPResource.UserRoles, PAPAction.UpdateAll).Equals(r)),
-            PAPPermissions.AllPermissions.Single(r => PAPPermissions.NameFor(PAPResource.UserRoles, PAPAction.Update).Equals(r)),
-            PAPPermissions.AllPermissions.Single(r => PAPPermissions.NameFor(PAPResource.UserRoles, PAPAction.View).Equals(r)),
-            PAPPermissions.AllPermissions.Single(r => PAPPermissions.NameFor(PAPResource.Users, PAPAction.Update).Equals(r)),
-            PAPPermissions.AllPermissions.Single(r => PAPPermissions.NameFor(PAPResource.Users, PAPAction.Approve).Equals(r)),
-            PAPPermissions.AllPermissions.Single(r => PAPPermissions.NameFor(PAPResource.Users, PAPAction.Create).Equals(r)),
-            PAPPermissions.AllPermissions.Single(r => PAPPermissions.NameFor(PAPResource.Users, PAPAction.View).Equals(r)),
-            PAPPermissions.AllPermissions.Single(r => PAPPermissions.NameFor(PAPResource.Users, PAPAction.ViewAll).Equals(r)),
-            PAPPermissions.ViewOperations,
-            PAPPermissions.ControlOperations,
+            LegacyPermissions.AllPermissions.Single(r => PAPPermissions.NameFor(PAPResource.Permissions, PAPAction.Update).Equals(r)),
+            LegacyPermissions.AllPermissions.Single(r => PAPPermissions.NameFor(PAPResource.Permissions, PAPAction.View).Equals(r)),
+            LegacyPermissions.AllPermissions.Single(r => PAPPermissions.NameFor(PAPResource.Roles, PAPAction.Update).Equals(r)),
+            LegacyPermissions.AllPermissions.Single(r => PAPPermissions.NameFor(PAPResource.Roles, PAPAction.Create).Equals(r)),
+            LegacyPermissions.AllPermissions.Single(r => PAPPermissions.NameFor(PAPResource.Roles, PAPAction.Delete).Equals(r)),
+            LegacyPermissions.AllPermissions.Single(r => PAPPermissions.NameFor(PAPResource.Roles, PAPAction.View).Equals(r)),
+            LegacyPermissions.AllPermissions.Single(r => PAPPermissions.NameFor(PAPResource.Tenants, PAPAction.Update).Equals(r)),
+            LegacyPermissions.AllPermissions.Single(r => PAPPermissions.NameFor(PAPResource.Tenants, PAPAction.UpdateAll).Equals(r)),
+            LegacyPermissions.AllPermissions.Single(r => PAPPermissions.NameFor(PAPResource.Tenants, PAPAction.View).Equals(r)),
+            LegacyPermissions.AllPermissions.Single(r => PAPPermissions.NameFor(PAPResource.UserRoles, PAPAction.UpdateAll).Equals(r)),
+            LegacyPermissions.AllPermissions.Single(r => PAPPermissions.NameFor(PAPResource.UserRoles, PAPAction.Update).Equals(r)),
+            LegacyPermissions.AllPermissions.Single(r => PAPPermissions.NameFor(PAPResource.UserRoles, PAPAction.View).Equals(r)),
+            LegacyPermissions.AllPermissions.Single(r => PAPPermissions.NameFor(PAPResource.Users, PAPAction.Update).Equals(r)),
+            LegacyPermissions.AllPermissions.Single(r => PAPPermissions.NameFor(PAPResource.Users, PAPAction.Approve).Equals(r)),
+            LegacyPermissions.AllPermissions.Single(r => PAPPermissions.NameFor(PAPResource.Users, PAPAction.Create).Equals(r)),
+            LegacyPermissions.AllPermissions.Single(r => PAPPermissions.NameFor(PAPResource.Users, PAPAction.View).Equals(r)),
+            LegacyPermissions.AllPermissions.Single(r => PAPPermissions.NameFor(PAPResource.Users, PAPAction.ViewAll).Equals(r)),
+            LegacyPermissions.ViewOperations,
+            LegacyPermissions.ControlOperations,
             ]
         );
 
         public static IReadOnlyList<string> Voter { get; } = new ReadOnlyCollection<string>(
         [
-            PAPPermissions.AllPermissions.Single(r => PAPPermissions.NameFor(PAPResource.Projects, PAPAction.View).Equals(r)),
-            PAPPermissions.AllPermissions.Single(r => PAPPermissions.NameFor(PAPResource.Votes, PAPAction.Create).Equals(r)),
-            PAPPermissions.AllPermissions.Single(r => PAPPermissions.NameFor(PAPResource.Votes, PAPAction.Update).Equals(r)),
-            PAPPermissions.AllPermissions.Single(r => PAPPermissions.NameFor(PAPResource.Votes, PAPAction.View).Equals(r)),
-            PAPPermissions.AllPermissions.Single(r => PAPPermissions.NameFor(PAPResource.Files, PAPAction.View).Equals(r)),
+            LegacyPermissions.AllPermissions.Single(r => PAPPermissions.NameFor(PAPResource.Projects, PAPAction.View).Equals(r)),
+            LegacyPermissions.AllPermissions.Single(r => PAPPermissions.NameFor(PAPResource.Votes, PAPAction.Create).Equals(r)),
+            LegacyPermissions.AllPermissions.Single(r => PAPPermissions.NameFor(PAPResource.Votes, PAPAction.Update).Equals(r)),
+            LegacyPermissions.AllPermissions.Single(r => PAPPermissions.NameFor(PAPResource.Votes, PAPAction.View).Equals(r)),
+            LegacyPermissions.AllPermissions.Single(r => PAPPermissions.NameFor(PAPResource.Files, PAPAction.View).Equals(r)),
         ]
         );
     }

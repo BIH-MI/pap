@@ -50,9 +50,9 @@ namespace PAP.Web.Components
             if (principal == null) return _menu;
 
             // get tenants per permission of user
-            List<string> tenantIdsCoord = principal.GetTenantsWithAnyPermission(PAPPermissions.ViewAllProjects);
-            List<string> tenantIdsRequester = principal.GetTenantsWithAnyPermission(PAPPermissions.CreateRequests);
-            List<string> tenantIdsCommittee = principal.GetTenantsWithAnyPermission(PAPPermissions.CreateVotes);
+            List<string> tenantIdsCoord = principal.GetTenantsWithAnyPermission(LegacyPermissions.ViewAllProjects);
+            List<string> tenantIdsRequester = principal.GetTenantsWithAnyPermission(LegacyPermissions.CreateRequests);
+            List<string> tenantIdsCommittee = principal.GetTenantsWithAnyPermission(LegacyPermissions.CreateVotes);
 
             var user = await userManager.FindByNameAsync(principal!.Identity?.Name!);
             ArgumentNullException.ThrowIfNull(user);
@@ -159,10 +159,10 @@ namespace PAP.Web.Components
                     main5.AddChild(new MenuModel() { Name = stringLocalizer["NewUsers"], SortOrder = 2, BadgeCount = (await userManager.GetNotApprovedAsync()).Count, Controller = "Users", Action = "Index", Parameter = new { filter = "new" } }.RequirePermission(PAPPermissions.NameFor(PAPResource.Users, PAPAction.Approve)));
                 }
                 main5.AddChild(new MenuModel() { Name = stringLocalizer["Roles"], SortOrder = 3, Controller = "Roles", Action = "Index" }.RequirePermission(PAPPermissions.NameFor(PAPResource.Roles, PAPAction.View)));
-                main5.AddChild(new MenuModel() { Name = stringLocalizer["Users"], SortOrder = 1, Controller = "Users", Action = "Index" }.RequirePermission(PAPPermissions.ViewUsers));
+                main5.AddChild(new MenuModel() { Name = stringLocalizer["Users"], SortOrder = 1, Controller = "Users", Action = "Index" }.RequirePermission(LegacyPermissions.ViewUsers));
                 main5.AddChild(new MenuModel() { Name = stringLocalizer["Tenants"], SortOrder = 4, Controller = "Tenants", Action = "Index" }.RequirePermission(PAPPermissions.NameFor(PAPResource.Tenants, PAPAction.ViewAll)));
                 // the page additionally requires the system administrator flag
-                main5.AddChild(new MenuModel() { Name = stringLocalizer["WorkerAdministration"], SortOrder = 5, Controller = "WorkerAdmin", Action = "Index" }.RequirePermission(PAPPermissions.ViewOperations));
+                main5.AddChild(new MenuModel() { Name = stringLocalizer["WorkerAdministration"], SortOrder = 5, Controller = "WorkerAdmin", Action = "Index" }.RequirePermission(LegacyPermissions.ViewOperations));
 
                 _menu.AddMenuItem(main5);
             }

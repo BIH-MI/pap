@@ -744,7 +744,7 @@ namespace PAP.Web.Areas.Identity.Controllers
 
         // AJAX Create
         [HttpPost]
-        [Permission(PAPPermissions.CreateUsers)]
+        [Permission(LegacyPermissions.CreateUsers)]
         public async Task<IActionResult> CreateUser(
             CreateUserViewModel model,
             [FromServices] IConfiguration configuration,
@@ -787,7 +787,7 @@ namespace PAP.Web.Areas.Identity.Controllers
                 org,
                 string.Empty,
                 configuration["StdRole"]!,
-                User.GetTenantsWithAnyPermission(PAPPermissions.CreateUsers),
+                User.GetTenantsWithAnyPermission(LegacyPermissions.CreateUsers),
                 true,
                 ldapUser);
 

@@ -2169,4 +2169,127 @@
   <data name="PageInfoInitiateRequest" xml:space="preserve">
     <value>Bitte reichen Sie eine Anfrage zur Nutzung von Bioproben und Daten im Projektanfrageportal erst ein, wenn die grundsätzliche Machbarkeit Ihres Forschungsvorhabens geklärt ist und alle formalen Voraussetzungen, insbesondere die ethischen und datenschutzrechtlichen Anforderungen, erfüllt sind.</value>
   </data>
+  <data name="Permission_Projects_View" xml:space="preserve">
+    <value>Projektakte lesen (Angaben, Anforderungen, Antragsdokumente, Status, Beteiligte)</value>
+  </data>
+  <data name="Permission_Projects_ListTenant" xml:space="preserve">
+    <value>Alle Projekte des Mandanten auflisten und fremde Projektakten lesen</value>
+  </data>
+  <data name="Permission_Projects_Create" xml:space="preserve">
+    <value>Projektanfrage mit Anforderungen anlegen</value>
+  </data>
+  <data name="Permission_Projects_Delete" xml:space="preserve">
+    <value>Eigene Projektanfrage löschen, solange sie nie eingereicht wurde</value>
+  </data>
+  <data name="Permission_Projects_Edit" xml:space="preserve">
+    <value>Projektanfrage bearbeiten: Angaben, Anforderungen und Antragsdokumente</value>
+  </data>
+  <data name="Permission_Projects_Submit" xml:space="preserve">
+    <value>Projektanfrage einreichen und erneut einreichen</value>
+  </data>
+  <data name="Permission_Projects_RequestChanges" xml:space="preserve">
+    <value>Projektanfrage zur Korrektur zurückgeben</value>
+  </data>
+  <data name="Permission_Projects_BeginVote" xml:space="preserve">
+    <value>Abstimmung im Gremium starten</value>
+  </data>
+  <data name="Permission_Projects_Accept" xml:space="preserve">
+    <value>Projektanfrage annehmen</value>
+  </data>
+  <data name="Permission_Projects_Reject" xml:space="preserve">
+    <value>Projektanfrage ablehnen</value>
+  </data>
+  <data name="Permission_Projects_Complete" xml:space="preserve">
+    <value>Projekt abschließen</value>
+  </data>
+  <data name="Permission_Projects_Close" xml:space="preserve">
+    <value>Projekt schließen</value>
+  </data>
+  <data name="Permission_Projects_Reopen" xml:space="preserve">
+    <value>Abgeschlossenes Projekt wieder öffnen</value>
+  </data>
+  <data name="Permission_Projects_AssignCoordinators" xml:space="preserve">
+    <value>Koordinatoren eines Projekts zuweisen</value>
+  </data>
+  <data name="Permission_Projects_RetryExternalTransfer" xml:space="preserve">
+    <value>Fehlgeschlagene Übertragung an externe Systeme erneut starten</value>
+  </data>
+  <data name="Permission_Projects_ViewExternalTransfer" xml:space="preserve">
+    <value>Status der Übertragung an externe Systeme sehen</value>
+  </data>
+  <data name="Permission_Integration_Create" xml:space="preserve">
+    <value>Projektanfrage über die Schnittstelle anlegen</value>
+  </data>
+  <data name="Permission_Integration_Submit" xml:space="preserve">
+    <value>Projektanfrage über die Schnittstelle einreichen</value>
+  </data>
+  <data name="Permission_ProjectAttachments_View" xml:space="preserve">
+    <value>Projektanlagen der Koordinatoren lesen</value>
+  </data>
+  <data name="Permission_ProjectAttachments_Edit" xml:space="preserve">
+    <value>Projektanlagen hochladen und löschen</value>
+  </data>
+  <data name="Permission_ProjectInternalComment_View" xml:space="preserve">
+    <value>Internen Kommentar an das Gremium lesen</value>
+  </data>
+  <data name="Permission_ProjectInternal_Comment" xml:space="preserve">
+    <value>Internen Kommentar an das Gremium schreiben</value>
+  </data>
+  <data name="Permission_Timeline_View" xml:space="preserve">
+    <value>Statusverlauf lesen</value>
+  </data>
+  <data name="Permission_TimelineComment_View" xml:space="preserve">
+    <value>Kommentare zu Statuswechseln lesen</value>
+  </data>
+  <data name="Permission_Committee_AssignMembers" xml:space="preserve">
+    <value>Gremiumsmitglieder zuweisen und Abstimmungsfrist setzen</value>
+  </data>
+  <data name="Permission_Committee_ManageLists" xml:space="preserve">
+    <value>Gremienlisten anlegen, bearbeiten und löschen</value>
+  </data>
+  <data name="Permission_Committee_ManageSubstitutes" xml:space="preserve">
+    <value>Vertretungen im Gremium kennzeichnen</value>
+  </data>
+  <data name="Permission_Committee_SendReminder" xml:space="preserve">
+    <value>Gremiumsmitglieder an die Abstimmung erinnern</value>
+  </data>
+  <data name="Permission_Committee_Comment" xml:space="preserve">
+    <value>Im Gremien-Chat schreiben</value>
+  </data>
+  <data name="Permission_CommitteeComment_View" xml:space="preserve">
+    <value>Gremien-Chat lesen</value>
+  </data>
+  <data name="Permission_Votes_ViewOwn" xml:space="preserve">
+    <value>Eigene Stimme sehen</value>
+  </data>
+  <data name="Permission_Votes_ViewResults" xml:space="preserve">
+    <value>Stimmen und Ergebnis aller Gremiumsmitglieder sehen</value>
+  </data>
+  <data name="Permission_Votes_CastOwn" xml:space="preserve">
+    <value>Eigene Stimme abgeben und ändern</value>
+  </data>
+  <data name="Permission_Votes_CastRepresented" xml:space="preserve">
+    <value>Stimme in Vertretung eines Gremiumsmitglieds abgeben</value>
+  </data>
+  <data name="Permission_Users_View" xml:space="preserve">
+    <value>Benutzer anzeigen</value>
+  </data>
+  <data name="Permission_Users_Create" xml:space="preserve">
+    <value>Benutzer anlegen</value>
+  </data>
+  <data name="Permission_Users_Edit" xml:space="preserve">
+    <value>Benutzer bearbeiten und deaktivieren</value>
+  </data>
+  <data name="Permission_Users_Approve" xml:space="preserve">
+    <value>Registrierungen freigeben</value>
+  </data>
+  <data name="Permission_Users_AssignRoles" xml:space="preserve">
+    <value>Rollen zuweisen und entziehen</value>
+  </data>
+  <data name="Permission_Users_AssignTenants" xml:space="preserve">
+    <value>Mandantenzugehörigkeit ändern</value>
+  </data>
+  <data name="Permission_Tenants_View" xml:space="preserve">
+    <value>Mandanten anzeigen</value>
+  </data>
 </root>

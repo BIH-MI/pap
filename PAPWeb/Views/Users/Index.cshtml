@@ -22,7 +22,7 @@
     <partial name="_Callout" model="@Localizer["PageInfoNewUsers"]?.ToString()" view-data='new ViewDataDictionary(ViewData) { { "calloutType", "info" } }' />
 } else
 {
-    @if (await _authService.AuthorizePermissionAsync(User, PAPPermissions.CreateUsers))
+    @if (await _authService.AuthorizePermissionAsync(User, LegacyPermissions.CreateUsers))
     {
     <div class="mb-3">
         <button type="button" class="btn btn-primary d-flex align-items-center" data-bs-toggle="modal" data-bs-target="#createUserModal">
@@ -145,7 +145,7 @@
                             </li>
                         }
                         @* <li><hr class="dropdown-divider"></li> *@
-                        @if (await _authService.AuthorizePermissionAsync(User, PAPPermissions.UpdateUserRoles))
+                        @if (await _authService.AuthorizePermissionAsync(User, LegacyPermissions.UpdateUserRoles))
                         {
                             <li>
                                 <a class="dropdown-item" asp-controller="UserRoles" asp-action="Edit" asp-route-id="@item.Id">

@@ -34,7 +34,7 @@ namespace PAP.Web.Controllers
     {
         // GET: WorkerAdmin
         [HttpGet]
-        [Permission(PAPPermissions.ViewOperations)]
+        [Permission(LegacyPermissions.ViewOperations)]
         public async Task<IActionResult> Index()
         {
             ViewData["IsConfigured"] = worker.IsConfigured;
@@ -43,13 +43,13 @@ namespace PAP.Web.Controllers
 
         // POST: WorkerAdmin/Pause
         [HttpPost]
-        [Permission(PAPPermissions.ControlOperations)]
+        [Permission(LegacyPermissions.ControlOperations)]
         public async Task<IActionResult> Pause() =>
             await ControlAsync("pause", worker.PauseAsync, "WorkerPaused");
 
         // POST: WorkerAdmin/Resume
         [HttpPost]
-        [Permission(PAPPermissions.ControlOperations)]
+        [Permission(LegacyPermissions.ControlOperations)]
         public async Task<IActionResult> Resume() =>
             await ControlAsync("resume", worker.ResumeAsync, "WorkerResumed");
 

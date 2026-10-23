@@ -34,7 +34,7 @@ namespace PAP.Web.Controllers
         ILogger<RolesController> logger) : BaseController<RolesController>(logger)
     {
         // GET: Roles
-        [Permission(PAPPermissions.ViewRoles)]
+        [Permission(LegacyPermissions.ViewRoles)]
         public async Task<IActionResult> Index()
         {
             return roleManager.Roles is not null ?
@@ -43,7 +43,7 @@ namespace PAP.Web.Controllers
         }
 
         // GET: Roles/Details/5
-        [Permission(PAPPermissions.ViewRoles)]
+        [Permission(LegacyPermissions.ViewRoles)]
         public async Task<IActionResult> Details(string id)
         {
             if (id is null || roleManager.Roles is null)
@@ -62,7 +62,7 @@ namespace PAP.Web.Controllers
 
         // GET: Roles/Create
         [Authorize(Policy = SystemAdminRequirement.PolicyName)]
-        [Permission(PAPPermissions.CreateRoles)]
+        [Permission(LegacyPermissions.CreateRoles)]
         public IActionResult Create()
         {
             return View();
@@ -73,7 +73,7 @@ namespace PAP.Web.Controllers
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [Authorize(Policy = SystemAdminRequirement.PolicyName)]
-        [Permission(PAPPermissions.CreateRoles)]
+        [Permission(LegacyPermissions.CreateRoles)]
         public async Task<IActionResult> Create([Bind("Description,Id,Name,NormalizedName,ConcurrencyStamp")] ApplicationRole applicationRole)
         {
             if (ModelState.IsValid)
@@ -94,7 +94,7 @@ namespace PAP.Web.Controllers
 
         // GET: Roles/Edit/5
         [Authorize(Policy = SystemAdminRequirement.PolicyName)]
-        [Permission(PAPPermissions.UpdateRoles)]
+        [Permission(LegacyPermissions.UpdateRoles)]
         public async Task<IActionResult> Edit(string id)
         {
             if (id is null || roleManager.Roles is null)
@@ -116,7 +116,7 @@ namespace PAP.Web.Controllers
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [Authorize(Policy = SystemAdminRequirement.PolicyName)]
-        [Permission(PAPPermissions.UpdateRoles)]
+        [Permission(LegacyPermissions.UpdateRoles)]
         public async Task<IActionResult> Edit(string id, EditRoleViewModel editRoleViewModel)
         {
             if (id != editRoleViewModel.Id)
@@ -158,7 +158,7 @@ namespace PAP.Web.Controllers
 
         // GET: Roles/Delete/5
         [Authorize(Policy = SystemAdminRequirement.PolicyName)]
-        [Permission(PAPPermissions.DeleteRoles)]
+        [Permission(LegacyPermissions.DeleteRoles)]
         public async Task<IActionResult> Delete(string id)
         {
             if (id is null || roleManager.Roles is null)
@@ -179,7 +179,7 @@ namespace PAP.Web.Controllers
         [HttpPost]
         [ActionName("Delete")]
         [Authorize(Policy = SystemAdminRequirement.PolicyName)]
-        [Permission(PAPPermissions.DeleteRoles)]
+        [Permission(LegacyPermissions.DeleteRoles)]
         public async Task<IActionResult> DeleteConfirmed(string id)
         {
             if (roleManager.Roles is null)

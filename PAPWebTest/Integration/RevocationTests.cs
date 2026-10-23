@@ -76,14 +76,14 @@ namespace PAP.Web.Test.Integration
             await WithServicesAsync(async s =>
             {
                 await s.GetRequiredService<RoleManager>().CreateAsync(new ApplicationRole(roleName, roleName) { AssignmentLevel = RoleAssignmentLevel.Process });
-                await s.GetRequiredService<PermissionManager>().AddToPermissionAsync(roleName, PAPPermissions.CreateRequests);
+                await s.GetRequiredService<PermissionManager>().AddToPermissionAsync(roleName, LegacyPermissions.CreateRequests);
             });
             var user = await PersonaSeeder.CreateTestUserAsync(fixture.Factory.Services, $"revoke-perm-{Guid.NewGuid():N}@pap.test",
                 (roleName, P.TenantA));
             using var client = await LoginAsync(user.Email);
             Assert.Equal(HttpStatusCode.OK, (await client.GetAsync("/Project/Initiate")).StatusCode);
 
-            await WithServicesAsync(s => s.GetRequiredService<PermissionManager>().RemoveFromPermissionAsync(roleName, PAPPermissions.CreateRequests));
+            await WithServicesAsync(s => s.GetRequiredService<PermissionManager>().RemoveFromPermissionAsync(roleName, LegacyPermissions.CreateRequests));
 
             Assert.NotEqual(HttpStatusCode.OK, (await client.GetAsync("/Project/Initiate")).StatusCode);
         }

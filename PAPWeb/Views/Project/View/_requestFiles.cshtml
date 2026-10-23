@@ -15,12 +15,12 @@
 
 @{
     var isProjectCoordinator = (ViewData["UserIsProjectCoordinator"] as bool?) ?? false;
-    var canViewProjectAttachments = await _authService.AuthorizePermissionAsync(User, PAPPermissions.UpdateAllProjects, Model.Tenant)
-        && await _authService.AuthorizePermissionAsync(User, PAPPermissions.ViewFiles, Model.Tenant);
+    var canViewProjectAttachments = await _authService.AuthorizePermissionAsync(User, LegacyPermissions.UpdateAllProjects, Model.Tenant)
+        && await _authService.AuthorizePermissionAsync(User, LegacyPermissions.ViewFiles, Model.Tenant);
     // same rule as ProjectAttachmentAccess.CanManageAsync: no attachment changes in Draft
     var canManageProjectAttachments = canViewProjectAttachments && Model.IsAssigned && isProjectCoordinator
         && Model.Status != PAP.Domain.Models.PAP.Request.ProjectStatus.Draft
-        && await _authService.AuthorizePermissionAsync(User, PAPPermissions.CreateFiles, Model.Tenant);
+        && await _authService.AuthorizePermissionAsync(User, LegacyPermissions.CreateFiles, Model.Tenant);
 }
 
 <table class="table table-sm table-borderless table-hover

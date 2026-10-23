@@ -285,7 +285,7 @@ namespace PAP.Web.Test.Shared.Permission
 
         private const string TestRoleName = "TestRole";
         private static readonly string TestRoleNameNormalized = TestRoleName.ToUpper();
-        private readonly string testPermission = PAPPermissions.ViewProjects;
+        private readonly string testPermission = LegacyPermissions.ViewProjects;
 
         public PermissionManagerTestHasPermissionAsync()
         {
@@ -437,7 +437,7 @@ namespace PAP.Web.Test.Shared.Permission
 
         private const string TestRoleName = "TestRole";
         private static readonly string TestRoleNameNormalized = TestRoleName.ToUpper();
-        private readonly string testPermission = PAPPermissions.ViewProjects;
+        private readonly string testPermission = LegacyPermissions.ViewProjects;
 
         public PermissionManagerTestAddToPermissionAsync()
         {
@@ -541,7 +541,7 @@ namespace PAP.Web.Test.Shared.Permission
 
         private const string TestRoleName = "TestRole";
         private static readonly string TestRoleNameNormalized = TestRoleName.ToUpper();
-        private readonly string testPermission = PAPPermissions.ViewProjects;
+        private readonly string testPermission = LegacyPermissions.ViewProjects;
 
         public PermissionManagerTestRemoveFromPermissionAsync()
         {

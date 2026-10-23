@@ -88,7 +88,7 @@
                 <small><partial name="_CheckmarkTag" for="@Model.LockoutPermanent"></small>
             </li>
 
-            @if (await _authService.AuthorizePermissionAsync(User, PAPPermissions.UpdateUsers))
+            @if (await _authService.AuthorizePermissionAsync(User, LegacyPermissions.UpdateUsers))
             {
                 <li class="list-group-item d-flex justify-content-between align-items-center">
                     <small>

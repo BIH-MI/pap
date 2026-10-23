@@ -21,7 +21,7 @@
 
     ViewData["Title"] = Localizer["CommitteeVote"].Value + " - " + Model.PublicID;
 
-    ViewData["secVoteAllowed"] = (await _authService.AuthorizePermissionInTenantAsync(User, Model.Tenant, PAPPermissions.UpdateAllProjects)
+    ViewData["secVoteAllowed"] = (await _authService.AuthorizePermissionInTenantAsync(User, Model.Tenant, LegacyPermissions.UpdateAllProjects)
         && Model.Status == PAP.Domain.Models.PAP.Request.ProjectStatus.InCommittee && await _projectManager.UserIsCoordinatorForProject(User.Identity?.Name!, Model.ID));
 
     var responseUrl = string.IsNullOrEmpty(Context.Request.Path) ? "~/" :
@@ -107,7 +107,7 @@
                 </div>
             </div>
         </div>
-        @if (await _authService.AuthorizePermissionInTenantAsync(User, Model.Tenant, PAPPermissions.UpdateAllProjects))
+        @if (await _authService.AuthorizePermissionInTenantAsync(User, Model.Tenant, LegacyPermissions.UpdateAllProjects))
         {
             <div class="accordion-item">
                 <h2 class="accordion-header" id="voteHistoryHeader">
@@ -126,7 +126,7 @@
             </div>
         </div>
         }
-        @if (await _authService.AuthorizePermissionInTenantAsync(User, Model.Tenant, PAPPermissions.CreateVotes, PAPPermissions.UpdateAllProjects))
+        @if (await _authService.AuthorizePermissionInTenantAsync(User, Model.Tenant, LegacyPermissions.CreateVotes, LegacyPermissions.UpdateAllProjects))
         {
             <div class="accordion-item">
                 <h2 class="accordion-header" id="voteResultsHeader">
