@@ -23,7 +23,7 @@ using PAP.Web.Shared.Common;
 namespace PAP.Web.Controllers
 {
     /// <summary>
-    /// Status and control of the PAPWorker (V18): system administrators with the operations permissions only.
+    /// Status and control of the PAPWorker (V18): system administrators only (K-9, no separate permission).
     /// The worker itself accepts the calls only from PAPWeb (mutual TLS).
     /// </summary>
     [Authorize(Policy = SystemAdminRequirement.PolicyName)]
@@ -34,7 +34,6 @@ namespace PAP.Web.Controllers
     {
         // GET: WorkerAdmin
         [HttpGet]
-        [Permission(LegacyPermissions.ViewOperations)]
         public async Task<IActionResult> Index()
         {
             ViewData["IsConfigured"] = worker.IsConfigured;
@@ -43,13 +42,11 @@ namespace PAP.Web.Controllers
 
         // POST: WorkerAdmin/Pause
         [HttpPost]
-        [Permission(LegacyPermissions.ControlOperations)]
         public async Task<IActionResult> Pause() =>
             await ControlAsync("pause", worker.PauseAsync, "WorkerPaused");
 
         // POST: WorkerAdmin/Resume
         [HttpPost]
-        [Permission(LegacyPermissions.ControlOperations)]
         public async Task<IActionResult> Resume() =>
             await ControlAsync("resume", worker.ResumeAsync, "WorkerResumed");
 

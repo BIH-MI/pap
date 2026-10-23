@@ -28,7 +28,6 @@ namespace PAP.Web.Controllers
     {
         // GET: Permission/Edit/roleName
         [Authorize(Policy = SystemAdminRequirement.PolicyName)]
-        [Permission(LegacyPermissions.UpdatePermissions)]
         public async Task<IActionResult> Edit(string roleName)
         {
             if (string.IsNullOrWhiteSpace(roleName))
@@ -58,7 +57,6 @@ namespace PAP.Web.Controllers
         // POST: Permission/Edit/5
         [HttpPost]
         [Authorize(Policy = SystemAdminRequirement.PolicyName)]
-        [Permission(LegacyPermissions.UpdatePermissions)]
         public async Task<IActionResult> Edit(string id, ManageRolePermissionsViewModel manageRolePermissionsViewModel)
         {
             if (id != manageRolePermissionsViewModel.RoleName)

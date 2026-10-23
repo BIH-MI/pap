@@ -32,7 +32,7 @@ namespace PAP.Web.Controllers
         ILogger<TenantsController> logger) : BaseController<TenantsController>(logger)
     {
         // GET: Tenants
-        [Permission(LegacyPermissions.ViewTenants)]
+        [Permission(PAPPermissions.Tenants.View)]
         public async Task<IActionResult> Index()
         {
             return View(await tenantManager.GetAllAsync());
@@ -40,7 +40,6 @@ namespace PAP.Web.Controllers
 
         // GET: Tenants/Create
         [Authorize(Policy = SystemAdminRequirement.PolicyName)]
-        [Permission(LegacyPermissions.CreateTenants)]
         public IActionResult Create()
         {
             return View();
@@ -49,7 +48,6 @@ namespace PAP.Web.Controllers
         // POST: Tenants/Create
         [HttpPost]
         [Authorize(Policy = SystemAdminRequirement.PolicyName)]
-        [Permission(LegacyPermissions.CreateTenants)]
         public async Task<IActionResult> Create([Bind("Name")] ApplicationTenant applicationTenant)
         {
             if (ModelState.IsValid)
@@ -70,7 +68,6 @@ namespace PAP.Web.Controllers
 
         // GET: Tenants/Edit/5
         [Authorize(Policy = SystemAdminRequirement.PolicyName)]
-        [Permission(LegacyPermissions.UpdateTenants)]
         public async Task<IActionResult> Edit(string id)
         {
             if (string.IsNullOrWhiteSpace(id))
@@ -90,7 +87,6 @@ namespace PAP.Web.Controllers
         // POST: Tenants/Edit/5
         [HttpPost]
         [Authorize(Policy = SystemAdminRequirement.PolicyName)]
-        [Permission(LegacyPermissions.UpdateTenants)]
         public async Task<IActionResult> Edit(string id, EditTenantViewModel editTenantViewModel)
         {
             if (id != editTenantViewModel.Id)

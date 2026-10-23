@@ -2292,4 +2292,7 @@
   <data name="Permission_Tenants_View" xml:space="preserve">
     <value>Mandanten anzeigen</value>
   </data>
+  <data name="AssignmentLevelHint" xml:space="preserve">
+    <value>Prozessrolle: vergeben Koordinatoren und Mandanten-Admins. Admin-Rolle: vergeben Mandanten-Admins; Inhaber einer Admin-Rolle mit dem Recht „Rollen zuweisen“ dürfen selbst Admin-Rollen vergeben. Nur System: vergibt nur der System-Admin.</value>
+  </data>
 </root>

@@ -35,7 +35,7 @@ namespace PAP.Web.Controllers
         private readonly IStringLocalizer<Resources.ValidationErrorMessageResource> _validationlocalizer = validationlocalizer;
 
         // GET: UserTenant/Edit/5
-        [Permission(LegacyPermissions.UpdateTenants, LegacyPermissions.UpdateAllTenants)]
+        [Permission(PAPPermissions.Users.AssignTenants)]
         public async Task<IActionResult> Edit(string id, [FromServices] IAuthorizationService _authService)
         {
             if (string.IsNullOrWhiteSpace(id))
@@ -66,7 +66,7 @@ namespace PAP.Web.Controllers
 
             if (!await _authService.IsSystemAdminAsync(User))
             {
-                var tenantsCurrentUser = User.GetTenantsWithAnyPermission(LegacyPermissions.UpdateTenants).Select(t => _tenantManager.GetByIdAsync(t).Result?.Name).ToList();
+                var tenantsCurrentUser = User.GetTenantsWithAnyPermission(PAPPermissions.Users.AssignTenants).Select(t => _tenantManager.GetByIdAsync(t).Result?.Name).ToList();
                 model.UserTenants = [.. model.UserTenants.Where(t => tenantsCurrentUser.Contains(t.TenantName))];
             }
 
@@ -75,7 +75,7 @@ namespace PAP.Web.Controllers
 
         // POST: UserTenant/Edit/5
         [HttpPost]
-        [Permission(LegacyPermissions.UpdateTenants, LegacyPermissions.UpdateAllTenants)]
+        [Permission(PAPPermissions.Users.AssignTenants)]
         public async Task<IActionResult> Edit(string id,
             ManageUserTenantViewModel manageUserTenantViewModel,
             [FromServices] IConfiguration configuration,
@@ -108,7 +108,7 @@ namespace PAP.Web.Controllers
                 {
                     if (!await _authService.IsSystemAdminAsync(User))
                     {
-                        var tenantsCurrentUser = User.GetTenantsWithAnyPermission(LegacyPermissions.UpdateTenants).Select(t => _tenantManager.GetByIdAsync(t).Result?.Name).ToList();
+                        var tenantsCurrentUser = User.GetTenantsWithAnyPermission(PAPPermissions.Users.AssignTenants).Select(t => _tenantManager.GetByIdAsync(t).Result?.Name).ToList();
                         manageUserTenantViewModel.UserTenants = [.. manageUserTenantViewModel.UserTenants.Where(t => tenantsCurrentUser.Contains(t.TenantName))];
                     }
 

@@ -16,6 +16,9 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using PAP.Domain.DAL;
 using PAP.Domain.Models.Identity;
+using PAP.Web.Shared.Authorization;
+using PAP.Web.Shared.Permission;
+using PAP.Web.Shared.Role;
 using PAP.Web.Test.Integration.Infrastructure;
 
 namespace PAP.Web.Test.Integration
@@ -62,6 +65,77 @@ namespace PAP.Web.Test.Integration
 
             using var client = fixture.Factory.CreateClientFor(actorId);
             return await client.PostFormAsync($"/UserRoles/Edit/{targetId}", "/", fields);
+        }
+
+        private async Task<string> CreateRoleAsync(RoleAssignmentLevel level, params string[] permissions)
+        {
+            var name = $"Level{level}{Guid.NewGuid():N}";
+            using var scope = fixture.Factory.Services.CreateScope();
+            await scope.ServiceProvider.GetRequiredService<RoleManager>().CreateAsync(new ApplicationRole(name, name) { AssignmentLevel = level });
+            await scope.ServiceProvider.GetRequiredService<PermissionManager>().AddToPermissionAsync(name, permissions);
+            return name;
+        }
+
+        private Task<PersonaUser> ActorAsync(params string[] roles) =>
+            PersonaSeeder.CreateTestUserAsync(fixture.Factory.Services, $"actor-{Guid.NewGuid():N}@pap.test",
+                [.. roles.Select(r => (r, P.TenantA))]);
+
+        // ---- variant A (P1-3d): administrator roles are assigned by holders of an administrator role ----------
+
+        [Fact]
+        public async Task MisclassifiedRoleWithoutAssignRoles_DoesNotMakeAnAdministrator()
+        {
+            var misclassified = await CreateRoleAsync(RoleAssignmentLevel.TenantAdmin, PAPPermissions.Projects.View);
+            var actor = await ActorAsync(PersonaSeeder.RoleCoordinator, misclassified);
+            var target = await NewUserAsync();
+
+            var response = await SetRolesAsync(actor.UserId, target.UserId, P.TenantA, PersonaSeeder.RoleRequester, PersonaSeeder.RoleAdministrator);
+
+            Assert.Equal(HttpStatusCode.Forbidden, response.StatusCode);
+            Assert.DoesNotContain(PersonaSeeder.RoleAdministrator, await RolesAsync(target.UserId, P.TenantA));
+        }
+
+        [Fact]
+        public async Task CustomAdministratorRoleWithAssignRoles_AssignsAdministratorRoles()
+        {
+            var admin = await CreateRoleAsync(RoleAssignmentLevel.TenantAdmin, PAPPermissions.Users.View, PAPPermissions.Users.AssignRoles);
+            var actor = await ActorAsync(admin);
+            var target = await NewUserAsync();
+
+            var response = await SetRolesAsync(actor.UserId, target.UserId, P.TenantA, PersonaSeeder.RoleRequester, PersonaSeeder.RoleAdministrator);
+
+            Assert.Equal(HttpStatusCode.Redirect, response.StatusCode);
+            Assert.Contains(PersonaSeeder.RoleAdministrator, await RolesAsync(target.UserId, P.TenantA));
+        }
+
+        [Fact]
+        public async Task LegacyRoleAssignmentPermissions_NoLongerSuffice()
+        {
+            var legacy = await CreateRoleAsync(RoleAssignmentLevel.TenantAdmin,
+                LegacyPermissions.UpdateUserRoles, LegacyPermissions.UpdateAllUserRoles, LegacyPermissions.ViewUsers);
+            var actor = await ActorAsync(legacy);
+            var target = await NewUserAsync();
+
+            var response = await SetRolesAsync(actor.UserId, target.UserId, P.TenantA, PersonaSeeder.RoleRequester, PersonaSeeder.RoleVoter);
+
+            Assert.Equal(HttpStatusCode.Forbidden, response.StatusCode);
+            Assert.DoesNotContain(PersonaSeeder.RoleVoter, await RolesAsync(target.UserId, P.TenantA));
+        }
+
+        [Fact]
+        public async Task UserList_ShowsAdministratorsOnlyToAdministrators()
+        {
+            using var coordinator = fixture.Factory.CreateClientFor(P.CoordinatorA1.UserId);
+            using var tenantAdmin = fixture.Factory.CreateClientFor(P.TenantAdminA.UserId);
+
+            var coordinatorPage = await (await coordinator.GetAsync("/Users")).Content.ReadAsStringAsync();
+            var tenantAdminPage = await (await tenantAdmin.GetAsync("/Users")).Content.ReadAsStringAsync();
+
+            Assert.Contains(P.CoordinatorA2.Email, coordinatorPage);
+            Assert.DoesNotContain(P.TenantAdminA.Email, coordinatorPage);
+            Assert.Contains(P.CoordinatorA1.Email, tenantAdminPage);
+            // system administrators are listed for system administrators only
+            Assert.DoesNotContain(P.Admin.Email, tenantAdminPage);
         }
 
         [Fact]

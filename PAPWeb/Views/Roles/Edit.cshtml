@@ -42,6 +42,8 @@
                         <option value="@level">@Localizer[$"RoleAssignmentLevel_{level}"]</option>
                     }
                 </select>
+                <small class="form-text text-muted">@(Localizer["AssignmentLevelHint"] is { ResourceNotFound: false } hint ? hint.Value
+                    : "Prozessrolle: vergeben Koordinatoren und Mandanten-Admins. Admin-Rolle: vergeben Mandanten-Admins; Inhaber einer Admin-Rolle mit dem Recht 'Rollen zuweisen' dürfen selbst Admin-Rollen vergeben. Nur System: vergibt nur der System-Admin.")</small>
                 <span asp-validation-for="AssignmentLevel" class="text-danger"></span>
             </div>
             <div class="form-group pt-4">

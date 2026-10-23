@@ -174,7 +174,7 @@ namespace PAP.Web.Areas.Identity.Controllers
                 {
                     IsPersistent = model.RememberMe
                 });
-            foreach (var usr in await permissionManager.GetUsersForPermission(PAPPermissions.NameFor(PAPResource.Users, PAPAction.Approve)))
+            foreach (var usr in await permissionManager.GetUsersForPermission(PAPPermissions.Users.Approve))
             {
                 await emailService.InformAboutNewUserAsync(model.Email, usr.Email);
             }
@@ -744,7 +744,7 @@ namespace PAP.Web.Areas.Identity.Controllers
 
         // AJAX Create
         [HttpPost]
-        [Permission(LegacyPermissions.CreateUsers)]
+        [Permission(PAPPermissions.Users.Create)]
         public async Task<IActionResult> CreateUser(
             CreateUserViewModel model,
             [FromServices] IConfiguration configuration,
@@ -787,7 +787,7 @@ namespace PAP.Web.Areas.Identity.Controllers
                 org,
                 string.Empty,
                 configuration["StdRole"]!,
-                User.GetTenantsWithAnyPermission(LegacyPermissions.CreateUsers),
+                User.GetTenantsWithAnyPermission(PAPPermissions.Users.Create),
                 true,
                 ldapUser);
 

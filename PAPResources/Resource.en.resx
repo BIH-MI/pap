@@ -2289,4 +2289,7 @@
   <data name="Permission_Tenants_View" xml:space="preserve">
     <value>View tenants</value>
   </data>
+  <data name="AssignmentLevelHint" xml:space="preserve">
+    <value>Process role: assigned by coordinators and tenant administrators. Administrator role: assigned by tenant administrators; holders of an administrator role with the permission “Assign roles” may assign administrator roles themselves. System only: assigned by the system administrator only.</value>
+  </data>
 </root>

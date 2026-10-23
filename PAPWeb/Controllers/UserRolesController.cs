@@ -37,7 +37,7 @@ namespace PAP.Web.Controllers
         ILogger<UserRolesController> logger) : BaseController<UserRolesController>(logger)
     {
         // GET: UserRoles/Edit/5
-        [Permission(LegacyPermissions.UpdateUserRoles, LegacyPermissions.UpdateAllUserRoles)]
+        [Permission(PAPPermissions.Users.AssignRoles)]
         public async Task<IActionResult> Edit(string id, [FromServices] IAuthorizationService _authService)
         {
             if (id is null || userManager.Users is null || roleManager.Roles is null)
@@ -70,7 +70,7 @@ namespace PAP.Web.Controllers
             if (!await _authService.IsSystemAdminAsync(User))
             {
                 // offer only the tenants and roles the current user may manage; the POST checks each change again
-                var tenantsCurrentUser = User.GetTenantsWithAnyPermission(LegacyPermissions.UpdateUserRoles, LegacyPermissions.UpdateAllUserRoles);
+                var tenantsCurrentUser = User.GetTenantsWithAnyPermission(PAPPermissions.Users.AssignRoles);
                 model.Tenants = [.. model.Tenants.Where(t => tenantsCurrentUser.Contains(t.TenantId) && t.SelectedRoleIds.Count != 0)];
 
                 var roles = await roleManager.Roles.ToListAsync();
@@ -94,7 +94,7 @@ namespace PAP.Web.Controllers
 
         // POST: UserRoles/Edit/5
         [HttpPost]
-        [Permission(LegacyPermissions.UpdateUserRoles, LegacyPermissions.UpdateAllUserRoles)]
+        [Permission(PAPPermissions.Users.AssignRoles)]
         public async Task<IActionResult> Edit(
             string id,
             ManageUserRoleViewModel manageUserRoleViewModel,
@@ -114,7 +114,7 @@ namespace PAP.Web.Controllers
 
             if (!await _authService.IsSystemAdminAsync(User))
             {
-                var tenantsCurrentUser = User.GetTenantsWithAnyPermission(LegacyPermissions.UpdateUserRoles, LegacyPermissions.UpdateAllUserRoles);
+                var tenantsCurrentUser = User.GetTenantsWithAnyPermission(PAPPermissions.Users.AssignRoles);
                 manageUserRoleViewModel.Tenants = [.. manageUserRoleViewModel.Tenants.Where(t => tenantsCurrentUser.Contains(t.TenantId))];
             }
 
