@@ -10,7 +10,6 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-using FluentEmail.MailKitSmtp;
 using FluentValidation;
 using FluentValidation.AspNetCore;
 using MailKit.Security;
@@ -298,21 +297,23 @@ if (!Directory.Exists(pickupDir))
 }
 
 builder.Services.AddFluentEmail(emailOptions.From, emailOptions.FromName)
-    .AddInjectedRazorRenderer()
-    .AddMailKitSender(new SmtpClientOptions
-    {
-        User = emailOptions.User,
-        Password = emailOptions.Password,
-        Server = emailOptions.Host,
-        Port = emailOptions.Port,
-        UseSsl = !string.IsNullOrEmpty(emailOptions.Password),
-        MailPickupDirectory = pickupDir,
-        RequiresAuthentication = !string.IsNullOrEmpty(emailOptions.Password),
-        UsePickupDirectory = emailOptions.UsePickupDirectory,
-        SocketOptions = !string.IsNullOrEmpty(emailOptions.Password)
-            ? SecureSocketOptions.StartTls
-            : SecureSocketOptions.None
-    });
+    .AddInjectedRazorRenderer();
+// own sender on MailKit 4, same settings as the former FluentEmail.MailKit sender
+var mailSettings = new PapMailKitSender.Settings
+{
+    User = emailOptions.User,
+    Password = emailOptions.Password,
+    Server = emailOptions.Host,
+    Port = emailOptions.Port,
+    RequiresAuthentication = !string.IsNullOrEmpty(emailOptions.Password),
+    SocketOptions = !string.IsNullOrEmpty(emailOptions.Password)
+        ? SecureSocketOptions.StartTls
+        : SecureSocketOptions.None,
+    UsePickupDirectory = emailOptions.UsePickupDirectory,
+    PickupDirectory = pickupDir
+};
+builder.Services.AddScoped<FluentEmail.Core.Interfaces.ISender>(sp =>
+    new PapMailKitSender(mailSettings, sp.GetRequiredService<ILogger<PapMailKitSender>>()));
 
 builder.Services.AddScoped<IEmailService, EmailService>();
 
