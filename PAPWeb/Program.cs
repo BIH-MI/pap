@@ -532,18 +532,26 @@ using (var scope = app.Services.CreateScope())
         logger.LogInformation("ApplicationDiscriminator: {ApplicationDiscriminator}", discriminator);
     }
 
+    // the start notification must not prevent the start, e.g. when the mail server is not reachable
     if (services.GetRequiredService<IEmailService>() is EmailService emailService)
     {
-        await emailService.SendEmailAsync(
-        string.IsNullOrWhiteSpace(adminEmail) ? string.Empty : adminEmail,
-        EmailService.EMAILGENERIC,
-        new SendEmailModel
+        try
         {
-            Fullname = "Administrator",
-            Header = "Application started",
-            Message = "PAP has been started",
-            Subject = "PAP"
-        });
+            await emailService.SendEmailAsync(
+            string.IsNullOrWhiteSpace(adminEmail) ? string.Empty : adminEmail,
+            EmailService.EMAILGENERIC,
+            new SendEmailModel
+            {
+                Fullname = "Administrator",
+                Header = "Application started",
+                Message = "PAP has been started",
+                Subject = "PAP"
+            });
+        }
+        catch (Exception exception)
+        {
+            logger.LogWarning(exception, "Start notification to the administrator could not be sent.");
+        }
     }
 }
 
