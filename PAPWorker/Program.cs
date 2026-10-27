@@ -68,6 +68,13 @@ builder.Services.AddFdpgImport(builder.Configuration);
 builder.Services.AddSingleton<FdpgWorker>();
 builder.Services.AddHostedService(sp => sp.GetRequiredService<FdpgWorker>());
 
+// HSTS options
+//builder.Services.AddHsts(options =>
+//{
+//    options.Preload = true;
+//    options.IncludeSubDomains = true;
+//});
+
 // Prepare minimal API
 var app = builder.Build();
 
@@ -95,6 +102,13 @@ app.Lifetime.ApplicationStarted.Register(() =>
 
 // Request Logging
 app.UseSerilogRequestLogging();
+
+// HSTS usage
+//if (!app.Environment.IsDevelopment())
+//{
+//    app.UseHsts();
+//}
+//app.UseHttpsRedirection();
 
 // Check mapping profiles
 var mapper = app.Services.GetRequiredService<IMapper>();

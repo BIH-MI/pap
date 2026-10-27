@@ -150,7 +150,7 @@ namespace PAP.Web.Shared.Projects
                     return new(ProjectStatusChangeOutcome.NotAllowed, project.Status);
 
                 cancellationToken.ThrowIfCancellationRequested();
-                await machine.SetTriggerAsync(expected.Trigger);
+                await machine.SetTriggerAsync(expected.Trigger, expected.Comment);
                 await Store.AddTimeLineEntry(projectId, machine.GetStatus(), user.Identity!.Name!,
                     expected.Comment ?? string.Empty, cancellationToken);
                 return new(ProjectStatusChangeOutcome.Changed, machine.GetStatus());

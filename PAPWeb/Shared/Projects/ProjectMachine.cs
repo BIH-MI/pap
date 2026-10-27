@@ -61,6 +61,9 @@ namespace PAP.Web.Shared.Projects
 
         private int _projectId;
 
+        // Comment entered with the current status change; the timeline entry is only written after the transition.
+        private string? _statusComment;
+
         public bool InitializeMachine(int projectId)
         {
             _projectId = projectId;
@@ -205,12 +208,17 @@ namespace PAP.Web.Shared.Projects
         private async Task OnEntryRejectedAsync()
         {
             var p = await projectManager.GetAsync(_projectId);
-            var user = await userManager.FindByIdAsync(p.Requester.PrincipalId);
-            var reason = p.Timeline.Count > 0 ? p.Timeline.ToList()[p.Timeline.Count - 1].Comment : "-";
+            var servicePrincipal = await userManager.GetServicePrincipalAsync(p!.Requester.PrincipalId);
 
-            await emailService.ProjectRejectedAsync(p.Name, p.PublicID, reason ?? string.Empty, user!.Email);
+            if (servicePrincipal is null)
+            {
+                var user = await userManager.FindByIdAsync(p.Requester.PrincipalId);
 
-            
+                if (user?.Email is not null)
+                {
+                    await emailService.ProjectRejectedAsync(p.Name, p.PublicID, _statusComment ?? string.Empty, user.Email);
+                }
+            }
         }
 
 
@@ -237,9 +245,11 @@ namespace PAP.Web.Shared.Projects
             if (servicePrincipal is null)
             {
                 var user = await userManager.FindByIdAsync(p.Requester.PrincipalId);
-                var reason = p.Timeline.Count > 0 ? p.Timeline.ToList()[p.Timeline.Count - 1].Comment : "-";
 
-                await emailService.ProjectChangeNeededAsync(p.Name, p.PublicID, reason ?? string.Empty, user!.Email);
+                if (user?.Email is not null)
+                {
+                    await emailService.ProjectChangeNeededAsync(p.Name, p.PublicID, _statusComment ?? string.Empty, user.Email);
+                }
             }
         }
 
@@ -288,9 +298,17 @@ namespace PAP.Web.Shared.Projects
 
         public ProjectStatus GetStatus() => machine.State;
 
-        public async Task SetTriggerAsync(ProjectTriggers trigger)
+        public async Task SetTriggerAsync(ProjectTriggers trigger, string? comment = null)
         {
-            await machine.FireAsync(trigger);
+            _statusComment = comment;
+            try
+            {
+                await machine.FireAsync(trigger);
+            }
+            finally
+            {
+                _statusComment = null;
+            }
         }
 
 
