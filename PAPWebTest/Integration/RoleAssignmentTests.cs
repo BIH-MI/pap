@@ -139,6 +139,20 @@ namespace PAP.Web.Test.Integration
         }
 
         [Fact]
+        public async Task SystemAdministratorBootstrap_GrantsAdministratorInAllTenants()
+        {
+            // K-10: an existing account that becomes system administrator gets the role Administrator everywhere
+            var user = await PersonaSeeder.CreateTestUserAsync(fixture.Factory.Services, $"bootstrap-{Guid.NewGuid():N}@pap.test",
+                (PersonaSeeder.RoleRequester, P.TenantA));
+            using (var scope = fixture.Factory.Services.CreateScope())
+                await PAP.Web.Data.SeedData.GrantAdministratorInAllTenantsAsync(scope.ServiceProvider, user.UserId);
+
+            Assert.Contains(PersonaSeeder.RoleAdministrator, await RolesAsync(user.UserId, P.TenantA));
+            Assert.Contains(PersonaSeeder.RoleAdministrator, await RolesAsync(user.UserId, P.TenantB));
+            Assert.Contains(PersonaSeeder.RoleRequester, await RolesAsync(user.UserId, P.TenantA));
+        }
+
+        [Fact]
         public async Task InitialAdministrator_IsSystemAdmin()
         {
             using var scope = fixture.Factory.Services.CreateScope();

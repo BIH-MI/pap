@@ -86,6 +86,21 @@ namespace PAP.Web.Data
 
             admin.IsSystemAdmin = true;
             await identityContext.SaveChangesAsync();
+
+            await GrantAdministratorInAllTenantsAsync(serviceProvider, admin.Id);
+        }
+
+        /// <summary>
+        /// K-10: the system administrator manages users through the role Administrator in every tenant; the flag
+        /// itself grants no tenant permissions. Idempotent; used when the flag is set by the bootstrap.
+        /// </summary>
+        public static async Task GrantAdministratorInAllTenantsAsync(IServiceProvider serviceProvider, string userId)
+        {
+            var identityContext = serviceProvider.GetRequiredService<IdentityContext>();
+            identityContext.DisableTenantFilter = true;
+
+            var tenantIds = await identityContext.Tenants.Select(t => t.Id).ToArrayAsync();
+            await EnsureRoleTenant(serviceProvider, userId, nameof(Administrator), tenantIds);
         }
 
         public static async Task SeedUser(IServiceProvider serviceProvider, string initialUserPwd)
