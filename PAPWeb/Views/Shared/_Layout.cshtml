@@ -48,7 +48,6 @@
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/lib/bootstrap-toaster/css/bootstrap-toaster.min.css" />
     <link rel="stylesheet" href="~/lib/bootstrap-icons/font/bootstrap-icons.min.css" />
-
     @await RenderSectionAsync("Styles", required: false)
 
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
@@ -110,7 +109,7 @@
                     </ul>
                     <ul class="list-unstyled m-0">
                         <li>
-                            <div class="d-flex align-items-center language-switch">
+                            <div class="language-switch">
 
                                 <a href="#" class="lang-link @(lang == "de" ? "active" : "")"
                                    onmousedown="arguments[0].preventDefault();"
