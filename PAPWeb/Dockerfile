@@ -1,7 +1,7 @@
 # See https://aka.ms/customizecontainer to learn how to customize your debug container and how Visual Studio uses this Dockerfile to build your images for faster debugging.
 
 # base stage - use official .NET Core SDK-Image as base -> https://github.com/dotnet/dotnet-docker/blob/main/README.aspnet.md
-FROM mcr.microsoft.com/dotnet/aspnet:8.0.32 AS base
+FROM mcr.microsoft.com/dotnet/aspnet:8.0.33 AS base
 WORKDIR /app
 
 EXPOSE 80
@@ -19,7 +19,7 @@ RUN apt-get update \
     && rm -rf /var/lib/apt/lists/*
 
 # build stage -> https://github.com/dotnet/dotnet-docker/blob/main/README.sdk.md
-FROM mcr.microsoft.com/dotnet/sdk:8.0.426 AS build
+FROM mcr.microsoft.com/dotnet/sdk:8.0.427 AS build
 WORKDIR /src
 
 # Copy branding to target path

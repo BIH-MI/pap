@@ -1,7 +1,7 @@
 # ========================
 # Base-Stage (Runtime)
 # ========================
-FROM mcr.microsoft.com/dotnet/aspnet:8.0.32 AS base
+FROM mcr.microsoft.com/dotnet/aspnet:8.0.33 AS base
 WORKDIR /app
 # USER $APP_UID  # Optional, only if you have a special user
 EXPOSE 80
@@ -16,7 +16,7 @@ RUN apt-get update \
 # ========================
 # Build-Stage
 # ========================
-FROM mcr.microsoft.com/dotnet/sdk:8.0.426 AS build
+FROM mcr.microsoft.com/dotnet/sdk:8.0.427 AS build
 WORKDIR /src
 
 ARG BUILD_CONFIGURATION=Release
