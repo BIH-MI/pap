@@ -104,6 +104,14 @@ namespace PAP.Domain.Migrations.Identity
                     ('Integration', 'Permission.Integration.Submit')
                 ) AS v(role, permission);
 
+                -- the production system names the standard roles in German; the committee role "Fakultatives Gremium"
+                -- is not a standard role and is mapped by rule below
+                INSERT INTO std (role, permission)
+                SELECT alias.name, std.permission
+                FROM std
+                JOIN (VALUES ('Requester', 'Anfragender'), ('Coordinator', 'Koordinator'), ('Voter', 'Gremium')) AS alias(role, name)
+                    ON alias.role = std.role;
+
                 INSERT INTO "PAP"."RoleClaim" ("RoleId", "ClaimType", "ClaimValue")
                 SELECT r."Id", 'Permission', std.permission
                 FROM std
@@ -189,7 +197,8 @@ namespace PAP.Domain.Migrations.Identity
                                    WHERE rc."RoleId" = r."Id" AND rc."ClaimType" = 'Permission'
                                      AND rc."ClaimValue" IN ('Permission.Status.UpdateAll', 'Permission.Actors.Assign', 'Permission.Projects.UpdateAll')) AS coordinator
                     FROM "PAP"."Role" r
-                    WHERE r."NormalizedName" NOT IN ('REQUESTER', 'COORDINATOR', 'VOTER', 'ADMINISTRATOR', 'INTEGRATION')
+                    WHERE r."NormalizedName" NOT IN ('REQUESTER', 'COORDINATOR', 'VOTER', 'ADMINISTRATOR', 'INTEGRATION',
+                                                     'ANFRAGENDER', 'KOORDINATOR', 'GREMIUM')
                 )
                 INSERT INTO "PAP"."RoleClaim" ("RoleId", "ClaimType", "ClaimValue")
                 SELECT DISTINCT other."Id", 'Permission', rule.permission

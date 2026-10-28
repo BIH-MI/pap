@@ -65,6 +65,11 @@ namespace PAP.Web.Test.Integration
             await CreateRoleAsync("VoterCopy", SeedData.VoterLegacy);
             await CreateRoleAsync("ReadOnlyFiles", ReadOnlyFiles);
             await CreateRoleAsync("Interface", SeedData.RequesterLegacy);
+            // role names of the production system
+            await CreateRoleAsync("Anfragender", SeedData.RequesterLegacy);
+            await CreateRoleAsync("Koordinator", SeedData.CoordinatorLegacy);
+            await CreateRoleAsync("Gremium", SeedData.VoterLegacy);
+            await CreateRoleAsync("Fakultatives Gremium", SeedData.VoterLegacy);
             await ExecuteAsync($"""
                 INSERT INTO "PAP"."ServicePrincipalRoleTenant" ("RoleId", "ServicePrincipalId", "TenantId")
                     VALUES ('Interface', '{ServicePrincipal}', '{Tenant}');
@@ -128,17 +133,20 @@ namespace PAP.Web.Test.Integration
         }
 
         [Theory]
-        [InlineData("Requester")]
-        [InlineData("Coordinator")]
-        [InlineData("Voter")]
-        [InlineData("Administrator")]
-        public async Task StandardRoles_GetExactlyTheirApprovedSet_AndKeepLegacyPermissions(string role)
+        [InlineData("Requester", "Requester")]
+        [InlineData("Coordinator", "Coordinator")]
+        [InlineData("Voter", "Voter")]
+        [InlineData("Administrator", "Administrator")]
+        [InlineData("Anfragender", "Requester")]
+        [InlineData("Koordinator", "Coordinator")]
+        [InlineData("Gremium", "Voter")]
+        public async Task StandardRoles_GetExactlyTheirApprovedSet_AndKeepLegacyPermissions(string role, string standardRole)
         {
             var legacy = await ClaimsAsync(role);
 
             await MigrateAsync(Migration);
 
-            Assert.Equal(StandardRolePermissions.ByRole[role].Order(), await CatalogClaimsAsync(role));
+            Assert.Equal(StandardRolePermissions.ByRole[standardRole].Order(), await CatalogClaimsAsync(role));
             // names unchanged in catalog v2 follow the approved set, all other legacy permissions stay until P5
             Assert.Empty(legacy.Where(p => !PAPPermissions.IsValidPermission(p)).Except(await ClaimsAsync(role)));
         }
@@ -161,12 +169,14 @@ namespace PAP.Web.Test.Integration
         {
             await MigrateAsync(Migration);
 
-            // a copy of the committee member keeps what it can do today
-            Assert.Equal(new[]
+            // a copy of the committee member keeps what it can do today, like the optional committee of production
+            var committeeCopy = new[]
             {
                 PAPPermissions.Projects.View, PAPPermissions.Votes.CastOwn, PAPPermissions.Committee.Comment,
                 PAPPermissions.Votes.ViewOwn, PAPPermissions.CommitteeComment.View,
-            }.Order(), await CatalogClaimsAsync("VoterCopy"));
+            }.Order();
+            Assert.Equal(committeeCopy, await CatalogClaimsAsync("VoterCopy"));
+            Assert.Equal(committeeCopy, await CatalogClaimsAsync("Fakultatives Gremium"));
 
             // reading files without coordinator permissions never includes the coordinators' attachments (F02)
             Assert.Equal([PAPPermissions.Projects.View], await CatalogClaimsAsync("ReadOnlyFiles"));
