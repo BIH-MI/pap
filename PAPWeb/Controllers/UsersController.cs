@@ -114,36 +114,51 @@ namespace PAP.Web.Controllers
 
         // GET: Users/Details/5
         [Permission(PAPPermissions.Users.View)]
-        public async Task<IActionResult> Details(string id)
+        public async Task<IActionResult> Details(string id, [FromServices] RoleAssignmentPolicy roleAssignmentPolicy)
         {
             if (id is null || userManager.Users is null)
             {
-                return NotFound();
+                return UserNotFound();
             }
 
             var applicationUser = await FindUserForAdministrationAsync(id);
             if (applicationUser is null)
             {
-                return NotFound();
+                return UserNotFound();
             }
 
             var model = mapper.Map<ApplicationUser, UserDetailsViewModel>(applicationUser);
 
+            // the approval dialog offers only the tenants of the approver and the roles he may assign there;
+            // the POST checks every change again
             var availableTenants = await tenantManager.GetAllAsync();
-
-            var availableRoles = await roleManager.Roles
-                .Select(r => new SelectListItem { Text = r.Name, Value = r.Id })
-                .ToListAsync();
-
-            model.Tenants = [.. availableTenants.Select(t =>
-            new TenantRolesViewModel()
+            if (!await authService.IsSystemAdminAsync(User))
             {
-                TenantId = t.Id,
-                TenantName = t.Name,
-                IsSelected = applicationUser.UserRoleTenants.Any(urt => urt.TenantId == t.Id),
-                AvailableRoles = availableRoles,
-                SelectedRoleIds = [.. userManager.GetRolesAsync(applicationUser, t.Id).Result.Select(r => roleManager.FindByNameAsync(r).Result!.Id)]
-            })];
+                var approverTenants = User.GetTenantsWithAnyPermission(PAPPermissions.Users.Approve);
+                availableTenants = [.. availableTenants.Where(t => approverTenants.Contains(t.Id, StringComparer.OrdinalIgnoreCase))];
+            }
+
+            var roles = await roleManager.Roles.ToListAsync();
+
+            model.Tenants = [];
+            foreach (var tenant in availableTenants)
+            {
+                var assignableRoles = new List<SelectListItem>();
+                foreach (var role in roles)
+                {
+                    if (await roleAssignmentPolicy.CanAssignAsync(User, applicationUser.Id, role, tenant.Id))
+                        assignableRoles.Add(new SelectListItem { Text = role.Name, Value = role.Id });
+                }
+
+                model.Tenants.Add(new TenantRolesViewModel()
+                {
+                    TenantId = tenant.Id,
+                    TenantName = tenant.Name,
+                    IsSelected = applicationUser.UserRoleTenants.Any(urt => urt.TenantId == tenant.Id),
+                    AvailableRoles = assignableRoles,
+                    SelectedRoleIds = [.. (await userManager.GetRolesAsync(applicationUser, tenant.Id)).Select(r => roles.Single(x => x.Name == r).Id)]
+                });
+            }
 
             return View(mapper.Map<Person, UserDetailsViewModel>((await personManager.GetByUserAsync(applicationUser))!, model));
         }
@@ -161,13 +176,13 @@ namespace PAP.Web.Controllers
         {
             if (id is null || userManager.Users is null)
             {
-                return NotFound();
+                return UserNotFound();
             }
 
             var (applicationUser, isPendingRegistration) = await FindUserOrPendingRegistrationAsync(id);
             if (applicationUser == null)
             {
-                return NotFound();
+                return UserNotFound();
             }
 
             // the approver acts only in the tenants in which he may approve users; posted tenants outside are ignored
@@ -270,13 +285,13 @@ namespace PAP.Web.Controllers
         {
             if (id is null || userManager.Users is null)
             {
-                return NotFound();
+                return UserNotFound();
             }
 
             var applicationUser = await userManager.FindByIdAsync(id);
             if (applicationUser == null)
             {
-                return NotFound();
+                return UserNotFound();
             }
 
             // system administrators are only maintained by system administrators
@@ -297,13 +312,13 @@ namespace PAP.Web.Controllers
         {
             if (id != EditUserViewModel.Id)
             {
-                return NotFound();
+                return UserNotFound();
             }
 
             var applicationUser = await userManager.FindByIdAsync(id);
             if (applicationUser == null)
             {
-                return NotFound();
+                return UserNotFound();
             }
 
             if (applicationUser.IsSystemAdmin && !await authService.IsSystemAdminAsync(User))
@@ -314,7 +329,7 @@ namespace PAP.Web.Controllers
             var person = await personManager.GetByUserAsync(applicationUser);
             if (person == null)
             {
-                return NotFound();
+                return UserNotFound();
             }
 
             if (ModelState.IsValid)
@@ -330,7 +345,7 @@ namespace PAP.Web.Controllers
                 {
                     if (!ApplicationUserExists(applicationUser.Id))
                     {
-                        return NotFound();
+                        return UserNotFound();
                     }
                     else
                     {
@@ -359,6 +374,13 @@ namespace PAP.Web.Controllers
 
             var pending = await userManager.FindPendingRegistrationAsync(id);
             return (pending, pending is not null);
+        }
+
+        // a user outside the own tenants is reported like a missing one, as a notification instead of a 404 page
+        private RedirectToActionResult UserNotFound()
+        {
+            this.AddNotification(localizer["MessageUserNotFound"], NotificationType.Warning);
+            return RedirectToAction(nameof(Index));
         }
 
         private bool ApplicationUserExists(string id)

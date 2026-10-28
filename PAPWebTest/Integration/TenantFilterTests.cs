@@ -47,7 +47,9 @@ namespace PAP.Web.Test.Integration
             var details = await client.GetAsync($"/Users/Details/{P.CoordinatorB.UserId}");
             var index = await (await client.GetAsync("/Users")).Content.ReadAsStringAsync();
 
-            Assert.Equal(HttpStatusCode.NotFound, details.StatusCode);
+            // reported as a notification on the user list instead of a 404 page
+            Assert.Equal(HttpStatusCode.Redirect, details.StatusCode);
+            Assert.Equal("/Users", details.Headers.Location!.OriginalString);
             Assert.DoesNotContain(P.CoordinatorB.Email, index);
             Assert.Contains(P.CoordinatorA1.Email, index);
         }
@@ -71,6 +73,26 @@ namespace PAP.Web.Test.Integration
 
             Assert.Equal(HttpStatusCode.OK, details.StatusCode);
             Assert.Contains(pending.Email, newUsers);
+            // without a tenant only the details with the approval dialog apply
+            Assert.Contains($"/Users/Details/{pending.UserId}", newUsers);
+            Assert.DoesNotContain($"/Users/Edit/{pending.UserId}", newUsers);
+            Assert.DoesNotContain($"/UserRoles/Edit/{pending.UserId}", newUsers);
+            Assert.DoesNotContain($"/UserTenants/Edit/{pending.UserId}", newUsers);
+
+            // the approval dialog offers only the tenant of the coordinator and the roles he may assign there
+            var dialog = await details.Content.ReadAsStringAsync();
+            Assert.Contains($"value=\"{P.TenantA}\"", dialog);
+            Assert.Contains("name=\"Tenants[0].TenantId\"", dialog);
+            Assert.Contains("name=\"Tenants[0].SelectedRoleIds\"", dialog);
+            Assert.DoesNotContain($"value=\"{P.TenantB}\"", dialog);
+            Assert.Contains($">{PersonaSeeder.RoleRequester}</option>", dialog);
+            Assert.DoesNotContain($">{PersonaSeeder.RoleAdministrator}</option>", dialog);
+            Assert.DoesNotContain(">Integration</option>", dialog);
+
+            // a direct call of the role management leads back to the user list with a notification
+            var roles = await client.GetAsync($"/UserRoles/Edit/{pending.UserId}");
+            Assert.Equal(HttpStatusCode.Redirect, roles.StatusCode);
+            Assert.Equal("/Users", roles.Headers.Location!.OriginalString);
         }
 
         [Fact]

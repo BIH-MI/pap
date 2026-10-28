@@ -3247,6 +3247,15 @@ namespace PAP.Resources {
         }
         
         /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Der Benutzer wurde nicht gefunden oder ist für Sie nicht verfügbar. ähnelt.
+        /// </summary>
+        public static string MessageUserNotFound {
+            get {
+                return ResourceManager.GetString("MessageUserNotFound", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Erfolgreich abgestimmt. ähnelt.
         /// </summary>
         public static string MessageVoted {

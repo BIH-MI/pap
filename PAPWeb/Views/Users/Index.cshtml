@@ -128,7 +128,8 @@
                         }
                     </button>
                     <ul class="dropdown-menu" aria-labelledby="actionmenubutton@(item.Id)">
-                        @if ((await _authService.AuthorizeAsync(User, PAPPermissions.Users.Edit)).Succeeded)
+                        @* a user that is not approved yet has no tenant: only the details with the approval dialog apply *@
+                        @if (item.IsApproved && (await _authService.AuthorizeAsync(User, PAPPermissions.Users.Edit)).Succeeded)
                         {
                             <li>
                                 <a class="dropdown-item" asp-action="Edit" asp-route-id="@item.Id">
@@ -145,7 +146,7 @@
                             </li>
                         }
                         @* <li><hr class="dropdown-divider"></li> *@
-                        @if (await _authService.AuthorizePermissionAsync(User, PAPPermissions.Users.AssignRoles))
+                        @if (item.IsApproved && await _authService.AuthorizePermissionAsync(User, PAPPermissions.Users.AssignRoles))
                         {
                             <li>
                                 <a class="dropdown-item" asp-controller="UserRoles" asp-action="Edit" asp-route-id="@item.Id">
@@ -153,7 +154,7 @@
                                 </a>
                             </li>
                         }
-                        @if ((await _authService.AuthorizeAsync(User, PAPPermissions.Users.AssignTenants)).Succeeded)
+                        @if (item.IsApproved && (await _authService.AuthorizeAsync(User, PAPPermissions.Users.AssignTenants)).Succeeded)
                         {
                             <li>
                                 <a class="dropdown-item" asp-controller="UserTenants" asp-action="Edit" asp-route-id="@item.Id">

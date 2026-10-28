@@ -472,8 +472,10 @@ namespace PAP.Web.Controllers
             if (person is null)
                 return Forbid();
 
+            // a coordinator may also be a committee member of the project
             var participants = project.CommitteeMembers.Concat([project.PrimaryCoordinator, project.SecondaryCoordinator])
                 .Where(p => p is not null)
+                .DistinctBy(p => p!.ID)
                 .ToDictionary(p => p!.ID, p => p!);
             if (ids!.Any(mentioned => !participants.ContainsKey(mentioned)))
                 return BadRequest();

@@ -28,6 +28,7 @@ namespace PAP.Web.Controllers
         UserManager userManager,
         TenantManager tenantManager,
         IStringLocalizer<Resources.ValidationErrorMessageResource> validationlocalizer,
+        IStringLocalizer<Resources.Resource> localizer,
         ILogger<UserTenantsController> logger) : BaseController<UserTenantsController>(logger)
     {
         private readonly TenantManager _tenantManager = tenantManager;
@@ -40,19 +41,19 @@ namespace PAP.Web.Controllers
         {
             if (string.IsNullOrWhiteSpace(id))
             {
-                return NotFound();
+                return UserNotFound();
             }
 
             var applicationUser = await _userManager.FindByIdAsync(id);
             if (applicationUser is null)
             {
-                return NotFound();
+                return UserNotFound();
             }
 
             var applicationUserTenant = await _tenantManager.GetByEmailAsync(applicationUser.Email);
             if (applicationUserTenant == null)
             {
-                return NotFound();
+                return UserNotFound();
             }
 
             var tenants = await _tenantManager.GetAllAsync();
@@ -86,13 +87,13 @@ namespace PAP.Web.Controllers
         {
             if (id != manageUserTenantViewModel.UserId)
             {
-                return NotFound();
+                return UserNotFound();
             }
 
             var applicationUser = await _userManager.FindByIdAsync(id);
             if (applicationUser == null)
             {
-                return NotFound();
+                return UserNotFound();
             }
 
             if (manageUserTenantViewModel.UserTenants.TrueForAll(t => !t.Selected))
@@ -158,6 +159,13 @@ namespace PAP.Web.Controllers
             }
 
             return RedirectToAction("Index", "Users");
+        }
+
+        // a user outside the own tenants is reported like a missing one, as a notification instead of a 404 page
+        private RedirectToActionResult UserNotFound()
+        {
+            this.AddNotification(localizer["MessageUserNotFound"], NotificationType.Warning);
+            return RedirectToAction(nameof(UsersController.Index), "Users");
         }
     }
 }

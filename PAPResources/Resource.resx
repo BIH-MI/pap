@@ -438,6 +438,9 @@
   <data name="MessageProjectNotFound" xml:space="preserve">
     <value>Projekt nicht gefunden.</value>
   </data>
+  <data name="MessageUserNotFound" xml:space="preserve">
+    <value>Der Benutzer wurde nicht gefunden oder ist für Sie nicht verfügbar.</value>
+  </data>
   <data name="MessageMaterialsCreated" xml:space="preserve">
     <value>Materialien erfolgreich hinzugefügt.</value>
   </data>

@@ -180,7 +180,7 @@
 
                                     <tr>
                                         <td>
-                                            <input type="hidden" asp-for="Tenants[@i].TenantId" />
+                                            <input type="hidden" asp-for="Tenants[i].TenantId" />
                                             <div class="form-check form-switch">
                                                 <input class="form-check-input tenant-toggle"
                                                        type="checkbox"
@@ -195,7 +195,7 @@
                                             </div>
                                         </td>
                                         <td>
-                                            <select asp-for="Tenants[@i].SelectedRoleIds"
+                                            <select asp-for="Tenants[i].SelectedRoleIds"
                                                     asp-items="Model.Tenants[@i].AvailableRoles"
                                                     multiple="multiple"
                                                     class="form-select select2-roles"

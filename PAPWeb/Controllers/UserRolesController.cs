@@ -34,6 +34,7 @@ namespace PAP.Web.Controllers
         IUserRoleTenantManager userRoleTenantManager,
         TenantManager tenantManager,
         RoleAssignmentPolicy roleAssignmentPolicy,
+        IStringLocalizer<Resource> localizer,
         ILogger<UserRolesController> logger) : BaseController<UserRolesController>(logger)
     {
         // GET: UserRoles/Edit/5
@@ -42,13 +43,13 @@ namespace PAP.Web.Controllers
         {
             if (id is null || userManager.Users is null || roleManager.Roles is null)
             {
-                return NotFound();
+                return UserNotFound();
             }
 
             var applicationUser = await userManager.FindByIdAsync(id);
             if (applicationUser is null)
             {
-                return NotFound();
+                return UserNotFound();
             }
 
             var tenants = await tenantManager.GetByEmailAsync(applicationUser.Email);
@@ -98,18 +99,17 @@ namespace PAP.Web.Controllers
         public async Task<IActionResult> Edit(
             string id,
             ManageUserRoleViewModel manageUserRoleViewModel,
-            [FromServices] IStringLocalizer<Resource> localizer,
             [FromServices] IAuthorizationService _authService)
         {
             if (id != manageUserRoleViewModel.UserId)
             {
-                return NotFound();
+                return UserNotFound();
             }
 
             var applicationUser = await userManager.FindByIdAsync(id);
             if (applicationUser == null)
             {
-                return NotFound();
+                return UserNotFound();
             }
 
             if (!await _authService.IsSystemAdminAsync(User))
@@ -178,6 +178,13 @@ namespace PAP.Web.Controllers
             this.AddNotification(localizer["MessageRolesAssigned"], NotificationType.Success);
 
             return RedirectToAction("Index", "Users");
+        }
+
+        // a user outside the own tenants is reported like a missing one, as a notification instead of a 404 page
+        private RedirectToActionResult UserNotFound()
+        {
+            this.AddNotification(localizer["MessageUserNotFound"], NotificationType.Warning);
+            return RedirectToAction(nameof(UsersController.Index), "Users");
         }
     }
 }

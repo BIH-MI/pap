@@ -159,6 +159,18 @@ namespace PAP.Web.Test.Integration
             Assert.True(fixture.Factory.Emails.SentTo(P.CoordinatorA2.Email).Count > before);
         }
 
+        [Fact]
+        public async Task CoordinatorWhoIsAlsoCommitteeMember_DoesNotBreakTheDiscussion()
+        {
+            var projectId = await PersonaSeeder.CreateProjectAsync(fixture.Factory.Services, $"Committee {Guid.NewGuid():N}", P.TenantA,
+                P.Requester.PersonId, ProjectStatus.InCommittee, P.CoordinatorA1.PersonId, P.CoordinatorA2.PersonId,
+                [P.CommitteeMemberA.PersonId, P.CoordinatorA2.PersonId]);
+            using var client = fixture.Factory.CreateClientFor(P.CommitteeMemberA.UserId);
+
+            Assert.Equal(HttpStatusCode.OK, (await CommentAsync(client, projectId)).StatusCode);
+            Assert.Equal(HttpStatusCode.OK, (await CommentAsync(client, projectId, P.CoordinatorA2.PersonId)).StatusCode);
+        }
+
         // ---- committee lists -----------------------------------------------------------------
 
         [Fact]
