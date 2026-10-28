@@ -33,6 +33,7 @@ using PAP.Web.Shared.Projects;
 using PAP.Web.Shared.Tenant;
 using PAP.Web.Shared.User;
 using System.Data;
+using System.Security.Claims;
 using System.Text.Json;
 
 namespace PAP.Web.Controllers
@@ -446,7 +447,8 @@ namespace PAP.Web.Controllers
             int id,
             CreateCommitteeCommentViewModel model,
             [FromServices] UserManager userManager,
-            [FromServices] IEmailService emailService)
+            [FromServices] IEmailService emailService,
+            [FromServices] PermissionManager permissionManager)
         {
             if (!ModelState.IsValid)
             {
@@ -462,8 +464,13 @@ namespace PAP.Web.Controllers
             if (project is null)
                 return NotFound();
 
-            // only the current coordinators and committee members of the project take part in the discussion
-            if ((!ProjectParticipation.IsCoordinator(project, User) && !ProjectParticipation.IsCommitteeMember(project, User))
+            // only the current coordinators and committee members of the project take part in the discussion: a committee
+            // member of the project must still be a committee member in the tenant, whatever other role he holds now
+            var currentCommittee = (await permissionManager.GetUsersWithAllPermissionsAsync(EligibilityProfiles.CommitteeMember, project.Tenant))
+                .Select(u => u.Id).ToHashSet();
+            var isCurrentCommitteeMember = ProjectParticipation.IsCommitteeMember(project, User)
+                && currentCommittee.Contains(User.FindFirstValue(ClaimTypes.NameIdentifier) ?? string.Empty);
+            if ((!ProjectParticipation.IsCoordinator(project, User) && !isCurrentCommitteeMember)
                 || !await _authService.AuthorizePermissionInTenantAsync(User, project.Tenant, PAPPermissions.Committee.Comment))
                 return Forbid();
 
@@ -480,9 +487,19 @@ namespace PAP.Web.Controllers
             if (ids!.Any(mentioned => !participants.ContainsKey(mentioned)))
                 return BadRequest();
 
+            // mails only to current participants: the assigned coordinators and the committee members who are still
+            // committee members in the tenant; former committee members of the project are skipped
+            var currentCoordinators = (await permissionManager.GetUsersWithAllPermissionsAsync(EligibilityProfiles.Coordinator, project.Tenant))
+                .Select(u => u.Id).ToHashSet();
             foreach (var mentioned in ids!.Distinct())
             {
-                await emailService.MentionedCommitteeAsync(project.Name, project.PublicID, person.FullName, participants[mentioned].Email);
+                var recipient = participants[mentioned];
+                var isCurrentCoordinator = (recipient.ID == project.PrimaryCoordinator?.ID || recipient.ID == project.SecondaryCoordinator?.ID)
+                    && currentCoordinators.Contains(recipient.PrincipalId ?? string.Empty);
+                var isCurrentMember = project.CommitteeMembers.Any(m => m?.ID == recipient.ID)
+                    && currentCommittee.Contains(recipient.PrincipalId ?? string.Empty);
+                if (isCurrentCoordinator || isCurrentMember)
+                    await emailService.MentionedCommitteeAsync(project.Name, project.PublicID, person.FullName, recipient.Email);
             }
 
             await _projectManager.AddCommitteeCommentAsync(id, person!.ID, model.Text);

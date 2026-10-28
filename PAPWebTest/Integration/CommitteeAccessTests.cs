@@ -171,6 +171,25 @@ namespace PAP.Web.Test.Integration
             Assert.Equal(HttpStatusCode.OK, (await CommentAsync(client, projectId, P.CoordinatorA2.PersonId)).StatusCode);
         }
 
+        [Fact]
+        public async Task FormerCommitteeMemberWithCoordinatorRole_NeitherCommentsNorGetsMentions()
+        {
+            // the committee role was replaced by the coordinator role; the project still lists him as committee member
+            var former = await PersonaSeeder.CreateTestUserAsync(fixture.Factory.Services, $"former-g-{Guid.NewGuid():N}@pap.test",
+                (PersonaSeeder.RoleCoordinator, P.TenantA));
+            var projectId = await PersonaSeeder.CreateProjectAsync(fixture.Factory.Services, $"Committee {Guid.NewGuid():N}", P.TenantA,
+                P.Requester.PersonId, ProjectStatus.InCommittee, P.CoordinatorA1.PersonId, P.CoordinatorA2.PersonId,
+                [P.CommitteeMemberA.PersonId, former.PersonId]);
+            using var formerClient = fixture.Factory.CreateClientFor(former.UserId);
+            using var memberClient = fixture.Factory.CreateClientFor(P.CommitteeMemberA.UserId);
+
+            Assert.Equal(HttpStatusCode.Forbidden, (await CommentAsync(formerClient, projectId)).StatusCode);
+
+            // the current committee member still writes; the mention of the former member sends no mail
+            Assert.Equal(HttpStatusCode.OK, (await CommentAsync(memberClient, projectId, former.PersonId)).StatusCode);
+            Assert.Empty(fixture.Factory.Emails.SentTo(former.Email));
+        }
+
         // ---- committee lists -----------------------------------------------------------------
 
         [Fact]
