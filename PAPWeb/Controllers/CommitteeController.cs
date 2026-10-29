@@ -226,8 +226,13 @@ namespace PAP.Web.Controllers
 
             if (userVote != null) userVote.VoteOptions = options;
             model.UserVote = project.Status != ProjectStatus.InCommittee ? null : userVote; // to prevent users edit a wrong status
-            model.CanComment = project.Status == ProjectStatus.InCommittee
-                && await CanCommentAsync(project, await GetCurrentCommitteeAsync(project.Tenant, permissionManager));
+            var currentCommittee = await GetCurrentCommitteeAsync(project.Tenant, permissionManager);
+            model.CanComment = project.Status == ProjectStatus.InCommittee && await CanCommentAsync(project, currentCommittee);
+            if (model.CanComment)
+                model.Mentionable = (await GetMentionableAsync(project, currentCommittee, permissionManager))
+                    .Where(p => p.ID != person.ID)
+                    .Select(p => new MentionViewModel(p.ID, $"{p.FirstName} {p.LastName}"))
+                    .ToList();
 
             return View(model);
         }
@@ -484,20 +489,10 @@ namespace PAP.Web.Controllers
             if (ids!.Any(mentioned => !participants.ContainsKey(mentioned)))
                 return BadRequest();
 
-            // mails only to current participants: the assigned coordinators and the committee members who are still
-            // committee members in the tenant; former committee members of the project are skipped
-            var currentCoordinators = (await permissionManager.GetUsersWithAllPermissionsAsync(EligibilityProfiles.Coordinator, project.Tenant))
-                .Select(u => u.Id).ToHashSet();
-            foreach (var mentioned in ids!.Distinct())
-            {
-                var recipient = participants[mentioned];
-                var isCurrentCoordinator = (recipient.ID == project.PrimaryCoordinator?.ID || recipient.ID == project.SecondaryCoordinator?.ID)
-                    && currentCoordinators.Contains(recipient.PrincipalId ?? string.Empty);
-                var isCurrentMember = project.CommitteeMembers.Any(m => m?.ID == recipient.ID)
-                    && currentCommittee.Contains(recipient.PrincipalId ?? string.Empty);
-                if (isCurrentCoordinator || isCurrentMember)
-                    await emailService.MentionedCommitteeAsync(project.Name, project.PublicID, person.FullName, recipient.Email);
-            }
+            // mails only to current participants; former committee members of the project are skipped
+            var mentionable = (await GetMentionableAsync(project, currentCommittee, permissionManager)).Select(p => p.ID).ToHashSet();
+            foreach (var mentioned in ids!.Distinct().Where(mentionable.Contains))
+                await emailService.MentionedCommitteeAsync(project.Name, project.PublicID, person.FullName, participants[mentioned].Email);
 
             await _projectManager.AddCommitteeCommentAsync(id, person!.ID, model.Text);
 
@@ -627,6 +622,20 @@ namespace PAP.Web.Controllers
         private static async Task<HashSet<string>> GetCurrentCommitteeAsync(string tenantId, PermissionManager permissionManager) =>
             (await permissionManager.GetUsersWithAllPermissionsAsync(EligibilityProfiles.CommitteeMember, tenantId))
                 .Select(u => u.Id).ToHashSet();
+
+        /// <summary>
+        /// Current participants of the discussion who can be mentioned: the assigned coordinators who are still coordinators
+        /// in the tenant and the committee members of the project who are still committee members there.
+        /// </summary>
+        private static async Task<List<Person>> GetMentionableAsync(Project project, HashSet<string> currentCommittee, PermissionManager permissionManager)
+        {
+            var currentCoordinators = (await permissionManager.GetUsersWithAllPermissionsAsync(EligibilityProfiles.Coordinator, project.Tenant))
+                .Select(u => u.Id).ToHashSet();
+            return project.Coordinators.Where(c => c is not null && currentCoordinators.Contains(c.PrincipalId ?? string.Empty))
+                .Concat(project.CommitteeMembers.Where(m => m is not null && currentCommittee.Contains(m.PrincipalId ?? string.Empty)))
+                .DistinctBy(p => p.ID)
+                .ToList();
+        }
 
         // only the current coordinators and committee members of the project take part in the discussion: a committee
         // member of the project must still be a committee member in the tenant, whatever other role he holds now

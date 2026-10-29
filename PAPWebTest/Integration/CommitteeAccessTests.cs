@@ -209,6 +209,35 @@ namespace PAP.Web.Test.Integration
             Assert.DoesNotContain(form, otherPage);
         }
 
+        [Fact]
+        public async Task MentionList_HoldsCurrentParticipantsWithoutTitle_NotFormerCommitteeMembers()
+        {
+            var former = await PersonaSeeder.CreateTestUserAsync(fixture.Factory.Services, $"former-g-{Guid.NewGuid():N}@pap.test",
+                (PersonaSeeder.RoleCoordinator, P.TenantA));
+            var professor = await PersonaSeeder.CreateTestUserAsync(fixture.Factory.Services, $"prof-g-{Guid.NewGuid():N}@pap.test",
+                (PersonaSeeder.RoleVoter, P.TenantA));
+            using (var scope = fixture.Factory.Services.CreateScope())
+            {
+                var pap = scope.ServiceProvider.GetRequiredService<PAPContext>();
+                pap.DisableTenantFilter = true;
+                var person = await pap.Persons.SingleAsync(p => p.ID == professor.PersonId);
+                person.AcademicTitle = AcademicTitle.Prof;
+                await pap.SaveChangesAsync();
+            }
+            var projectId = await PersonaSeeder.CreateProjectAsync(fixture.Factory.Services, $"Committee {Guid.NewGuid():N}", P.TenantA,
+                P.Requester.PersonId, ProjectStatus.InCommittee, P.CoordinatorA1.PersonId, P.CoordinatorA2.PersonId,
+                [professor.PersonId, former.PersonId]);
+            using var client = fixture.Factory.CreateClientFor(P.CoordinatorA1.UserId);
+
+            var page = await client.GetStringAsync($"/Committee/Details/{projectId}");
+
+            // the academic title is not part of the mentioned name
+            Assert.Matches($"\\{{\"PersonId\":{professor.PersonId},\"Name\":\"(?!Prof)[^\"]+\"}}", page);
+            Assert.Contains($"{{\"PersonId\":{P.CoordinatorA2.PersonId},", page);
+            Assert.DoesNotContain($"{{\"PersonId\":{former.PersonId},", page);
+            Assert.DoesNotContain($"{{\"PersonId\":{P.CoordinatorA1.PersonId},", page);
+        }
+
         // ---- committee lists -----------------------------------------------------------------
 
         [Fact]

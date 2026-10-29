@@ -201,58 +201,27 @@
 
     $(document).ready(function() {
 
-        var users = @(Html.Raw(JsonSerializer.Serialize(
-                Model.LastVotes.Select(u => new {
-                u.MemberPersonId,
-                u.CommitteeMember
-            }).ToList())))
+        // assigned coordinators and committee members, named without academic title
+        var users = @(Html.Raw(JsonSerializer.Serialize(Model.Mentionable)));
 
         $('#Text').suggest('@@', {
             data: users,
-                valueField: 'value',  
+            valueField: 'value',
             map: function(user) {
-                    
-                var cleanValue = user.CommitteeMember;
-
                 return {
-                    value: cleanValue,
-                    text: user.CommitteeMember
+                    value: user.Name,
+                    text: user.Name
                 };
             },
-            allowNoKeyword: true,
-            onselect: function(e, item) {
-                
-                var selectedUser = users.find(u =>
-                    u.CommitteeMember === item.value
-                );
-
-                if (!selectedUser) return;
-
-                var existingIds = $('#MentionedUserIds').val();
-                    var idArray = existingIds ? JSON.parse(existingIds) : [];
-
-                    if (!idArray.includes(selectedUser.MemberPersonId.toString())) {
-                        idArray.push(selectedUser.MemberPersonId);
-                }
-                    console.log(selectedUser);console.log(idArray);
-             
-                    $('#MentionedUserIds').val(JSON.stringify(idArray));
-                },
+            allowNoKeyword: true
         });
 
+        // a name counts as mentioned when it follows the at sign, whatever comes after it (punctuation, more words)
         function syncMentionedIdsFromText() {
             var text = $('#Text').val();
-            var mentionedIds = [];
-
-            var matches = text.match(/@@([^\s]+(?:\s[^\s]+)?)/g) || [];
-
-            matches.forEach(function(mention) {
-                var username = mention.substring(1); // ad entfernen
-                var user = users.find(u => u.CommitteeMember === username);
-                if (user && !mentionedIds.includes(user.MemberPersonId)) {
-                    mentionedIds.push(user.MemberPersonId);
-                }
-            });
+            var mentionedIds = users
+                .filter(u => text.includes('@@' + u.Name))
+                .map(u => u.PersonId);
 
             $('#MentionedUserIds').val(JSON.stringify(mentionedIds));
         }
