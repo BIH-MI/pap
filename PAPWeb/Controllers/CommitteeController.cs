@@ -205,6 +205,7 @@ namespace PAP.Web.Controllers
         public async Task<ActionResult> Details(
             int id,
             [FromServices] UserManager userManager,
+            [FromServices] PermissionManager permissionManager,
             string returnUrl = "")
         {
             if (string.IsNullOrEmpty(TempData["returnUrl"] as string))
@@ -225,6 +226,8 @@ namespace PAP.Web.Controllers
 
             if (userVote != null) userVote.VoteOptions = options;
             model.UserVote = project.Status != ProjectStatus.InCommittee ? null : userVote; // to prevent users edit a wrong status
+            model.CanComment = project.Status == ProjectStatus.InCommittee
+                && await CanCommentAsync(project, await GetCurrentCommitteeAsync(project.Tenant, permissionManager));
 
             return View(model);
         }
@@ -464,14 +467,8 @@ namespace PAP.Web.Controllers
             if (project is null)
                 return NotFound();
 
-            // only the current coordinators and committee members of the project take part in the discussion: a committee
-            // member of the project must still be a committee member in the tenant, whatever other role he holds now
-            var currentCommittee = (await permissionManager.GetUsersWithAllPermissionsAsync(EligibilityProfiles.CommitteeMember, project.Tenant))
-                .Select(u => u.Id).ToHashSet();
-            var isCurrentCommitteeMember = ProjectParticipation.IsCommitteeMember(project, User)
-                && currentCommittee.Contains(User.FindFirstValue(ClaimTypes.NameIdentifier) ?? string.Empty);
-            if ((!ProjectParticipation.IsCoordinator(project, User) && !isCurrentCommitteeMember)
-                || !await _authService.AuthorizePermissionInTenantAsync(User, project.Tenant, PAPPermissions.Committee.Comment))
+            var currentCommittee = await GetCurrentCommitteeAsync(project.Tenant, permissionManager);
+            if (!await CanCommentAsync(project, currentCommittee))
                 return Forbid();
 
             var user = await userManager.FindByEmailAsync(User.Identity!.Name!);
@@ -625,6 +622,19 @@ namespace PAP.Web.Controllers
         private async Task<bool> IsLabelManagerAsync(Project project) =>
             ProjectParticipation.IsCoordinator(project, User)
             && await _authService.AuthorizePermissionInTenantAsync(User, project.Tenant, PAPPermissions.Committee.ManageSubstitutes);
+
+        /// <summary>Users who are committee members (<see cref="EligibilityProfiles.CommitteeMember"/>) in the tenant now.</summary>
+        private static async Task<HashSet<string>> GetCurrentCommitteeAsync(string tenantId, PermissionManager permissionManager) =>
+            (await permissionManager.GetUsersWithAllPermissionsAsync(EligibilityProfiles.CommitteeMember, tenantId))
+                .Select(u => u.Id).ToHashSet();
+
+        // only the current coordinators and committee members of the project take part in the discussion: a committee
+        // member of the project must still be a committee member in the tenant, whatever other role he holds now
+        private async Task<bool> CanCommentAsync(Project project, HashSet<string> currentCommittee) =>
+            (ProjectParticipation.IsCoordinator(project, User)
+                || (ProjectParticipation.IsCommitteeMember(project, User)
+                    && currentCommittee.Contains(User.FindFirstValue(ClaimTypes.NameIdentifier) ?? string.Empty)))
+            && await _authService.AuthorizePermissionInTenantAsync(User, project.Tenant, PAPPermissions.Committee.Comment);
 
         /// <summary>Committee members must be eligible (<see cref="EligibilityProfiles.CommitteeMember"/>) in the tenant of the list or project.</summary>
         private async Task<bool> AreEligibleCommitteeMembersAsync(IEnumerable<int>? personIds, string tenantId, PermissionManager permissionManager)

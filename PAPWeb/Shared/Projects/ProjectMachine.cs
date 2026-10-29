@@ -75,7 +75,7 @@ namespace PAP.Web.Shared.Projects
             machine = new StateMachine<ProjectStatus, ProjectTriggers>(() => projectManager.Get(projectId)!.Status, s => { projectManager.SetStatus(projectId, s).Wait(); });
 
             machine.Configure(ProjectStatus.Draft)
-                .PermitIf(ProjectTriggers.BeginReview, ProjectStatus.Review, HasAnyRequests)
+                .PermitIf(ProjectTriggers.BeginReview, ProjectStatus.Review, HasRequiredRequests)
                 .OnEntryFromAsync(ProjectTriggers.ChangedNeeded, OnEntryFromChangeNeeded)
                 .OnEntryFromAsync(ProjectTriggers.Reopen, OnEntryFromReopened)
                 ;
@@ -281,10 +281,24 @@ namespace PAP.Web.Shared.Projects
 
         public bool InDraft() => machine.IsInState(ProjectStatus.Draft);
 
-        public bool HasAnyRequests()
+        /// <summary>
+        /// Requests needed for the submission: at least one request; a mixed request of a person (tenant BiobankDIZ)
+        /// needs a data request and a material or material list request. Imports of service principals contain only
+        /// a data request.
+        /// </summary>
+        public bool HasRequiredRequests()
         {
             var project = projectManager.Get(_projectId)!;
-            return project.DataRequests.Any() || project.MaterialRequests.Any() || project.MaterialListRequests.Any();
+            var hasData = project.DataRequests.Any();
+            var hasMaterial = project.MaterialRequests.Any() || project.MaterialListRequests.Any();
+            return IsMixedRequest() ? hasData && hasMaterial : hasData || hasMaterial;
+        }
+
+        public bool IsMixedRequest()
+        {
+            var project = projectManager.Get(_projectId)!;
+            return project.Requester.PrincipalType != Domain.Models.PAP.User.PrincipalType.ServicePrincipal
+                && tenantManager.GetByIdAsync(project.Tenant).Result?.Name == TenantManager.TENANT_BIODIZ;
         }
 
         public bool Reopened() => projectManager.Get(_projectId)!.Timeline.Any(t => t.Status == ProjectStatus.Completed);

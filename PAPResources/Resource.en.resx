@@ -987,6 +987,9 @@
   <data name="SubmitRequiresRequest" xml:space="preserve">
     <value>To submit this project, add at least one data, material, or material list request.</value>
   </data>
+  <data name="SubmitRequiresDataAndMaterialRequest" xml:space="preserve">
+    <value>To submit a mixed request, add at least one data request and at least one material or material list request.</value>
+  </data>
   <data name="ChangedNeeded" xml:space="preserve">
     <value>Request correction</value>
   </data>

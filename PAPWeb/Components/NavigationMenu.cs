@@ -76,8 +76,8 @@ namespace PAP.Web.Components
 
                 /** COORD **/
                 AllCommittees = (await projectManager.GetProjectsInCommitteeAsync([.. tenantIdsCoord])).Count,
-                // for coordinators, all projects except drafts, // for coordinators, all projects except drafts
-                AllProjects = projectManager.GetAllForTenantId(tenantIdsCoord).Where(p => p.Status != ProjectStatus.Draft).Count(),
+                // for coordinators, all projects except drafts of human requesters not assigned to them (F05)
+                AllProjects = projectManager.GetForCoordinatorList(user, tenantIdsCoord).Count(),
 
                 ActiveProjects = (await projectManager.GetProjectsForStatusAsync(ProjectStatus.Approved, tenantIds: [.. tenantIdsCoord])).Count,
                 RequestedProjects = (await projectManager.GetProjectsForStatusAsync(ProjectStatus.Review, tenantIds: [.. tenantIdsCoord])).Count,
@@ -86,7 +86,7 @@ namespace PAP.Web.Components
                 CompletedProjects = (await projectManager.GetProjectsForStatusAsync(ProjectStatus.Completed, tenantIds: [.. tenantIdsCoord])).Count,
                 RejectedProjects = (await projectManager.GetProjectsForStatusAsync(ProjectStatus.Rejected, tenantIds: [.. tenantIdsCoord])).Count,
 
-                AssignedProjects = person != null ? person.CoordinatedProjects.Count(p => p.Status != ProjectStatus.Draft) : 0,
+                AssignedProjects = person != null ? person.CoordinatedProjects.Count(p => tenantIdsCoord.Contains(p.Tenant)) : 0,
                 ExternalProjects = person != null ? (await projectManager.GetCoordinatedServicePrincipalProjectsAsync(user!, tenantIds: [.. tenantIdsCoord])).Count : 0,
                 AssignedVotesCoordinator = person != null ? (await projectManager.GetProjectsInCommitteeForCoordinatorAsync(person.ID, [.. tenantIdsCoord])).Count : 0,
 

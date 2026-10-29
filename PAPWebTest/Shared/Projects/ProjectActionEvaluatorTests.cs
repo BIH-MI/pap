@@ -15,11 +15,13 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.EntityFrameworkCore;
 using Moq;
 using PAP.Domain.DAL;
+using PAP.Domain.Models.Identity;
 using PAP.Domain.Models.PAP.Files;
 using PAP.Domain.Models.PAP.Request;
 using PAP.Domain.Models.PAP.User;
 using PAP.Web.Shared.Authorization;
 using PAP.Web.Shared.Projects;
+using PAP.Web.Shared.Tenant;
 using PAP.Web.Models.ViewModels.Project;
 
 namespace PAP.Web.Test.Shared.Projects
@@ -96,11 +98,16 @@ namespace PAP.Web.Test.Shared.Projects
         }
 
         [Theory]
-        [InlineData("none", false)]
-        [InlineData("data", true)]
-        [InlineData("material", true)]
-        [InlineData("material-list", true)]
-        public async Task Draft_CanOnlyBeSubmittedWithARequest(string requestType, bool expected)
+        [InlineData("Biobank", "none", false)]
+        [InlineData("Biobank", "data", true)]
+        [InlineData("Biobank", "material", true)]
+        [InlineData("Biobank", "material-list", true)]
+        // a mixed request needs a data request and a material or material list request
+        [InlineData("BiobankDIZ", "data", false)]
+        [InlineData("BiobankDIZ", "material", false)]
+        [InlineData("BiobankDIZ", "data+material", true)]
+        [InlineData("BiobankDIZ", "data+material-list", true)]
+        public async Task Draft_CanOnlyBeSubmittedWithTheRequiredRequests(string tenantName, string requestTypes, bool expected)
         {
             await using var context = new PAPContext(new DbContextOptionsBuilder<PAPContext>()
                 .UseInMemoryDatabase(Guid.NewGuid().ToString()).Options, null!);
@@ -114,6 +121,7 @@ namespace PAP.Web.Test.Shared.Projects
                 Requester = requester
             };
             context.Projects.Add(project);
+            foreach (var requestType in requestTypes.Split('+'))
             switch (requestType)
             {
                 case "data":
@@ -138,8 +146,13 @@ namespace PAP.Web.Test.Shared.Projects
             }
             await context.SaveChangesAsync();
 
+            var identity = new IdentityContext(new DbContextOptionsBuilder<IdentityContext>()
+                .UseInMemoryDatabase(Guid.NewGuid().ToString()).Options, null!) { DisableTenantFilter = true };
+            identity.Tenants.Add(new ApplicationTenant { Id = "tenant", Name = tenantName });
+            await identity.SaveChangesAsync();
+
             var manager = new ProjectManager(new ProjectStore(context));
-            var machine = new ProjectMachine(manager, null!, null!, null!, null!, null!, null!, null!);
+            var machine = new ProjectMachine(manager, null!, null!, null!, null!, new TenantManager(new TenantStore(identity)), null!, null!);
             Assert.True(machine.InitializeMachine(project.ID));
             Assert.Equal(expected, machine.IstriggerAllowed(ProjectMachine.ProjectTriggers.BeginReview));
             Assert.Equal(expected, machine.GetPermittedTriggers().Contains(ProjectMachine.ProjectTriggers.BeginReview));

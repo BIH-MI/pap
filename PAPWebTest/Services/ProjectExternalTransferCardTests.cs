@@ -190,9 +190,22 @@ namespace PAP.Web.Test.Services
         {
             var cards = CreateCards();
             project.Requester.PrincipalType = PrincipalType.ServicePrincipal;
+            // returned for correction after the submission
+            project.Timeline.Add(new ProjectTimeline { Status = ProjectStatus.Review, CreationDate = DateTimeOffset.UtcNow });
             project.Status = ProjectStatus.Draft;
             var card = await cards.GetAsync(project.ID, ProjectTransferTarget.RedCap, User("coord@example.test"));
             Assert.False(card!.CanRetry);
+        }
+
+        [Fact]
+        public async Task Cards_AreNotShownBeforeTheFirstSubmission()
+        {
+            var cards = CreateCards();
+            project.Status = ProjectStatus.Draft;
+            project.Timeline.Clear();
+
+            Assert.Empty(await cards.GetCardsAsync(project.ID, User("coord@example.test")));
+            redcap.As<IExternalRecordLookup>().Verify(x => x.RecordExistsAsync(It.IsAny<string>()), Times.Never);
         }
 
         [Fact]

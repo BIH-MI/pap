@@ -75,6 +75,7 @@ namespace PAP.Web.Models.Profiles
 
                 .ForMember(dest => dest.UserComment, opt => opt.MapFrom(project => project))
                 .ForMember(m => m.UserVote, opt => opt.Ignore())
+                .ForMember(m => m.CanComment, opt => opt.Ignore())
                 .AfterMap((src, dest, context) =>
                 {
                     dest.VotesCluster.ForEach(v => v.Value.ForEach(a => a.MemberPersonId = 0));

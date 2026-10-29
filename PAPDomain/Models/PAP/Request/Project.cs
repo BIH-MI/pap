@@ -67,6 +67,10 @@ namespace PAP.Domain.Models.PAP.Request
         [NotMapped]
         public bool Assigned => PrimaryCoordinator != null && SecondaryCoordinator != null;
 
+        /// <summary>Submitted at least once; a draft returned for correction remains submitted.</summary>
+        [NotMapped]
+        public bool WasSubmitted => Status != ProjectStatus.Draft || Timeline.Any(t => t.Status == ProjectStatus.Review);
+
         [NotMapped]
         public IEnumerable<Person> Coordinators => [PrimaryCoordinator!, SecondaryCoordinator!];
 

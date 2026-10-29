@@ -190,6 +190,25 @@ namespace PAP.Web.Test.Integration
             Assert.Empty(fixture.Factory.Emails.SentTo(former.Email));
         }
 
+        [Fact]
+        public async Task CommentForm_ForAssignedCoordinatorAndCommitteeMember_NotForOtherCoordinatorOfTheTenant()
+        {
+            var projectId = await CommitteeProjectAsync();
+            var other = await PersonaSeeder.CreateTestUserAsync(fixture.Factory.Services, $"other-k-{Guid.NewGuid():N}@pap.test",
+                (PersonaSeeder.RoleCoordinator, P.TenantA));
+            using var coordinator = fixture.Factory.CreateClientFor(P.CoordinatorA1.UserId);
+            using var member = fixture.Factory.CreateClientFor(P.CommitteeMemberA.UserId);
+            using var otherCoordinator = fixture.Factory.CreateClientFor(other.UserId);
+
+            const string form = "id=\"MentionedUserIds\"";
+            Assert.Contains(form, await coordinator.GetStringAsync($"/Committee/Details/{projectId}"));
+            Assert.Contains(form, await member.GetStringAsync($"/Committee/Details/{projectId}"));
+            // the other coordinator reads the discussion, but does not take part in it
+            var otherPage = await otherCoordinator.GetStringAsync($"/Committee/Details/{projectId}");
+            Assert.Contains("id=\"chatList\"", otherPage);
+            Assert.DoesNotContain(form, otherPage);
+        }
+
         // ---- committee lists -----------------------------------------------------------------
 
         [Fact]

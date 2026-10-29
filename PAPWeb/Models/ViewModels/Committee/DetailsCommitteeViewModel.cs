@@ -33,5 +33,8 @@ namespace PAP.Web.Models.ViewModels.Committee
         public CreateVoteViewModel? UserVote { get; set; }
 
         public CreateCommitteeCommentViewModel? UserComment { get; set; }
+
+        /// <summary>Assigned coordinator or current committee member who may write in the committee discussion.</summary>
+        public bool CanComment { get; set; }
     }
 }

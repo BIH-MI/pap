@@ -5740,6 +5740,15 @@ namespace PAP.Resources {
         }
         
         /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Zum Einreichen einer Mischanfrage müssen mindestens eine Datenanfrage und mindestens eine Material- oder Materiallistenanfrage angelegt sein. ähnelt.
+        /// </summary>
+        public static string SubmitRequiresDataAndMaterialRequest {
+            get {
+                return ResourceManager.GetString("SubmitRequiresDataAndMaterialRequest", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Zum Einreichen muss mindestens eine Daten-, Material- oder Materiallistenanfrage angelegt sein. ähnelt.
         /// </summary>
         public static string SubmitRequiresRequest {

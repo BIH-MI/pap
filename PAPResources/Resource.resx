@@ -1005,6 +1005,9 @@
   <data name="SubmitRequiresRequest" xml:space="preserve">
     <value>Zum Einreichen muss mindestens eine Daten-, Material- oder Materiallistenanfrage angelegt sein.</value>
   </data>
+  <data name="SubmitRequiresDataAndMaterialRequest" xml:space="preserve">
+    <value>Zum Einreichen einer Mischanfrage müssen mindestens eine Datenanfrage und mindestens eine Material- oder Materiallistenanfrage angelegt sein.</value>
+  </data>
   <data name="ChangedNeeded" xml:space="preserve">
     <value>Korrektur anfordern</value>
   </data>

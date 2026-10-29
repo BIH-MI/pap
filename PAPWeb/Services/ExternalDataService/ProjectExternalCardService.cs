@@ -70,6 +70,9 @@ namespace PAP.Web.Services.ExternalDataService
             var project = await projects.GetAsync(projectId);
             if (project is null || string.IsNullOrWhiteSpace(user.Identity?.Name) || !availability.IsEnabled(target))
                 return null;
+            // REDCap and GitLab take part only from the first submission on; a draft never shows a transfer
+            if (!project.WasSubmitted)
+                return null;
             if (!await CanViewAsync(project, user))
                 return null;
             var canManage = await CanManageAsync(project, user);

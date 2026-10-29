@@ -109,6 +109,17 @@ namespace PAP.Web.Shared.Projects
             return Store.GetAll().Where(p => tenantIds.Contains(p.Tenant));
         }
 
+        /// <summary>
+        /// Projects of the tenants in the coordinators' list (F05): no drafts of human requesters, except the drafts the
+        /// coordinator is assigned to (returned for correction). Drafts of service principals are always listed, because
+        /// only coordinators correct them.
+        /// </summary>
+        public IQueryable<Project> GetForCoordinatorList(ApplicationUser user, IEnumerable<string> tenantIds) =>
+            GetAllForTenantId(tenantIds).Where(p => p.Status != ProjectStatus.Draft
+                || p.Requester.PrincipalType == UserModels.PrincipalType.ServicePrincipal
+                || (p.PrimaryCoordinator != null && p.PrimaryCoordinator.PrincipalId == user.Id)
+                || (p.SecondaryCoordinator != null && p.SecondaryCoordinator.PrincipalId == user.Id));
+
         public Task<Project> UpdateAsync(Project project)
         {
             var dbProject = Get(project.ID);

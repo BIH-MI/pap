@@ -224,15 +224,19 @@ namespace PAP.Web.Controllers
             {
                 List<string> tenantIdsCoord = User!.GetTenantsWithAnyPermission(PAPPermissions.Projects.ListTenant);
 
-                // coordinator: all projects of the tenant without drafts (F05)
+                // coordinator: all projects of the tenant; drafts only of service principals or assigned to him (F05)
                 switch (filter)
                 {
                     case ProjectViewFilter.All:
                     case ProjectViewFilter.None:
-                        rawProjects = await projectManager.GetProjectsForStatusAsync(status, tenantIds: [.. tenantIdsCoord], excluded: ProjectStatus.Draft);
+                        var listed = projectManager.GetForCoordinatorList(currentUser!, tenantIdsCoord);
+                        if (status != ProjectStatus.Unknown)
+                            listed = listed.Where(p => p.Status == status);
+                        rawProjects = await listed.ToListAsync();
                         break;
                     case ProjectViewFilter.Assigned:
-                        rawProjects = await projectManager.GetCoordinatedForStatusAsync(currentUser!, ProjectStatus.Unknown, tenantIds: [.. tenantIdsCoord], ProjectStatus.Draft);
+                        // includes his drafts returned for correction
+                        rawProjects = await projectManager.GetCoordinatedForStatusAsync(currentUser!, ProjectStatus.Unknown, tenantIds: [.. tenantIdsCoord]);
                         break;
                     case ProjectViewFilter.UnAssigned:
                         rawProjects = await projectManager.GetNotCoordinated(tenantIds: [.. tenantIdsCoord], excluded: ProjectStatus.Draft).ToListAsync();
