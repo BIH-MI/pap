@@ -951,6 +951,9 @@
   <data name="RoleEdited" xml:space="preserve">
     <value>Role successfully edited.</value>
   </data>
+  <data name="TenantEdited" xml:space="preserve">
+    <value>Tenant successfully edited.</value>
+  </data>
   <data name="TenantCreated" xml:space="preserve">
     <value>Tenant created.</value>
   </data>

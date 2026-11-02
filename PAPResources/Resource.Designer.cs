@@ -5956,6 +5956,15 @@ namespace PAP.Resources {
         }
         
         /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Der Mandant wurde erfolgreich bearbeitet. ähnelt.
+        /// </summary>
+        public static string TenantEdited {
+            get {
+                return ResourceManager.GetString("TenantEdited", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Mandantenverwaltung ähnelt.
         /// </summary>
         public static string TenantManagement {

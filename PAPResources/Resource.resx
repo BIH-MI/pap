@@ -969,6 +969,9 @@
   <data name="RoleEdited" xml:space="preserve">
     <value>Die Rolle wurde erfolgreich bearbeitet.</value>
   </data>
+  <data name="TenantEdited" xml:space="preserve">
+    <value>Der Mandant wurde erfolgreich bearbeitet.</value>
+  </data>
   <data name="TenantCreated" xml:space="preserve">
     <value>Der Mandant wurde erfolgreich hinzugefügt.</value>
   </data>

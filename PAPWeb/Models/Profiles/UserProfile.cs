@@ -90,7 +90,14 @@ namespace PAP.Web.Models.Profiles
 
             CreateMap<ApplicationRole, EditRoleViewModel>().ReverseMap();
 
-            CreateMap<ApplicationTenant, EditTenantViewModel>().ReverseMap();
+            CreateMap<ApplicationTenant, EditTenantViewModel>();
+            // only the description is editable; the name identifies the tenant in the code
+            CreateMap<EditTenantViewModel, ApplicationTenant>()
+                .ForMember(t => t.Id, opt => opt.Ignore())
+                .ForMember(t => t.Name, opt => opt.Ignore())
+                .ForMember(t => t.UserRoleTenants, opt => opt.Ignore())
+                .ForMember(t => t.ServicePrincipalRoleTenants, opt => opt.Ignore())
+                .ForMember(t => t.Description, opt => opt.MapFrom(m => string.IsNullOrWhiteSpace(m.Description) ? null : m.Description.Trim()));
         }
     }
 }

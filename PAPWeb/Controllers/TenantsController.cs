@@ -13,7 +13,6 @@
 using Microsoft.AspNetCore.Authorization;
 using AutoMapper;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Localization;
 using PAP.Domain.Models.Identity;
 using PAP.Resources;
@@ -100,23 +99,16 @@ namespace PAP.Web.Controllers
                 return NotFound();
             }
 
-            if (ModelState.IsValid)
+            if (!ModelState.IsValid)
             {
-                try
-                {
-                    await tenantManager.UpdateAsync(mapper.Map(editTenantViewModel, applicationTenant));
-                }
-                catch (DbUpdateConcurrencyException ex)
-                {
-                    throw new DbUpdateConcurrencyException(ex.Message, ex.InnerException);
-                }
-
-                this.AddNotification(localizer["RoleEdited"], NotificationType.Success);
-
-                return RedirectToAction(nameof(Index));
+                editTenantViewModel.Name = applicationTenant.Name;
+                return View(editTenantViewModel);
             }
 
-            return View(editTenantViewModel);
+            await tenantManager.UpdateAsync(mapper.Map(editTenantViewModel, applicationTenant));
+            this.AddNotification(localizer["TenantEdited"], NotificationType.Success);
+
+            return RedirectToAction(nameof(Index));
         }
     }
 }

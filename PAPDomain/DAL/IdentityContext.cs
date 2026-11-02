@@ -270,6 +270,7 @@ namespace PAP.Domain.DAL
             builder.Entity<ApplicationTenant>(entity =>
             {
                 entity.ToTable("Tenant");
+                entity.Property(t => t.Description).HasMaxLength(ApplicationTenant.DescriptionMaxLength);
             });
             builder.Entity<ServicePrincipal>(entity =>
             {
