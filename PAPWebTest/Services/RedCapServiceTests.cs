@@ -35,7 +35,6 @@ namespace PAP.Web.Test.Services
                 ["ExternalServices:GitLab:BaseUrl"] = "https://gitlab.example.com/api/v4",
                 ["ExternalServices:GitLab:AccessToken"] = "fake-token",
                 ["ExternalServices:GitLab:PathSegment"] = "projects",
-                ["ExternalServices:GitLab:TemplateFilePath"] = ".gitlab/.issue_templates/master.md",
                 ["ExternalServices:GitLab:NameSpace:ProjectId"] = "3575",
                 ["ExternalServices:GitLab:NameSpace:Name"] = "biobank",
 

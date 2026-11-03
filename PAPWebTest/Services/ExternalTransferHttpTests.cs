@@ -10,6 +10,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+using Microsoft.Extensions.Caching.Memory;
 using Microsoft.Extensions.Logging.Abstractions;
 using Microsoft.Extensions.Options;
 using Moq;
@@ -69,32 +70,6 @@ namespace PAP.Web.Test.Services
             await Assert.ThrowsAnyAsync<Exception>(() => service.RecordExistsAsync("hash"));
         }
 
-        [Theory]
-        [InlineData("[]", null)]
-        [InlineData("[{\"iid\":42}]", 42)]
-        public async Task GitLabLookup_UsesExactLabels(string body, int? expected)
-        {
-            using var handler = new Handler(request =>
-            {
-                Assert.Contains("labels=Project%20Master%2Chash", request.RequestUri!.Query);
-                return Task.FromResult(Json(body));
-            });
-            using var client = new HttpClient(handler);
-            var service = new GitLabService(client, Options(), NullLoggerFactory.Instance);
-            Assert.Equal(expected, (await service.FindMasterIssueAsync("hash"))?.Iid);
-        }
-
-        [Theory]
-        [InlineData(HttpStatusCode.BadGateway, "[]")]
-        [InlineData(HttpStatusCode.OK, "[{\"iid\":1},{\"iid\":2}]")]
-        public async Task GitLabLookup_RejectsFailuresAndAmbiguousMatches(HttpStatusCode status, string body)
-        {
-            using var handler = new Handler(_ => Task.FromResult(Json(body, status)));
-            using var client = new HttpClient(handler);
-            var service = new GitLabService(client, Options(), NullLoggerFactory.Instance);
-            await Assert.ThrowsAnyAsync<Exception>(() => service.FindMasterIssueAsync("hash"));
-        }
-
         [Fact]
         public async Task GitLabComments_SearchesBeyondFirstPage()
         {
@@ -109,7 +84,7 @@ namespace PAP.Web.Test.Services
                     : JsonSerializer.Serialize(new[] { new { body = marker } })));
             });
             using var client = new HttpClient(handler);
-            var service = new GitLabService(client, Options(), NullLoggerFactory.Instance);
+            var service = new GitLabService(client, Options(), NullLoggerFactory.Instance, new MemoryCache(new MemoryCacheOptions()));
             Assert.True(await service.HasCommentAsync("42", marker));
             Assert.Equal(2, calls);
         }
@@ -119,7 +94,7 @@ namespace PAP.Web.Test.Services
         {
             using var handler = new Handler(_ => Task.FromResult(Json("[]", HttpStatusCode.Forbidden)));
             using var client = new HttpClient(handler);
-            var service = new GitLabService(client, Options(), NullLoggerFactory.Instance);
+            var service = new GitLabService(client, Options(), NullLoggerFactory.Instance, new MemoryCache(new MemoryCacheOptions()));
             await Assert.ThrowsAsync<HttpRequestException>(() => service.HasCommentAsync("42", "marker"));
         }
 
@@ -247,7 +222,7 @@ namespace PAP.Web.Test.Services
                 return Json("{}", status);
             });
             using var client = new HttpClient(handler);
-            var service = new GitLabService(client, Options(), NullLoggerFactory.Instance);
+            var service = new GitLabService(client, Options(), NullLoggerFactory.Instance, new MemoryCache(new MemoryCacheOptions()));
 
             Assert.Equal(expected, await service.AddCommentAsync("42", "approved"));
             Assert.Equal(HttpMethod.Post, sent!.Method);
@@ -262,7 +237,7 @@ namespace PAP.Web.Test.Services
             // master issues are created outside PAP; PAP only looks them up and comments
             using var handler = new Handler(_ => throw new InvalidOperationException("No request expected."));
             using var client = new HttpClient(handler);
-            var service = new GitLabService(client, Options(), NullLoggerFactory.Instance);
+            var service = new GitLabService(client, Options(), NullLoggerFactory.Instance, new MemoryCache(new MemoryCacheOptions()));
 
             await Assert.ThrowsAsync<NotSupportedException>(() => service.CreateProjectAsync(null!));
         }

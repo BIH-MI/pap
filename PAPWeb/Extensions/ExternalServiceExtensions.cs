@@ -42,6 +42,8 @@ namespace PAP.Web.Extensions
 
             if (gitLabConfigured && redCapConfigured)
             {
+                // Master issue numbers and written notes are cached (GitLabService).
+                services.AddMemoryCache();
                 services.AddHttpClient<IExternalService<ProjectTemplate, UpdateIssueModel, GitLabIssue>, GitLabService>();
             }
             else

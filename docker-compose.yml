@@ -139,7 +139,8 @@ services:
       - ExternalServices__GitLab__BaseUrl=${EXTERNALSERVICESGITLABBASEURL:-}
       - ExternalServices__GitLab__AccessToken=${EXTERNALSERVICESGITLABACCESSTOKEN:-}
       - ExternalServices__GitLab__PathSegment=${EXTERNALSERVICESGITLABPATHSEGMENT:-}
-      - ExternalServices__GitLab__TemplateFilePath=${EXTERNALSERVICESGITLABTEMPLATEFILEPATH:-}
+      - ExternalServices__GitLab__MasterIssueLabel=${EXTERNALSERVICESGITLABMASTERISSUELABEL:-}
+      - ExternalServices__GitLab__MasterIssueTitlePrefix=${EXTERNALSERVICESGITLABMASTERISSUETITLEPREFIX:-}
       - ExternalServices__GitLab__NameSpace__ProjectId=${EXTERNALSERVICESGITLABNAMESPACEPROJECTID:-}
       - ExternalServices__GitLab__NameSpace__Name=${EXTERNALSERVICESGITLABNAMESPACENAME:-}
 
