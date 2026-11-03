@@ -222,7 +222,7 @@ namespace PAP.Web.Shared.Projects
             var p = await projectManager.GetAsync(_projectId);
 
             // inform committee if exists
-            if (p!.Timeline.ToList()[p.Timeline.Count - 1].Status == ProjectStatus.InCommittee)
+            if (p!.LatestTimelineEntry?.Status == ProjectStatus.InCommittee)
             {
                 foreach (var person in p.CommitteeMembers)
                 {

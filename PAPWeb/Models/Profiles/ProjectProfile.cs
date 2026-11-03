@@ -195,7 +195,7 @@ namespace PAP.Web.Models.Profiles
 
             CreateMap<Project, InDepthProjectViewModel>()
                 .ForMember(dest => dest.Actions, opt => opt.Ignore())
-                .ForMember(dest => dest.LastStatusChangeDate, opt => opt.MapFrom(src => src.Timeline.Count != 0 ? src.Timeline.Last().CreationDate : src.DateCreated))
+                .ForMember(dest => dest.LastStatusChangeDate, opt => opt.MapFrom(src => src.LatestTimelineEntry != null ? src.LatestTimelineEntry.CreationDate : src.DateCreated))
                 .ForMember(dest => dest.DescriptionFiles, opt => opt.MapFrom(
                         src => src.Files.Where(x => x.FileType == FileType.ProjectDescription))) // => IEnumerable<FileViewModel>
                 .ForMember(dest => dest.EthicsCommitteeFiles, opt => opt.MapFrom(

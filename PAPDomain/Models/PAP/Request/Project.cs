@@ -46,8 +46,18 @@ namespace PAP.Domain.Models.PAP.Request
         public string? InternalComment { get; set; }
         public DateTimeOffset? VoteDeadline { get; set; }
 
+        /// <summary>
+        /// Most recent timeline entry. The database returns the timeline unordered, so the order is
+        /// always taken from the creation date (ties by ID).
+        /// </summary>
         [NotMapped]
-        public DateTimeOffset? DateInCommittee => Timeline.LastOrDefault(x => x.Status == ProjectStatus.InCommittee)?.CreationDate;
+        public ProjectTimeline? LatestTimelineEntry => Timeline
+            .OrderByDescending(x => x.CreationDate).ThenByDescending(x => x.ID).FirstOrDefault();
+
+        [NotMapped]
+        public DateTimeOffset? DateInCommittee => Timeline
+            .Where(x => x.Status == ProjectStatus.InCommittee)
+            .Select(x => (DateTimeOffset?)x.CreationDate).Max();
 
         [NotMapped]
         public bool? Approved => Status switch
