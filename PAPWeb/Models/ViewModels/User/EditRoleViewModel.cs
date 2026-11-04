@@ -17,5 +17,8 @@ namespace PAP.Web.Models.ViewModels.User
         public string Id { get; set; }
         public string Name { get; set; }
         public string Description { get; set; }
+
+        /// <summary>Who may assign the role (system administrators only).</summary>
+        public PAP.Domain.Models.Identity.RoleAssignmentLevel AssignmentLevel { get; set; }
     }
 }

@@ -114,23 +114,22 @@
                 var itemId = id.substring(1, id.length);
 
                 $.ajax({
-                    beforeSend: function (xhr) {
-                            xhr.setRequestHeader("X-CSRF-TOKEN-HEADERNAME",
-                            $('input:hidden[name="AntiforgeryFieldname"]').val());
+                    type: 'POST',
+                    url: '@Url.Action("DeleteProject")/' + itemId,
+                    headers: {
+                        "X-CSRF-TOKEN-HEADERNAME": $('input:hidden[name="AntiforgeryFieldname"]').val()
                     },
                     xhrFields: {
                         withCredentials: true
-                    },
-                    async: true,
-                });
-
-                $.get('@Url.Action("DeleteProject")/' + itemId)
+                    }
+                })
                     .done(function (data) {
                         if(data) {
                             $('#datatable').DataTable().row('#' + id).remove().draw(false);
                         }
                         placeholderElement.closest(".modal").modal('hide');
                     }).fail(function (data) {
+                        if ($.fn.papIsHandledAjaxError(data)) return; // message by the central handler (site.js)
                         $.fn.Inform('@Localizer["Error"]', 'Error retrieving new row!' + data.responseText, "warning");
                     });
             });

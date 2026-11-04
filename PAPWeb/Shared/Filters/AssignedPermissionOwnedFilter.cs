@@ -74,17 +74,8 @@ namespace PAP.Web.Shared.Filters
                 return;
             }
 
-            static bool EqEmail(string? a, string b) => !string.IsNullOrWhiteSpace(a) && string.Equals(a, b, StringComparison.OrdinalIgnoreCase);
-
-            var hasVoted = project.Votes?.Any(v => EqEmail(v?.Person?.Email, username)) == true;
-            var isRequester = EqEmail(project.Requester?.Email, username);
-            var isPrimary = EqEmail(project.PrimaryCoordinator?.Email, username);
-            var isSecondary = EqEmail(project.SecondaryCoordinator?.Email, username);
-            var isCommitteeMember = project.CommitteeMembers?.Any(m => EqEmail(m?.Email, username)) == true;
-
-            var hasPermission = await _authService.AuthorizePermissionsAsync(context.HttpContext.User!, project.Tenant, _permissions);
-
-            var authorized = isCommitteeMember || hasVoted || isRequester || isPrimary || isSecondary || hasPermission;
+            var authorized = ProjectParticipation.IsParticipant(project, context.HttpContext.User!)
+                || await _authService.AuthorizePermissionInTenantAsync(context.HttpContext.User!, project.Tenant, _permissions);
 
             if (!authorized)
             {

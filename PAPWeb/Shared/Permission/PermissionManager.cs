@@ -93,6 +93,11 @@ namespace PAP.Web.Shared.Permission
             return await Store.GetUsersForPermission(permission, tenantId);
         }
 
+        public async Task<IList<ApplicationUser>> GetUsersWithAllPermissionsAsync(IReadOnlyCollection<string> permissions, string tenantId)
+        {
+            return await Store.GetUsersWithAllPermissionsAsync(permissions, tenantId);
+        }
+
         public async Task<bool> UserHasPermissionAsync(string userId, string permission, string tenantId = null)
         {
             return await Store.UserHasPermissionAsync(userId, permission, tenantId);

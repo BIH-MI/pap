@@ -7,6 +7,7 @@
 - [Project Structure](#project-structure)
 - [Configuration](#configuration)
 - [Certificate Preparation](#certificate-preparation)
+- [Worker Admin API (mutual TLS)](#worker-admin-api-mutual-tls)
 - [Branding System (Optional)](#branding-system-optional)
 - [AppSettings Configuration](#appsettings-configuration)
 - [Docker Compose Configuration](#docker-compose-configuration)
@@ -99,6 +100,59 @@ openssl ecparam -name secp384r1 -genkey -noout -out private.key
 openssl req -x509 -new -key private.key -out certificate.crt -days 365 -sha384
 openssl pkcs12 -export -out certificate.pfx -inkey private.key -in certificate.crt -passout pass:YourPassword
 ```
+
+## Worker Admin API (mutual TLS)
+
+The worker can be paused, resumed and queried by system administrators on the page
+*Administration → Worker control* in PAPWeb. The worker accepts these calls only from PAPWeb:
+its admin API listens on port 8443 inside the Docker network (no published port) and requires a
+client certificate issued by your internal CA whose SHA-256 fingerprint is on an allow list.
+Without configuration the admin API and the page are disabled.
+
+Create the certificates once (keep `ca.key` offline or in your secret store):
+
+```bash
+# 1. internal CA
+openssl ecparam -name prime256v1 -genkey -noout -out ca.key
+openssl req -x509 -new -key ca.key -sha256 -days 3650 -subj "/CN=PAP internal CA" \
+  -addext "basicConstraints=critical,CA:TRUE" -addext "keyUsage=critical,keyCertSign,cRLSign" -out ca.crt
+
+# 2. server certificate of the worker (SAN = host name PAPWeb uses: papworker)
+openssl ecparam -name prime256v1 -genkey -noout -out worker.key
+openssl req -new -key worker.key -subj "/CN=papworker" -out worker.csr
+openssl x509 -req -in worker.csr -CA ca.crt -CAkey ca.key -CAcreateserial -sha256 -days 825 -out worker.crt \
+  -extfile <(printf "subjectAltName=DNS:papworker\nextendedKeyUsage=serverAuth\nkeyUsage=critical,digitalSignature")
+openssl pkcs12 -export -out worker.pfx -inkey worker.key -in worker.crt -passout pass:YourWorkerPassword
+
+# 3. client certificate of PAPWeb
+openssl ecparam -name prime256v1 -genkey -noout -out papweb.key
+openssl req -new -key papweb.key -subj "/CN=pap2" -out papweb.csr
+openssl x509 -req -in papweb.csr -CA ca.crt -CAkey ca.key -CAcreateserial -sha256 -days 825 -out papweb.crt \
+  -extfile <(printf "extendedKeyUsage=clientAuth\nkeyUsage=critical,digitalSignature")
+openssl pkcs12 -export -out papweb.pfx -inkey papweb.key -in papweb.crt -passout pass:YourPapWebPassword
+
+# 4. fingerprint of the PAPWeb client certificate for the worker's allow list
+openssl x509 -in papweb.crt -noout -fingerprint -sha256
+```
+
+Copy `ca.crt`, `worker.pfx` and `papweb.pfx` into `WORKER_CERTFOLDER` (default `./certs/worker`) and set:
+
+```env
+WORKER_SERVER_CERT=/worker-certs/worker.pfx
+WORKER_SERVER_CERTPWD=YourWorkerPassword
+WORKER_CLIENT_CA=/worker-certs/ca.crt
+WORKER_CLIENT_THUMBPRINT=<fingerprint from step 4>
+WORKER_ADMIN_URL=https://papworker:8443
+WORKER_CLIENT_CERT=/worker-certs/papweb.pfx
+WORKER_CLIENT_CERTPWD=YourPapWebPassword
+WORKER_SERVER_CA=/worker-certs/ca.crt
+```
+
+**Rotation:** issue a new PAPWeb client certificate, add its fingerprint to the allow list
+(`AdminApi__AllowedClientThumbprints__1`), deploy, switch PAPWeb to the new certificate, then remove
+the old fingerprint. The page additionally requires the system administrator flag and the
+permissions `Operations.View` (status) and `Operations.Control` (pause/resume); every control action
+is logged with the user id.
 
 ## Branding System (Optional)
 
@@ -213,6 +267,7 @@ Example folder structure:
 - `EMAILHOST`, `EMAILFROM`, `EMAILPORT`
 - `LDAPSERVER`, `LDAPPORT`, `LDAPSEARCHBASE`
 - `ORGANISATION`, `STDROLE`
+- `WORKER_*` (worker admin API, see [Worker Admin API (mutual TLS)](#worker-admin-api-mutual-tls))
 
 ### Starting the Application
 

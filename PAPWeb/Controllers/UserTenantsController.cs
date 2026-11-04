@@ -18,6 +18,7 @@ using PAP.Web.Extensions;
 using PAP.Web.Models.ViewModels.Tenant;
 using PAP.Web.Shared.Authorization;
 using PAP.Web.Shared.Common;
+using PAP.Web.Shared.Role;
 using PAP.Web.Shared.Tenant;
 using PAP.Web.Shared.User;
 
@@ -27,6 +28,7 @@ namespace PAP.Web.Controllers
         UserManager userManager,
         TenantManager tenantManager,
         IStringLocalizer<Resources.ValidationErrorMessageResource> validationlocalizer,
+        IStringLocalizer<Resources.Resource> localizer,
         ILogger<UserTenantsController> logger) : BaseController<UserTenantsController>(logger)
     {
         private readonly TenantManager _tenantManager = tenantManager;
@@ -34,24 +36,24 @@ namespace PAP.Web.Controllers
         private readonly IStringLocalizer<Resources.ValidationErrorMessageResource> _validationlocalizer = validationlocalizer;
 
         // GET: UserTenant/Edit/5
-        [Permission(PAPPermissions.UpdateTenants, PAPPermissions.UpdateAllTenants)]
+        [Permission(PAPPermissions.Users.AssignTenants)]
         public async Task<IActionResult> Edit(string id, [FromServices] IAuthorizationService _authService)
         {
             if (string.IsNullOrWhiteSpace(id))
             {
-                return NotFound();
+                return UserNotFound();
             }
 
             var applicationUser = await _userManager.FindByIdAsync(id);
             if (applicationUser is null)
             {
-                return NotFound();
+                return UserNotFound();
             }
 
             var applicationUserTenant = await _tenantManager.GetByEmailAsync(applicationUser.Email);
             if (applicationUserTenant == null)
             {
-                return NotFound();
+                return UserNotFound();
             }
 
             var tenants = await _tenantManager.GetAllAsync();
@@ -63,9 +65,9 @@ namespace PAP.Web.Controllers
                 new UserTenantsViewModel() { TenantName = r.Name, Selected = applicationUserTenant.Exists(ur => ur.Name == r.Name) })],
             };
 
-            if (!await _authService.AuthorizePermissionAsync(User, PAPPermissions.UpdateAllTenants))
+            if (!await _authService.IsSystemAdminAsync(User))
             {
-                var tenantsCurrentUser = User.GetTenantsWithAnyPermission(PAPPermissions.UpdateTenants).Select(t => _tenantManager.GetByIdAsync(t).Result?.Name).ToList();
+                var tenantsCurrentUser = User.GetTenantsWithAnyPermission(PAPPermissions.Users.AssignTenants).Select(t => _tenantManager.GetByIdAsync(t).Result?.Name).ToList();
                 model.UserTenants = [.. model.UserTenants.Where(t => tenantsCurrentUser.Contains(t.TenantName))];
             }
 
@@ -74,21 +76,24 @@ namespace PAP.Web.Controllers
 
         // POST: UserTenant/Edit/5
         [HttpPost]
-        [Permission(PAPPermissions.UpdateTenants, PAPPermissions.UpdateAllTenants)]
+        [Permission(PAPPermissions.Users.AssignTenants)]
         public async Task<IActionResult> Edit(string id,
             ManageUserTenantViewModel manageUserTenantViewModel,
             [FromServices] IConfiguration configuration,
-            [FromServices] IAuthorizationService _authService)
+            [FromServices] IAuthorizationService _authService,
+            [FromServices] RoleAssignmentPolicy roleAssignmentPolicy,
+            [FromServices] RoleManager roleManager,
+            [FromServices] IUserRoleTenantManager userRoleTenantManager)
         {
             if (id != manageUserTenantViewModel.UserId)
             {
-                return NotFound();
+                return UserNotFound();
             }
 
             var applicationUser = await _userManager.FindByIdAsync(id);
             if (applicationUser == null)
             {
-                return NotFound();
+                return UserNotFound();
             }
 
             if (manageUserTenantViewModel.UserTenants.TrueForAll(t => !t.Selected))
@@ -102,25 +107,50 @@ namespace PAP.Web.Controllers
             {
                 try
                 {
-                    if (!await _authService.AuthorizePermissionAsync(User, PAPPermissions.UpdateAllTenants))
+                    if (!await _authService.IsSystemAdminAsync(User))
                     {
-                        var tenantsCurrentUser = User.GetTenantsWithAnyPermission(PAPPermissions.UpdateTenants).Select(t => _tenantManager.GetByIdAsync(t).Result?.Name).ToList();
+                        var tenantsCurrentUser = User.GetTenantsWithAnyPermission(PAPPermissions.Users.AssignTenants).Select(t => _tenantManager.GetByIdAsync(t).Result?.Name).ToList();
                         manageUserTenantViewModel.UserTenants = [.. manageUserTenantViewModel.UserTenants.Where(t => tenantsCurrentUser.Contains(t.TenantName))];
                     }
 
-                    var tenantsAdd = manageUserTenantViewModel.UserTenants.Where(r => r.Selected);
-                    if (tenantsAdd.Any() && configuration["StdRole"] is not null)
+                    var tenantsAddNames = manageUserTenantViewModel.UserTenants
+                        .Where(t => t.Selected && !_tenantManager.HasTenantAsync(applicationUser.Id, t.TenantName).Result)
+                        .Select(s => s.TenantName).ToList();
+                    var tenantNamesRemove = manageUserTenantViewModel.UserTenants
+                        .Where(t => !t.Selected && _tenantManager.HasTenantAsync(applicationUser.Id, t.TenantName).Result)
+                        .Select(s => s.TenantName).ToList();
+
+                    // adding a tenant assigns the standard role, removing it removes all roles there: check every role first
+                    var stdRole = configuration["StdRole"] is { } stdRoleName ? await roleManager.FindByNameAsync(stdRoleName) : null;
+                    foreach (var tenantName in tenantsAddNames)
                     {
-                        var tenantsAddNames = tenantsAdd.Where(t => !_tenantManager.HasTenantAsync(applicationUser.Id, t.TenantName).Result).Select(s => s.TenantName).ToList();
-                        await _tenantManager.AddToTenantsAsync(applicationUser.Id, tenantsAddNames, configuration["StdRole"]!);
+                        var tenant = await _tenantManager.GetByNameAsync(tenantName);
+                        if (tenant is null || stdRole is null || !await roleAssignmentPolicy.CanAssignAsync(User, applicationUser.Id, stdRole, tenant.Id))
+                            return Forbid();
+                    }
+                    foreach (var tenantName in tenantNamesRemove)
+                    {
+                        var tenant = await _tenantManager.GetByNameAsync(tenantName);
+                        if (tenant is null)
+                            return Forbid();
+                        foreach (var role in await userRoleTenantManager.GetRolesForUserInTenantAsync(applicationUser.Id, tenant.Id))
+                        {
+                            if (!await roleAssignmentPolicy.CanAssignAsync(User, applicationUser.Id, role, tenant.Id))
+                                return Forbid();
+                        }
                     }
 
-                    var tenantsRemove = manageUserTenantViewModel.UserTenants.Where(r => !r.Selected).ToList();
-                    if (tenantsRemove.Count != 0)
+                    if (tenantsAddNames.Count != 0)
                     {
-                        var tenantNamesRemove = tenantsRemove.Where(t => _tenantManager.HasTenantAsync(applicationUser.Id, t.TenantName).Result).Select(s => s.TenantName).ToList();
+                        await _tenantManager.AddToTenantsAsync(applicationUser.Id, tenantsAddNames, stdRole!.Name!);
+                    }
+
+                    if (tenantNamesRemove.Count != 0)
+                    {
                         await _tenantManager.RemoveFromTenantsAsync(applicationUser.Id, tenantNamesRemove);
                     }
+
+                    // the changed rights apply with the next request of the user (effective access cache)
                 }
                 catch (DbUpdateConcurrencyException ex)
                 {
@@ -129,6 +159,13 @@ namespace PAP.Web.Controllers
             }
 
             return RedirectToAction("Index", "Users");
+        }
+
+        // a user outside the own tenants is reported like a missing one, as a notification instead of a 404 page
+        private RedirectToActionResult UserNotFound()
+        {
+            this.AddNotification(localizer["MessageUserNotFound"], NotificationType.Warning);
+            return RedirectToAction(nameof(UsersController.Index), "Users");
         }
     }
 }

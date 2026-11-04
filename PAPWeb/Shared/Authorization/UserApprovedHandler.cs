@@ -11,32 +11,52 @@
 // limitations under the License.
 
 using Microsoft.AspNetCore.Authorization;
+using PAP.Domain.Models.PAP.User;
+using PAP.Web.Shared.Claims;
 using PAP.Web.Shared.User;
 
 namespace PAP.Web.Shared.Authorization
 {
-    public class UserApprovedHandler(UserManager manager) : AuthorizationHandler<UserApprovedRequirement>
+    /// <summary>
+    /// Requires an approved and not deactivated user, or an active service principal.
+    /// Evaluated against the database on every request, so approval and deactivation apply immediately.
+    /// A temporary lockout after failed logins only blocks new sign-ins, not existing sessions.
+    /// </summary>
+    public class UserApprovedHandler(UserManager manager, IServicePrincipalStore servicePrincipalStore) : AuthorizationHandler<UserApprovedRequirement>
     {
-        protected override async Task<Task> HandleRequirementAsync(
+        protected override async Task HandleRequirementAsync(
             AuthorizationHandlerContext context,
             UserApprovedRequirement requirement)
         {
-            if (context.User == null || !context.User.Identity!.IsAuthenticated)
+            if (context.User?.Identity?.IsAuthenticated != true)
             {
-                return Task.CompletedTask;
+                return;
             }
 
-            var approved = await manager.IsApprovedAsync(manager.GetUserId(context.User)!);
-            if (approved)
+            if (context.User.FindFirst(PAPClaimTypes.PrincipalType)?.Value == nameof(PrincipalType.ServicePrincipal))
+            {
+                var principalId = context.User.FindFirst(PAPClaimTypes.PrincipalId)?.Value;
+                var servicePrincipal = string.IsNullOrEmpty(principalId) ? null : await servicePrincipalStore.FindByIdAsync(principalId);
+
+                if (servicePrincipal is { IsActive: true })
+                    context.Succeed(requirement);
+                else
+                    context.Fail(new AuthorizationFailureReason(this, "Service principal is not active!"));
+
+                return;
+            }
+
+            var userId = manager.GetUserId(context.User);
+            var user = string.IsNullOrEmpty(userId) ? null : await manager.FindByIdAsync(userId);
+
+            if (user is { IsApproved: true, IsLockedOutPermanent: false })
             {
                 context.Succeed(requirement);
             }
             else
             {
-                context.Fail(new AuthorizationFailureReason(this, "User is not approved!"));
+                context.Fail(new AuthorizationFailureReason(this, "User is not approved or deactivated!"));
             }
-
-            return Task.CompletedTask;
         }
 
         public override string ToString()

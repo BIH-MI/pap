@@ -10,11 +10,21 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+using System.ComponentModel.DataAnnotations;
+using PAP.Domain.Models.Identity;
+
 namespace PAP.Web.Models.ViewModels.Tenant
 {
     public class EditTenantViewModel
     {
-        public string Id { get; set; }
-        public string Name { get; set; }
+        public string Id { get; set; } = default!;
+
+        /// <summary>Shown only: the code refers to tenants by name, so it cannot be changed.</summary>
+        [Display(Name = "Tenant", ResourceType = typeof(Resources.Resource))]
+        public string Name { get; set; } = string.Empty;
+
+        [Display(Name = "Description", ResourceType = typeof(Resources.Resource))]
+        [StringLength(ApplicationTenant.DescriptionMaxLength)]
+        public string? Description { get; set; }
     }
 }

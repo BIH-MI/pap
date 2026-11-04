@@ -10,6 +10,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using PAP.Web.Models.ViewModels.User;
@@ -26,7 +27,7 @@ namespace PAP.Web.Controllers
         ILogger<PermissionController> logger) : BaseController<PermissionController>(logger)
     {
         // GET: Permission/Edit/roleName
-        [Permission(PAPPermissions.UpdatePermissions)]
+        [Authorize(Policy = SystemAdminRequirement.PolicyName)]
         public async Task<IActionResult> Edit(string roleName)
         {
             if (string.IsNullOrWhiteSpace(roleName))
@@ -45,8 +46,9 @@ namespace PAP.Web.Controllers
             ManageRolePermissionsViewModel model = new()
             {
                 RoleName = roleName,
+                // catalog order groups the permissions by resource; legacy claims of the role are not shown
                 RolePermissions = [.. permissionManager.GetPermissions().Select(p =>
-                new RolePermissionsViewModel() { PermissionName = p, Selected = permissions.Any(rp => rp.Equals(p)) }).OrderBy(p => p.PermissionName)],
+                new RolePermissionsViewModel() { PermissionName = p, Selected = permissions.Any(rp => rp.Equals(p)) })],
             };
 
             return View(await Task.FromResult(model));
@@ -54,7 +56,7 @@ namespace PAP.Web.Controllers
 
         // POST: Permission/Edit/5
         [HttpPost]
-        [Permission(PAPPermissions.UpdatePermissions)]
+        [Authorize(Policy = SystemAdminRequirement.PolicyName)]
         public async Task<IActionResult> Edit(string id, ManageRolePermissionsViewModel manageRolePermissionsViewModel)
         {
             if (id != manageRolePermissionsViewModel.RoleName)
@@ -66,6 +68,13 @@ namespace PAP.Web.Controllers
             if (applicationRole is null)
             {
                 return NotFound();
+            }
+
+            // only catalog permissions can be granted (BR-044); legacy claims of the role stay untouched until P5
+            if (manageRolePermissionsViewModel.RolePermissions is null
+                || manageRolePermissionsViewModel.RolePermissions.Any(p => !PAPPermissions.IsValidPermission(p.PermissionName)))
+            {
+                return BadRequest();
             }
 
             if (ModelState.IsValid)

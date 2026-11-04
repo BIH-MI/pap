@@ -64,6 +64,13 @@ namespace PAP.Web.Shared.Person
             return await Persons.FirstOrDefaultAsync(p => p.PrincipalId == principalId);
         }
 
+        public async Task<List<UserModels.Person>> GetByUserIdsAsync(IReadOnlyCollection<string> principalIds)
+        {
+            ArgumentNullException.ThrowIfNull(principalIds);
+
+            return await Persons.Where(p => principalIds.Contains(p.PrincipalId)).ToListAsync();
+        }
+
         public async Task<UserModels.Person?> GetByEmailAsync(string email)
         {
             return email is null ? throw new ArgumentNullException(nameof(email)) : await Persons.FirstOrDefaultAsync(p => p.Email == email);

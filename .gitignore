@@ -6,6 +6,9 @@
 # Ignore launchSettings.json with secrets
 /PAPWeb/Properties/launchSettings.json
 
+# Claude Code lokale Konfiguration
+CLAUDE.md
+
 # User-specific files
 *.rsuser
 *.suo

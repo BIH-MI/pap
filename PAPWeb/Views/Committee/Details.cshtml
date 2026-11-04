@@ -21,7 +21,7 @@
 
     ViewData["Title"] = Localizer["CommitteeVote"].Value + " - " + Model.PublicID;
 
-    ViewData["secVoteAllowed"] = (await _authService.AuthorizePermissionAsync(User, PAPPermissions.UpdateAllProjects)
+    ViewData["secVoteAllowed"] = (await _authService.AuthorizePermissionInTenantAsync(User, Model.Tenant, PAPPermissions.Votes.CastRepresented)
         && Model.Status == PAP.Domain.Models.PAP.Request.ProjectStatus.InCommittee && await _projectManager.UserIsCoordinatorForProject(User.Identity?.Name!, Model.ID));
 
     var responseUrl = string.IsNullOrEmpty(Context.Request.Path) ? "~/" :
@@ -39,7 +39,8 @@
     <partial name="_HeadingBanner" model="@($"{Model.PublicID} - {Model.Name}")"></partial>
     <partial name="_Callout" model="@(Localizer["PageInfoCommitteeVote"]?.ToString())" view-data='@(new ViewDataDictionary(ViewData) { { "calloutType", "info" } })' />
 
-    @if (!String.IsNullOrEmpty(Model.CommitteeComment))
+    @if (!String.IsNullOrEmpty(Model.CommitteeComment)
+        && await _authService.AuthorizePermissionInTenantAsync(User, Model.Tenant, PAPPermissions.ProjectInternalComment.View))
     {
         <!-- Comment -->
         <div class="col-md-auto mb-3">
@@ -107,7 +108,7 @@
                 </div>
             </div>
         </div>
-        @if (await _authService.AuthorizePermissionAsync(User, PAPPermissions.UpdateAllProjects))
+        @if (await _authService.AuthorizePermissionInTenantAsync(User, Model.Tenant, PAPPermissions.Votes.ViewResults))
         {
             <div class="accordion-item">
                 <h2 class="accordion-header" id="voteHistoryHeader">
@@ -126,7 +127,7 @@
             </div>
         </div>
         }
-        @if (await _authService.AuthorizePermissionAsync(User, PAPPermissions.CreateVotes) || await _authService.AuthorizePermissionAsync(User, PAPPermissions.UpdateAllProjects))
+        @if (await _authService.AuthorizePermissionInTenantAsync(User, Model.Tenant, PAPPermissions.CommitteeComment.View))
         {
             <div class="accordion-item">
                 <h2 class="accordion-header" id="voteResultsHeader">
@@ -200,58 +201,27 @@
 
     $(document).ready(function() {
 
-        var users = @(Html.Raw(JsonSerializer.Serialize(
-                Model.LastVotes.Select(u => new {
-                u.MemberPersonId,
-                u.CommitteeMember
-            }).ToList())))
+        // assigned coordinators and committee members, named without academic title
+        var users = @(Html.Raw(JsonSerializer.Serialize(Model.Mentionable)));
 
         $('#Text').suggest('@@', {
             data: users,
-                valueField: 'value',  
+            valueField: 'value',
             map: function(user) {
-                    
-                var cleanValue = user.CommitteeMember;
-
                 return {
-                    value: cleanValue,
-                    text: user.CommitteeMember
+                    value: user.Name,
+                    text: user.Name
                 };
             },
-            allowNoKeyword: true,
-            onselect: function(e, item) {
-                
-                var selectedUser = users.find(u =>
-                    u.CommitteeMember === item.value
-                );
-
-                if (!selectedUser) return;
-
-                var existingIds = $('#MentionedUserIds').val();
-                    var idArray = existingIds ? JSON.parse(existingIds) : [];
-
-                    if (!idArray.includes(selectedUser.MemberPersonId.toString())) {
-                        idArray.push(selectedUser.MemberPersonId);
-                }
-                    console.log(selectedUser);console.log(idArray);
-             
-                    $('#MentionedUserIds').val(JSON.stringify(idArray));
-                },
+            allowNoKeyword: true
         });
 
+        // a name counts as mentioned when it follows the at sign, whatever comes after it (punctuation, more words)
         function syncMentionedIdsFromText() {
             var text = $('#Text').val();
-            var mentionedIds = [];
-
-            var matches = text.match(/@@([^\s]+(?:\s[^\s]+)?)/g) || [];
-
-            matches.forEach(function(mention) {
-                var username = mention.substring(1); // ad entfernen
-                var user = users.find(u => u.CommitteeMember === username);
-                if (user && !mentionedIds.includes(user.MemberPersonId)) {
-                    mentionedIds.push(user.MemberPersonId);
-                }
-            });
+            var mentionedIds = users
+                .filter(u => text.includes('@@' + u.Name))
+                .map(u => u.PersonId);
 
             $('#MentionedUserIds').val(JSON.stringify(mentionedIds));
         }
@@ -287,8 +257,11 @@
                             if ($('#nocomments').length) {
                                 $('#nocomments').hide();
                             }
-                        }).fail(function() {
-                            console.log("Request failed, not valid.");
+                        }).fail(function (xhr) {
+                            // 401/403/409: message by the central handler (site.js); e.g. 400 for an invalid mention
+                            if (!$.fn.papIsHandledAjaxError(xhr)) {
+                                $.fn.Inform(globalThis.i18n.ajaxErrors.title, globalThis.i18n.ajaxErrors.badRequest, "warning");
+                            }
                         });
                 } else {
                     alert("form is not valid.");

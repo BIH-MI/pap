@@ -129,12 +129,13 @@ namespace PAP.Web.Test.Shared.Projects
         }
 
         [Fact]
-        public async Task OtherFileTypes_RetainTheirExistingFileControllerBehavior()
+        public async Task OtherFileTypes_AreNotManagedByTheAttachmentEndpoints()
         {
+            // request documents are only changed through the request forms (S4)
             var files = FileController(User(project.Requester.Email));
             var description = project.Files.Single(f => f.FileType == FileType.ProjectDescription);
-            Assert.IsType<JsonResult>(await files.Delete(description.ID, authorization));
-            Assert.DoesNotContain(context.Files, f => f.ID == description.ID);
+            Assert.IsType<BadRequestResult>(await files.Delete(description.ID, authorization));
+            Assert.Contains(context.Files, f => f.ID == description.ID);
         }
 
         private FileController FileController(ClaimsPrincipal user) => new(null!, projects, NullLogger<FileController>.Instance)

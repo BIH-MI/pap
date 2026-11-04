@@ -441,6 +441,9 @@
   <data name="MessageProjectNotFound" xml:space="preserve">
     <value>Project was not found.</value>
   </data>
+  <data name="MessageUserNotFound" xml:space="preserve">
+    <value>The user was not found or is not available to you.</value>
+  </data>
   <data name="MessageMaterialsCreated" xml:space="preserve">
     <value>Materials successfully created.</value>
   </data>
@@ -948,6 +951,9 @@
   <data name="RoleEdited" xml:space="preserve">
     <value>Role successfully edited.</value>
   </data>
+  <data name="TenantEdited" xml:space="preserve">
+    <value>Tenant successfully edited.</value>
+  </data>
   <data name="TenantCreated" xml:space="preserve">
     <value>Tenant created.</value>
   </data>
@@ -983,6 +989,9 @@
   </data>
   <data name="SubmitRequiresRequest" xml:space="preserve">
     <value>To submit this project, add at least one data, material, or material list request.</value>
+  </data>
+  <data name="SubmitRequiresDataAndMaterialRequest" xml:space="preserve">
+    <value>To submit a mixed request, add at least one data request and at least one material or material list request.</value>
   </data>
   <data name="ChangedNeeded" xml:space="preserve">
     <value>Request correction</value>
@@ -1911,6 +1920,69 @@
   <data name="UserAlreadyExists" xml:space="preserve">
     <value>The user already exists.</value>
   </data>
+  <data name="EmailAlreadyInUse" xml:space="preserve">
+    <value>This email address cannot be used. Please choose a different email address.</value>
+  </data>
+  <data name="AjaxForbidden" xml:space="preserve">
+    <value>You are not (or no longer) allowed to perform this action. Please reload the page.</value>
+  </data>
+  <data name="AjaxSessionExpired" xml:space="preserve">
+    <value>Your session has expired. You will be redirected to the sign-in page.</value>
+  </data>
+  <data name="AjaxConflict" xml:space="preserve">
+    <value>The data has changed in the meantime. Please reload the page.</value>
+  </data>
+  <data name="AjaxBadRequest" xml:space="preserve">
+    <value>The request could not be processed. Please check your input.</value>
+  </data>
+  <data name="CoordinatorsAlreadyAssigned" xml:space="preserve">
+    <value>The coordinators were not assigned: the project has already been assigned or is no longer in review. Please check the current state.</value>
+  </data>
+  <data name="WorkerAdministration" xml:space="preserve">
+    <value>Worker control</value>
+  </data>
+  <data name="WorkerNotConfigured" xml:space="preserve">
+    <value>The connection to the worker is not configured (WorkerAdmin).</value>
+  </data>
+  <data name="WorkerNotReachable" xml:space="preserve">
+    <value>The worker is not reachable.</value>
+  </data>
+  <data name="WorkerStatus" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="WorkerStatePaused" xml:space="preserve">
+    <value>paused</value>
+  </data>
+  <data name="WorkerStateRunning" xml:space="preserve">
+    <value>running</value>
+  </data>
+  <data name="WorkerPause" xml:space="preserve">
+    <value>Pause</value>
+  </data>
+  <data name="WorkerResume" xml:space="preserve">
+    <value>Resume</value>
+  </data>
+  <data name="WorkerPaused" xml:space="preserve">
+    <value>The worker has been paused.</value>
+  </data>
+  <data name="WorkerResumed" xml:space="preserve">
+    <value>The worker has been resumed.</value>
+  </data>
+  <data name="WorkerActionFailed" xml:space="preserve">
+    <value>The action could not be executed. The worker is not reachable.</value>
+  </data>
+  <data name="AssignmentLevel" xml:space="preserve">
+    <value>Assignment level</value>
+  </data>
+  <data name="RoleAssignmentLevel_Process" xml:space="preserve">
+    <value>Process role (coordinators and tenant admins)</value>
+  </data>
+  <data name="RoleAssignmentLevel_TenantAdmin" xml:space="preserve">
+    <value>Administrative role (tenant admins)</value>
+  </data>
+  <data name="RoleAssignmentLevel_SystemOnly" xml:space="preserve">
+    <value>System administrators only</value>
+  </data>
   <data name="UserCreated" xml:space="preserve">
     <value>The user was successfully registered.</value>
   </data>
@@ -2102,5 +2174,131 @@
   </data>
   <data name="PageInfoInitiateRequest" xml:space="preserve">
     <value>Please do not submit a request to use biological samples and data via the project enquiry portal until the general feasibility of your research project has been established and all formal requirements – in particular the ethical and data protection requirements – have been met.</value>
+  </data>
+  <data name="Permission_Projects_View" xml:space="preserve">
+    <value>Read the project file (details, requirements, request documents, status, participants)</value>
+  </data>
+  <data name="Permission_Projects_ListTenant" xml:space="preserve">
+    <value>List all projects of the tenant and read other project files</value>
+  </data>
+  <data name="Permission_Projects_Create" xml:space="preserve">
+    <value>Create a project request with its requirements</value>
+  </data>
+  <data name="Permission_Projects_Delete" xml:space="preserve">
+    <value>Delete an own project request that has never been submitted</value>
+  </data>
+  <data name="Permission_Projects_Edit" xml:space="preserve">
+    <value>Edit a project request: details, requirements and request documents</value>
+  </data>
+  <data name="Permission_Projects_Submit" xml:space="preserve">
+    <value>Submit and resubmit a project request</value>
+  </data>
+  <data name="Permission_Projects_RequestChanges" xml:space="preserve">
+    <value>Return a project request for changes</value>
+  </data>
+  <data name="Permission_Projects_BeginVote" xml:space="preserve">
+    <value>Start the committee vote</value>
+  </data>
+  <data name="Permission_Projects_Accept" xml:space="preserve">
+    <value>Accept a project request</value>
+  </data>
+  <data name="Permission_Projects_Reject" xml:space="preserve">
+    <value>Reject a project request</value>
+  </data>
+  <data name="Permission_Projects_Complete" xml:space="preserve">
+    <value>Complete a project</value>
+  </data>
+  <data name="Permission_Projects_Close" xml:space="preserve">
+    <value>Close a project</value>
+  </data>
+  <data name="Permission_Projects_Reopen" xml:space="preserve">
+    <value>Reopen a completed project</value>
+  </data>
+  <data name="Permission_Projects_AssignCoordinators" xml:space="preserve">
+    <value>Assign the coordinators of a project</value>
+  </data>
+  <data name="Permission_Projects_RetryExternalTransfer" xml:space="preserve">
+    <value>Retry a failed transfer to external systems</value>
+  </data>
+  <data name="Permission_Projects_ViewExternalTransfer" xml:space="preserve">
+    <value>View the status of the transfer to external systems</value>
+  </data>
+  <data name="Permission_Integration_Create" xml:space="preserve">
+    <value>Create a project request through the interface</value>
+  </data>
+  <data name="Permission_Integration_Submit" xml:space="preserve">
+    <value>Submit a project request through the interface</value>
+  </data>
+  <data name="Permission_ProjectAttachments_View" xml:space="preserve">
+    <value>Read the coordinators' project attachments</value>
+  </data>
+  <data name="Permission_ProjectAttachments_Edit" xml:space="preserve">
+    <value>Upload and delete project attachments</value>
+  </data>
+  <data name="Permission_ProjectInternalComment_View" xml:space="preserve">
+    <value>Read the internal comment to the committee</value>
+  </data>
+  <data name="Permission_ProjectInternal_Comment" xml:space="preserve">
+    <value>Write the internal comment to the committee</value>
+  </data>
+  <data name="Permission_Timeline_View" xml:space="preserve">
+    <value>Read the status history</value>
+  </data>
+  <data name="Permission_TimelineComment_View" xml:space="preserve">
+    <value>Read comments on status changes</value>
+  </data>
+  <data name="Permission_Committee_AssignMembers" xml:space="preserve">
+    <value>Assign committee members and set the voting deadline</value>
+  </data>
+  <data name="Permission_Committee_ManageLists" xml:space="preserve">
+    <value>Create, edit and delete committee lists</value>
+  </data>
+  <data name="Permission_Committee_ManageSubstitutes" xml:space="preserve">
+    <value>Mark substitutes in the committee</value>
+  </data>
+  <data name="Permission_Committee_SendReminder" xml:space="preserve">
+    <value>Remind committee members to vote</value>
+  </data>
+  <data name="Permission_Committee_Comment" xml:space="preserve">
+    <value>Write in the committee chat</value>
+  </data>
+  <data name="Permission_CommitteeComment_View" xml:space="preserve">
+    <value>Read the committee chat</value>
+  </data>
+  <data name="Permission_Votes_ViewOwn" xml:space="preserve">
+    <value>View own vote</value>
+  </data>
+  <data name="Permission_Votes_ViewResults" xml:space="preserve">
+    <value>View the votes and result of all committee members</value>
+  </data>
+  <data name="Permission_Votes_CastOwn" xml:space="preserve">
+    <value>Cast and change own vote</value>
+  </data>
+  <data name="Permission_Votes_CastRepresented" xml:space="preserve">
+    <value>Cast a vote on behalf of a committee member</value>
+  </data>
+  <data name="Permission_Users_View" xml:space="preserve">
+    <value>View users</value>
+  </data>
+  <data name="Permission_Users_Create" xml:space="preserve">
+    <value>Create users</value>
+  </data>
+  <data name="Permission_Users_Edit" xml:space="preserve">
+    <value>Edit and deactivate users</value>
+  </data>
+  <data name="Permission_Users_Approve" xml:space="preserve">
+    <value>Approve registrations</value>
+  </data>
+  <data name="Permission_Users_AssignRoles" xml:space="preserve">
+    <value>Assign and revoke roles</value>
+  </data>
+  <data name="Permission_Users_AssignTenants" xml:space="preserve">
+    <value>Change tenant membership</value>
+  </data>
+  <data name="Permission_Tenants_View" xml:space="preserve">
+    <value>View tenants</value>
+  </data>
+  <data name="AssignmentLevelHint" xml:space="preserve">
+    <value>Process role: assigned by coordinators and tenant administrators. Administrator role: assigned by tenant administrators; holders of an administrator role with the permission “Assign roles” may assign administrator roles themselves. System only: assigned by the system administrator only.</value>
   </data>
 </root>

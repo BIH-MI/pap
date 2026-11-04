@@ -17,6 +17,11 @@ namespace PAP.Domain.Models.Identity
     public class ApplicationRole : IdentityRole<string>
     {
         public virtual string? Description { get; set; }
+
+        /// <summary>
+        /// Who may assign this role to users. Maintained by system administrators only.
+        /// </summary>
+        public RoleAssignmentLevel AssignmentLevel { get; set; } = RoleAssignmentLevel.TenantAdmin;
         public virtual ICollection<ApplicationUserRoleTenant> UserRoleTenants { get; set; }
         public virtual ICollection<ApplicationRoleClaim> RoleClaims { get; set; }
         public virtual ICollection<ServicePrincipalRoleTenant> ServicePrincipalRoleTenants { get; set; }

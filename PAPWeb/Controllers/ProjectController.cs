@@ -45,10 +45,10 @@ namespace PAP.Web.Controllers
         ILogger<ProjectController> logger) : BaseController<ProjectController>(logger)
     {
         // GET: Project/Initiate
-        [Permission(PAPPermissions.CreateRequests)]
+        [Permission(PAPPermissions.Projects.Create)]
         public IActionResult Initiate([FromServices] TenantManager tenantManager)
         {
-            var tenantIds = User.GetTenantsWithAnyPermission(PAPPermissions.CreateRequests);
+            var tenantIds = User.GetTenantsWithAnyPermission(PAPPermissions.Projects.Create);
             if (tenantIds.Count < 1) return RedirectToAction(nameof(HomeController.Index), "Home");
 
             ViewData["usertenants"] = tenantIds.Select(t => tenantManager.GetByIdAsync(t).Result!.Name).ToList();
@@ -58,7 +58,7 @@ namespace PAP.Web.Controllers
 
         // GET: Project/Create
         [HttpGet]
-        [Permission(PAPPermissions.CreateRequests)]
+        [Permission(PAPPermissions.Projects.Create)]
         public async Task<IActionResult> Create(string module, [FromServices] TenantManager tenantManager)
         {
             var userId = userManager.GetUserId(User);
@@ -68,7 +68,7 @@ namespace PAP.Web.Controllers
 
             var hasAccess = person is not null
                             && tenant is not null
-                            && await authService.AuthorizePermissionAsync(User, PAPPermissions.CreateRequests, tenant.Id);
+                            && await authService.AuthorizePermissionInTenantAsync(User, tenant.Id, PAPPermissions.Projects.Create);
 
             if (!hasAccess)
             {
@@ -83,7 +83,7 @@ namespace PAP.Web.Controllers
         }
 
         [HttpPost]
-        [Permission(PAPPermissions.CreateRequests)]
+        [Permission(PAPPermissions.Projects.Create)]
         public async Task<IActionResult> Create(CreateProjectViewModel model, [FromServices] TenantManager tenantManager)
         {
             if (!ModelState.IsValid)
@@ -136,7 +136,7 @@ namespace PAP.Web.Controllers
         // GET: Project/Edit
         [TypeFilter<ProjectOwnerFilter>(Arguments = [nameof(id)])]
         [TypeFilter<ProjectFoundFilter>(Arguments = ["id"])]
-        [Permission(PAPPermissions.UpdateRequests, PAPPermissions.UpdateProjects)]
+        [Permission(PAPPermissions.Projects.Edit)]
         public async Task<IActionResult> Edit(int id, string returnUrl = "~/")
         {
             ViewData["returnUrl"] = returnUrl;
@@ -154,7 +154,7 @@ namespace PAP.Web.Controllers
         [HttpPost]
         [TypeFilter<ProjectOwnerFilter>(Arguments = ["id"])]
         [TypeFilter<ProjectFoundFilter>(Arguments = ["id"])]
-        [Permission(PAPPermissions.UpdateRequests, PAPPermissions.UpdateProjects)]
+        [Permission(PAPPermissions.Projects.Edit)]
         public async Task<IActionResult> Edit(EditProjectViewModel model, int id, string returnUrl = "~/")
         {
             if (!ModelState.IsValid)
@@ -213,26 +213,30 @@ namespace PAP.Web.Controllers
         }
 
         // GET: Project/Index
-        [Permission(PAPPermissions.ViewProjects, PAPPermissions.ViewAllProjects)]
+        [Permission(PAPPermissions.Projects.View, PAPPermissions.Projects.ListTenant)]
         public async Task<IActionResult> Index(ProjectStatus status, ProjectViewFilter filter)
         {
             var currentUser = await userManager.FindByNameAsync(User?.Identity?.Name!);
-            bool canViewAll = await authService.AuthorizePermissionAsync(User!, PAPPermissions.NameFor(PAPResource.Projects, PAPAction.ViewAll));
+            bool canViewAll = await authService.AuthorizePermissionAsync(User!, PAPPermissions.Projects.ListTenant);
             IEnumerable<Project> rawProjects = [];
 
             if (canViewAll && filter != ProjectViewFilter.My)
             {
-                List<string> tenantIdsCoord = User!.GetTenantsWithAnyPermission(PAPPermissions.ViewAllProjects);
+                List<string> tenantIdsCoord = User!.GetTenantsWithAnyPermission(PAPPermissions.Projects.ListTenant);
 
-                // coordinator - PAPPermissions.ViewAllProjects
+                // coordinator: all projects of the tenant; drafts only of service principals or assigned to him (F05)
                 switch (filter)
                 {
                     case ProjectViewFilter.All:
                     case ProjectViewFilter.None:
-                        rawProjects = await projectManager.GetProjectsForStatusAsync(status, tenantIds: [.. tenantIdsCoord], excluded: ProjectStatus.Draft);
+                        var listed = projectManager.GetForCoordinatorList(currentUser!, tenantIdsCoord);
+                        if (status != ProjectStatus.Unknown)
+                            listed = listed.Where(p => p.Status == status);
+                        rawProjects = await listed.ToListAsync();
                         break;
                     case ProjectViewFilter.Assigned:
-                        rawProjects = await projectManager.GetCoordinatedForStatusAsync(currentUser!, ProjectStatus.Unknown, tenantIds: [.. tenantIdsCoord], ProjectStatus.Draft);
+                        // includes his drafts returned for correction
+                        rawProjects = await projectManager.GetCoordinatedForStatusAsync(currentUser!, ProjectStatus.Unknown, tenantIds: [.. tenantIdsCoord]);
                         break;
                     case ProjectViewFilter.UnAssigned:
                         rawProjects = await projectManager.GetNotCoordinated(tenantIds: [.. tenantIdsCoord], excluded: ProjectStatus.Draft).ToListAsync();
@@ -244,9 +248,9 @@ namespace PAP.Web.Controllers
             }
             else
             {
-                List<string> tenantIdsRequester = User!.GetTenantsWithAnyPermission(PAPPermissions.CreateRequests);
+                List<string> tenantIdsRequester = User!.GetTenantsWithAnyPermission(PAPPermissions.Projects.Create);
 
-                // requester - PAPPermissions.ViewProjects
+                // requester: own projects
                 if (filter == ProjectViewFilter.My)
                 {
                     rawProjects = await projectManager.GetOwnForStatusAsync(currentUser!, status, [.. tenantIdsRequester]);
@@ -259,14 +263,18 @@ namespace PAP.Web.Controllers
             return View(await Task.FromResult(models));
         }
 
-        // GET: ProjectController/DeleteProject/3
+        // POST: ProjectController/DeleteProject/3
+        [HttpPost]
         [TypeFilter<ProjectFoundFilter>(Arguments = [nameof(id)])]
         [TypeFilter<ProjectOwnerFilter>(Arguments = [nameof(id)])]
+        [Permission(PAPPermissions.Projects.Delete)]
         public async Task<ActionResult> DeleteProject(int id)
         {
             var req = await projectManager.GetAsync(id);
 
-            if (req != null && req.Timeline.Count < 2
+            if (req != null
+                && await authService.AuthorizePermissionInTenantAsync(User, req.Tenant, PAPPermissions.Projects.Delete)
+                && req.Timeline.Count < 2
                 && req.Status.Equals(ProjectStatus.Draft)
                 && req.Requester.PrincipalId == userManager.GetUserId(HttpContext.User)!) // only the requester can delete the project
             {
@@ -278,7 +286,7 @@ namespace PAP.Web.Controllers
 
         // GET: Project/Details/publicId
         [HttpGet("Project/Details/{publicId}")]
-        [Permission(PAPPermissions.ViewProjects, PAPPermissions.ViewAllProjects)]
+        [Permission(PAPPermissions.Projects.View, PAPPermissions.Projects.ListTenant)]
         public async Task<IActionResult> Details(string publicId)
         {
             var project = await projectManager.GetProjectByPublicIdAsync(publicId);
@@ -296,8 +304,8 @@ namespace PAP.Web.Controllers
         [TypeFilter<ProjectFoundFilter>(Arguments = [nameof(id)])]
 
         // See: https://andrewlock.net/using-an-iactionfilter-to-read-action-method-parameter-values-in-asp-net-core-mvc/
-        [TypeFilter<AssignedPermissionOwnedFilter>(Arguments = [nameof(id), new[] { PAPPermissions.UpdateAllProjects }])]
-        [Permission(PAPPermissions.ViewProjects, PAPPermissions.ViewAllProjects)]
+        [TypeFilter<AssignedPermissionOwnedFilter>(Arguments = [nameof(id), new[] { PAPPermissions.Projects.ListTenant }])]
+        [Permission(PAPPermissions.Projects.View, PAPPermissions.Projects.ListTenant)]
         public async Task<IActionResult> Details(int id, [FromServices] ProjectManager projectManager, string returnUrl = "")
         {
             ViewData["returnUrl"] = returnUrl;
@@ -321,45 +329,43 @@ namespace PAP.Web.Controllers
 
         // GET: Project/AssignCoordinators
         [TypeFilter<ProjectFoundFilter>(Arguments = [nameof(id)])]
-        [Permission(PAPPermissions.AssignActors)]
-        public async Task<ActionResult> AssignCoordinators(int id, [FromServices] PermissionManager permissionManager, [FromServices] TenantManager tenantManager)
+        [Permission(PAPPermissions.Projects.AssignCoordinators)]
+        public async Task<ActionResult> AssignCoordinators(int id, [FromServices] CoordinatorEligibility eligibility)
         {
             var project = await projectManager.GetAsync(id);
-            var tenant = await tenantManager.GetByIdAsync(project!.Tenant);
-
-            // all users that have specific rights
-            var coordinators = await permissionManager.GetUsersForPermission(PAPPermissions.UpdateAllStatus, tenant!.Id);
-            coordinators = [.. coordinators.Where(u => !u.IsLockedOutPermanent)];
-
-            //var coordinators = usrs.Where(u => tenantManager.HasTenantAsync(u.Id, tenant!.Name).Result).ToList();
-            var persons = coordinators.Select(c => personManager.GetByUserIdAsync(c.Id).Result).ToList();
+            if (!await authService.AuthorizePermissionInTenantAsync(User, project!.Tenant, PAPPermissions.Projects.AssignCoordinators))
+                return Forbid();
 
             var model = mapper.Map<AssignCoordinatorsProjectViewModel>(project);
-            model.Coordinator = mapper.Map<Dictionary<int, string>>(persons);
+            model.Coordinator = mapper.Map<Dictionary<int, string>>(await eligibility.GetEligibleAsync(project.Tenant));
 
             return View(model);
         }
 
+        // POST: Project/AssignCoordinators
+        // both coordinators are assigned together and only once (V05, first come, first served)
         [HttpPost]
         [TypeFilter<ProjectFoundFilter>(Arguments = [nameof(AssignCoordinatorsProjectViewModel.ID)])]
-        [Permission(PAPPermissions.AssignActors)]
+        [Permission(PAPPermissions.Projects.AssignCoordinators)]
         public async Task<ActionResult> AssignCoordinators(
             AssignCoordinatorsProjectViewModel model,
-            [FromServices] PermissionManager permissionManager,
-            [FromServices] TenantManager tenantManager,
+            [FromServices] CoordinatorEligibility eligibility,
             [FromServices] IEmailService emailService)
         {
             var project = await projectManager.GetAsync(model.ID);
+            if (!await authService.AuthorizePermissionInTenantAsync(User, project!.Tenant, PAPPermissions.Projects.AssignCoordinators))
+                return Forbid();
+
+            // same eligibility as the selection list, in the tenant of the project
+            var eligible = await eligibility.GetEligibleAsync(project.Tenant);
+            if (!eligible.Any(p => p.ID == model.SelectedPrimaryCoordinatorID) || !eligible.Any(p => p.ID == model.SelectedSecondaryCoordinatorID))
+            {
+                ModelState.AddModelError(string.Empty, localizer["AssignFailedUserPermission"]);
+            }
 
             if (!ModelState.IsValid)
             {
-                // all users that have specific rights
-                var coordinators = await permissionManager.GetUsersForPermission(PAPPermissions.UpdateAllStatus, project!.Tenant);
-                coordinators = [.. coordinators.Where(u => !u.IsLockedOutPermanent)];
-
-                var persons = coordinators.Select(c => personManager.GetByUserIdAsync(c.Id).Result).ToList();
-                model.Coordinator = mapper.Map<Dictionary<int, string>>(persons);
-
+                model.Coordinator = mapper.Map<Dictionary<int, string>>(eligible);
                 model.Tenant = project.Tenant;
                 model.PublicID = project.PublicID;
                 model.Name = project.Name;
@@ -367,43 +373,38 @@ namespace PAP.Web.Controllers
                 return View(model);
             }
 
-            var c1 = await personManager.GetByPersonIdAsync(model.SelectedPrimaryCoordinatorID);
-            var c2 = await personManager.GetByPersonIdAsync(model.SelectedSecondaryCoordinatorID);
-            if (c1 is null || c2 is null)
+            var result = await projectManager.AssignCoordinatorsAsync(project.ID, model.SelectedPrimaryCoordinatorID, model.SelectedSecondaryCoordinatorID);
+            if (result != CoordinatorAssignmentResult.Assigned)
             {
-                return BadRequest($"Project {project} or persons not found.");
+                var message = localizer["CoordinatorsAlreadyAssigned"];
+                this.AddNotification(message.ResourceNotFound ? localizer["NoChanges"] : message, NotificationType.Warning);
+                return RedirectToAction(nameof(Details), new { id = model.ID });
             }
 
-            var tenant = await tenantManager.GetByIdAsync(project!.Tenant);
-            if (tenant is null)
+            // inform the coordinators only after the assignment has been committed
+            foreach (var coordinator in eligible.Where(p => p.ID == model.SelectedPrimaryCoordinatorID || p.ID == model.SelectedSecondaryCoordinatorID))
             {
-                return BadRequest($"Tenant {project.Tenant} not found.");
+                await emailService.InviteCoordinatorProjectAsync(project.Name, project.PublicID, coordinator.Email);
             }
-
-            if (await permissionManager.UserHasPermissionAsync(c1.PrincipalId, PAPPermissions.NameFor(PAPResource.Status, PAPAction.Update)) &&
-                await permissionManager.UserHasPermissionAsync(c2.PrincipalId, PAPPermissions.NameFor(PAPResource.Status, PAPAction.Update)) &&
-                await tenantManager.HasTenantAsync(c1.PrincipalId, tenant.Name) && await tenantManager.HasTenantAsync(c2.PrincipalId, tenant.Name))
-            {
-                await projectManager.AddCoordinatorAsync(project.ID, c1.ID, true);
-                await projectManager.AddCoordinatorAsync(project.ID, c2.ID, false);
-            }
-
-            // send email to inform users
-            await emailService.InviteCoordinatorProjectAsync(project.Name, project.PublicID, project.PrimaryCoordinator!.Email);
-            await emailService.InviteCoordinatorProjectAsync(project.Name, project.PublicID, project.SecondaryCoordinator!.Email);
 
             return RedirectToAction(nameof(Details), new { id = model.ID });
         }
 
-        // GET and POST
+        // POST: the form state (expected status and timeline entry) is mandatory to detect stale requests
+        [HttpPost]
         [TypeFilter<ProjectFoundFilter>(Arguments = [nameof(id)])]
-        [Permission(PAPPermissions.UpdateStatus, PAPPermissions.UpdateAllStatus)]
+        [Permission(PAPPermissions.Projects.Submit, PAPPermissions.Projects.RequestChanges, PAPPermissions.Projects.BeginVote,
+            PAPPermissions.Projects.Accept, PAPPermissions.Projects.Reject, PAPPermissions.Projects.Complete,
+            PAPPermissions.Projects.Close, PAPPermissions.Projects.Reopen)]
         public async Task<ActionResult> SetStatus(
             int id,
             SetProjectStatusViewModel model,
             [FromServices] ProjectMachine projectMachine,
             [FromServices] ProjectActionEvaluator projectActionEvaluator)
         {
+            if (model.ExpectedStatus is null || model.ExpectedTimelineId is null)
+                return BadRequest();
+
             var result = await projectManager.TryChangeStatusAsync(id, model, User,
                 projectMachine, projectActionEvaluator, HttpContext.RequestAborted);
             return result.Outcome switch
@@ -458,8 +459,7 @@ namespace PAP.Web.Controllers
             var project = await projectManager.GetAsync(id);
             if (project is null)
                 return NotFound();
-            if (!string.Equals(project.Requester?.Email, User.Identity?.Name, StringComparison.OrdinalIgnoreCase)
-                && !await cards.CanManageAsync(project, User))
+            if (!await cards.CanViewAsync(project, User))
                 return Forbid();
 
             return ViewComponent("ProjectExternalCards", new { projectId = id });
@@ -482,7 +482,7 @@ namespace PAP.Web.Controllers
 
         // GET: Project/Attachments/id
         [TypeFilter<ProjectFoundFilter>(Arguments = [nameof(id)])]
-        [Permission(PAPPermissions.CreateFiles)]
+        [Permission(PAPPermissions.ProjectAttachments.Edit)]
         public async Task<IActionResult> Attachments(int id, [FromServices] ProjectManager projectManager)
         {
             var project = await projectManager.GetAsync(id);

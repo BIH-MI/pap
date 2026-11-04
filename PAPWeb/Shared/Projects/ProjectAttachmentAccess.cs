@@ -12,6 +12,7 @@
 
 using System.Security.Claims;
 using Microsoft.AspNetCore.Authorization;
+using PAP.Domain.Models.PAP.Files;
 using PAP.Domain.Models.PAP.Request;
 using PAP.Web.Shared.Authorization;
 
@@ -19,15 +20,38 @@ namespace PAP.Web.Shared.Projects
 {
     public static class ProjectAttachmentAccess
     {
+        /// <summary>Read: coordinators' read scope in the project tenant; committee members have no access (F02).</summary>
         public static async Task<bool> CanViewAsync(Project project, ClaimsPrincipal user, IAuthorizationService authorization) =>
-            await authorization.AuthorizePermissionAsync(user, PAPPermissions.UpdateAllProjects, project.Tenant)
-            && await authorization.AuthorizePermissionAsync(user, PAPPermissions.ViewFiles, project.Tenant);
+            await authorization.AuthorizePermissionInTenantAsync(user, project.Tenant, PAPPermissions.ProjectAttachments.View);
 
+        /// <summary>Upload and delete: assigned coordinator, in every project status except Draft (V08, F03).</summary>
         public static async Task<bool> CanManageAsync(Project project, ClaimsPrincipal user, IAuthorizationService authorization) =>
             project.Assigned
-            && !string.IsNullOrWhiteSpace(user.Identity?.Name)
-            && project.Coordinators.Any(c => string.Equals(c?.Email, user.Identity.Name, StringComparison.OrdinalIgnoreCase))
+            && project.Status != ProjectStatus.Draft
+            && ProjectParticipation.IsCoordinator(project, user)
             && await CanViewAsync(project, user, authorization)
-            && await authorization.AuthorizePermissionAsync(user, PAPPermissions.CreateFiles, project.Tenant);
+            && await authorization.AuthorizePermissionInTenantAsync(user, project.Tenant, PAPPermissions.ProjectAttachments.Edit);
+    }
+
+    public static class ProjectFileAccess
+    {
+        /// <summary>
+        /// Download of a file of its own project. Project attachments follow <see cref="ProjectAttachmentAccess"/>;
+        /// request documents are part of the project file: read permission in the project tenant and a relation
+        /// to the project or the tenant wide project list.
+        /// </summary>
+        public static async Task<bool> CanViewAsync(PAPFile file, ClaimsPrincipal user, IAuthorizationService authorization)
+        {
+            var project = file.Project;
+            if (project is null)
+                return false;
+
+            if (file.FileType == FileType.ProjectAttachment)
+                return await ProjectAttachmentAccess.CanViewAsync(project, user, authorization);
+
+            return await authorization.AuthorizePermissionInTenantAsync(user, project.Tenant, PAPPermissions.Projects.View)
+                && (ProjectParticipation.IsParticipant(project, user)
+                    || await authorization.AuthorizePermissionInTenantAsync(user, project.Tenant, PAPPermissions.Projects.ListTenant));
+        }
     }
 }

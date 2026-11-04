@@ -98,6 +98,34 @@ namespace PAP.Web.Shared.Permission
             return users;
         }
 
+        /// <summary>
+        /// Approved, not permanently locked users that hold all permissions in the tenant, through any of their roles
+        /// there. Two queries, used for eligibility (<see cref="Authorization.EligibilityProfiles"/>).
+        /// </summary>
+        public async Task<IList<ApplicationUser>> GetUsersWithAllPermissionsAsync(IReadOnlyCollection<string> permissions, string tenantId)
+        {
+            ArgumentNullException.ThrowIfNull(permissions);
+            ArgumentException.ThrowIfNullOrEmpty(tenantId);
+            var required = permissions.Distinct().ToList();
+
+            // pairs of user and required permission in the tenant; small per tenant, grouped in memory
+            var grants = await UserRoleTenant
+                .Where(urt => urt.TenantId == tenantId)
+                .SelectMany(urt => urt.Role.RoleClaims
+                    .Where(rc => rc.ClaimType == PAPClaimTypes.Permission && required.Contains(rc.ClaimValue!))
+                    .Select(rc => new { urt.UserId, rc.ClaimValue }))
+                .ToListAsync();
+            var userIds = grants
+                .GroupBy(g => g.UserId)
+                .Where(g => g.Select(x => x.ClaimValue).Distinct().Count() == required.Count)
+                .Select(g => g.Key)
+                .ToList();
+
+            // IsLockedOutPermanent is computed from the lockout fields and filtered after loading
+            var users = await Users.Where(u => userIds.Contains(u.Id) && u.IsApproved).ToListAsync();
+            return [.. users.Where(u => !u.IsLockedOutPermanent)];
+        }
+
         public async Task<bool> UserHasPermissionAsync(string userId, string permission, string tenantId = null)
         {
             ArgumentNullException.ThrowIfNullOrEmpty(userId);

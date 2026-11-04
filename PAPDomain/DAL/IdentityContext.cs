@@ -24,9 +24,37 @@ namespace PAP.Domain.DAL
         ApplicationUserClaim, ApplicationUserRoleTenant, ApplicationUserLogin,
         ApplicationRoleClaim, ApplicationUserToken>
     {
+        /// <summary>
+        /// Only for seeding, migrations and the identity flows of <see cref="BeginTenantFreeLookup"/>.
+        /// </summary>
         public bool DisableTenantFilter { get; set; } = false;
-        public IReadOnlyList<string> CurrentTenants { get; }
+
+        /// <summary>
+        /// Tenants of the current request or background scope, read on every query (the context is created
+        /// during authentication, before the tenant claims exist). Empty means: no foreign users.
+        /// </summary>
+        public IReadOnlyList<string> CurrentTenants => _tenantAccessor?.Tenants ?? [];
+
+        /// <summary>The signed-in user always sees his own account data.</summary>
+        public string CurrentPrincipalId => _tenantAccessor?.PrincipleId ?? string.Empty;
+
         private readonly ITenantAccessor<string> _tenantAccessor;
+
+        /// <summary>
+        /// Disables the tenant filter until the returned scope is disposed. Only for identity flows that must
+        /// find an account without tenant context (sign-in, registration, password reset, security stamp check).
+        /// </summary>
+        public IDisposable BeginTenantFreeLookup()
+        {
+            var previous = DisableTenantFilter;
+            DisableTenantFilter = true;
+            return new RestoreFilter(this, previous);
+        }
+
+        private sealed class RestoreFilter(IdentityContext context, bool previous) : IDisposable
+        {
+            public void Dispose() => context.DisableTenantFilter = previous;
+        }
 
         /// <summary>
         /// Initializes a new instance of the identity context
@@ -36,7 +64,6 @@ namespace PAP.Domain.DAL
         public IdentityContext(DbContextOptions<IdentityContext> options, ITenantAccessor<string> tenantAccessor) : base(options)
         {
             _tenantAccessor = tenantAccessor;
-            CurrentTenants = tenantAccessor?.Tenants ?? [];
         }
 
         
@@ -174,36 +201,37 @@ namespace PAP.Domain.DAL
             });
 
 
-            /* Global query filters */
-            builder.Entity<ApplicationUser>().
-                HasQueryFilter(u => DisableTenantFilter ||CurrentTenants.Count == 0 || u.UserRoleTenants.Any(urt => CurrentTenants.Contains(urt.TenantId))
-                );
+            /* Global query filters: fail-closed, own account always visible */
+            builder.Entity<ApplicationUser>().HasQueryFilter(u =>
+                DisableTenantFilter
+                || u.Id == CurrentPrincipalId
+                || u.UserRoleTenants.Any(urt => CurrentTenants.Contains(urt.TenantId)));
 
             /* corresponding entities */
 
             builder.Entity<ApplicationUserClaim>().HasQueryFilter(x =>
                 DisableTenantFilter
-                || !CurrentTenants.Any()
+                || x.UserId == CurrentPrincipalId
                 || x.User.UserRoleTenants.Any(urt => CurrentTenants.Contains(urt.TenantId)));
 
             builder.Entity<ApplicationUserLogin>().HasQueryFilter(x =>
                 DisableTenantFilter
-                || !CurrentTenants.Any()
+                || x.UserId == CurrentPrincipalId
                 || x.User.UserRoleTenants.Any(urt => CurrentTenants.Contains(urt.TenantId)));
 
             builder.Entity<ApplicationUserToken>().HasQueryFilter(x =>
                 DisableTenantFilter
-                || !CurrentTenants.Any()
+                || x.UserId == CurrentPrincipalId
                 || x.User.UserRoleTenants.Any(urt => CurrentTenants.Contains(urt.TenantId)));
 
             builder.Entity<PreviousPassword>().HasQueryFilter(x =>
                 DisableTenantFilter
-                || !CurrentTenants.Any()
+                || x.UserId == CurrentPrincipalId
                 || x.User.UserRoleTenants.Any(urt => CurrentTenants.Contains(urt.TenantId)));
 
             // more performant
             builder.Entity<ApplicationUserRoleTenant>().HasQueryFilter(urt =>
-                DisableTenantFilter || CurrentTenants.Count == 0 || CurrentTenants.Contains(urt.TenantId));
+                DisableTenantFilter || urt.UserId == CurrentPrincipalId || CurrentTenants.Contains(urt.TenantId));
         }
 
         protected void RenameIdentityTables(ModelBuilder builder)
@@ -242,6 +270,7 @@ namespace PAP.Domain.DAL
             builder.Entity<ApplicationTenant>(entity =>
             {
                 entity.ToTable("Tenant");
+                entity.Property(t => t.Description).HasMaxLength(ApplicationTenant.DescriptionMaxLength);
             });
             builder.Entity<ServicePrincipal>(entity =>
             {

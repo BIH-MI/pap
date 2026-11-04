@@ -294,7 +294,7 @@
         </tr>
 
         
-        @if ((await _authService.AuthorizeAsync(User, PAPPermissions.NameFor(PAPResource.Projects, PAPAction.UpdateAll))).Succeeded)
+        @if (await _authService.AuthorizePermissionInTenantAsync(User, Model.Tenant, PAPPermissions.ProjectInternalComment.View))
         {
             @if (!string.IsNullOrEmpty(Model.InternalComment))
             {

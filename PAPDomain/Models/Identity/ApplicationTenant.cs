@@ -17,6 +17,7 @@ namespace PAP.Domain.Models.Identity
         public const string TENANT_BIOBANK = "Biobank";
         public const string TENANT_DIZ = "DIZ";
         public const string TENANT_BIODIZ = "BiobankDIZ";
+        public const int DescriptionMaxLength = 500;
 
         public ApplicationTenant()
         {
@@ -26,6 +27,9 @@ namespace PAP.Domain.Models.Identity
 
         public string Id { get; set; } = Guid.NewGuid().ToString();
         public string Name { get; set; } = string.Empty;
+
+        /// <summary>What the tenant is used for; maintained by the system administrator.</summary>
+        public string? Description { get; set; }
 
         public virtual ICollection<ApplicationUserRoleTenant> UserRoleTenants { get; private set; }
         public virtual ICollection<ServicePrincipalRoleTenant> ServicePrincipalRoleTenants { get; private set; }

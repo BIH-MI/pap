@@ -145,6 +145,34 @@ $.fn.Inform = function (title, message, type, placement = TOAST_PLACEMENT.TOP_RI
     ShowMessage(title, message, type);
 };
 
+// Central handling of failed AJAX requests: denied access (403), expired session (401) and conflicts (409)
+// get one clear message. Page specific error handlers leave these statuses to this handler
+// (see $.fn.papIsHandledAjaxError); a request can opt out with the setting papSkipGlobalErrorHandler.
+$.fn.papIsHandledAjaxError = function (xhr) {
+    return !!xhr && (xhr.status === 401 || xhr.status === 403 || xhr.status === 409);
+};
+
+$(document).ajaxError(function (event, xhr, settings) {
+    if (settings.papSkipGlobalErrorHandler || !$.fn.papIsHandledAjaxError(xhr)) {
+        return;
+    }
+
+    const texts = (globalThis.i18n && globalThis.i18n.ajaxErrors) || {};
+    const title = texts.title || "Hinweis";
+
+    if (xhr.status === 401) {
+        $.fn.Inform(title, texts.sessionExpired || "Ihre Sitzung ist abgelaufen.", "warning");
+        // reloading leads to the login page and back to this page afterwards
+        setTimeout(function () { globalThis.location.reload(); }, 3000);
+        return;
+    }
+
+    const message = xhr.status === 409
+        ? (texts.conflict || "Der Stand hat sich zwischenzeitlich geändert. Bitte laden Sie die Seite neu.")
+        : (texts.forbidden || "Sie haben für diese Aktion keine Berechtigung (mehr). Bitte laden Sie die Seite neu.");
+    $.fn.Inform(title, message, "warning");
+});
+
 // Executes when the document is ready.
 $.when($.ready).then(function () {
     // get the current page path

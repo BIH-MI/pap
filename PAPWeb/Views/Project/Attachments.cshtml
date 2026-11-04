@@ -98,6 +98,7 @@
                     $.fn.Inform('@Localizer["Success"]', '@Localizer["SuccesDeletingFile"]', "success");
                 },
                 error: function (request, status, error) {
+                    if ($.fn.papIsHandledAjaxError(request)) return; // message by the central handler (site.js)
                     $.fn.Inform('@Localizer["ErrorDeletingFile"]', request.responseText, "alert");
                 }
             });
@@ -152,6 +153,7 @@
                             }
                         },
                         error: function (request, status, error) {
+                            if ($.fn.papIsHandledAjaxError(request)) return; // message by the central handler (site.js)
                             $.fn.Inform('@Localizer["Error"]', request.responseText, "alert");
                         }
                     });

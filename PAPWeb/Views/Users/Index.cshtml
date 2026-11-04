@@ -22,7 +22,7 @@
     <partial name="_Callout" model="@Localizer["PageInfoNewUsers"]?.ToString()" view-data='new ViewDataDictionary(ViewData) { { "calloutType", "info" } }' />
 } else
 {
-    @if (await _authService.AuthorizePermissionAsync(User, PAPPermissions.CreateUsers))
+    @if (await _authService.AuthorizePermissionAsync(User, PAPPermissions.Users.Create))
     {
     <div class="mb-3">
         <button type="button" class="btn btn-primary d-flex align-items-center" data-bs-toggle="modal" data-bs-target="#createUserModal">
@@ -93,7 +93,7 @@
                 }
             </td>
             <td>
-                @if ((await _authService.AuthorizeAsync(User, PAPPermissions.NameFor(PAPResource.Tenants, PAPAction.View))).Succeeded)
+                @if ((await _authService.AuthorizeAsync(User, PAPPermissions.JoinPermissions(PAPPermissions.Tenants.View, PAPPermissions.Users.AssignTenants))).Succeeded)
                 {
                     <ul class="list-unstyled">
                         @foreach (var tenant in item.UserRoleTenants)
@@ -106,7 +106,7 @@
                 }
             </td>
             <td>
-                @if ((await _authService.AuthorizeAsync(User, PAPPermissions.NameFor(PAPResource.UserRoles, PAPAction.View))).Succeeded)
+                @if ((await _authService.AuthorizeAsync(User, PAPPermissions.Users.View)).Succeeded)
                 {
                 <ul class="list-unstyled">
                     @foreach (var member in item.UserRoleTenants)
@@ -128,7 +128,8 @@
                         }
                     </button>
                     <ul class="dropdown-menu" aria-labelledby="actionmenubutton@(item.Id)">
-                        @if ((await _authService.AuthorizeAsync(User, PAPPermissions.NameFor(PAPResource.Users, PAPAction.Update))).Succeeded)
+                        @* a user that is not approved yet has no tenant: only the details with the approval dialog apply *@
+                        @if (item.IsApproved && (await _authService.AuthorizeAsync(User, PAPPermissions.Users.Edit)).Succeeded)
                         {
                             <li>
                                 <a class="dropdown-item" asp-action="Edit" asp-route-id="@item.Id">
@@ -136,7 +137,7 @@
                                 </a>
                             </li>
                         }
-                        @if ((await _authService.AuthorizeAsync(User, PAPPermissions.NameFor(PAPResource.Users, PAPAction.View))).Succeeded)
+                        @if ((await _authService.AuthorizeAsync(User, PAPPermissions.Users.View)).Succeeded)
                         {
                             <li>
                                 <a class="dropdown-item" asp-action="Details" asp-route-id="@item.Id">
@@ -145,7 +146,7 @@
                             </li>
                         }
                         @* <li><hr class="dropdown-divider"></li> *@
-                        @if (await _authService.AuthorizePermissionAsync(User, PAPPermissions.UpdateUserRoles))
+                        @if (item.IsApproved && await _authService.AuthorizePermissionAsync(User, PAPPermissions.Users.AssignRoles))
                         {
                             <li>
                                 <a class="dropdown-item" asp-controller="UserRoles" asp-action="Edit" asp-route-id="@item.Id">
@@ -153,7 +154,7 @@
                                 </a>
                             </li>
                         }
-                        @if ((await _authService.AuthorizeAsync(User, PAPPermissions.NameFor(PAPResource.Tenants, PAPAction.Update))).Succeeded)
+                        @if (item.IsApproved && (await _authService.AuthorizeAsync(User, PAPPermissions.Users.AssignTenants)).Succeeded)
                         {
                             <li>
                                 <a class="dropdown-item" asp-controller="UserTenants" asp-action="Edit" asp-route-id="@item.Id">

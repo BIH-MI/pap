@@ -25,6 +25,7 @@ namespace PAP.Web.Models.ViewModels.User
     public class RolePermissionsViewModel
     {
         public string PermissionName { get; set; }
+        public string Resource => PAP.Web.Shared.Authorization.PAPPermissions.ResourceOf(PermissionName);
         public bool Selected { get; set; }
     }
 }

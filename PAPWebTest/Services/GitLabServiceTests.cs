@@ -34,7 +34,6 @@ namespace PAP.Web.Test.Services
                 ["ExternalServices:GitLab:BaseUrl"] = "https://gitlab.example.com/api/v4/",
                 ["ExternalServices:GitLab:AccessToken"] = "fake-token",
                 ["ExternalServices:GitLab:PathSegment"] = "projects",
-                ["ExternalServices:GitLab:TemplateFilePath"] = ".gitlab/.issue_templates/master.md",
                 ["ExternalServices:GitLab:NameSpace:ProjectId"] = "3575",
                 ["ExternalServices:GitLab:NameSpace:Name"] = "biobank",
 
@@ -53,7 +52,7 @@ namespace PAP.Web.Test.Services
                 configuration.GetSection("ExternalServices"));
 
             // Mock HttpMessageHandler, damit kein echter HTTP-Call rausgeht
-            const string issueJson = "{ \"iid\": 123, \"title\": \"Test Issue\", \"description\": \"7ee8edda95d346e6d147d41cbdf075090d03fe5bf0b9e0c8e2a0465ebd5226d1\" }";
+            const string issueJson = "{ \"iid\": 123, \"title\": \"Test Issue\", \"description\": \"| Record ID | `7ee8edda95d346e6d147d41cbdf075090d03fe5bf0b9e0c8e2a0465ebd5226d1` |\" }";
             var handlerMock = new Mock<HttpMessageHandler>(MockBehavior.Strict);
             handlerMock.Protected()
                 .Setup<Task<HttpResponseMessage>>(
@@ -73,7 +72,7 @@ namespace PAP.Web.Test.Services
                     "SendAsync",
                     ItExpr.Is<HttpRequestMessage>(request => request.Method == HttpMethod.Get
                         && request.RequestUri!.AbsolutePath == "/api/v4/projects/3575/issues"
-                        && request.RequestUri.Query.Contains("labels=Project%20Master%2C7ee8edda95d346e6d147d41cbdf075090d03fe5bf0b9e0c8e2a0465ebd5226d1")),
+                        && request.RequestUri.Query.Contains("search=7ee8edda95d346e6d147d41cbdf075090d03fe5bf0b9e0c8e2a0465ebd5226d1")),
                     ItExpr.IsAny<CancellationToken>()
                 )
                 .ReturnsAsync(() => new HttpResponseMessage
@@ -91,6 +90,7 @@ namespace PAP.Web.Test.Services
 
             // Logging
             services.AddLogging();
+            services.AddMemoryCache();
 
             // Deinen Service registrieren
             services.AddScoped<IExternalService<ProjectTemplate, UpdateIssueModel, GitLabIssue>, GitLabService>();
@@ -113,7 +113,7 @@ namespace PAP.Web.Test.Services
             var issue = await service.GetProjectAsync("123");
 
             // Assert
-            Assert.NotNull(pUrl);
+            Assert.Equal(string.Empty, pUrl);
             Assert.NotNull(pApiUrl);
 
             Assert.NotNull(issue);
@@ -134,7 +134,7 @@ namespace PAP.Web.Test.Services
             // Assert
             Assert.NotNull(issue);
             Assert.Equal("Test Issue", issue?.Title);
-            Assert.Equal("7ee8edda95d346e6d147d41cbdf075090d03fe5bf0b9e0c8e2a0465ebd5226d1", issue?.Description);
+            Assert.Equal("7ee8edda95d346e6d147d41cbdf075090d03fe5bf0b9e0c8e2a0465ebd5226d1", GitLabService.ReadRecordId(issue?.Description));
         }
     }
 }

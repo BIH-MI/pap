@@ -14,6 +14,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Localization;
+using PAP.Domain.Models.Identity;
 using PAP.Resources;
 using PAP.Web.Extensions;
 using PAP.Web.Models.ViewModels.User;
@@ -32,22 +33,23 @@ namespace PAP.Web.Controllers
         RoleManager roleManager,
         IUserRoleTenantManager userRoleTenantManager,
         TenantManager tenantManager,
-        ApplicationSignInManager signInManager,
+        RoleAssignmentPolicy roleAssignmentPolicy,
+        IStringLocalizer<Resource> localizer,
         ILogger<UserRolesController> logger) : BaseController<UserRolesController>(logger)
     {
         // GET: UserRoles/Edit/5
-        [Permission(PAPPermissions.UpdateUserRoles, PAPPermissions.UpdateAllUserRoles)]
+        [Permission(PAPPermissions.Users.AssignRoles)]
         public async Task<IActionResult> Edit(string id, [FromServices] IAuthorizationService _authService)
         {
             if (id is null || userManager.Users is null || roleManager.Roles is null)
             {
-                return NotFound();
+                return UserNotFound();
             }
 
             var applicationUser = await userManager.FindByIdAsync(id);
             if (applicationUser is null)
             {
-                return NotFound();
+                return UserNotFound();
             }
 
             var tenants = await tenantManager.GetByEmailAsync(applicationUser.Email);
@@ -66,18 +68,26 @@ namespace PAP.Web.Controllers
 
             };
 
-            // sensitive roles that can only be assigned by super admin
-            var rolesToRemove = await roleManager.Roles
-                .Where(r => r.RoleClaims.Any(c => c.ClaimType == PAPClaimTypes.Permission && c.ClaimValue!.EndsWith(PAPPermissions.UpdateAllUserRoles)))
-                .Select(r => r.Id)
-                .ToListAsync();
-
-            if (!await _authService.AuthorizePermissionAsync(User, PAPPermissions.UpdateAllUserRoles))
+            if (!await _authService.IsSystemAdminAsync(User))
             {
-                model.AvailableRoles = [.. model.AvailableRoles.Where(r => !rolesToRemove.Contains(r.RoleId))];
-
-                var tenantsCurrentUser = User.GetTenantsWithAnyPermission(PAPPermissions.UpdateUserRoles);
+                // offer only the tenants and roles the current user may manage; the POST checks each change again
+                var tenantsCurrentUser = User.GetTenantsWithAnyPermission(PAPPermissions.Users.AssignRoles);
                 model.Tenants = [.. model.Tenants.Where(t => tenantsCurrentUser.Contains(t.TenantId) && t.SelectedRoleIds.Count != 0)];
+
+                var roles = await roleManager.Roles.ToListAsync();
+                var assignable = new HashSet<string>();
+                foreach (var role in roles)
+                {
+                    foreach (var tenant in model.Tenants)
+                    {
+                        if (await roleAssignmentPolicy.CanAssignAsync(User, applicationUser.Id, role, tenant.TenantId))
+                        {
+                            assignable.Add(role.Id);
+                            break;
+                        }
+                    }
+                }
+                model.AvailableRoles = [.. model.AvailableRoles.Where(r => assignable.Contains(r.RoleId))];
             }
 
             return View(model);
@@ -85,34 +95,26 @@ namespace PAP.Web.Controllers
 
         // POST: UserRoles/Edit/5
         [HttpPost]
-        [Permission(PAPPermissions.UpdateUserRoles, PAPPermissions.UpdateAllUserRoles)]
+        [Permission(PAPPermissions.Users.AssignRoles)]
         public async Task<IActionResult> Edit(
             string id,
             ManageUserRoleViewModel manageUserRoleViewModel,
-            [FromServices] IStringLocalizer<Resource> localizer,
             [FromServices] IAuthorizationService _authService)
         {
             if (id != manageUserRoleViewModel.UserId)
             {
-                return NotFound();
+                return UserNotFound();
             }
 
             var applicationUser = await userManager.FindByIdAsync(id);
             if (applicationUser == null)
             {
-                return NotFound();
+                return UserNotFound();
             }
 
-            var sensitiveRolesToRemove = await roleManager.Roles
-                .Where(r => r.RoleClaims.Any(c => c.ClaimType == PAPClaimTypes.Permission && c.ClaimValue!.EndsWith(PAPPermissions.UpdateAllUserRoles)))
-                .Select(r => r.Id)
-                .ToListAsync();
-
-            if (!await _authService.AuthorizePermissionAsync(User, PAPPermissions.UpdateAllUserRoles))
+            if (!await _authService.IsSystemAdminAsync(User))
             {
-                manageUserRoleViewModel.AvailableRoles = [.. manageUserRoleViewModel.AvailableRoles.Where(r => !sensitiveRolesToRemove.Contains(r.RoleId))];
-
-                var tenantsCurrentUser = User.GetTenantsWithAnyPermission(PAPPermissions.UpdateUserRoles);
+                var tenantsCurrentUser = User.GetTenantsWithAnyPermission(PAPPermissions.Users.AssignRoles);
                 manageUserRoleViewModel.Tenants = [.. manageUserRoleViewModel.Tenants.Where(t => tenantsCurrentUser.Contains(t.TenantId))];
             }
 
@@ -126,33 +128,46 @@ namespace PAP.Web.Controllers
                         return RedirectToAction(nameof(UsersController.Edit), "UserRoles", new { id });
                     }
 
+                    // determine all changes and check each role in its tenant before changing anything
+                    var changes = new List<(string TenantId, List<ApplicationRole> Add, List<ApplicationRole> Remove)>();
                     foreach (var item in manageUserRoleViewModel.Tenants)
                     {
                         var existingRoles = await userRoleTenantManager.GetRolesForUserInTenantAsync(applicationUser.Id, item.TenantId);
-
                         var selectedRoleIds = item.SelectedRoleIds ?? [];
 
-                        var rolesToRemove = existingRoles
-                            .Where(r => !selectedRoleIds.Contains(r.Id))
-                            .Select(r => r.Name)
-                            .ToList();
-
-                        var roleIdsToAdd = selectedRoleIds
-                            .Except(existingRoles.Select(r => r.Id)).ToList();
-
-                        foreach (var roleId in roleIdsToAdd)
+                        var rolesToRemove = existingRoles.Where(r => !selectedRoleIds.Contains(r.Id)).ToList();
+                        var rolesToAdd = new List<ApplicationRole>();
+                        foreach (var roleId in selectedRoleIds.Except(existingRoles.Select(r => r.Id)))
                         {
-                            await userRoleTenantManager.AssignRoleByIdToUserInTenantAsync(applicationUser.Id, roleId, item.TenantId);
+                            var role = await roleManager.FindByIdAsync(roleId);
+                            if (role is null)
+                                return BadRequest();
+                            rolesToAdd.Add(role);
                         }
 
-                        foreach (var roleName in rolesToRemove)
+                        foreach (var role in rolesToAdd.Concat(rolesToRemove))
                         {
-                            await userRoleTenantManager.RemoveRoleFromUserInTenantAsync(applicationUser.Id, roleName!, item.TenantId);
+                            if (!await roleAssignmentPolicy.CanAssignAsync(User, applicationUser.Id, role, item.TenantId))
+                                return Forbid();
+                        }
+
+                        changes.Add((item.TenantId, rolesToAdd, rolesToRemove));
+                    }
+
+                    foreach (var (tenantId, rolesToAdd, rolesToRemove) in changes)
+                    {
+                        foreach (var role in rolesToAdd)
+                        {
+                            await userRoleTenantManager.AssignRoleByIdToUserInTenantAsync(applicationUser.Id, role.Id, tenantId);
+                        }
+
+                        foreach (var role in rolesToRemove)
+                        {
+                            await userRoleTenantManager.RemoveRoleFromUserInTenantAsync(applicationUser.Id, role.Name!, tenantId);
                         }
                     }
 
-                    await userManager.UpdateSecurityStampAsync(applicationUser);
-                    await signInManager.RefreshSignInAsync(applicationUser); // immediate reload
+                    // the changed rights apply with the next request of the user (effective access cache)
                 }
                 catch (DbUpdateConcurrencyException ex)
                 {
@@ -163,6 +178,13 @@ namespace PAP.Web.Controllers
             this.AddNotification(localizer["MessageRolesAssigned"], NotificationType.Success);
 
             return RedirectToAction("Index", "Users");
+        }
+
+        // a user outside the own tenants is reported like a missing one, as a notification instead of a 404 page
+        private RedirectToActionResult UserNotFound()
+        {
+            this.AddNotification(localizer["MessageUserNotFound"], NotificationType.Warning);
+            return RedirectToAction(nameof(UsersController.Index), "Users");
         }
     }
 }

@@ -31,7 +31,9 @@ namespace PAP.Web.Extensions
        services
            .AddSingleton<IAuthorizationPolicyProvider, AuthorizationProvider>()
            .AddScoped<IAuthorizationHandler, PermissionHandler>()
-           .AddScoped<IAuthorizationHandler, UserApprovedHandler>();
+           .AddScoped<IAuthorizationHandler, UserApprovedHandler>()
+           .AddScoped<IAuthorizationHandler, SystemAdminHandler>()
+           .AddScoped<Shared.Role.RoleAssignmentPolicy>();
 
         internal static IServiceCollection AddRazorLightEngine(this IServiceCollection services, Func<IRazorLightEngine> engineFactoryProvider)
         {

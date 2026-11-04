@@ -28,6 +28,23 @@ namespace PAP.Web.Shared.Authorization
             return result.Succeeded;
         }
 
+        /// <summary>
+        /// Checks whether the user holds at least one of the permissions in exactly the given tenant.
+        /// Fails closed: without a tenant the check is denied instead of falling back to "any tenant".
+        /// Use it for every decision about a concrete resource (the tenant is the resource's tenant).
+        /// </summary>
+        public static async Task<bool> AuthorizePermissionInTenantAsync(
+        this IAuthorizationService authService,
+        ClaimsPrincipal user,
+        string? tenantId,
+        params string[] permissions)
+        {
+            if (string.IsNullOrWhiteSpace(tenantId) || permissions.Length == 0)
+                return false;
+
+            return await authService.AuthorizePermissionsAsync(user, tenantId, permissions);
+        }
+
         public static async Task<bool> AuthorizePermissionsAsync(
         this IAuthorizationService authService,
         ClaimsPrincipal user,

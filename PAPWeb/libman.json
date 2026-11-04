@@ -83,10 +83,6 @@
       ]
     },
     {
-      "library": "flag-icons@6.6.6",
-      "destination": "wwwroot/lib/flag-icons/"
-    },
-    {
       "library": "datatables.net-bs5@1.13.4",
       "destination": "wwwroot/lib/datatables.net-bs5/"
     },

@@ -204,8 +204,11 @@ namespace PAP.Web.Test.Shared.Projects
             Assert.Empty(await context.ProjectTimeline.ToListAsync());
         }
 
-        private sealed class SqlitePapContext(DbContextOptions<PAPContext> options) : PAPContext(options, null!)
+        private sealed class SqlitePapContext : PAPContext
         {
+            // logic test without tenant context; the tenant query filters are fail-closed
+            public SqlitePapContext(DbContextOptions<PAPContext> options) : base(options, null!) => DisableTenantFilter = true;
+
             protected override void OnModelCreating(ModelBuilder modelBuilder)
             {
                 base.OnModelCreating(modelBuilder);

@@ -14,6 +14,7 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.WebUtilities;
 using Microsoft.Extensions.Localization;
+using PAP.Domain.DAL;
 using PAP.Domain.Models.Identity;
 using PAP.Domain.Models.PAP.User;
 using PAP.Resources;
@@ -233,7 +234,8 @@ namespace PAP.Web.Areas.Identity.Controllers
         // POST: /Manage/ChangePassword
         [HttpPost]
         public async Task<IActionResult> ChangeEmail(string email,
-            [FromServices] IEmailService emailService)
+            [FromServices] IEmailService emailService,
+            [FromServices] IdentityContext identityContext)
         {
             if (!ModelState.IsValid)
             {
@@ -244,6 +246,26 @@ namespace PAP.Web.Areas.Identity.Controllers
             var user = await GetCurrentUserAsync();
             if (user != null)
             {
+                if (string.Equals(user.Email, email, StringComparison.OrdinalIgnoreCase))
+                {
+                    this.AddNotification(_localizer["NoChanges"], NotificationType.Info);
+                    return RedirectToAction(nameof(Index));
+                }
+
+                // e-mail addresses are unique over all tenants, so the check must not be limited by the tenant filter
+                ApplicationUser? existing;
+                using (identityContext.BeginTenantFreeLookup())
+                {
+                    existing = await _userManager.FindByEmailAsync(email);
+                }
+
+                if (existing is not null && existing.Id != user.Id)
+                {
+                    this.AddNotification(IdentityMessages.EmailAlreadyInUse(_localizer), NotificationType.Warning);
+                    Logger.LogInformation(3, "User wanted to change their email to an address that is already in use.");
+                    return RedirectToAction(nameof(Index));
+                }
+
                 var code = await _userManager.GenerateChangeEmailTokenAsync(user, email);
                 code = WebEncoders.Base64UrlEncode(Encoding.UTF8.GetBytes(code));
                 var callbackUrl = Url.Action("ConfirmChangedEmail", "Account", new

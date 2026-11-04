@@ -199,16 +199,38 @@ namespace PAP.Web.Services.ExternalDataService
             if (await comments.HasCommentAsync(issueId, marker))
                 return ProjectTransferOutcome.AlreadyPresent;
 
-            var comment = $"Die Datenanfrage #{request.ID} wurde genehmigt. Folgende Angaben liegen vor:\n" +
-                $"Datenkategorien: {template.DataCategories}\n" +
-                $"HPC: {template.HpcNeeded}\n" +
-                $"Datenschutz: {template.PrivacyClearance}\n" +
-                $"Pseudonymisierung: {template.PseudoType}\n" +
-                $"Detaillierte Datensatzspezifikation: {template.Tbc}\n\n{marker}";
-
+            var comment = CreateComment(request.ID, template, marker);
             if (!await comments.AddCommentAsync(issueId, comment))
                 throw new InvalidOperationException("GitLab comment was rejected.");
             return ProjectTransferOutcome.Transferred;
+        }
+
+        /// <summary>
+        /// Builds the approval note. Request texts appear only as inline code inside table rows: GitLab
+        /// runs no quick actions (they need a line start), resolves no mentions or references in code,
+        /// and renders no HTML, so the text can neither control the issue nor imitate the marker.
+        /// </summary>
+        public static string CreateComment(int requestId, ProjectTemplate template, string marker) =>
+            $"Die Datenanfrage #{requestId} wurde genehmigt. Folgende Angaben liegen vor:\n\n" +
+            "| Angabe | Wert |\n" +
+            "|--------|------|\n" +
+            $"| Datenkategorien | {Cell(template.DataCategories)} |\n" +
+            $"| HPC | {Cell(template.HpcNeeded)} |\n" +
+            $"| Datenschutz | {Cell(template.PrivacyClearance)} |\n" +
+            $"| Pseudonymisierung | {Cell(template.PseudoType)} |\n" +
+            $"| Detaillierte Datensatzspezifikation | {Cell(template.Tbc)} |\n\n" +
+            marker;
+
+        public static string Cell(string? value)
+        {
+            var lines = (value ?? string.Empty)
+                .Replace("\r\n", "\n").Replace('\r', '\n')
+                .Split('\n')
+                .Select(line => line.Trim())
+                .Where(line => line.Length > 0)
+                .Select(line => $"`{line.Replace('`', '\'').Replace("|", "\\|")}`")
+                .ToList();
+            return lines.Count == 0 ? "–" : string.Join("<br>", lines);
         }
 
         public static string CreateCommentMarker(string recordId, int requestId) =>

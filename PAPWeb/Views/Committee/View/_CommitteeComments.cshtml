@@ -27,7 +27,7 @@
             }
         </ul>
     </div>
-    @if (Model?.UserVote != null)
+    @if (Model?.CanComment == true)
         {
             <partial name="View/_CommitteeCommentForm" model="@Model.UserComment"></partial>
         }

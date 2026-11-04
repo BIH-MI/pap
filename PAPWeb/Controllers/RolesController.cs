@@ -10,6 +10,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+using Microsoft.AspNetCore.Authorization;
 using AutoMapper;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -33,7 +34,7 @@ namespace PAP.Web.Controllers
         ILogger<RolesController> logger) : BaseController<RolesController>(logger)
     {
         // GET: Roles
-        [Permission(PAPPermissions.ViewRoles)]
+        [Authorize(Policy = SystemAdminRequirement.PolicyName)]
         public async Task<IActionResult> Index()
         {
             return roleManager.Roles is not null ?
@@ -42,7 +43,7 @@ namespace PAP.Web.Controllers
         }
 
         // GET: Roles/Details/5
-        [Permission(PAPPermissions.ViewRoles)]
+        [Authorize(Policy = SystemAdminRequirement.PolicyName)]
         public async Task<IActionResult> Details(string id)
         {
             if (id is null || roleManager.Roles is null)
@@ -60,7 +61,7 @@ namespace PAP.Web.Controllers
         }
 
         // GET: Roles/Create
-        [Permission(PAPPermissions.CreateRoles)]
+        [Authorize(Policy = SystemAdminRequirement.PolicyName)]
         public IActionResult Create()
         {
             return View();
@@ -70,7 +71,7 @@ namespace PAP.Web.Controllers
         // To protect from overposting attacks, enable the specific properties you want to bind to.
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
-        [Permission(PAPPermissions.CreateRoles)]
+        [Authorize(Policy = SystemAdminRequirement.PolicyName)]
         public async Task<IActionResult> Create([Bind("Description,Id,Name,NormalizedName,ConcurrencyStamp")] ApplicationRole applicationRole)
         {
             if (ModelState.IsValid)
@@ -90,7 +91,7 @@ namespace PAP.Web.Controllers
         }
 
         // GET: Roles/Edit/5
-        [Permission(PAPPermissions.UpdateRoles)]
+        [Authorize(Policy = SystemAdminRequirement.PolicyName)]
         public async Task<IActionResult> Edit(string id)
         {
             if (id is null || roleManager.Roles is null)
@@ -111,7 +112,7 @@ namespace PAP.Web.Controllers
         // To protect from overposting attacks, enable the specific properties you want to bind to.
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
-        [Permission(PAPPermissions.UpdateRoles)]
+        [Authorize(Policy = SystemAdminRequirement.PolicyName)]
         public async Task<IActionResult> Edit(string id, EditRoleViewModel editRoleViewModel)
         {
             if (id != editRoleViewModel.Id)
@@ -152,7 +153,7 @@ namespace PAP.Web.Controllers
         }
 
         // GET: Roles/Delete/5
-        [Permission(PAPPermissions.DeleteRoles)]
+        [Authorize(Policy = SystemAdminRequirement.PolicyName)]
         public async Task<IActionResult> Delete(string id)
         {
             if (id is null || roleManager.Roles is null)
@@ -172,7 +173,7 @@ namespace PAP.Web.Controllers
         // POST: Roles/Delete/5
         [HttpPost]
         [ActionName("Delete")]
-        [Permission(PAPPermissions.DeleteRoles)]
+        [Authorize(Policy = SystemAdminRequirement.PolicyName)]
         public async Task<IActionResult> DeleteConfirmed(string id)
         {
             if (roleManager.Roles is null)

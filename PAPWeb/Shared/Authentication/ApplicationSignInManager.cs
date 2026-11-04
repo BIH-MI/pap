@@ -13,6 +13,7 @@
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.Extensions.Options;
+using System.Security.Claims;
 using PAP.Domain.DAL;
 using PAP.Domain.Models.Identity;
 using PAP.Web.Services.Ldap;
@@ -34,6 +35,33 @@ namespace PAP.Web.Shared.Authentication
     {
         public new UserManager UserManager { get; set; } = userManager ?? throw new ArgumentNullException(nameof(userManager));
         public IdentityContext _context = context ?? throw new ArgumentNullException(nameof(context));
+
+        // The security stamp is validated during authentication, before the user and its tenants are known.
+        // These lookups only concern the account of the cookie, so they run without tenant filter.
+        public override async Task<ApplicationUser?> ValidateSecurityStampAsync(ClaimsPrincipal? principal)
+        {
+            using (_context.BeginTenantFreeLookup())
+            {
+                return await base.ValidateSecurityStampAsync(principal);
+            }
+        }
+
+        public override async Task<ApplicationUser?> ValidateTwoFactorSecurityStampAsync(ClaimsPrincipal? principal)
+        {
+            using (_context.BeginTenantFreeLookup())
+            {
+                return await base.ValidateTwoFactorSecurityStampAsync(principal);
+            }
+        }
+
+        // the principal of an account is built from all its roles in all its tenants
+        public override async Task<ClaimsPrincipal> CreateUserPrincipalAsync(ApplicationUser user)
+        {
+            using (_context.BeginTenantFreeLookup())
+            {
+                return await base.CreateUserPrincipalAsync(user);
+            }
+        }
 
         private async Task<bool> IsTfaEnabled(ApplicationUser user)
             => UserManager.SupportsUserTwoFactor &&

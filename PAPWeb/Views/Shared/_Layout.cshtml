@@ -48,7 +48,6 @@
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/lib/bootstrap-toaster/css/bootstrap-toaster.min.css" />
     <link rel="stylesheet" href="~/lib/bootstrap-icons/font/bootstrap-icons.min.css" />
-
     @await RenderSectionAsync("Styles", required: false)
 
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
@@ -110,7 +109,7 @@
                     </ul>
                     <ul class="list-unstyled m-0">
                         <li>
-                            <div class="d-flex align-items-center language-switch">
+                            <div class="language-switch">
 
                                 <a href="#" class="lang-link @(lang == "de" ? "active" : "")"
                                    onmousedown="arguments[0].preventDefault();"
@@ -175,11 +174,23 @@
     <script src="~/js/site.js" asp-append-version="true"></script>
     @* @Html.DisableBackButton() *@
 
+    @{
+        // texts for scripts; a resource set without the key (e.g. an older branding package) uses the fallback
+        string Text(string key, string fallback) => Localizer[key] is { ResourceNotFound: false } text ? text.Value : fallback;
+    }
     <script>
-        // International Texts for Upload-Plugin
+        // International Texts for Upload-Plugin and the central handling of failed AJAX requests (site.js)
         globalThis.i18n = {
           warnTitle: '@Localizer["Warning"]',
-          uploadTotalMsg: '@Localizer["UploadTotalMsg", "{0}", "{1}", "{2}"]'
+          uploadTotalMsg: '@Localizer["UploadTotalMsg", "{0}", "{1}", "{2}"]',
+          ajaxErrors: @Html.Raw(Json.Serialize(new
+          {
+              title = Localizer["Warning"].Value,
+              forbidden = Text("AjaxForbidden", "Sie haben für diese Aktion keine Berechtigung (mehr). Bitte laden Sie die Seite neu."),
+              sessionExpired = Text("AjaxSessionExpired", "Ihre Sitzung ist abgelaufen. Sie werden zur Anmeldung weitergeleitet."),
+              conflict = Text("AjaxConflict", "Der Stand hat sich zwischenzeitlich geändert. Bitte laden Sie die Seite neu."),
+              badRequest = Text("AjaxBadRequest", "Die Anfrage konnte nicht verarbeitet werden. Bitte prüfen Sie Ihre Eingaben.")
+          }))
         };
     </script>
 

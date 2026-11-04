@@ -29,28 +29,35 @@ namespace PAP.Web.Controllers
         ILogger<FileController> logger) : BaseController<FileController>(logger)
     {
         // GET: FileController/Show/5
-        [Permission(PAPPermissions.ViewFiles)]
-        public async Task<ActionResult> Show(int id)
+        [Permission(PAPPermissions.Projects.View, PAPPermissions.ProjectAttachments.View)]
+        public async Task<ActionResult> Show(int id, [FromServices] IAuthorizationService authorization)
         {
             var file = await projectManager.GetFileAsync(id);
 
             if (file is null)
-                return BadRequest($"File with id {id} not found.");
+                return NotFound();
+
+            if (!await ProjectFileAccess.CanViewAsync(file, User, authorization))
+                return Forbid();
 
             return File(file.Content, file.ContentType, HttpUtility.HtmlEncode(file.FileName));
         }
 
         // POST: FileController/Delete/5
         [HttpPost]
-        [Permission(PAPPermissions.DeleteFiles)]
+        [Permission(PAPPermissions.ProjectAttachments.Edit)]
         public async Task<IActionResult> Delete(int id, [FromServices] IAuthorizationService authorization)
         {
             var file = await projectManager.GetFileAsync(id);
 
             if (file is null)
-                return new JsonResult(0);
-            if (file.FileType == FileType.ProjectAttachment
-                && !await ProjectAttachmentAccess.CanManageAsync(file.Project, User, authorization))
+                return NotFound();
+
+            // only project attachments are managed here; request documents are changed through the request forms
+            if (file.FileType != FileType.ProjectAttachment)
+                return BadRequest();
+
+            if (!await ProjectAttachmentAccess.CanManageAsync(file.Project, User, authorization))
                 return Forbid();
             await projectManager.DeleteFileAsync(id);
 
@@ -59,15 +66,18 @@ namespace PAP.Web.Controllers
 
         // POST: FileController/Create/5
         [HttpPost]
-        [Permission(PAPPermissions.CreateFiles)]
+        [Permission(PAPPermissions.ProjectAttachments.Edit)]
         public async Task<ActionResult> Create(int id, AttachmentViewModel model, [FromServices] IAuthorizationService authorization)
         {
             var project = await projectManager.GetAsync(id);
             if (project is null)
                 return BadRequest($"Project with id {id} not found.");
 
-            if (model.FileType == FileType.ProjectAttachment
-                && !await ProjectAttachmentAccess.CanManageAsync(project, User, authorization))
+            // only project attachments are managed here; request documents are changed through the request forms
+            if (model.FileType != FileType.ProjectAttachment)
+                return BadRequest();
+
+            if (!await ProjectAttachmentAccess.CanManageAsync(project, User, authorization))
                 return Forbid();
 
             if (User?.Identity?.Name is null) return BadRequest($"User object is null.");

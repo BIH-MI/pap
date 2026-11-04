@@ -15,30 +15,20 @@ using Microsoft.AspNetCore.Authorization;
 namespace PAP.Web.Shared.Authorization
 {
     [AttributeUsage(AttributeTargets.Class | AttributeTargets.Method, AllowMultiple = true)]
+    /// <summary>
+    /// Coarse endpoint check: the user holds at least one of the permissions in one of his tenants.
+    /// Decisions about a concrete project are made against the project's tenant, e.g. with
+    /// <see cref="Filters.ProjectTenantPermissionFilter"/> or <c>AuthorizePermissionInTenantAsync</c>.
+    /// </summary>
     public class PermissionAttribute : AuthorizeAttribute
     {
-        public string[]? Tenants { get; set; }
-
         public PermissionAttribute(params string[] permissions)
         {
             if (permissions.Any(p => !PAPPermissions.IsValidPermission(p)))
             {
                 throw new ArgumentException("Invalid permission in attribute detected.");
             }
-            Policy = BuildPolicyName(permissions, Tenants);
-        }
-
-        private static string BuildPolicyName(string[] permissions, string[]? tenants)
-        {
-            if (tenants is null || tenants.Length == 0)
-            {
-                return string.Join(',', permissions);
-            }
-
-            var combined = tenants
-                .SelectMany(t => permissions.Select(p => $"{t}:{p}"));
-
-            return string.Join(',', combined);
+            Policy = string.Join(',', permissions);
         }
     }
 }

@@ -10,9 +10,9 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+using Microsoft.AspNetCore.Authorization;
 using AutoMapper;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Localization;
 using PAP.Domain.Models.Identity;
 using PAP.Resources;
@@ -31,14 +31,14 @@ namespace PAP.Web.Controllers
         ILogger<TenantsController> logger) : BaseController<TenantsController>(logger)
     {
         // GET: Tenants
-        [Permission(PAPPermissions.ViewTenants)]
+        [Permission(PAPPermissions.Tenants.View)]
         public async Task<IActionResult> Index()
         {
             return View(await tenantManager.GetAllAsync());
         }
 
         // GET: Tenants/Create
-        [Permission(PAPPermissions.CreateTenants)]
+        [Authorize(Policy = SystemAdminRequirement.PolicyName)]
         public IActionResult Create()
         {
             return View();
@@ -46,7 +46,7 @@ namespace PAP.Web.Controllers
 
         // POST: Tenants/Create
         [HttpPost]
-        [Permission(PAPPermissions.CreateTenants)]
+        [Authorize(Policy = SystemAdminRequirement.PolicyName)]
         public async Task<IActionResult> Create([Bind("Name")] ApplicationTenant applicationTenant)
         {
             if (ModelState.IsValid)
@@ -66,7 +66,7 @@ namespace PAP.Web.Controllers
         }
 
         // GET: Tenants/Edit/5
-        [Permission(PAPPermissions.UpdateTenants)]
+        [Authorize(Policy = SystemAdminRequirement.PolicyName)]
         public async Task<IActionResult> Edit(string id)
         {
             if (string.IsNullOrWhiteSpace(id))
@@ -85,7 +85,7 @@ namespace PAP.Web.Controllers
 
         // POST: Tenants/Edit/5
         [HttpPost]
-        [Permission(PAPPermissions.UpdateTenants)]
+        [Authorize(Policy = SystemAdminRequirement.PolicyName)]
         public async Task<IActionResult> Edit(string id, EditTenantViewModel editTenantViewModel)
         {
             if (id != editTenantViewModel.Id)
@@ -99,23 +99,16 @@ namespace PAP.Web.Controllers
                 return NotFound();
             }
 
-            if (ModelState.IsValid)
+            if (!ModelState.IsValid)
             {
-                try
-                {
-                    await tenantManager.UpdateAsync(mapper.Map(editTenantViewModel, applicationTenant));
-                }
-                catch (DbUpdateConcurrencyException ex)
-                {
-                    throw new DbUpdateConcurrencyException(ex.Message, ex.InnerException);
-                }
-
-                this.AddNotification(localizer["RoleEdited"], NotificationType.Success);
-
-                return RedirectToAction(nameof(Index));
+                editTenantViewModel.Name = applicationTenant.Name;
+                return View(editTenantViewModel);
             }
 
-            return View(editTenantViewModel);
+            await tenantManager.UpdateAsync(mapper.Map(editTenantViewModel, applicationTenant));
+            this.AddNotification(localizer["TenantEdited"], NotificationType.Success);
+
+            return RedirectToAction(nameof(Index));
         }
     }
 }

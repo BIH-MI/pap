@@ -58,25 +58,11 @@ namespace PAP.Web.Controllers
             return PartialView("Shared/_createMaterialRow", m);
         }
 
-        // GET: BiobankController/DeleteMaterial/3
-        [TypeFilter<ProjectFoundFilter>(Arguments = ["id"])]
-        public async Task<ActionResult> DeleteMaterial(int id)
-        {
-            var req = await requestManager.GetMaterialRequestsForProjectAsync(id);
-            if (req != null)
-            {
-                return Ok(await requestManager.DeleteMaterialRequestsByIdAsync(id) == 1);
-            }
-            else
-            {
-                return Ok(false);
-            }
-        }
-
         // GET: BiobankController/Create
         [TypeFilter<ProjectFoundFilter>(Arguments = ["id"])]
         [TypeFilter<ProjectOwnerFilter>(Arguments = ["id"])]
-        [Permission(PAPPermissions.CreateRequests, Tenants = [TenantManager.TENANT_BIOBANK])]
+        [TypeFilter<ProjectTenantPermissionFilter>(Arguments = ["id", new[] { TenantManager.TENANT_BIOBANK, TenantManager.TENANT_BIODIZ }, new[] { PAPPermissions.Projects.Edit }])]
+        [Permission(PAPPermissions.Projects.Edit)]
         public async Task<ActionResult> Create(int id)
         {
             var project = await projectManager.GetAsync(id);
@@ -104,7 +90,8 @@ namespace PAP.Web.Controllers
         [TypeFilter<ProjectFoundFilter>(Arguments = ["id"])]
         [TypeFilter<ProjectOwnerFilter>(Arguments = ["id"])]
         [TypeFilter<ProjectStatusFilter>(Arguments = ["id", ProjectStatus.Draft])]
-        [Permission(PAPPermissions.CreateRequests, Tenants = [TenantManager.TENANT_BIOBANK])]
+        [TypeFilter<ProjectTenantPermissionFilter>(Arguments = ["id", new[] { TenantManager.TENANT_BIOBANK, TenantManager.TENANT_BIODIZ }, new[] { PAPPermissions.Projects.Edit }])]
+        [Permission(PAPPermissions.Projects.Edit)]
         public async Task<ActionResult> Create(
             int id,
             CreateMaterialViewModel model,

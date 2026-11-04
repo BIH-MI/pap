@@ -10,7 +10,6 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-using FluentEmail.MailKitSmtp;
 using FluentValidation;
 using FluentValidation.AspNetCore;
 using MailKit.Security;
@@ -35,9 +34,12 @@ using PAP.Web.Models.ViewModels.Email;
 using PAP.Web.Services.BackgroundServices;
 using PAP.Web.Services.Common;
 using PAP.Web.Services.EmailService;
+using PAP.Web.Services.Worker;
 using PAP.Web.Services.Ldap;
 using PAP.Web.Shared.Authentication;
+using Microsoft.AspNetCore.Authentication;
 using PAP.Web.Shared.Authorization;
+using PAP.Web.Shared.Authorization.Access;
 using PAP.Web.Shared.Claims;
 using PAP.Web.Shared.Common;
 using PAP.Web.Shared.Filters;
@@ -50,6 +52,7 @@ using RazorLight;
 using Serilog;
 using System.Globalization;
 using System.Reflection;
+using System.Security.Claims;
 using System.Threading.RateLimiting;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -89,8 +92,15 @@ var stagingConnectionString = new NpgsqlConnectionStringBuilder(
 builder.Services.AddDbContext<PAPContext>(options =>
     options.UseNpgsql(papConnectionString.ConnectionString));
 
-builder.Services.AddDbContext<IdentityContext>(options =>
-    options.UseNpgsql(identityConnectionString.ConnectionString));
+// effective access per request (variant A): cache invalidated by every relevant identity change
+builder.Services.AddSingleton<AccessCacheInvalidator>();
+builder.Services.AddSingleton<IdentityAccessInterceptor>();
+builder.Services.AddScoped<EffectiveAccessResolver>();
+builder.Services.AddScoped<IClaimsTransformation, PapClaimsTransformation>();
+
+builder.Services.AddDbContext<IdentityContext>((services, options) =>
+    options.UseNpgsql(identityConnectionString.ConnectionString)
+        .AddInterceptors(services.GetRequiredService<IdentityAccessInterceptor>()));
 
 builder.Services.AddDbContext<StagingContext>(options =>
     options.UseNpgsql(stagingConnectionString.ConnectionString));
@@ -186,6 +196,26 @@ builder.Services.ConfigureApplicationCookie(options =>
     options.Cookie.SameSite = SameSiteMode.Lax;
     options.Cookie.IsEssential = true;
     options.ReturnUrlParameter = CookieAuthenticationDefaults.ReturnUrlParameter;
+
+    // security stamp check as configured by Identity, plus on every request: a deleted or deactivated
+    // account ends the cookie session immediately (effective access is cached, see EffectiveAccessResolver)
+    options.Events.OnValidatePrincipal = async context =>
+    {
+        await SecurityStampValidator.ValidatePrincipalAsync(context);
+        if (context.Principal?.Identity?.IsAuthenticated != true)
+            return;
+
+        var userId = context.Principal.FindFirstValue(ClaimTypes.NameIdentifier);
+        var access = string.IsNullOrEmpty(userId)
+            ? null
+            : await context.HttpContext.RequestServices.GetRequiredService<EffectiveAccessResolver>().GetAsync(userId);
+
+        if (access is null || access.IsLockedOutPermanent)
+        {
+            context.RejectPrincipal();
+            await context.HttpContext.SignOutAsync(IdentityConstants.ApplicationScheme);
+        }
+    };
 });
 
 // Authorization
@@ -195,6 +225,11 @@ builder.Services.AddAuthorization(options =>
         .RequireAuthenticatedUser()
         .AddRequirements(new UserApprovedRequirement())
         .Build();
+
+    // system functions (global roles and permissions, worker); independent of tenant permissions
+    options.AddPolicy(SystemAdminRequirement.PolicyName, policy => policy
+        .RequireAuthenticatedUser()
+        .AddRequirements(new UserApprovedRequirement(), new SystemAdminRequirement()));
 })
 .AddSingleton<IAuthorizationMiddlewareResultHandler, PAPAuthorizationMiddlewareResultHandler>();
 
@@ -262,21 +297,23 @@ if (!Directory.Exists(pickupDir))
 }
 
 builder.Services.AddFluentEmail(emailOptions.From, emailOptions.FromName)
-    .AddInjectedRazorRenderer()
-    .AddMailKitSender(new SmtpClientOptions
-    {
-        User = emailOptions.User,
-        Password = emailOptions.Password,
-        Server = emailOptions.Host,
-        Port = emailOptions.Port,
-        UseSsl = !string.IsNullOrEmpty(emailOptions.Password),
-        MailPickupDirectory = pickupDir,
-        RequiresAuthentication = !string.IsNullOrEmpty(emailOptions.Password),
-        UsePickupDirectory = emailOptions.UsePickupDirectory,
-        SocketOptions = !string.IsNullOrEmpty(emailOptions.Password)
-            ? SecureSocketOptions.StartTls
-            : SecureSocketOptions.None
-    });
+    .AddInjectedRazorRenderer();
+// own sender on MailKit 4, same settings as the former FluentEmail.MailKit sender
+var mailSettings = new PapMailKitSender.Settings
+{
+    User = emailOptions.User,
+    Password = emailOptions.Password,
+    Server = emailOptions.Host,
+    Port = emailOptions.Port,
+    RequiresAuthentication = !string.IsNullOrEmpty(emailOptions.Password),
+    SocketOptions = !string.IsNullOrEmpty(emailOptions.Password)
+        ? SecureSocketOptions.StartTls
+        : SecureSocketOptions.None,
+    UsePickupDirectory = emailOptions.UsePickupDirectory,
+    PickupDirectory = pickupDir
+};
+builder.Services.AddScoped<FluentEmail.Core.Interfaces.ISender>(sp =>
+    new PapMailKitSender(mailSettings, sp.GetRequiredService<ILogger<PapMailKitSender>>()));
 
 builder.Services.AddScoped<IEmailService, EmailService>();
 
@@ -314,6 +351,8 @@ builder.Services.AddSession();
 
 builder.Services.AddMemoryCache();
 
+var globalPermitLimit = builder.Configuration.GetValue("RateLimiting:GlobalPermitLimit", 300);
+
 // Local, single-instance request limiting. Forwarded headers are intentionally
 // not used here because this deployment is not behind a trusted proxy.
 builder.Services.AddRateLimiter(options =>
@@ -330,7 +369,7 @@ builder.Services.AddRateLimiter(options =>
             $"global:{GetClientIp(context)}",
             _ => new FixedWindowRateLimiterOptions
             {
-                PermitLimit = 300,
+                PermitLimit = globalPermitLimit,
                 Window = TimeSpan.FromMinutes(1),
                 QueueLimit = 0,
                 AutoReplenishment = true
@@ -365,6 +404,17 @@ RateLimitPartition<string> CreateLoginPolicy(HttpContext context) =>
             ? $"login-account:{key}"
             : $"login-ip:{GetClientIp(context)}",
         _ => CreateClientPolicyOptions(5));
+
+// worker administration (mutual TLS to the PAPWorker admin API)
+var workerAdminOptions = builder.Configuration.GetSection(WorkerAdminOptions.Section).Get<WorkerAdminOptions>() ?? new();
+builder.Services.Configure<WorkerAdminOptions>(builder.Configuration.GetSection(WorkerAdminOptions.Section));
+builder.Services.AddHttpClient<IWorkerAdminClient, WorkerAdminClient>(client =>
+    {
+        if (workerAdminOptions.IsConfigured)
+            client.BaseAddress = new Uri(workerAdminOptions.BaseUrl!.TrimEnd('/') + "/");
+        client.Timeout = TimeSpan.FromSeconds(5);
+    })
+    .ConfigurePrimaryHttpMessageHandler(() => WorkerAdminClient.CreateHandler(workerAdminOptions));
 
 // external services / helpers
 builder.Services.AddExternalDataServices(builder.Configuration);
@@ -462,6 +512,10 @@ using (var scope = app.Services.CreateScope())
         string.IsNullOrWhiteSpace(initialAdminPwd) ? "admin123$" : initialAdminPwd,
         string.IsNullOrWhiteSpace(adminEmail) ? "admin@pap.de" : adminEmail);
 
+    await SeedData.EnsureSystemAdminAsync(
+        services,
+        string.IsNullOrWhiteSpace(adminEmail) ? "admin@pap.de" : adminEmail);
+
     await SeedCatalogs.Seed(services);
 
     if (app.Environment.IsDevelopment())
@@ -479,18 +533,26 @@ using (var scope = app.Services.CreateScope())
         logger.LogInformation("ApplicationDiscriminator: {ApplicationDiscriminator}", discriminator);
     }
 
+    // the start notification must not prevent the start, e.g. when the mail server is not reachable
     if (services.GetRequiredService<IEmailService>() is EmailService emailService)
     {
-        await emailService.SendEmailAsync(
-        string.IsNullOrWhiteSpace(adminEmail) ? string.Empty : adminEmail,
-        EmailService.EMAILGENERIC,
-        new SendEmailModel
+        try
         {
-            Fullname = "Administrator",
-            Header = "Application started",
-            Message = "PAP has been started",
-            Subject = "PAP"
-        });
+            await emailService.SendEmailAsync(
+            string.IsNullOrWhiteSpace(adminEmail) ? string.Empty : adminEmail,
+            EmailService.EMAILGENERIC,
+            new SendEmailModel
+            {
+                Fullname = "Administrator",
+                Header = "Application started",
+                Message = "PAP has been started",
+                Subject = "PAP"
+            });
+        }
+        catch (Exception exception)
+        {
+            logger.LogWarning(exception, "Start notification to the administrator could not be sent.");
+        }
     }
 }
 
@@ -517,8 +579,8 @@ app.UseMiddleware<LoginRateLimitMiddleware>();
 app.UseRouting();
 app.UseRateLimiter();
 
+// tenant and permission claims are resolved per request by PapClaimsTransformation
 app.UseAuthentication();
-app.UseMultiTenancy();
 app.UseAuthorization();
 
 app.UseValidateEmail();
@@ -535,3 +597,5 @@ app.MapControllerRoute(
     pattern: "{controller=Home}/{action=Index}/{id?}");
 
 await app.RunAsync();
+
+public partial class Program;
