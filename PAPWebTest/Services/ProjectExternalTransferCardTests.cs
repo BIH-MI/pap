@@ -209,6 +209,41 @@ namespace PAP.Web.Test.Services
         }
 
         [Fact]
+        public async Task Cards_ReturnedDraftShowsNoGitLabCard()
+        {
+            var cards = CreateCards();
+            project.Requester.PrincipalType = PrincipalType.ServicePrincipal;
+            // returned for correction after the submission; the master issue exists
+            project.Timeline.Add(new ProjectTimeline { Status = ProjectStatus.Review, CreationDate = DateTimeOffset.UtcNow });
+            project.Status = ProjectStatus.Draft;
+            recordExists = true;
+            var user = User("coord@example.test");
+
+            Assert.Null(await cards.GetAsync(project.ID, ProjectTransferTarget.GitLab, user));
+            Assert.DoesNotContain(await cards.GetCardsAsync(project.ID, user), card => card.Target == ProjectTransferTarget.GitLab);
+            gitlab.As<IExternalMasterIssueLookup>().Verify(x => x.FindMasterIssueAsync(It.IsAny<string>()), Times.Never);
+        }
+
+        [Theory]
+        [InlineData(ProjectStatus.Review)]
+        [InlineData(ProjectStatus.InCommittee)]
+        [InlineData(ProjectStatus.Rejected)]
+        [InlineData(ProjectStatus.Approved)]
+        [InlineData(ProjectStatus.Completed)]
+        [InlineData(ProjectStatus.Closed)]
+        public async Task Cards_GitLabCardIsShownFromTheSubmissionOn(ProjectStatus status)
+        {
+            var cards = CreateCards();
+            project.Status = status;
+            recordExists = true;
+
+            var card = await cards.GetAsync(project.ID, ProjectTransferTarget.GitLab, User("coord@example.test"));
+
+            Assert.True(card!.Visible);
+            Assert.NotNull(card.ProjectUrl);
+        }
+
+        [Fact]
         public async Task Cards_GitLabLinkRemainsVisibleBeforeApproval_WithoutCommentRetry()
         {
             var cards = CreateCards();
