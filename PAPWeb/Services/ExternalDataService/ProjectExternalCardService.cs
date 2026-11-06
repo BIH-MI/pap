@@ -73,6 +73,9 @@ namespace PAP.Web.Services.ExternalDataService
             // REDCap and GitLab take part only from the first submission on; a draft never shows a transfer
             if (!project.WasSubmitted)
                 return null;
+            // a draft returned for correction is the requester's turn; GitLab has nothing to show before the next submission
+            if (target == ProjectTransferTarget.GitLab && project.Status == ProjectStatus.Draft)
+                return null;
             if (!await CanViewAsync(project, user))
                 return null;
             var canManage = await CanManageAsync(project, user);
