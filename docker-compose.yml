@@ -135,6 +135,8 @@ services:
 
       - Organisation=${ORGANISATION:-PAP}
       - PreferredCookieTimeout=${PreferredCookieTimeout:-60}
+      # deployed image tag; a final release (v2.3.19) shows "2.3.19" on the login page, an RC its full version
+      - ReleaseVersion=${PAP_VERSION:-}
 
       - ExternalServices__GitLab__BaseUrl=${EXTERNALSERVICESGITLABBASEURL:-}
       - ExternalServices__GitLab__AccessToken=${EXTERNALSERVICESGITLABACCESSTOKEN:-}
