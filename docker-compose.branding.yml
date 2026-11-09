@@ -1,0 +1,15 @@
+# Optional: build with the private branding package. Needs GITLAB_TOKEN, GITLAB_USER and
+# GITLAB_NUGET_URL in the environment:
+#   docker compose -f docker-compose.yml -f docker-compose.override.yml -f docker-compose.branding.yml up
+services:
+  pap2:
+    build:
+      secrets:
+        - gitlab_token
+      args:
+        PRIVATE_BRANDING: "true"
+        GITLAB_NUGET_URL: ${GITLAB_NUGET_URL:?GITLAB_NUGET_URL is required for branding}
+        GITLAB_USER: ${GITLAB_USER:-token}
+secrets:
+  gitlab_token:
+    environment: GITLAB_TOKEN

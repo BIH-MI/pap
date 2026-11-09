@@ -243,37 +243,37 @@ This is essential for Docker deployments.
 
 ## Docker Compose Configuration
 
-The `compose.yml` file defines:
+| File | Used by | Purpose |
+|---|---|---|
+| `docker-compose.yml` | everyone | Base: PAP (`pap2`), worker (`papworker`, profile `worker`), PostgreSQL, `cert-init`; safe local defaults for every variable |
+| `docker-compose.override.yml` | local quick start | Builds the images from the sources. Loaded automatically by `docker compose up` **without** `-f` |
+| `docker-compose.branding.yml` | optional | Branding build with the private package feed |
+| `docker-compose.prod.yml` | servers | Pulls released images, restart policy, backup container, fixed container names, always starts the worker |
 
-- The web application container  
-- The PostgreSQL database  
-- An automated backup container  
+**Local quick start:** `docker compose up -d`, see [QUICKSTART.md](QUICKSTART.md).
 
-Example folder structure:
+**Servers** name the files explicitly, so the override file is never used and nothing is built:
 
+```bash
+PAP_VERSION=v2.3.19 docker compose -f docker-compose.yml -f docker-compose.prod.yml --env-file .env.prod up -d
 ```
-├── pap/
-│   └── PAPWeb/Dockerfile
-├── compose.yml
-├── .env
-```
+
+`PAP_IMAGE` and `PAP_WORKER_IMAGE` (in the env file) name the images in the registry; `PAP_VERSION`
+is their common tag. A release is always the same version of PAP and the worker.
 
 ### Important Environment Variables
 
 - `ENVIRONMENT`
+- `PAP_IMAGE`, `PAP_WORKER_IMAGE`, `PAP_VERSION`
 - `CERTFILE`, `CERTPWD`
-- `DBUSER`, `DBPWD`
+- `DBUSER`, `DBPWD`, `DBDATAFOLDER`, `POSTGRES_PUBLISH`
 - `ADMINEMAIL`, `ADMINPWD`
 - `EMAILHOST`, `EMAILFROM`, `EMAILPORT`
 - `LDAPSERVER`, `LDAPPORT`, `LDAPSEARCHBASE`
 - `ORGANISATION`, `STDROLE`
 - `WORKER_*` (worker admin API, see [Worker Admin API (mutual TLS)](#worker-admin-api-mutual-tls))
 
-### Starting the Application
-
-```bash
-docker compose up -d
-```
+All variables: [.env.schema.md](.env.schema.md).
 
 ### Stopping
 

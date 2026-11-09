@@ -357,3 +357,11 @@ MigrationBackup/
 
 # Ionide (cross platform F# VS Code tools) working folder
 .ionide/
+
+# Local quick start / docker compose data (see QUICKSTART.md)
+.env
+/certs/
+/emails/
+/logs/
+/backups/
+/data/
