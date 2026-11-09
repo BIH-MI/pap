@@ -232,6 +232,8 @@ namespace PAP.Web.Data
         public static async Task SeedPAPDb(IServiceProvider serviceProvider)
         {
             var papDbContext = serviceProvider.CreateScope().ServiceProvider.GetRequiredService<PAPContext>();
+            // the demo data spans all tenants and is written before any user is signed in
+            papDbContext.DisableTenantFilter = true;
 
             if (!(await papDbContext.Persons.CountAsync() > 1)) // the first user was the admin user initialised before
             {
