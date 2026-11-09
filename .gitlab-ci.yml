@@ -1,3 +1,9 @@
+# Example pipeline of a deployment repository that includes this repository as the git submodule "pap"
+# (used by the BIH deployment). It is not run for this repository.
+#   test    -> unit and integration tests (Testcontainers via the Docker socket of the runner)
+#   build   -> PAPWeb and worker images with the same tag (vX.Y.Z-rcN, or the commit hash on release-* branches)
+#   deploy  -> deploy_uat (manual), promote (vX.Y.Z: tags the tested RC images), deploy_production (manual)
+# Deployments pass PAP_VERSION to deploy_script.sh; see QUICKSTART.md and INSTALLATION.md.
 stages:
   - test
   - build
@@ -122,19 +128,19 @@ test:
     no_proxy: "$NO_PROXY,docker,localhost,127.0.0.1"
     NUGET_PACKAGES: "$CI_PROJECT_DIR/.nuget/packages"
     PRIVATE_BRANDING: "false"
-    # integration tests start PostgreSQL via Testcontainers (requires a privileged runner for docker:dind)
-    DOCKER_HOST: "tcp://docker:2375"
-    DOCKER_TLS_CERTDIR: ""
-    TESTCONTAINERS_HOST_OVERRIDE: "docker"
-    TESTCONTAINERS_RYUK_DISABLED: "true"
     GIT_SUBMODULE_STRATEGY: "none"
     GIT_SUBMODULE_FORCE_HTTPS: "true"
     GIT_SUBMODULE_DEPTH: "0"
     GIT_TERMINAL_PROMPT: "0"
-  image: mcr.microsoft.com/dotnet/sdk:8.0.420
-  services:
-    - name: docker:27-dind
-      alias: docker
+    # Integration tests start PostgreSQL via Testcontainers on the Docker daemon of the runner
+    # (docker executor with /var/run/docker.sock mounted, no dind). Testcontainers detects that the job
+    # runs in a container and connects through the gateway of the Docker network. Only if that fails:
+    # TESTCONTAINERS_HOST_OVERRIDE: "172.17.0.1"
+    # If the cleanup container (testcontainers/ryuk) must not run on the host:
+    # TESTCONTAINERS_RYUK_DISABLED: "true"
+    # If Docker Hub is only reachable through an internal mirror:
+    # TESTCONTAINERS_HUB_IMAGE_NAME_PREFIX: "registry.example.org/dockerhub/"
+  image: mcr.microsoft.com/dotnet/sdk:8.0.427
   cache:
     key: "nuget"
     paths:
@@ -162,14 +168,12 @@ test:
     reports:
       junit: test-results/*.xml
   rules:
-    - if: '$CI_COMMIT_TAG =~ /^v\d+\.\d+\.\d+$/'
-      when: never
-    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
-      when: on_success
-    - if: '$CI_COMMIT_BRANCH'
+    - if: '$CI_COMMIT_BRANCH =~ /^release-\d+\.\d+\.\d+$/'
       when: on_success
     - if: '$CI_COMMIT_TAG =~ /^v\d+\.\d+\.\d+-rc\d+$/'
       when: on_success
+    - if: '$CI_COMMIT_TAG =~ /^v\d+\.\d+\.\d+$/'
+      when: never
 
 # Deployment job for the test system (UAT)
 deploy_uat:
@@ -183,7 +187,8 @@ deploy_uat:
     - $ErrorActionPreference = 'Stop'
     - $env:TARGET = "$($env:TEST_USER)@$($env:TEST_HOST)"
     - $env:Path = "C:\Program Files\OpenSSH;" + $env:Path
-    - $env:IMAGE_REF = "${REGISTRY}/${IMAGE_REPO}:${CI_COMMIT_TAG}"
+    # same tag as the build job: RC tag, or the short commit hash on release branches
+    - '$env:PAP_VERSION = if ($env:CI_COMMIT_TAG) { $env:CI_COMMIT_TAG } else { $env:CI_COMMIT_SHORT_SHA }'
     - where.exe scp
     - where.exe ssh
   script:
@@ -194,9 +199,9 @@ deploy_uat:
     - scp docker-compose.prod.yml "$target`:~/"
     - echo "Login to docker"
     - echo "$REGISTRY_PASSWORD" | docker login "$REGISTRY" -u "$REGISTRY_USERNAME" --password-stdin
-    - $image_ref = $env:IMAGE_REF
-    - echo "Deploying $image_ref to UAT"
-    - ssh "$target" "cd ~ && IMAGE_REF='$image_ref' OVERLAY_COMPOSE_FILE=docker-compose.prod.yml ENV_FILE=.env.uat bash deploy_script.sh"
+    - $pap_version = $env:PAP_VERSION
+    - echo "Deploying PAPWeb and worker $pap_version to UAT"
+    - ssh "$target" "cd ~ && PAP_VERSION='$pap_version' OVERLAY_COMPOSE_FILE=docker-compose.prod.yml ENV_FILE=.env.uat bash deploy_script.sh"
   rules:
     - if: '$CI_COMMIT_BRANCH =~ /^release-\d+\.\d+\.\d+$/'
       when: manual
@@ -207,6 +212,55 @@ deploy_uat:
   environment:
     name: test
   needs: ["test", "build"]
+
+# Release tag vX.Y.Z: no new build. The images of the tested RC with the same pap commit get the release tag,
+# so production runs exactly what was tested on UAT (same digests), and never "latest".
+promote:
+  stage: deploy
+  variables:
+    GIT_SUBMODULE_STRATEGY: "none"
+    GIT_DEPTH: "0"
+    HTTP_PROXY: "$HTTPPROXY"
+    HTTPS_PROXY: "$HTTPSPROXY"
+    http_proxy: "$HTTPPROXY"
+    https_proxy: "$HTTPSPROXY"
+    NO_PROXY: "$NO_PROXY,docker,localhost,127.0.0.1"
+    no_proxy: "$NO_PROXY,docker,localhost,127.0.0.1"
+  before_script:
+    - apk add --no-cache git
+  script:
+    - |
+        set -eu
+        git fetch --force --tags origin
+        # The images are built from the submodule pap only. The release tag usually sits on the merge
+        # commit in main, so the newest RC with the same pap commit is the tested build of this release.
+        PAP_COMMIT="$(git rev-parse "${CI_COMMIT_SHA}:pap")"
+        RC=""
+        for CANDIDATE in $(git tag --list "${CI_COMMIT_TAG}-rc*" | grep -E "^${CI_COMMIT_TAG}-rc[0-9]+$" | sort -V); do
+          if [ "$(git rev-parse "${CANDIDATE}:pap")" = "$PAP_COMMIT" ]; then RC="$CANDIDATE"; fi
+        done
+        if [ -z "$RC" ]; then
+          echo "No RC ${CI_COMMIT_TAG}-rcN was built from pap commit $PAP_COMMIT. Release only a tested RC."
+          exit 1
+        fi
+        echo "pap commit $PAP_COMMIT, tested as $RC"
+        echo "Promoting $RC -> $CI_COMMIT_TAG"
+        echo "$REGISTRY_PASSWORD" | docker login "$REGISTRY" -u "$REGISTRY_USERNAME" --password-stdin
+        TAGS="$RC"
+        if [ "${PRIVATE_BRANDING}" = "true" ]; then TAGS="$TAGS ${RC}-branded"; fi
+        for SOURCE in $TAGS; do
+          TARGET="${CI_COMMIT_TAG}${SOURCE#$RC}"
+          for REPO in "$IMAGE_REPO" "$WORKER_IMAGE_REPO"; do
+            if [ "$SOURCE" != "$RC" ] && [ "$REPO" = "$WORKER_IMAGE_REPO" ]; then continue; fi
+            docker pull "${REGISTRY}/${REPO}:${SOURCE}"
+            docker tag "${REGISTRY}/${REPO}:${SOURCE}" "${REGISTRY}/${REPO}:${TARGET}"
+            docker push "${REGISTRY}/${REPO}:${TARGET}"
+            echo "${REGISTRY}/${REPO}:${TARGET} = $(docker inspect --format '{{index .RepoDigests 0}}' "${REGISTRY}/${REPO}:${SOURCE}")"
+          done
+        done
+  rules:
+    - if: '$CI_COMMIT_TAG =~ /^v\d+\.\d+\.\d+$/'
+      when: on_success
 
 # Deployment job for the production system
 deploy_production:
@@ -220,7 +274,8 @@ deploy_production:
     - $ErrorActionPreference = 'Stop'
     - $env:TARGET = "$($env:PROD_USER)@$($env:PROD_HOST)"
     - $env:Path = "C:\Program Files\OpenSSH;" + $env:Path
-    - $env:IMAGE_REF = "${REGISTRY}/${IMAGE_REPO}:${CI_COMMIT_TAG}"
+    # the release tag; the images were promoted from the tested RC by the job promote
+    - $env:PAP_VERSION = $env:CI_COMMIT_TAG
     - where.exe scp
     - where.exe ssh
   script:
@@ -231,11 +286,12 @@ deploy_production:
     - scp docker-compose.prod.yml "$target`:~/"
     - echo "Login to docker"
     - echo "$REGISTRY_PASSWORD" | docker login "$REGISTRY" -u "$REGISTRY_USERNAME" --password-stdin
-    - $image_ref = $env:IMAGE_REF
-    - echo "Deploying $image_ref to PRODUCTION"
-    - ssh "$target" "cd ~ && IMAGE_REF='$image_ref' OVERLAY_COMPOSE_FILE=docker-compose.prod.yml ENV_FILE=.env.prod bash deploy_script.sh"
+    - $pap_version = $env:PAP_VERSION
+    - echo "Deploying PAPWeb and worker $pap_version to PRODUCTION"
+    - ssh "$target" "cd ~ && PAP_VERSION='$pap_version' OVERLAY_COMPOSE_FILE=docker-compose.prod.yml ENV_FILE=.env.prod bash deploy_script.sh"
   rules:
     - if: '$CI_COMMIT_TAG =~ /^v\d+\.\d+\.\d+$/'
       when: manual
   environment:
     name: production
+  needs: ["promote"]

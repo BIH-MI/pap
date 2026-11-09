@@ -17,6 +17,8 @@ set -euo pipefail
 ENV_FILE="${ENV_FILE:-.env.dev}"
 BASE_COMPOSE_FILE="${BASE_COMPOSE_FILE:-docker-compose.yml}"
 OVERLAY_COMPOSE_FILE="${OVERLAY_COMPOSE_FILE:-docker-compose.prod.yml}"
+# the release passed by the caller wins over a PAP_VERSION in the env file
+CALLER_PAP_VERSION="${PAP_VERSION:-}"
 
 say() { printf '%s\n' "$*"; }
 die() { printf 'ERROR: %s\n' "$*" >&2; exit 1; }
@@ -62,9 +64,19 @@ while IFS='=' read -r key value; do
   export "$key=$value"
 done < "$ENV_FILE"
 
+if [[ -n "$CALLER_PAP_VERSION" ]]; then
+  export PAP_VERSION="$CALLER_PAP_VERSION"
+fi
+
+# PAP_VERSION is the release tag of PAPWeb and the worker (passed by the pipeline, never "latest")
+[[ -n "${PAP_VERSION:-}" ]] || die "PAP_VERSION is required (tag of PAPWeb and the worker, e.g. v2.3.19)."
+[[ "${PAP_VERSION}" != "latest" ]] || die "PAP_VERSION must be a release tag, not 'latest'."
+
 # Required variables in production
 required_vars=(
   "ENVIRONMENT"
+  "PAP_IMAGE"
+  "PAP_WORKER_IMAGE"
   "DBUSER"
   "DBPWD"
   "DBDATAFOLDER"
@@ -105,6 +117,8 @@ say "  ENV_FILE:           $ENV_FILE"
 say "  BASE_COMPOSE_FILE:  $BASE_COMPOSE_FILE"
 say "  OVERLAY_COMPOSE_FILE:  $OVERLAY_COMPOSE_FILE"
 say "  Project:            ${COMPOSE_PROJECT_NAME:-<default>}"
+say "  PAP image:          ${PAP_IMAGE}:${PAP_VERSION}"
+say "  Worker image:       ${PAP_WORKER_IMAGE}:${PAP_VERSION}"
 say ""
 
 # Pull (safe even if images are local)
@@ -119,6 +133,13 @@ docker compose "${COMPOSE_ARGS[@]}" --env-file "$ENV_FILE" up -d --remove-orphan
 say ""
 say "== Status =="
 docker compose "${COMPOSE_ARGS[@]}" --env-file "$ENV_FILE" ps
+
+# The running containers must use exactly the deployed release
+for container in pap2 papworker; do
+  running="$(docker inspect --format '{{.Config.Image}}' "$container" 2>/dev/null || true)"
+  [[ "$running" == *":${PAP_VERSION}" ]] || die "$container runs '${running:-<missing>}', expected tag ${PAP_VERSION}"
+  say "  $container: $running"
+done
 
 # Optional cleanup
 if [[ "${PRUNE_IMAGES:-true}" == "true" ]]; then
