@@ -35,16 +35,10 @@ namespace PAP.Web.Extensions
         public static string GetAssemblyVersion(this IHtmlHelper helper)
         {
             var version = Assembly.GetExecutingAssembly().GetAssemblyVersion();
-
-            var env = Environment.GetEnvironmentVariable("ASPNETCORE_ENVIRONMENT")?.ToLower() ?? "production";
-            
-            if (env == "prod" || env == "production")
-            {
-                var semver = version.Split('+')[0].Split('-')[0];
-                return semver;
-            }
-
-            return string.Format("{0}", version);
+            var environment = Environment.GetEnvironmentVariable("ASPNETCORE_ENVIRONMENT") ?? "Production";
+            // image tag of the deployment (PAP_VERSION), passed to the container as ReleaseVersion
+            var release = Environment.GetEnvironmentVariable("ReleaseVersion");
+            return VersionInfo.ForDisplay(version, environment, release);
         }
 
         private const string _partialViewScriptItemPrefix = "scripts_";
