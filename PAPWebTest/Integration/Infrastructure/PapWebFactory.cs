@@ -29,7 +29,8 @@ namespace PAP.Web.Test.Integration.Infrastructure
     /// PAPWeb host with the real middleware, policies, filters and EF query filters.
     /// Only external systems (mail, LDAP, staging import timer) are replaced.
     /// </summary>
-    public class PapWebFactory(string dbHost, int dbPort, string dbUser, string dbPassword) : WebApplicationFactory<Program>
+    public class PapWebFactory(string dbHost, int dbPort, string dbUser, string dbPassword, string environment = "Testing")
+        : WebApplicationFactory<Program>
     {
         public const string AdminEmail = "admin@pap.test";
         public const string AdminPassword = "Admin123$test";
@@ -40,7 +41,7 @@ namespace PAP.Web.Test.Integration.Infrastructure
 
         protected override void ConfigureWebHost(IWebHostBuilder builder)
         {
-            builder.UseEnvironment("Testing");
+            builder.UseEnvironment(environment);
 
             string Cs(string db) => $"Host={dbHost};Port={dbPort};Database={db}";
             builder.UseSetting("ConnectionStrings:IdentityContext.Core", Cs("Identity_Test"));

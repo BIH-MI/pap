@@ -1,27 +1,23 @@
+# Local quick start: "docker compose up" (without -f) loads this file automatically and builds
+# the images from the sources of this repository. Deployments name their files with -f, so this
+# file is never used on servers.
 services:
   pap2:
-    # Dev: allow local build from sources
     build:
-      context: ./pap
+      context: .
       dockerfile: PAPWeb/Dockerfile
-      secrets:
-        - gitlab_token
       args:
         http_proxy: ${HTTPPROXY:-}
         https_proxy: ${HTTPSPROXY:-}
-        PRIVATE_BRANDING: ${PRIVATE_BRANDING:-false}
-        GITLAB_NUGET_URL: ${GITLAB_NUGET_URL:-}
-        GITLAB_USER: ${GITLAB_USER:-}
         VERSION: ${VERSION:-1.0.0}
         FILE_VERSION: ${FILE_VERSION:-1.0.0.0}
         INFO_VERSION: ${INFO_VERSION:-1.0.0+local}
+    pull_policy: build
   papworker:
     build:
-      context: ./pap
+      context: .
       dockerfile: PAPWorker/Dockerfile
-    args:
+      args:
         http_proxy: ${HTTPPROXY:-}
         https_proxy: ${HTTPSPROXY:-}
-secrets:
-  gitlab_token:
-    environment: GITLAB_TOKEN
+    pull_policy: build

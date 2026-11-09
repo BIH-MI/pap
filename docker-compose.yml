@@ -1,7 +1,6 @@
 services:
   cert-init:
-    image: alpine:3.20
-    container_name: cert-init
+    image: alpine:3.24
     restart: "no"
     environment:
       - ENVIRONMENT=${ENVIRONMENT:-Development}
@@ -51,9 +50,12 @@ services:
           chmod 644 "/out/$$CERTFILE";
           echo "cert-init: done."'
   papworker:
-    image: ${WORKER_IMAGE_REF:-${REGISTRY}${WORKER_IMAGE_REPO}:latest}
-    pull_policy: always
-    container_name: papworker
+    # PAP_WORKER_IMAGE and PAP_VERSION select the image; WORKER_IMAGE_REF overrides both.
+    # Local quick start builds it (docker-compose.override.yml); servers pull it (docker-compose.prod.yml).
+    image: ${WORKER_IMAGE_REF:-${PAP_WORKER_IMAGE:-pap-dev/worker}:${PAP_VERSION:-local}}
+    # The worker imports from FDPG and is only needed on servers: enable it with COMPOSE_PROFILES=worker
+    # or "docker compose --profile worker up".
+    profiles: ["worker"]
     depends_on:
       postgres:
         condition: service_healthy
@@ -89,9 +91,8 @@ services:
       - AdminApi__ClientCaPath=${WORKER_CLIENT_CA:-}
       - AdminApi__AllowedClientThumbprints__0=${WORKER_CLIENT_THUMBPRINT:-}
   pap2:
-    image: ${IMAGE_REF:-${REGISTRY:-}${IMAGE_REPO:-pap-dev}:latest}
-    pull_policy: always
-    container_name: pap2
+    # PAP_IMAGE and PAP_VERSION select the image; IMAGE_REF overrides both.
+    image: ${IMAGE_REF:-${PAP_IMAGE:-pap-dev/pap2}:${PAP_VERSION:-local}}
     ports: [ "${PAP_HTTPS_PORT:-8443}:443" ]
     depends_on:
       cert-init:
@@ -107,7 +108,7 @@ services:
       - ASPNETCORE_ENVIRONMENT=${ENVIRONMENT:-Development}
       - ASPNETCORE_URLS=https://+:443
       - PublicBaseUrl=${PUBLICBASEURL:-https://localhost:8443}
-      - ASPNETCORE_Kestrel__Certificates__Default__Password=${CERTPWD}
+      - ASPNETCORE_Kestrel__Certificates__Default__Password=${CERTPWD:-devcertpassword}
       - ASPNETCORE_Kestrel__Certificates__Default__Path=/https/${CERTFILE:-devcert.pfx}
 
       - DbPassword=${DBPWD:-postgrespwd}
@@ -148,7 +149,7 @@ services:
       - ExternalServices__Redcap__AccessToken=${EXTERNALSERVICESREDCAPACCESSTOKEN:-}
       - ExternalServices__Redcap__PathSegment=${EXTERNALSERVICESREDCAPPATHSEGMENT:-}
 
-      - Hashing__Salt=${HASHINGSALT:-dev-salt}
+      - Hashing__Salt=${HASHINGSALT:-cGFwLWxvY2FsLWRldmVsb3BtZW50LXNhbHQtb25seSE=}
       - StdRole=${STDROLE:-Anfragender}
       - Umami__BaseUrl=${UMAMIBASEURL:-}
       - Umami__WebsiteId=${UMAMIWEBSITEID:-}
@@ -160,12 +161,13 @@ services:
       - StagingConsumer__EndHourLocal=${STAGINGCONSUMERENDHOURLOCAL:-18}
       - StagingConsumer__ServicePrincipalClientId=${STAGINGCONSUMERSERVICEPRINCIPALCLIENTID:-external-import}
   postgres:
-    image: postgres:15.6
-    container_name: postgres
+    image: postgres:15.19
     restart: always
-    ports: [ "5432:5432" ]
+    # Only reachable from the host itself (e.g. Visual Studio or psql on the laptop).
+    ports: [ "${POSTGRES_PUBLISH:-127.0.0.1:5432}:5432" ]
     volumes:
-      - ${DBDATAFOLDER:-./data}:/var/lib/postgresql/data
+      # Default: named volume (works the same on Linux, macOS and Windows); servers set a host path.
+      - ${DBDATAFOLDER:-pap-data}:/var/lib/postgresql/data
       - ${DBBACKUPFOLDER:-./backups}/wal_archive:/var/lib/postgresql/wal_archive
     environment:
       - POSTGRES_PASSWORD=${DBPWD:-postgrespwd}
@@ -180,3 +182,6 @@ services:
       interval: 5s
       timeout: 5s
       retries: 5
+
+volumes:
+  pap-data:

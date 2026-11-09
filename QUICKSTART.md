@@ -1,151 +1,90 @@
 # Quick Start Guide — Project Request Portal (PAP)
 
-This guide provides the **minimal steps** required to run the PAP application using **Docker**, **Kestrel**, and **PostgreSQL**.  
-It assumes **no branding**, **default OSS mode**, and focuses on **fast setup**.
+Run PAP on your own machine with **one command** and the default settings: no `.env` file,
+no certificate, no registry. This setup is for trying PAP out and for development, not for
+production (see [INSTALLATION.md](INSTALLATION.md)).
 
 # 1. Requirements
 
-Install the following:
-
-- **Docker Engine** + **Docker Compose**
+- **Docker Engine** with **Docker Compose v2.24 or later** (Docker Desktop on Windows and macOS)
 - **Git**
-- **A valid HTTPS certificate (.pfx)**  
-  (Self-signed is fine for testing)
+- Free ports **8443** (PAP) and **5432** (PostgreSQL, bound to `127.0.0.1` only)
 
-Optional (for certificate generation):
-- **dotnet SDK 8**
-- **OpenSSL**
-
-# 2. Clone the Repository
+# 2. Clone and start
 
 ```bash
-git clone https://gitrepository.com/group/PAP.git
-cd PAP
-```
-
-# 3. Prepare Your HTTPS Certificate
-
-The app **must** run with HTTPS. Use your own certificate or generate one:
-
-### Self-signed certificate (fastest)
-
-```bash
-dotnet dev-certs https --clean
-dotnet dev-certs https -ep ./papcert.pfx -p "Password123!" --trust
-```
-
-Place the `.pfx` file in a folder that will be mounted into Docker (example below).
-
-# 4. Configure Environment Variables (`.env`)
-
-Create a file named **.env** in the same directory as `compose.yml`.  
-Example minimal configuration:
-
-```
-ENVIRONMENT=Production
-
-# Certificate
-CERTFOLDER=./cert
-CERTFILE=papcert.pfx
-CERTPWD=Password123!
-
-# Database
-DBUSER=postgres
-DBPWD=MyStrongDbPassword
-DBDATAFOLDER=./dbdata
-
-# Email Settings
-EMAILHOST=smtp.server.local
-EMAILPORT=25
-EMAILFROM=pap@example.org
-EMAILUSERNAME=
-EMAILPWD=
-USEEMAILPICKUPDIR=false
-
-# Admin User
-ADMINEMAIL=admin@example.org
-ADMINPWD=Admin1234$
-
-# LDAP (optional)
-LDAPHOST=ldap.local
-LDAPDOMAIN=local
-
-# Organisation footer text
-ORGANISATION=My Organisation
-
-# Logging
-LOGDIR=./logs
-EMAILPICKUPDIR=./emails
-```
-
-Create the referenced folders and ensure they are writable for the container user:
-
-```bash
-mkdir -p cert dbdata logs emails
-cp papcert.pfx cert/
-```
-
-> [!NOTE]
-> 
-> The mounted folders (dbdata, logs, emails) must be writable by the user inside the container.
-In the default setup the container runs as root, so no extra permission changes are usually needed.
-If you run the container as a non-root user, make sure the host directories are owned by that user or have appropriate write permissions, for example:
-> ```bash
-> chown -R 1000:1000 dbdata logs emails
-> chmod -R u+rwX dbdata logs emails
-> ```
-> (replace 1000:1000 with the UID:GID used by your container image, if different).
-
-# 5. Start the Application
-
-```bash
+git clone https://github.com/BIH-MI/pap.git
+cd pap
 docker compose up -d
 ```
 
-This will:
+The first start builds the images from the sources and takes a few minutes. Docker Compose
+loads `docker-compose.yml` and `docker-compose.override.yml` automatically. It then
 
-- build/start the **web application**
-- build/start the **PostgreSQL database**
-- run the **backup container**
-- seed the database on first start
+- creates a self-signed certificate in `./certs` (`cert-init`)
+- starts PostgreSQL with its data in the Docker volume `pap-data`
+- starts PAP in the `Development` environment and seeds the database on the first start
 
-# 6. Access the Application
+Check the state with `docker compose ps` and the logs with `docker compose logs -f pap2`.
 
-➡ **https://localhost**  
-or  
-➡ **https://<>your-server-ip<>**
+# 3. Open PAP
 
-(Default HTTPS is on port 443)
+Open **https://localhost:8443** and accept the browser warning for the self-signed certificate.
 
-# 7. Default Seeding (First Run Only)
+| | |
+|---|---|
+| Admin e-mail | `admin@localhost.io` |
+| Password | `admin123` |
 
-On first startup PAP will automatically create:
+The `Development` seed also creates test users. E-mails are not sent; they are written as files
+to `./emails`.
 
-- Admin user  
-- Roles & permissions  
-- ICD-10 catalog  
-- Biospecimen catalog  
-- Test users (only in Development)
+# 4. Optional: worker
 
-Log in with:
-
-- **Admin Email** → value from `.env` (`ADMINEMAIL`)
-- **Password** → value from `.env` (`ADMINPWD`)
-
-# 8. (Optional) Branding Mode
-
-Branding is **not required** for OSS usage.
-
-If needed, enable in CI/CD or local build:
+The worker imports projects from FDPG and needs Keycloak and FDPG settings. It is not started by
+default. To start it as well:
 
 ```bash
-dotnet build /p:PrivateBranding=true
+docker compose --profile worker up -d
 ```
 
-Otherwise PAP runs in clean OSS mode.
+# 5. Own settings
 
-# 9. Stop the Application
+Copy the template and change only what you need; every variable has a default:
 
 ```bash
-docker compose down --remove-orphans
+cp .env.example .env
 ```
+
+Docker Compose reads `.env` automatically. All variables are described in
+[.env.schema.md](.env.schema.md); LDAP, GitLab, REDCap, the worker admin API and production
+deployments are covered in [INSTALLATION.md](INSTALLATION.md).
+
+Optional branding build (needs access to the private package feed):
+
+```bash
+docker compose -f docker-compose.yml -f docker-compose.override.yml -f docker-compose.branding.yml up -d --build
+```
+
+# 6. Update, stop, reset
+
+```bash
+git pull && docker compose up -d --build   # rebuild after an update
+docker compose down                        # stop, data is kept
+docker compose down -v                     # stop and delete the database volume
+```
+
+`docker compose down -v` deletes all PAP data of this setup. Remove `./certs`, `./emails` and
+`./logs` as well for a completely fresh start.
+
+# 7. Servers
+
+Servers do not build: they pull released images and name their compose files explicitly, so
+`docker-compose.override.yml` is not used there:
+
+```bash
+PAP_VERSION=v2.3.19 docker compose -f docker-compose.yml -f docker-compose.prod.yml --env-file .env.prod up -d
+```
+
+`PAP_IMAGE`, `PAP_WORKER_IMAGE` and `PAP_VERSION` select the images of PAP and the worker; both
+always use the same version. See [INSTALLATION.md](INSTALLATION.md).
