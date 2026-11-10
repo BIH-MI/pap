@@ -23,17 +23,25 @@ services:
       - ${DBBACKUPFOLDER:-./backups}:/backups
       - ${DBBACKUPFOLDER:-./backups}/backup:/backup
       - ${DBBACKUPFOLDER:-./backups}/wal_archive:/wal_archive:rw
+    # Daily compressed pg_dumpall. Old dumps and WAL files are removed only after a successful dump,
+    # so a failing backup never deletes the last good ones; a failed dump leaves no partial file.
     command: >
-      sh -lc "while true; do
-        PGPASSWORD=$$POSTGRES_PASSWORD pg_dumpall -h postgres -U $$POSTGRES_USER > /backup/$$(date +%Y-%m-%d-%H-%M-%S).dump;
-        echo \"Backup done at $$(date +%Y-%m-%d_%H:%M:%S)\";
-        find /backup -type f -name \"*.dump\" -mtime +14 -exec rm -f {} \;;
-        find /wal_archive -type f -mtime +14 -exec rm -f {} \;;
+      bash -c 'set -o pipefail; while true; do
+        f=/backup/$$(date +%Y-%m-%d-%H-%M-%S).sql.gz;
+        if PGPASSWORD=$$POSTGRES_PASSWORD pg_dumpall -h postgres -U $$POSTGRES_USER | gzip > $$f.part && mv $$f.part $$f; then
+          echo "Backup done: $$f";
+          find /backup -type f \( -name "*.dump" -o -name "*.sql.gz" \) -mtime +$$BACKUP_RETENTION_DAYS -delete;
+          find /wal_archive -type f -mtime +$$BACKUP_RETENTION_DAYS -delete;
+        else
+          echo "Backup FAILED, old backups kept" >&2;
+          rm -f $$f.part;
+        fi;
         sleep 86400;
-      done"
+      done'
     environment:
       - POSTGRES_PASSWORD=${DBPWD:-postgrespwd}
       - POSTGRES_USER=${DBUSER:-postgres}
+      - BACKUP_RETENTION_DAYS=${BACKUP_RETENTION_DAYS:-14}
   # fixed names on servers (operations use e.g. docker exec postgres); the local quick start uses compose names
   postgres:
     container_name: postgres
