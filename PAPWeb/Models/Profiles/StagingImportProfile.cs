@@ -1,11 +1,26 @@
 ﻿using AutoMapper;
 using PAP.Domain.Models.PAP.Request;
+using PAP.Web.Shared.Html;
 using PAPIntegration.Contracts;
 
 namespace PAP.Web.Models.Profiles
 {
     public sealed class StagingImportProfile : Profile
     {
+        // the sanitizer is stateless and thread-safe; profiles are not created through dependency injection
+        private static readonly ImportedHtmlSanitizer HtmlSanitizer = new();
+
+        /// <summary>
+        /// Interface texts may contain HTML (FDPG). It is stored only after sanitizing with the allowlist; plain text
+        /// stays unchanged.
+        /// </summary>
+        private static string? SanitizeHtml(string? text)
+            => HtmlSanitizer.ContainsHtml(text) ? HtmlSanitizer.Sanitize(text) : text;
+
+        /// <summary>Removes HTML tags from interface texts that are shown as single values.</summary>
+        private static string? StripHtml(string? text)
+            => HtmlSanitizer.ContainsHtml(text) ? HtmlSanitizer.ToPlainText(text) : text;
+
         public StagingImportProfile()
         {
             CreateMap<ProjectImportPayload, Project>()
@@ -13,9 +28,9 @@ namespace PAP.Web.Models.Profiles
                 .ForMember(d => d.PetName, o => o.MapFrom(s => s.Petname))
                 .ForMember(d => d.PublicID, o => o.Ignore())
                 .ForMember(d => d.Position, o => o.Ignore())
-                .ForMember(d => d.Description, o => o.MapFrom(s => s.Description))
+                .ForMember(d => d.Description, o => o.MapFrom(s => SanitizeHtml(s.Description)))
                 .ForMember(d => d.Name, o => o.MapFrom(s => s.Name))
-                .ForMember(d => d.FinanciationOther, o => o.MapFrom(s => s.FinanciationOther))
+                .ForMember(d => d.FinanciationOther, o => o.MapFrom(s => StripHtml(s.FinanciationOther)))
                 .ForMember(d => d.ProjectKindOther, o => o.MapFrom(s => s.ProjectKindOther))
                 .ForMember(d => d.CentrumOther, o => o.MapFrom(s => s.CentrumOther))
                 .ForMember(d => d.Status, o => o.MapFrom(_ => ProjectStatus.Draft))
@@ -89,7 +104,7 @@ namespace PAP.Web.Models.Profiles
                 .ForMember(d => d.DataProtection, o => o.MapFrom(_ => DataProtection.InVote))
                 .ForMember(d => d.CTONo, o => o.MapFrom(s => s.CtoNo))
                 .ForMember(d => d.Status, o => o.MapFrom(_ => RequestStatus.Requested))
-                .ForMember(d => d.DataDescription, o => o.MapFrom(s => s.DataDescription))
+                .ForMember(d => d.DataDescription, o => o.MapFrom(s => SanitizeHtml(s.DataDescription)))
                 .ForMember(d => d.DateCreated, o => o.MapFrom(s => s.DateCreatedUtc ?? DateTime.UtcNow))
                 .ForMember(d => d.Project, o => o.Ignore())
 

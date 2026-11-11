@@ -419,6 +419,8 @@ builder.Services.AddHttpClient<IWorkerAdminClient, WorkerAdminClient>(client =>
 // external services / helpers
 builder.Services.AddExternalDataServices(builder.Configuration);
 builder.Services.AddSingleton<IntHasher>();
+// imported HTML descriptions (FDPG): allowlist sanitizer for storing and showing
+builder.Services.AddSingleton<PAP.Web.Shared.Html.IImportedHtmlSanitizer, PAP.Web.Shared.Html.ImportedHtmlSanitizer>();
 
 // Kestrel
 builder.WebHost.ConfigureKestrel(serverOptions =>

@@ -84,7 +84,7 @@ namespace PAPIntegration.Mapping
                 .ForMember(d => d.CTONo, opt => opt.MapFrom(s => "noch in Abstimmung"))
                 .ForMember(d => d.Status, opt => opt.MapFrom(s => RequestStatus.Requested))
                 .ForMember(d => d.DataDescription, opt => opt.MapFrom(s => 
-                    $"({s.RequestedData.DataInfo}\n{s.RequestedData.PatientInfo}\nAnzahl:{s.RequestedData.DesiredDataAmount}"))
+                    $"{s.RequestedData.DataInfo}\n{s.RequestedData.PatientInfo}\nAnzahl:{s.RequestedData.DesiredDataAmount}"))
                 .ForMember(d => d.DateCreated, opt => opt.MapFrom(s => s.CreatedAt.DateTime))
 
                 .ForMember(d => d.Pseudonymization, opt => opt.Ignore())

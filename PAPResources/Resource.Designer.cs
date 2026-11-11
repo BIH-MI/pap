@@ -6469,6 +6469,15 @@ namespace PAP.Resources {
         }
         
         /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Text formatiert anzeigen ähnelt.
+        /// </summary>
+        public static string ShowFormattedText {
+            get {
+                return ResourceManager.GetString("ShowFormattedText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Die Verbindung zum Worker ist nicht konfiguriert (WorkerAdmin). ähnelt.
         /// </summary>
         public static string WorkerNotConfigured {
