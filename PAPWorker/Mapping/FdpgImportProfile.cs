@@ -56,7 +56,7 @@ namespace PAPWorker.Mapping
                 .ForMember(d => d.CtoNo, o => o.MapFrom(_ => "noch in Abstimmung"))
                 .ForMember(d => d.Status, o => o.MapFrom(_ => RequestStatus.Requested.ToString()))
                 .ForMember(d => d.DataDescription, o => o.MapFrom(s =>
-                    $"({s.RequestedData.DataInfo}\n{s.RequestedData.PatientInfo}\nAnzahl:{s.RequestedData.DesiredDataAmount}"))
+                    $"{s.RequestedData.DataInfo}\n{s.RequestedData.PatientInfo}\nAnzahl:{s.RequestedData.DesiredDataAmount}"))
                 .ForMember(d => d.DateCreatedUtc, o => o.MapFrom(s => s.CreatedAt.UtcDateTime))
                 
                 ;

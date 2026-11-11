@@ -23,6 +23,7 @@ Custom events use the `pap_` prefix and stable snake-case payload keys.
 | `pap_committee_detail_view` | `project_id_hash` |
 | `pap_committee_chat_send` | `project_id_hash`, `mention_count` |
 | `pap_project_action_click` | `project_id_hash`, `action_type` |
+| `pap_formatted_text_open` | `field`, `project_id_hash` |
 
 The normal Umami pageview tracking remains enabled. The two index view events
 are intentional additional business events and include the selected filter.
@@ -47,6 +48,11 @@ name, for example `BeginReview`, `Accept`, `Reject`, `BeginVote`, `Reopen`,
 `ChangedNeeded`, `Close`, `Complete`, or `CurrentCommitteeVote`. It also
 contains stable names for navigation actions such as `AssignCoordinators`,
 `AssignCommitteeMembers`, `ViewProjectDetails`, and `SendReminder`.
+
+`pap_formatted_text_open.field` is `project_description` or `data_description`.
+The event is sent when a user opens the dialog with the formatted text of an
+interface description (button "Text formatiert anzeigen"); the button appears
+only for descriptions that contain HTML.
 
 ## Identifier Protection
 

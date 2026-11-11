@@ -16,6 +16,7 @@ using Microsoft.AspNetCore.Mvc.Razor;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using PAP.Domain.Models.PAP.Request;
 using PAP.Domain.Models.PAP.User;
+using PAP.Web.Shared.Html;
 using System.Reflection;
 using System.Text.Encodings.Web;
 using System.Text.RegularExpressions;
@@ -126,6 +127,21 @@ namespace PAP.Web.Extensions
             }
 
             return selectList;
+        }
+
+        /// <summary>
+        /// Renders HTML from an external interface (imported FDPG descriptions). The content is cleaned again with the
+        /// allowlist on every rendering, so views never pass imported HTML to <c>Html.Raw</c>.
+        /// </summary>
+        public static IHtmlContent SanitizedHtml(this IHtmlHelper htmlHelper, string? html)
+        {
+            if (string.IsNullOrWhiteSpace(html))
+            {
+                return HtmlString.Empty;
+            }
+
+            var sanitizer = htmlHelper.ViewContext.HttpContext.RequestServices.GetRequiredService<IImportedHtmlSanitizer>();
+            return new HtmlString(sanitizer.Sanitize(html));
         }
 
         public static IHtmlContent DisableBackButton(this IHtmlHelper htmlHelper)

@@ -49,7 +49,10 @@
         </tr>
         <tr>
             <th><label asp-for="Description"></label></th>
-            <td class="formatted-text">@Html.DisplayFor(m => m.Description)</td>
+            <td>
+                <partial name="_FormattedTextDialog" model="@(new PAP.Web.Models.ViewModels.Shared.FormattedTextDialogViewModel("description-formatted", Html.DisplayNameFor(m => m.Description), Model.Description, "project_description", Model.ID))" />
+                <div class="formatted-text">@Html.DisplayFor(m => m.Description)</div>
+            </td>
         </tr>
         <tr>
             <th><strong><label asp-for="EthicsCommitteeLater"></label></strong></th>

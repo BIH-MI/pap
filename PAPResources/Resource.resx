@@ -1941,6 +1941,9 @@
   <data name="WorkerAdministration" xml:space="preserve">
     <value>Worker-Steuerung</value>
   </data>
+  <data name="ShowFormattedText" xml:space="preserve">
+    <value>Text formatiert anzeigen</value>
+  </data>
   <data name="WorkerNotConfigured" xml:space="preserve">
     <value>Die Verbindung zum Worker ist nicht konfiguriert (WorkerAdmin).</value>
   </data>
