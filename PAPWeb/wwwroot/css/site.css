@@ -286,6 +286,35 @@ div.dataTables_wrapper div.dataTables_paginate ul.pagination {
     margin-bottom: 0.5rem;
 }
 
+/* timeline.css hides the markers of every li on the details page ("…ul, li"), so they are set here explicitly */
+.imported-html ul { list-style-type: disc; }
+.imported-html ul ul { list-style-type: circle; }
+.imported-html ul ul ul { list-style-type: square; }
+.imported-html ol { list-style-type: decimal; }
+.imported-html ol ol { list-style-type: lower-alpha; }
+.imported-html ol ol ol { list-style-type: lower-roman; }
+.imported-html li { list-style-type: inherit; }
+
+.imported-html li > ul, .imported-html li > ol {
+    margin-bottom: 0;
+}
+
+.imported-html blockquote {
+    border-left: 3px solid var(--bs-border-color, #dee2e6);
+    padding-left: 0.75rem;
+    margin: 0 0 0.5rem;
+}
+
+.imported-html pre {
+    white-space: pre-wrap;
+    background: var(--bs-tertiary-bg, #f8f9fa);
+    padding: 0.5rem;
+}
+
+.imported-html caption {
+    caption-side: top;
+}
+
 .imported-html table {
     border-collapse: collapse;
     margin-bottom: 0.5rem;

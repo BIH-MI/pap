@@ -30,6 +30,13 @@ namespace PAP.Web.Test.Shared
         [InlineData("<p><strong>a</strong><b>b</b><em>c</em><i>d</i><u>e</u></p>")]
         [InlineData("<h3>a</h3><h4>b</h4><h5>c</h5><h6>d</h6>")]
         [InlineData("<table><thead><tr><th>a</th></tr></thead><tbody><tr><td colspan=\"2\">b</td></tr></tbody></table>")]
+        [InlineData("<ul><li>a<ul><li>b</li></ul></li></ul>")]
+        [InlineData("<ol start=\"3\" type=\"a\"><li>a</li></ol>")]
+        [InlineData("<dl><dt>a</dt><dd>b</dd></dl>")]
+        [InlineData("<blockquote><p>a</p></blockquote><hr><pre><code>x = 1</code></pre>")]
+        [InlineData("<p><s>a</s><del>b</del><ins>c</ins><mark>d</mark><small>e</small><sub>1</sub><sup>2</sup></p>")]
+        [InlineData("<p><abbr title=\"Forschungsdatenportal\">FDPG</abbr><q>z</q><cite>c</cite><kbd>k</kbd></p>")]
+        [InlineData("<table><caption>t</caption><tbody><tr><td>a</td></tr></tbody><tfoot><tr><td>b</td></tr></tfoot></table>")]
         public void AllowedFormatting_IsKept(string html) =>
             Assert.Equal(html, _sanitizer.Sanitize(html));
 
@@ -85,6 +92,34 @@ namespace PAP.Web.Test.Shared
             Assert.Equal("noopener noreferrer nofollow", link.GetAttribute("rel"));
         }
 
+        // lists of the Quill editor (FDPG): flat <ol>, kind in data-list, level in ql-indent-N
+        [Theory]
+        [InlineData(
+            "<ol><li data-list=\"bullet\"><span class=\"ql-ui\" contenteditable=\"false\"></span>A</li><li data-list=\"bullet\"><span class=\"ql-ui\" contenteditable=\"false\"></span>B</li></ol>",
+            "<ul><li>A</li><li>B</li></ul>")]
+        [InlineData(
+            "<ol><li data-list=\"bullet\">A</li><li data-list=\"bullet\" class=\"ql-indent-1\">A1</li><li data-list=\"ordered\" class=\"ql-indent-1\">n1</li><li data-list=\"bullet\">B</li></ol>",
+            "<ul><li>A<ul><li>A1</li></ul><ol><li>n1</li></ol></li><li>B</li></ul>")]
+        [InlineData(
+            "<ol><li data-list=\"ordered\">1</li><li data-list=\"ordered\" class=\"ql-indent-1\">1a</li><li data-list=\"ordered\" class=\"ql-indent-2\">1ai</li><li data-list=\"ordered\">2</li></ol>",
+            "<ol><li>1<ol><li>1a<ol><li>1ai</li></ol></li></ol></li><li>2</li></ol>")]
+        [InlineData(
+            "<p>vor</p><ol><li data-list=\"ordered\" class=\"ql-indent-1\">x</li><li data-list=\"ordered\" class=\"ql-indent-1\">y</li></ol><p>nach</p>",
+            "<p>vor</p><ol><li>x</li><li>y</li></ol><p>nach</p>")]
+        [InlineData(
+            "<ol><li data-list=\"ordered\">a</li><li data-list=\"bullet\">b</li></ol>",
+            "<ol><li>a</li></ol><ul><li>b</li></ul>")]
+        [InlineData(
+            "<ol><li data-list=\"checked\">erledigt</li><li data-list=\"unchecked\">offen</li></ol>",
+            "<ul><li>\u2611 erledigt</li><li>\u2610 offen</li></ul>")]
+        public void QuillLists_BecomeNestedLists(string html, string expected) =>
+            Assert.Equal(expected, _sanitizer.Sanitize(html));
+
+        [Fact]
+        public void QuillLists_StayFreeOfActiveContent() =>
+            Assert.Equal("<ul><li>A</li></ul>", _sanitizer.Sanitize(
+                "<ol><li data-list=\"bullet\" onclick=\"alert(1)\" class=\"ql-indent-1 x\"><span class=\"ql-ui\"></span>A<script>alert(1)</script></li></ol>"));
+
         [Fact]
         public void TopLevelHeadings_AreDemoted() =>
             Assert.Equal("<h3>a</h3><h4>b</h4>", _sanitizer.Sanitize("<h1>a</h1><h2>b</h2>"));
@@ -112,6 +147,11 @@ namespace PAP.Web.Test.Shared
                 "Ziel der Studie\n\n- Kohorte A\n- Kohorte B\n\nZeile 1\nZeile 2\n\nSiehe Anlage Projektantrag",
                 _sanitizer.ToPlainText(html));
         }
+
+        [Fact]
+        public void PlainText_ListsQuillItems() =>
+            Assert.Equal("- A\n  - B", _sanitizer.ToPlainText(
+                "<ol><li data-list=\"bullet\"><span class=\"ql-ui\"></span>A</li><li data-list=\"bullet\" class=\"ql-indent-1\"><span class=\"ql-ui\"></span>B</li></ol>"));
 
         [Fact]
         public void PlainText_SeparatesTableCells() =>

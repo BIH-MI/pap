@@ -35,23 +35,34 @@ namespace PAP.Web.Shared.Html
     }
 
     /// <summary>
-    /// Allowlist sanitizer for imported descriptions. Only formatting elements remain (paragraphs, lists, emphasis,
-    /// headings, links, tables) without any styling attributes. The instance is thread-safe after construction.
+    /// Allowlist sanitizer for imported descriptions. All visible formatting elements remain (paragraphs, lists,
+    /// emphasis, headings, quotes, code, links, tables) without any styling attributes; scripts, CSS, embedded content
+    /// (img, iframe, svg, object, form) and event handlers are removed. Lists of the Quill editor (FDPG) are turned into
+    /// nested ul/ol first, because their structure is in data attributes and classes. The instance is thread-safe
+    /// after construction.
     /// </summary>
     public sealed partial class ImportedHtmlSanitizer : IImportedHtmlSanitizer
     {
         private static readonly string[] AllowedTags =
         [
-            "p", "br", "div", "span",
-            "ul", "ol", "li",
-            "strong", "b", "em", "i", "u",
+            "p", "br", "hr", "div", "span", "section", "article", "blockquote", "pre", "figure", "figcaption",
+            "ul", "ol", "li", "dl", "dt", "dd",
+            "strong", "b", "em", "i", "u", "s", "strike", "del", "ins", "mark", "small", "sub", "sup",
+            "code", "kbd", "samp", "var", "abbr", "cite", "q",
             "h1", "h2", "h3", "h4", "h5", "h6",
             "a",
-            "table", "thead", "tbody", "tr", "th", "td",
+            "table", "caption", "colgroup", "col", "thead", "tbody", "tfoot", "tr", "th", "td",
         ];
 
         private static readonly string[] BlockTags =
-            ["p", "div", "h3", "h4", "h5", "h6", "ul", "ol", "table", "thead", "tbody"];
+        [
+            "p", "div", "section", "article", "blockquote", "pre", "figure", "figcaption", "hr",
+            "h3", "h4", "h5", "h6", "ul", "ol", "dl", "dt", "dd", "table", "caption", "thead", "tbody", "tfoot",
+        ];
+
+        private const string QuillIndentClass = "ql-indent-";
+
+        private const char ListIndent = '\u0001';
 
         private readonly HtmlSanitizer _sanitizer;
 
@@ -60,7 +71,8 @@ namespace PAP.Web.Shared.Html
             _sanitizer = new HtmlSanitizer(new HtmlSanitizerOptions
             {
                 AllowedTags = new HashSet<string>(AllowedTags, StringComparer.OrdinalIgnoreCase),
-                AllowedAttributes = new HashSet<string>(["href", "colspan", "rowspan"], StringComparer.OrdinalIgnoreCase),
+                AllowedAttributes = new HashSet<string>(
+                    ["href", "title", "colspan", "rowspan", "span", "start", "reversed", "type"], StringComparer.OrdinalIgnoreCase),
                 AllowedSchemes = new HashSet<string>(["http", "https", "mailto"], StringComparer.OrdinalIgnoreCase),
                 UriAttributes = new HashSet<string>(["href"], StringComparer.OrdinalIgnoreCase),
                 AllowedCssProperties = new HashSet<string>(StringComparer.OrdinalIgnoreCase),
@@ -104,7 +116,7 @@ namespace PAP.Web.Shared.Html
 
         /// <inheritdoc />
         public string Sanitize(string? html)
-            => string.IsNullOrWhiteSpace(html) ? string.Empty : _sanitizer.Sanitize(html).Trim();
+            => string.IsNullOrWhiteSpace(html) ? string.Empty : _sanitizer.Sanitize(NormalizeQuillLists(html)).Trim();
 
         /// <inheritdoc />
         public string ToPlainText(string? html)
@@ -120,9 +132,10 @@ namespace PAP.Web.Shared.Html
             var text = new StringBuilder();
             AppendText(body, text);
 
+            // the indentation of nested list items survives the trimming as a marker
             var lines = text.ToString()
                 .Split('\n')
-                .Select(l => l.Trim());
+                .Select(l => l.Trim().Replace(ListIndent.ToString(), "  "));
 
             return MultipleBlankLines().Replace(string.Join("\n", lines), "\n\n").Trim();
         }
@@ -130,6 +143,83 @@ namespace PAP.Web.Shared.Html
         /// <inheritdoc />
         public bool ContainsHtml(string? text)
             => !string.IsNullOrWhiteSpace(text) && text.Contains('<') && ParseBody(text).QuerySelector("*") is not null;
+
+        /// <summary>
+        /// The Quill editor (FDPG) writes every list as a flat <c>ol</c>: the kind is in
+        /// <c>li[data-list=bullet|ordered|checked|unchecked]</c>, the level in the class <c>ql-indent-N</c>, and an empty
+        /// <c>span.ql-ui</c> carries the marker. The sanitizer would drop both, so the items are rebuilt as nested
+        /// <c>ul</c>/<c>ol</c> before sanitizing. Other HTML is returned unchanged.
+        /// </summary>
+        private static string NormalizeQuillLists(string html)
+        {
+            if (!html.Contains("data-list", StringComparison.OrdinalIgnoreCase)
+                && !html.Contains("ql-ui", StringComparison.OrdinalIgnoreCase))
+            {
+                return html;
+            }
+
+            var body = ParseBody(html);
+            var document = body.Owner!;
+
+            foreach (var marker in body.QuerySelectorAll("span.ql-ui").ToList())
+            {
+                marker.Remove();
+            }
+
+            foreach (var list in body.QuerySelectorAll("ol, ul").Where(l => l.Children.Any(c => c.HasAttribute("data-list"))).ToList())
+            {
+                // open lists from the outermost to the current level
+                var open = new List<(IElement List, int Level)>();
+
+                foreach (var item in list.Children.Where(c => c.LocalName == "li").ToList())
+                {
+                    var kind = item.GetAttribute("data-list");
+                    var tag = kind switch
+                    {
+                        "ordered" => "ol",
+                        null => list.LocalName,
+                        _ => "ul",
+                    };
+                    var level = QuillIndent(item);
+
+                    while (open.Count > 0 && (open[^1].Level > level || (open[^1].Level == level && open[^1].List.LocalName != tag)))
+                    {
+                        open.RemoveAt(open.Count - 1);
+                    }
+
+                    if (open.Count == 0 || open[^1].Level < level)
+                    {
+                        var newList = document.CreateElement(tag);
+                        if (open.Count == 0)
+                        {
+                            list.Parent!.InsertBefore(newList, list);
+                        }
+                        else
+                        {
+                            // a deeper level belongs into the previous item
+                            (open[^1].List.LastElementChild ?? open[^1].List).AppendChild(newList);
+                        }
+                        open.Add((newList, level));
+                    }
+
+                    if (kind is "checked" or "unchecked")
+                    {
+                        item.Prepend(document.CreateTextNode(kind == "checked" ? "\u2611 " : "\u2610 "));
+                    }
+                    open[^1].List.AppendChild(item);
+                }
+
+                list.Remove();
+            }
+
+            return body.InnerHtml;
+        }
+
+        private static int QuillIndent(IElement element)
+        {
+            var indent = element.ClassList.FirstOrDefault(c => c.StartsWith(QuillIndentClass, StringComparison.Ordinal));
+            return indent is not null && int.TryParse(indent.AsSpan(QuillIndentClass.Length), out var level) ? level : 0;
+        }
 
         /// <summary>Parses an HTML fragment into a body element; a new parser per call keeps the instance thread-safe.</summary>
         private static IElement ParseBody(string html)
@@ -164,7 +254,15 @@ namespace PAP.Web.Shared.Html
 
                 if (name == "li")
                 {
-                    text.Append("\n- ");
+                    var depth = element.Ancestors<IElement>().Count(a => a.LocalName is "ul" or "ol") - 1;
+                    text.Append('\n').Append(ListIndent, Math.Max(depth, 0)).Append("- ");
+                    AppendText(element, text);
+                    continue;
+                }
+
+                // a nested list continues the items of its parent list
+                if (name is "ul" or "ol" && element.ParentElement?.LocalName == "li")
+                {
                     AppendText(element, text);
                     continue;
                 }
@@ -197,7 +295,7 @@ namespace PAP.Web.Shared.Html
                 if (block)
                 {
                     text.Append('\n');
-                    if (name is "p" or "h3" or "h4" or "h5" or "h6" or "ul" or "ol" or "table")
+                    if (name is "p" or "h3" or "h4" or "h5" or "h6" or "ul" or "ol" or "dl" or "table" or "blockquote" or "pre")
                     {
                         text.Append('\n');
                     }
