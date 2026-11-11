@@ -54,6 +54,7 @@
         </div>
         <div class="card-body">
             <h5 class="card-title">@Html.DisplayNameForInnerType((IndexDataRequestViewModel m) => m.DataDescription)</h5>
+            <partial name="_FormattedTextDialog" model="@(new PAP.Web.Models.ViewModels.Shared.FormattedTextDialogViewModel($"data-description-formatted-{i}", Html.DisplayNameForInnerType((IndexDataRequestViewModel m) => m.DataDescription), Model[i].DataDescription, "data_description", Model[i].ProjectId))" />
             <p class="card-text formatted-text">@Html.DisplayFor(m => m[i].DataDescription)</p>
             <div>
                 <h5 class="card-title"><label asp-for="@Model[i].DataCategory"></label></h5>

@@ -270,5 +270,36 @@ div.dataTables_wrapper div.dataTables_paginate ul.pagination {
     white-space: pre-wrap;
 }
 
+/* imported (FDPG) descriptions: sanitized HTML without classes or styles, so it is styled here */
+.imported-html > :last-child {
+    margin-bottom: 0;
+}
+
+.imported-html h3, .imported-html h4, .imported-html h5, .imported-html h6 {
+    font-size: 1rem;
+    font-weight: 600;
+    margin: 0.75rem 0 0.25rem;
+}
+
+.imported-html ul, .imported-html ol {
+    padding-left: 1.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.imported-html table {
+    border-collapse: collapse;
+    margin-bottom: 0.5rem;
+}
+
+.imported-html th, .imported-html td {
+    border: 1px solid var(--bs-border-color, #dee2e6);
+    padding: 0.25rem 0.5rem;
+    vertical-align: top;
+}
+
+.imported-html a {
+    word-break: break-word;
+}
+
 
     

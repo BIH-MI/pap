@@ -1,0 +1,50 @@
+@* Licensed under the Apache License, Version 2.0 (the "License"); *@
+@* you may not use this file except in compliance with the License. *@
+@* You may obtain a copy of the License at *@
+@* http://www.apache.org/licenses/LICENSE-2.0 *@
+@* Unless required by applicable law or agreed to in writing, *@
+@* software distributed under the License is distributed on an "AS IS" BASIS, *@
+@* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. *@
+@* See the License for the specific language governing permissions and *@
+@* limitations under the License. *@
+@using PAP.Web.Models.ViewModels.Shared
+@using PAP.Web.Shared.Html
+@model FormattedTextDialogViewModel
+@inject IImportedHtmlSanitizer HtmlSanitizer
+@*
+    Texts from an interface (FDPG) may contain HTML. The page shows them as plain text; this button opens a dialog
+    with the formatted text. The HTML is sanitized again on rendering (allowlist), never written with Html.Raw.
+    The dialog has a static backdrop and can only be closed.
+*@
+@if (HtmlSanitizer.ContainsHtml(Model.Text))
+{
+    @* usage analytics (Umami): how often the formatted text is opened, see UMAMI_MONITORING.md *@
+    <button type="button" class="btn btn-sm btn-outline-secondary mb-2 formatted-text-button"
+            data-bs-toggle="modal" data-bs-target="#@Model.Id"
+            data-pap-event="pap_formatted_text_open"
+            data-pap-payload-field="@Model.Field"
+            data-pap-payload-project-id-hash="@AnalyticsHasher.HashInt(Model.ProjectId)">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-file-richtext" viewBox="0 0 16 16">
+            <path d="M7 4.25a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0m-.861 1.542 1.33.886 1.854-1.855a.25.25 0 0 1 .289-.047l1.888.974V7.5a.5.5 0 0 1-.5.5H5a.5.5 0 0 1-.5-.5V7s1.54-1.274 1.639-1.208M5 9a.5.5 0 0 0 0 1h6a.5.5 0 0 0 0-1zm0 2a.5.5 0 0 0 0 1h3a.5.5 0 0 0 0-1z" />
+            <path d="M2 2a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2zm10-1H4a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V2a1 1 0 0 0-1-1" />
+        </svg> @Localizer["ShowFormattedText"]
+    </button>
+
+    <div class="modal fade formatted-text-dialog" id="@Model.Id" tabindex="-1" data-bs-backdrop="static" data-bs-keyboard="false"
+         aria-labelledby="@(Model.Id)-title" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title fs-5" id="@(Model.Id)-title">@Model.Title</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="@Localizer["Close"]"></button>
+                </div>
+                <div class="modal-body imported-html">
+                    @Html.SanitizedHtml(Model.Text)
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">@Localizer["Close"]</button>
+                </div>
+            </div>
+        </div>
+    </div>
+}

@@ -70,7 +70,6 @@ services:
       - HTTPS_PROXY=${HTTPSPROXY:-}
       - NO_PROXY=${NO_PROXY:-postgres,localhost,127.0.0.1}
       - ASPNETCORE_ENVIRONMENT=${ENVIRONMENT:-Development}
-      - ASPNETCORE_URLS=http://+:80
 
       - DbPassword=${DBPWD:-postgrespwd}
       - DbUsername=${DBUSER:-postgres}
