@@ -114,7 +114,27 @@ namespace PAPWorker.Services
             var contentStream = await response.Content.ReadAsStreamAsync(cancellationToken);
             var dto = JsonSerializer.Deserialize<ProposalDetailsDto>(contentStream, _jsonSerializerOptions);
 
+            if (dto is not null)
+            {
+                var unknown = RemoveUnknownHistoryEvents(dto);
+                if (unknown.Count > 0)
+                    _logger.LogWarning("Proposal {ProposalId}: skipped {Count} history event(s) of unknown type: {Types}",
+                        id, unknown.Count, string.Join(", ", unknown.Distinct()));
+            }
+
             return dto;
+        }
+
+        /// <summary>
+        /// Removes history events whose type is newer than <see cref="HistoryEventGetDto.TypeEnum"/>. The history is
+        /// not imported, so a new event type of the API must not stop the import of the proposal.
+        /// </summary>
+        /// <returns>The types of the removed events as sent by the API.</returns>
+        public static IReadOnlyList<string> RemoveUnknownHistoryEvents(ProposalDetailsDto dto)
+        {
+            var unknown = dto.History.Where(h => h.Type is null).Select(h => h.TypeValue ?? "(null)").ToList();
+            dto.History.RemoveAll(h => h.Type is null);
+            return unknown;
         }
 
         /// <summary>
@@ -343,7 +363,40 @@ namespace PAPWorker.Services
         FDPG_ONGOING_IN_WORK,
 
         /// <summary>FDPG: finished.</summary>
-        FDPG_FINISHED
+        FDPG_FINISHED,
+
+        /// <summary>DIZ: coming up.</summary>
+        DIZ_COMING_UP,
+
+        /// <summary>FDPG: overview.</summary>
+        FDPG_OVERVIEW,
+
+        /// <summary>Published: draft.</summary>
+        PUBLISHED_DRAFT,
+
+        /// <summary>Published: pending.</summary>
+        PUBLISHED_PENDING,
+
+        /// <summary>Published: completed.</summary>
+        PUBLISHED_COMPLETED,
+
+        /// <summary>FDPG published: requested.</summary>
+        FDPG_PUBLISHED_REQUESTED,
+
+        /// <summary>FDPG published: ready.</summary>
+        FDPG_PUBLISHED_READY,
+
+        /// <summary>FDPG published: published.</summary>
+        FDPG_PUBLISHED_PUBLISHED,
+
+        /// <summary>FDPG published: draft.</summary>
+        FDPG_PUBLISHED_DRAFT,
+
+        /// <summary>DMS: pending.</summary>
+        DMS_PENDING,
+
+        /// <summary>DMS: approved.</summary>
+        DMS_APPROVED
     }
 
 }

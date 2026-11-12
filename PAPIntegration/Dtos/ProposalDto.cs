@@ -420,7 +420,17 @@ namespace PAPIntegration.Dtos
             /// <summary>
             /// Enum READYTOARCHIVE for value: READY_TO_ARCHIVE
             /// </summary>
-            READYTOARCHIVE = 12
+            READYTOARCHIVE = 12,
+
+            /// <summary>
+            /// Enum READYTOPUBLISH for value: READY_TO_PUBLISH
+            /// </summary>
+            READYTOPUBLISH = 13,
+
+            /// <summary>
+            /// Enum PUBLISHED for value: PUBLISHED
+            /// </summary>
+            PUBLISHED = 14
         }
 
         /// <summary>
@@ -466,6 +476,12 @@ namespace PAPIntegration.Dtos
 
             if (value.Equals("READY_TO_ARCHIVE"))
                 return StatusEnum.READYTOARCHIVE;
+
+            if (value.Equals("READY_TO_PUBLISH"))
+                return StatusEnum.READYTOPUBLISH;
+
+            if (value.Equals("PUBLISHED"))
+                return StatusEnum.PUBLISHED;
 
             throw new NotImplementedException($"Could not convert value to type StatusEnum: '{value}'");
         }
@@ -513,6 +529,12 @@ namespace PAPIntegration.Dtos
             if (value.Equals("READY_TO_ARCHIVE"))
                 return StatusEnum.READYTOARCHIVE;
 
+            if (value.Equals("READY_TO_PUBLISH"))
+                return StatusEnum.READYTOPUBLISH;
+
+            if (value.Equals("PUBLISHED"))
+                return StatusEnum.PUBLISHED;
+
             return null;
         }
 
@@ -559,6 +581,12 @@ namespace PAPIntegration.Dtos
 
             if (value == StatusEnum.READYTOARCHIVE)
                 return "READY_TO_ARCHIVE";
+
+            if (value == StatusEnum.READYTOPUBLISH)
+                return "READY_TO_PUBLISH";
+
+            if (value == StatusEnum.PUBLISHED)
+                return "PUBLISHED";
 
             throw new NotImplementedException($"Value could not be handled: '{value}'");
         }
