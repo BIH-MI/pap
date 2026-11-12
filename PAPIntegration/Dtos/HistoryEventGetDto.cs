@@ -227,7 +227,67 @@ namespace PAPIntegration.Dtos
             /// <summary>
             /// Enum FINISHEDPROJECTDEADLINECHANGE for value: FINISHED_PROJECT_DEADLINE_CHANGE
             /// </summary>
-            FINISHEDPROJECTDEADLINECHANGE = 41
+            FINISHEDPROJECTDEADLINECHANGE = 41,
+
+            /// <summary>
+            /// Enum PROPOSALPUBLISHED for value: PROPOSAL_PUBLISHED
+            /// </summary>
+            PROPOSALPUBLISHED = 42,
+
+            /// <summary>
+            /// Enum PROPOSALCOPYASINTERNALREGISTRATION for value: PROPOSAL_COPY_AS_INTERNAL_REGISTRATION
+            /// </summary>
+            PROPOSALCOPYASINTERNALREGISTRATION = 43,
+
+            /// <summary>
+            /// Enum CONTRACTINGSKIPPED for value: CONTRACTING_SKIPPED
+            /// </summary>
+            CONTRACTINGSKIPPED = 44,
+
+            /// <summary>
+            /// Enum DMOREQUEST for value: DMO_REQUEST
+            /// </summary>
+            DMOREQUEST = 45,
+
+            /// <summary>
+            /// Enum DMODENY for value: DMO_DENY
+            /// </summary>
+            DMODENY = 46,
+
+            /// <summary>
+            /// Enum DMOACCEPT for value: DMO_ACCEPT
+            /// </summary>
+            DMOACCEPT = 47,
+
+            /// <summary>
+            /// Enum DATADELIVERYSTARTED for value: DATA_DELIVERY_STARTED
+            /// </summary>
+            DATADELIVERYSTARTED = 48,
+
+            /// <summary>
+            /// Enum DATADELIVERYMANUALENTRY for value: DATA_DELIVERY_MANUAL_ENTRY
+            /// </summary>
+            DATADELIVERYMANUALENTRY = 49,
+
+            /// <summary>
+            /// Enum DATADELIVERYFORWARDED for value: DATA_DELIVERY_FORWARDED
+            /// </summary>
+            DATADELIVERYFORWARDED = 50,
+
+            /// <summary>
+            /// Enum DATADELIVERYCANCELED for value: DATA_DELIVERY_CANCELED
+            /// </summary>
+            DATADELIVERYCANCELED = 51,
+
+            /// <summary>
+            /// Enum DATADELIVERYCONCLUDED for value: DATA_DELIVERY_CONCLUDED
+            /// </summary>
+            DATADELIVERYCONCLUDED = 52,
+
+            /// <summary>
+            /// Enum FDPGPROJECTASSIGNEECHANGE for value: FDPG_PROJECT_ASSIGNEE_CHANGE
+            /// </summary>
+            FDPGPROJECTASSIGNEECHANGE = 53
         }
 
         /// <summary>
@@ -361,6 +421,42 @@ namespace PAPIntegration.Dtos
             if (value.Equals("FINISHED_PROJECT_DEADLINE_CHANGE"))
                 return TypeEnum.FINISHEDPROJECTDEADLINECHANGE;
 
+            if (value.Equals("PROPOSAL_PUBLISHED"))
+                return TypeEnum.PROPOSALPUBLISHED;
+
+            if (value.Equals("PROPOSAL_COPY_AS_INTERNAL_REGISTRATION"))
+                return TypeEnum.PROPOSALCOPYASINTERNALREGISTRATION;
+
+            if (value.Equals("CONTRACTING_SKIPPED"))
+                return TypeEnum.CONTRACTINGSKIPPED;
+
+            if (value.Equals("DMO_REQUEST"))
+                return TypeEnum.DMOREQUEST;
+
+            if (value.Equals("DMO_DENY"))
+                return TypeEnum.DMODENY;
+
+            if (value.Equals("DMO_ACCEPT"))
+                return TypeEnum.DMOACCEPT;
+
+            if (value.Equals("DATA_DELIVERY_STARTED"))
+                return TypeEnum.DATADELIVERYSTARTED;
+
+            if (value.Equals("DATA_DELIVERY_MANUAL_ENTRY"))
+                return TypeEnum.DATADELIVERYMANUALENTRY;
+
+            if (value.Equals("DATA_DELIVERY_FORWARDED"))
+                return TypeEnum.DATADELIVERYFORWARDED;
+
+            if (value.Equals("DATA_DELIVERY_CANCELED"))
+                return TypeEnum.DATADELIVERYCANCELED;
+
+            if (value.Equals("DATA_DELIVERY_CONCLUDED"))
+                return TypeEnum.DATADELIVERYCONCLUDED;
+
+            if (value.Equals("FDPG_PROJECT_ASSIGNEE_CHANGE"))
+                return TypeEnum.FDPGPROJECTASSIGNEECHANGE;
+
             throw new NotImplementedException($"Could not convert value to type TypeEnum: '{value}'");
         }
 
@@ -493,6 +589,42 @@ namespace PAPIntegration.Dtos
 
             if (value.Equals("FINISHED_PROJECT_DEADLINE_CHANGE"))
                 return TypeEnum.FINISHEDPROJECTDEADLINECHANGE;
+
+            if (value.Equals("PROPOSAL_PUBLISHED"))
+                return TypeEnum.PROPOSALPUBLISHED;
+
+            if (value.Equals("PROPOSAL_COPY_AS_INTERNAL_REGISTRATION"))
+                return TypeEnum.PROPOSALCOPYASINTERNALREGISTRATION;
+
+            if (value.Equals("CONTRACTING_SKIPPED"))
+                return TypeEnum.CONTRACTINGSKIPPED;
+
+            if (value.Equals("DMO_REQUEST"))
+                return TypeEnum.DMOREQUEST;
+
+            if (value.Equals("DMO_DENY"))
+                return TypeEnum.DMODENY;
+
+            if (value.Equals("DMO_ACCEPT"))
+                return TypeEnum.DMOACCEPT;
+
+            if (value.Equals("DATA_DELIVERY_STARTED"))
+                return TypeEnum.DATADELIVERYSTARTED;
+
+            if (value.Equals("DATA_DELIVERY_MANUAL_ENTRY"))
+                return TypeEnum.DATADELIVERYMANUALENTRY;
+
+            if (value.Equals("DATA_DELIVERY_FORWARDED"))
+                return TypeEnum.DATADELIVERYFORWARDED;
+
+            if (value.Equals("DATA_DELIVERY_CANCELED"))
+                return TypeEnum.DATADELIVERYCANCELED;
+
+            if (value.Equals("DATA_DELIVERY_CONCLUDED"))
+                return TypeEnum.DATADELIVERYCONCLUDED;
+
+            if (value.Equals("FDPG_PROJECT_ASSIGNEE_CHANGE"))
+                return TypeEnum.FDPGPROJECTASSIGNEECHANGE;
 
             return null;
         }
@@ -628,14 +760,57 @@ namespace PAPIntegration.Dtos
             if (value == TypeEnum.FINISHEDPROJECTDEADLINECHANGE)
                 return "FINISHED_PROJECT_DEADLINE_CHANGE";
 
+            if (value == TypeEnum.PROPOSALPUBLISHED)
+                return "PROPOSAL_PUBLISHED";
+
+            if (value == TypeEnum.PROPOSALCOPYASINTERNALREGISTRATION)
+                return "PROPOSAL_COPY_AS_INTERNAL_REGISTRATION";
+
+            if (value == TypeEnum.CONTRACTINGSKIPPED)
+                return "CONTRACTING_SKIPPED";
+
+            if (value == TypeEnum.DMOREQUEST)
+                return "DMO_REQUEST";
+
+            if (value == TypeEnum.DMODENY)
+                return "DMO_DENY";
+
+            if (value == TypeEnum.DMOACCEPT)
+                return "DMO_ACCEPT";
+
+            if (value == TypeEnum.DATADELIVERYSTARTED)
+                return "DATA_DELIVERY_STARTED";
+
+            if (value == TypeEnum.DATADELIVERYMANUALENTRY)
+                return "DATA_DELIVERY_MANUAL_ENTRY";
+
+            if (value == TypeEnum.DATADELIVERYFORWARDED)
+                return "DATA_DELIVERY_FORWARDED";
+
+            if (value == TypeEnum.DATADELIVERYCANCELED)
+                return "DATA_DELIVERY_CANCELED";
+
+            if (value == TypeEnum.DATADELIVERYCONCLUDED)
+                return "DATA_DELIVERY_CONCLUDED";
+
+            if (value == TypeEnum.FDPGPROJECTASSIGNEECHANGE)
+                return "FDPG_PROJECT_ASSIGNEE_CHANGE";
+
             throw new NotImplementedException($"Value could not be handled: '{value}'");
         }
 
         /// <summary>
-        /// Gets or Sets Type
+        /// Type as sent by the API. Read as text, so a type that is newer than this DTO does not break the
+        /// deserialization of the whole proposal; see <see cref="Type"/>.
         /// </summary>
         [JsonPropertyName("type")]
-        public TypeEnum Type { get; set; }
+        public string? TypeValue { get; set; }
+
+        /// <summary>
+        /// Type of the event, <c>null</c> if the API sent a type this DTO does not know yet.
+        /// </summary>
+        [JsonIgnore]
+        public TypeEnum? Type => TypeValue is null ? null : TypeEnumFromStringOrDefault(TypeValue);
 
         /// <summary>
         /// Gets or Sets ProposalVersion

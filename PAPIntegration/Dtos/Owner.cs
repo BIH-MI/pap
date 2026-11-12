@@ -45,7 +45,12 @@ namespace PAPIntegration.Dtos
             /// <summary>
             /// Enum RegisteringMember for value: RegisteringMember
             /// </summary>
-            RegisteringMember = 7
+            RegisteringMember = 7,
+
+            /// <summary>
+            /// Enum DataManagementOffice for value: DataManagementOffice
+            /// </summary>
+            DataManagementOffice = 8
         }
 
         /// <summary>
@@ -76,6 +81,9 @@ namespace PAPIntegration.Dtos
 
             if (value.Equals("RegisteringMember"))
                 return RoleEnum.RegisteringMember;
+
+            if (value.Equals("DataManagementOffice"))
+                return RoleEnum.DataManagementOffice;
 
             throw new NotImplementedException($"Could not convert value to type RoleEnum: '{value}'");
         }
@@ -108,6 +116,9 @@ namespace PAPIntegration.Dtos
             if (value.Equals("RegisteringMember"))
                 return RoleEnum.RegisteringMember;
 
+            if (value.Equals("DataManagementOffice"))
+                return RoleEnum.DataManagementOffice;
+
             return null;
         }
 
@@ -139,6 +150,9 @@ namespace PAPIntegration.Dtos
 
             if (value == RoleEnum.RegisteringMember)
                 return "RegisteringMember";
+
+            if (value == RoleEnum.DataManagementOffice)
+                return "DataManagementOffice";
 
             throw new NotImplementedException($"Value could not be handled: '{value}'");
         }

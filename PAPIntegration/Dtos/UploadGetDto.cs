@@ -187,7 +187,12 @@ namespace PAPIntegration.Dtos
             /// <summary>
             /// Enum ImageHeic for value: image/heic
             /// </summary>
-            ImageHeic = 33
+            ImageHeic = 33,
+
+            /// <summary>
+            /// Enum ImageGif for value: image/gif
+            /// </summary>
+            ImageGif = 34
         }
 
         /// <summary>
@@ -296,6 +301,9 @@ namespace PAPIntegration.Dtos
 
             if (value.Equals("image/heic"))
                 return MimetypeEnum.ImageHeic;
+
+            if (value.Equals("image/gif"))
+                return MimetypeEnum.ImageGif;
 
             throw new NotImplementedException($"Could not convert value to type MimetypeEnum: '{value}'");
         }
@@ -406,6 +414,9 @@ namespace PAPIntegration.Dtos
             if (value.Equals("image/heic"))
                 return MimetypeEnum.ImageHeic;
 
+            if (value.Equals("image/gif"))
+                return MimetypeEnum.ImageGif;
+
             return null;
         }
 
@@ -515,6 +526,9 @@ namespace PAPIntegration.Dtos
 
             if (value == MimetypeEnum.ImageHeic)
                 return "image/heic";
+
+            if (value == MimetypeEnum.ImageGif)
+                return "image/gif";
 
             throw new NotImplementedException($"Value could not be handled: '{value}'");
         }
