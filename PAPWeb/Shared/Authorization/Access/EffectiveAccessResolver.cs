@@ -51,6 +51,8 @@ namespace PAP.Web.Shared.Authorization.Access
             var user = await identityContext.Users
                 .IgnoreQueryFilters()
                 .AsNoTracking()
+                // one user with few roles: a single query is cheaper than split queries and stays consistent
+                .AsSingleQuery()
                 .Where(u => u.Id == userId)
                 .Select(u => new
                 {
