@@ -25,6 +25,40 @@
 <table class="table table-sm table-borderless table-hover
     project-attachments mb-0">
     <tbody>
+        @* files of the FDPG import in their own rows, only if present; same visibility as the description files *@
+        @foreach (var (label, files) in new[]
+        {
+            (Html.DisplayNameFor(m => m.ProposalPdfFiles), Model.ProposalPdfFiles),
+            (Html.DisplayNameFor(m => m.FeasibilityQueryFiles), Model.FeasibilityQueryFiles),
+            (Html.DisplayNameFor(m => m.DataRequestDescriptionFiles), Model.DataRequestDescriptionFiles),
+        }.Where(row => row.Item2.Count > 0))
+        {
+            <tr class="imported-file">
+                <th scope="row">
+                    <label>@label</label>
+                </th>
+                <td>
+                    <ul class="list-unstyled mb-0">
+                        @foreach (var item in files)
+                        {
+                            <li>
+                                @Html.ActionLink(
+                                    item.Name,
+                                    "Show",
+                                    "File",
+                                    new { id = item.Id },
+                                    new
+                                    {
+                                        target = "_blank",
+                                        rel = "noopener noreferrer"
+                                    })
+                            </li>
+                        }
+                    </ul>
+                </td>
+            </tr>
+        }
+
         <tr>
             <th scope="row">
                 <label asp-for="DescriptionFiles"></label>

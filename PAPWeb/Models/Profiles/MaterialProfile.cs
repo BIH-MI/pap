@@ -202,14 +202,14 @@ namespace PAP.Web.Models.Profiles
                 akronym = src.Project.PetName!,
                 short_desc = desc.Length > 255 ? "Siehe Beschreibung!"
                     : desc.Length > 0 ? desc
-                    : src.Project.DescriptionFiles.Any() ? "Siehe beigefügte Projektbeschreibung." : string.Empty,
+                    : src.Project.DescriptionFiles.Any() || src.Project.ProposalPdfFile is not null ? "Siehe beigefügte Projektbeschreibung." : string.Empty,
                 desc = desc.Length <= 255 ? "" : desc,
 
                 contact_pi_email = external ? (hasExternalPi ? src.Project.SuperiorEmail! : primaryCoordinator?.Email ?? "")
                     : src.Project.RequesterIsPI ? src.Project.Requester.Email : src.Project.SuperiorEmail ?? "",
                 contact_pi = external ? (hasExternalPi ? src.Project.Superior! : primaryCoordinator?.FullName ?? "")
                     : src.Project.RequesterIsPI ? src.Project.Requester.FullName : src.Project.Superior ?? "",
-                org_other = src.Project.Centrum != null ? src.Project.Centrum.Name : src.Project.CentrumOther ?? "",
+                org_other = OrgOther(src.Project),
                 contact_email = external ? primaryCoordinator?.Email ?? "" : src.Project.Requester.Email,
                 contact = external ? primaryCoordinator?.FullName ?? "" : src.Project.Requester.FullName,
                 contact2_email = external ? secondaryCoordinator?.Email ?? "" : "",
@@ -267,6 +267,18 @@ namespace PAP.Web.Models.Profiles
                 + "\nDatenbeschreibung:\n" + src.DataDescription,
                 hpc_needed = src.HpcRequired ? "1" : "0"
             };
+        }
+
+        public const string NoOrganisation = "Keine Einrichtung angegeben";
+
+        /// <summary>
+        /// Text for "other organisation" (org is always "other"): the centre, else the free text, else
+        /// <see cref="NoOrganisation"/>, because REDCap requires a value.
+        /// </summary>
+        public static string OrgOther(Project project)
+        {
+            var name = project.Centrum?.Name ?? project.CentrumOther;
+            return string.IsNullOrWhiteSpace(name) ? NoOrganisation : name;
         }
     }
 

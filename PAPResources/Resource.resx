@@ -2307,4 +2307,16 @@
   <data name="AssignmentLevelHint" xml:space="preserve">
     <value>Prozessrolle: vergeben Koordinatoren und Mandanten-Admins. Admin-Rolle: vergeben Mandanten-Admins; Inhaber einer Admin-Rolle mit dem Recht „Rollen zuweisen“ dürfen selbst Admin-Rollen vergeben. Nur System: vergibt nur der System-Admin.</value>
   </data>
+  <data name="ProposalPdfFiles" xml:space="preserve">
+    <value>Antrag (FDPG, PDF)</value>
+  </data>
+  <data name="FeasibilityQueryFiles" xml:space="preserve">
+    <value>Machbarkeitsabfrage</value>
+  </data>
+  <data name="DataRequestDescriptionFiles" xml:space="preserve">
+    <value>Datensatzbeschreibung</value>
+  </data>
+  <data name="ImportedFileNotDeletable" xml:space="preserve">
+    <value>Aus dem FDPG-Import, nicht löschbar</value>
+  </data>
 </root>

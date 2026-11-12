@@ -12,6 +12,7 @@
 
 using AutoMapper;
 using System.ComponentModel.DataAnnotations;
+using PAP.Domain.Models.PAP.Files;
 using PAP.Domain.Models.PAP.Request;
 using PAP.Domain.Models.PAP.User;
 using PAP.Web.Models.GitLab;
@@ -153,10 +154,25 @@ namespace PAP.Web.Services.ExternalDataService
             if (ethicsFile is not null)
                 filesUploaded &= await UploadAsync(upload, project.ID, record.record_id, "ethics_clearance_upload2", ethicsFile.Content, ethicsFile.FileName);
 
-            var files = project.DescriptionFiles.OrderBy(f => f.ID).Take(3).ToList();
-            for (var i = 0; i < files.Count; i++)
-                filesUploaded &= await UploadAsync(upload, project.ID, record.record_id, $"doc_upload{(i == 0 ? "" : (i + 1).ToString())}", files[i].Content, files[i].FileName);
+            foreach (var (field, file) in DocumentUploads(project))
+                filesUploaded &= await UploadAsync(upload, project.ID, record.record_id, field, file.Content, file.FileName);
             return filesUploaded ? ProjectTransferOutcome.Transferred : ProjectTransferOutcome.FilesIncomplete;
+        }
+
+        /// <summary>
+        /// The document fields doc_upload, doc_upload2 and doc_upload3 are filled without gaps. Projects of the FDPG
+        /// import send only their typed files, in the order proposal PDF, feasibility query, data set description;
+        /// other projects send their first three description files.
+        /// </summary>
+        public static IEnumerable<(string Field, PAPFile File)> DocumentUploads(Project project)
+        {
+            var files = project.ImportedFiles.Any()
+                ? new[] { project.ProposalPdfFile, project.FeasibilityQueryFile, project.DataRequestDescriptionFile }
+                    .OfType<PAPFile>().ToList()
+                : project.DescriptionFiles.OrderBy(f => f.ID).Take(3).ToList();
+
+            for (var i = 0; i < files.Count; i++)
+                yield return ($"doc_upload{(i == 0 ? "" : (i + 1).ToString())}", files[i]);
         }
 
         private void ValidateContactEmail(string? email, string field)

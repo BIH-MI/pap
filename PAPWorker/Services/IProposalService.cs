@@ -20,5 +20,8 @@ namespace PAPWorker.Services
         public Task<ProposalDetailsDto?> GetByIdAsync(string id, CancellationToken cancellationToken = default);
         public Task<byte[]> DownloadProposalPdfAsync(string proposalId, CancellationToken cancellationToken = default);
         public Task<byte[]> DownloadUploadAsync(string proposalId, string uploadId, CancellationToken cancellationToken = default);
+
+        /// <summary>Display names of the MII locations by their key (<see cref="InstituteDto.MiiLocation"/>).</summary>
+        public Task<IReadOnlyDictionary<string, string>> GetLocationLabelsAsync(CancellationToken cancellationToken = default);
     }
 }

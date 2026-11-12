@@ -69,6 +69,14 @@ namespace PAP.Web.Models.ViewModels.Project
         [Display(Name = "EthicsCommitteeFiles", ResourceType = typeof(Resource))]
         public List<FileViewModel> EthicsCommitteeFiles { get; set; } = [];
 
+        // files of the FDPG import, shown in their own rows
+        [Display(Name = "ProposalPdfFiles", ResourceType = typeof(Resource))]
+        public List<FileViewModel> ProposalPdfFiles { get; set; } = [];
+        [Display(Name = "FeasibilityQueryFiles", ResourceType = typeof(Resource))]
+        public List<FileViewModel> FeasibilityQueryFiles { get; set; } = [];
+        [Display(Name = "DataRequestDescriptionFiles", ResourceType = typeof(Resource))]
+        public List<FileViewModel> DataRequestDescriptionFiles { get; set; } = [];
+
         [Display(Name = "LegalBasis", ResourceType = typeof(Resource))]
         public IEnumerable<LegalBasis> LegalBasis { get; set; } = [];
 

@@ -17,6 +17,11 @@ namespace PAP.Domain.Models.PAP.Files
         ProjectDescription = 0,
         ProjectAttachment = 1,
         EthicsCommittee = 2,
-        MaterialList = 4
+        MaterialList = 4,
+
+        // files of the FDPG import, see ImportedFileClassifier; they cannot be deleted in PAP
+        ProposalPdf = 5,
+        FeasibilityQuery = 6,
+        DataRequestDescription = 7
     }
 }

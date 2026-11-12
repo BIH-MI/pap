@@ -17,6 +17,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
 using PAP.Domain.DAL;
 using PAP.Domain.Models.PAP.Files;
+using PAP.Web.Shared.Files;
 using PAP.Domain.Models.PAP.Request;
 using PAP.Domain.Models.PAP.User;
 using PAP.Domain.Models.Staging;
@@ -190,10 +191,10 @@ namespace PAP.Web.Services.BackgroundServices
 
             var dataRequest = _mapper.Map<DataRequest>(payload.DataRequest);
 
-            foreach (var file in stagingProposal.Files)
+            // proposal PDF, feasibility query and data set description get their own file type
+            foreach (var (file, fileType) in ImportedFileClassifier.Classify(stagingProposal.Files))
             {
-                var papFile = MapToPapFile(file, currentPerson);
-                project.Files.Add(papFile);
+                project.Files.Add(MapToPapFile(file, fileType, currentPerson));
             }
 
             project.DataRequests.Add(dataRequest);
@@ -253,7 +254,7 @@ namespace PAP.Web.Services.BackgroundServices
             }
         }
 
-        private static PAPFile MapToPapFile(StagingProposalFile file, Person uploader)
+        private static PAPFile MapToPapFile(StagingProposalFile file, FileType fileType, Person uploader)
         {
             return new PAPFile
             {
@@ -262,14 +263,7 @@ namespace PAP.Web.Services.BackgroundServices
                 ContentType = file.ContentType,
                 FileName = file.FileName,
                 UploadDate = file.CreatedAtUtc,
-                FileType = file.FileCategory switch
-                {
-                    StagingFileCategory.EthicsVote => FileType.EthicsCommittee,
-                    StagingFileCategory.ProposalPdf => FileType.ProjectDescription,
-                    StagingFileCategory.FeasibilityQuery => FileType.ProjectDescription,
-                    StagingFileCategory.GeneralAppendix => FileType.ProjectDescription,
-                    _ => FileType.ProjectDescription
-                }
+                FileType = fileType
             };
         }
     }

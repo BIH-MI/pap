@@ -1564,6 +1564,42 @@ namespace PAP.Resources {
         }
         
         /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Antrag (FDPG, PDF) ähnelt.
+        /// </summary>
+        public static string ProposalPdfFiles {
+            get {
+                return ResourceManager.GetString("ProposalPdfFiles", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Machbarkeitsabfrage ähnelt.
+        /// </summary>
+        public static string FeasibilityQueryFiles {
+            get {
+                return ResourceManager.GetString("FeasibilityQueryFiles", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Datensatzbeschreibung ähnelt.
+        /// </summary>
+        public static string DataRequestDescriptionFiles {
+            get {
+                return ResourceManager.GetString("DataRequestDescriptionFiles", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Aus dem FDPG-Import, nicht löschbar ähnelt.
+        /// </summary>
+        public static string ImportedFileNotDeletable {
+            get {
+                return ResourceManager.GetString("ImportedFileNotDeletable", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Begleitdokumente ähnelt.
         /// </summary>
         public static string DescriptionFiles {

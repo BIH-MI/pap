@@ -111,6 +111,25 @@ namespace PAP.Domain.Models.PAP.Request
         [NotMapped]
         public IEnumerable<PAPFile> EthicsFiles => Files.Where(x => x.FileType == FileType.EthicsCommittee);
 
+        /// <summary>Proposal PDF of the FDPG import (one file at most).</summary>
+        [NotMapped]
+        public PAPFile? ProposalPdfFile => Files.FirstOrDefault(x => x.FileType == FileType.ProposalPdf);
+
+        /// <summary>Feasibility query of the FDPG import (one file at most).</summary>
+        [NotMapped]
+        public PAPFile? FeasibilityQueryFile => Files.FirstOrDefault(x => x.FileType == FileType.FeasibilityQuery);
+
+        /// <summary>Data set description (Excel) of the FDPG import (one file at most).</summary>
+        [NotMapped]
+        public PAPFile? DataRequestDescriptionFile => Files.FirstOrDefault(x => x.FileType == FileType.DataRequestDescription);
+
+        /// <summary>The typed files of the FDPG import; they are shown separately and cannot be deleted.</summary>
+        [NotMapped]
+        public IEnumerable<PAPFile> ImportedFiles => Files.Where(x => IsImportedFileType(x.FileType));
+
+        public static bool IsImportedFileType(FileType type) =>
+            type is FileType.ProposalPdf or FileType.FeasibilityQuery or FileType.DataRequestDescription;
+
         [NotMapped]
         public IEnumerable<Person> CommitteeMembers => GetCurrentCommitteeMembers();
 
