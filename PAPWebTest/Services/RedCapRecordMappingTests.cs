@@ -62,6 +62,21 @@ namespace PAP.Web.Test.Services
             Assert.EndsWith("Datenbeschreibung:\nRequested data", record.data_categories_other);
         }
 
+        [Theory]
+        [InlineData(null)]
+        [InlineData("")]
+        [InlineData("  ")]
+        public void WithoutOrganisation_SendsThePlaceholder(string? centrumOther)
+        {
+            var project = new Project
+            {
+                ID = 43, Name = "Study", PetName = "noorg-2026", Description = "Short description",
+                Requester = NewPerson("Requester", "requester@example.org"), RequesterIsPI = true, CentrumOther = centrumOther
+            };
+
+            Assert.Equal("Keine Einrichtung angegeben", Map(NewRequest(project)).org_other);
+        }
+
         [Fact]
         public void LongDescription_MovesToTheDescriptionField()
         {

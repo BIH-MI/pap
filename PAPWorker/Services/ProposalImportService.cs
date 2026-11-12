@@ -36,6 +36,9 @@ namespace PAPWorker.Services
         private readonly PanelQuery _panelQuery;
         private readonly ProposalDto.LocationStateEnum? _locationState;
 
+        // MII location names, loaded once per service instance when the first institute needs one
+        private IReadOnlyDictionary<string, string>? _locationLabels;
+
         public ProposalImportService(
             IProposalService proposalService,
             IProposalImportPayloadMapper payloadMapper,
@@ -116,6 +119,9 @@ namespace PAPWorker.Services
                             continue;
                         }
 
+                        if (details.Applicant?.Institute is { } institute)
+                            institute.Name = await InstituteNameAsync(institute, cancellationToken);
+
                         var stagedFiles = new List<StagingProposalFile>();
                         var payloadFiles = new List<ImportedFilePayload>();
 
@@ -166,6 +172,42 @@ namespace PAPWorker.Services
             }
 
             _logger.LogInformation("Synchronisation der Proposals abgeschlossen.");
+        }
+
+        /// <summary>
+        /// Name of the institute. An institute that is an MII location has no name in the API, only the key of the
+        /// location (e.g. <c>UKF</c>); its display name comes from the API's location list.
+        /// </summary>
+        private async Task<string?> InstituteNameAsync(InstituteDto institute, CancellationToken cancellationToken)
+        {
+            if (!string.IsNullOrWhiteSpace(institute.Name) || string.IsNullOrWhiteSpace(institute.MiiLocation))
+                return institute.Name;
+
+            if (_locationLabels is null)
+            {
+                try
+                {
+                    _locationLabels = await _proposalService.GetLocationLabelsAsync(cancellationToken);
+                }
+                catch (Exception ex) when (ex is not OperationCanceledException)
+                {
+                    // the key is still better than no institute; try again with the next proposal
+                    _logger.LogWarning(ex, "Die MII-Standorte konnten nicht geladen werden, es wird der Standort-Schluessel verwendet.");
+                    return institute.MiiLocation;
+                }
+            }
+
+            return InstituteName(institute, _locationLabels);
+        }
+
+        /// <summary>Name of the institute, else the display name of its MII location, else the key of the location.</summary>
+        public static string? InstituteName(InstituteDto? institute, IReadOnlyDictionary<string, string> locationLabels)
+        {
+            if (!string.IsNullOrWhiteSpace(institute?.Name))
+                return institute.Name;
+            if (string.IsNullOrWhiteSpace(institute?.MiiLocation))
+                return institute?.Name;
+            return locationLabels.TryGetValue(institute.MiiLocation, out var label) ? label : institute.MiiLocation;
         }
 
         private async Task AddProposalPdfIfAvailableAsync(

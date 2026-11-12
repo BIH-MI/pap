@@ -183,6 +183,27 @@ namespace PAPWorker.Services
         }
 
         /// <summary>
+        /// Loads the MII locations (key and display name), used to name an institute that only has
+        /// <see cref="InstituteDto.MiiLocation"/>.
+        /// </summary>
+        public async Task<IReadOnlyDictionary<string, string>> GetLocationLabelsAsync(CancellationToken cancellationToken = default)
+        {
+            var request = new HttpRequestMessage(HttpMethod.Get, "locations/key-label");
+            request.Headers.Add("x-selected-role", "DizMember");
+
+            using var response = await _httpClient.SendAsync(request, cancellationToken);
+            response.EnsureSuccessStatusCode();
+
+            await using var contentStream = await response.Content.ReadAsStreamAsync(cancellationToken);
+            var locations = JsonSerializer.Deserialize<List<LocationKeyLabelDto>>(contentStream, _jsonSerializerOptions) ?? [];
+
+            return locations
+                .Where(l => !string.IsNullOrWhiteSpace(l.Id) && !string.IsNullOrWhiteSpace(l.Display))
+                .GroupBy(l => l.Id)
+                .ToDictionary(g => g.Key, g => g.First().Display);
+        }
+
+        /// <summary>
         /// Downloads the PDF file for a proposal entry from the remote service.
         /// Only for members of: Researcher, FdpgMember, DataSourceMember
         /// </summary>
