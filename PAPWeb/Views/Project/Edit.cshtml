@@ -98,6 +98,18 @@
                 <div class="mb-3 filediv">
                     <label asp-for="DescriptionFiles" class="form-label float-start me-2"></label>
                     <div class="labelcontainer">
+                        @if (!string.IsNullOrEmpty(Model.ProposalPdfFileName))
+                        {
+                            @* proposal PDF of the FDPG import: shown, but not removable (not part of DescriptionFileNames) *@
+                            <partial name="_fileLabel" model='new FileViewModel {
+                                 FileType   = PAP.Domain.Models.PAP.Files.FileType.ProposalPdf,
+                                 Id         = "imported",
+                                 Name       = Model.ProposalPdfFileName,
+                                 LabelColor = "text-bg-secondary",
+                                 ReadOnly   = true,
+                                 Hint       = Localizer["ImportedFileNotDeletable"].Value
+                             }' />
+                        }
                         @for (int i = 0; i < Model.DescriptionFileNames.Count; i++)
                         {
                             <input type="hidden" name="@(nameof(Model.DescriptionFileNames)).index" value="@i" />

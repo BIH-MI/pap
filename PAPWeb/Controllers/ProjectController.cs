@@ -157,6 +157,15 @@ namespace PAP.Web.Controllers
         [Permission(PAPPermissions.Projects.Edit)]
         public async Task<IActionResult> Edit(EditProjectViewModel model, int id, string returnUrl = "~/")
         {
+            // the proposal PDF of the FDPG import counts for the "text or file" rule; take it from the database, not from the form
+            var proposalPdf = (await projectManager.GetAsync(id))?.ProposalPdfFile?.FileName;
+            if (model.ProposalPdfFileName != proposalPdf)
+            {
+                model.ProposalPdfFileName = proposalPdf;
+                ModelState.Clear();
+                TryValidateModel(model);
+            }
+
             if (!ModelState.IsValid)
             {
                 ViewData["returnUrl"] = returnUrl;

@@ -116,9 +116,13 @@ namespace PAP.Web.Models.ViewModels.Project
         [HiddenInput]
         public List<string> DescriptionFileNames { get; set; } = [];
 
+        /// <summary>Proposal PDF of the FDPG import: shown with the description files, never deleted by the form.</summary>
+        public string? ProposalPdfFileName { get; set; }
+
+        // the proposal PDF counts as description file for the "text or file" rule
         [Display(Name = "DescriptionFileOptional", ResourceType = typeof(Resource))]
         [HiddenInput]
-        public int DescriptionFileNamesCount => DescriptionFileNames.Count;
+        public int DescriptionFileNamesCount => DescriptionFileNames.Count + (string.IsNullOrEmpty(ProposalPdfFileName) ? 0 : 1);
 
         [Display(Name = "EthicsCommitteeLater", ResourceType = typeof(Resource))]
         public bool EthicsCommitteeLater { get; set; }

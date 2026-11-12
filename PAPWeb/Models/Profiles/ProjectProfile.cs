@@ -56,8 +56,10 @@ namespace PAP.Web.Models.Profiles
                 .ForMember(dest => dest.DescriptionFiles, opt => opt.Ignore())
                 .ForMember(dest => dest.DescriptionFileNames, opt => opt.MapFrom(
                         src => src.Files.Where(x => x.FileType == FileType.ProjectDescription).AsEnumerable().Select(x => x.FileName)))
+                .ForMember(dest => dest.ProposalPdfFileName, opt => opt.MapFrom(
+                        src => src.Files.Where(x => x.FileType == FileType.ProposalPdf).Select(x => x.FileName).FirstOrDefault()))
                 .ForMember(dest => dest.DescriptionFileNamesCount, opt => opt.MapFrom(
-                        src => src.Files.Count(x => x.FileType == FileType.ProjectDescription)))
+                        src => src.Files.Count(x => x.FileType == FileType.ProjectDescription || x.FileType == FileType.ProposalPdf)))
                 .ForMember(dest => dest.EthicsCommitteeFileNamesCount, opt => opt.MapFrom(
                         src => src.Files.Count(x => x.FileType == FileType.EthicsCommittee)))
                 .ForMember(dest => dest.PetName, opt => opt.MapFrom(src => src.PetName))
@@ -122,6 +124,10 @@ namespace PAP.Web.Models.Profiles
                 .ForMember(dest => dest.PrimaryCoordinator, opt => opt.Ignore())
                 .ForMember(dest => dest.SecondaryCoordinator, opt => opt.Ignore())
                 .ForMember(dest => dest.DescriptionFiles, opt => opt.Ignore())
+                .ForMember(dest => dest.ProposalPdfFile, opt => opt.Ignore())
+                .ForMember(dest => dest.FeasibilityQueryFile, opt => opt.Ignore())
+                .ForMember(dest => dest.DataRequestDescriptionFile, opt => opt.Ignore())
+                .ForMember(dest => dest.ImportedFiles, opt => opt.Ignore())
                 .ForMember(dest => dest.VoteDeadline, opt => opt.Ignore())
                 .ForMember(dest => dest.MaterialListRequests, opt => opt.Ignore())
                 .ForMember(dest => dest.PersonLabels, opt => opt.Ignore())
@@ -165,6 +171,10 @@ namespace PAP.Web.Models.Profiles
                 .ForMember(dest => dest.DataRequests, opt => opt.Ignore())
                 .ForMember(dest => dest.Coordinators, opt => opt.Ignore())
                 .ForMember(dest => dest.DescriptionFiles, opt => opt.Ignore())
+                .ForMember(dest => dest.ProposalPdfFile, opt => opt.Ignore())
+                .ForMember(dest => dest.FeasibilityQueryFile, opt => opt.Ignore())
+                .ForMember(dest => dest.DataRequestDescriptionFile, opt => opt.Ignore())
+                .ForMember(dest => dest.ImportedFiles, opt => opt.Ignore())
                 .ForMember(dest => dest.EthicsFiles, opt => opt.Ignore())
                 .ForMember(dest => dest.CentrumId, opt => opt.MapFrom(src => src.CentrumsId == byte.MaxValue ? null : src.CentrumsId))
                 .ForMember(dest => dest.Centrum, opt => opt.Ignore())
@@ -183,7 +193,9 @@ namespace PAP.Web.Models.Profiles
                 .ForMember(dest => dest.Name, opt => opt.MapFrom(src => src.FileName))
                 .ForMember(dest => dest.Id, opt => opt.MapFrom(src => src.ID.ToString()))
                 .ForMember(dest => dest.LabelColor, opt => opt.Ignore())
-                .ForMember(dest => dest.SizeBytes, opt => opt.Ignore());
+                .ForMember(dest => dest.SizeBytes, opt => opt.Ignore())
+                .ForMember(dest => dest.ReadOnly, opt => opt.Ignore())
+                .ForMember(dest => dest.Hint, opt => opt.Ignore());
 
             CreateMap<Project, BaseProjectViewModel>()
                 .ForMember(dest => dest.Actions, opt => opt.Ignore());
@@ -191,6 +203,9 @@ namespace PAP.Web.Models.Profiles
             CreateMap<Project, DetailsProjectAttachmentViewModel>()
                 .ForMember(dest => dest.Actions, opt => opt.Ignore())
                 .ForMember(dest => dest.Attachments, opt => opt.MapFrom(src => src.Files.Where(x => x.FileType == FileType.ProjectAttachment)))
+                .ForMember(dest => dest.ImportedAttachments, opt => opt.MapFrom(src => src.Files
+                        .Where(x => x.FileType == FileType.FeasibilityQuery || x.FileType == FileType.DataRequestDescription)
+                        .OrderBy(x => x.FileType)))
                 ;
 
             CreateMap<Project, InDepthProjectViewModel>()
@@ -200,6 +215,9 @@ namespace PAP.Web.Models.Profiles
                         src => src.Files.Where(x => x.FileType == FileType.ProjectDescription))) // => IEnumerable<FileViewModel>
                 .ForMember(dest => dest.EthicsCommitteeFiles, opt => opt.MapFrom(
                         src => src.Files.Where(x => x.FileType == FileType.EthicsCommittee))) // => IEnumerable<FileViewModel>
+                .ForMember(dest => dest.ProposalPdfFiles, opt => opt.MapFrom(src => src.Files.Where(x => x.FileType == FileType.ProposalPdf)))
+                .ForMember(dest => dest.FeasibilityQueryFiles, opt => opt.MapFrom(src => src.Files.Where(x => x.FileType == FileType.FeasibilityQuery)))
+                .ForMember(dest => dest.DataRequestDescriptionFiles, opt => opt.MapFrom(src => src.Files.Where(x => x.FileType == FileType.DataRequestDescription)))
                 .ForMember(dest => dest.Centrum, opt => opt.MapFrom(src => src.Centrum!.Name))
                 .ForMember(dest => dest.IsAssigned, opt => opt.MapFrom(src => src.Assigned))
                 .ForMember(dest => dest.IsAccessable, opt => opt.Ignore())
@@ -211,6 +229,9 @@ namespace PAP.Web.Models.Profiles
 
                 .ForMember(dest => dest.DescriptionFiles, opt => opt.Ignore())
                 .ForMember(dest => dest.EthicsCommitteeFiles, opt => opt.Ignore())
+                .ForMember(dest => dest.ProposalPdfFiles, opt => opt.Ignore())
+                .ForMember(dest => dest.FeasibilityQueryFiles, opt => opt.Ignore())
+                .ForMember(dest => dest.DataRequestDescriptionFiles, opt => opt.Ignore())
                 .ForMember(dest => dest.RequesterPersonFullName, opt => opt.MapFrom(src => src.Requester.FullName))
                 .ForMember(dest => dest.MessagesCount, opt => opt.MapFrom(src => src.Messages.Count()))
                 .ForMember(dest => dest.IsAccessable, opt => opt.MapFrom((src, dst, _, context)

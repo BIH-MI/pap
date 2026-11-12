@@ -21,6 +21,7 @@ using Microsoft.Extensions.Options;
 using Moq;
 using System.Security.Claims;
 using PAP.Domain.DAL;
+using PAP.Domain.Models.PAP.Files;
 using PAP.Domain.Models.PAP.Request;
 using PAP.Domain.Models.PAP.User;
 using PAP.Domain.Models.Staging;
@@ -231,6 +232,21 @@ namespace PAP.Web.Test.Services
                 }),
                 ReceivedAtUtc = DateTimeOffset.UtcNow
             };
+            foreach (var (name, category) in new[]
+            {
+                ("antrag.pdf", StagingFileCategory.ProposalPdf),
+                ("query.json", StagingFileCategory.FeasibilityQuery),
+                ("daten.xlsx", StagingFileCategory.GeneralAppendix),
+                ("anhang.pdf", StagingFileCategory.GeneralAppendix),
+            })
+            {
+                proposal.Files.Add(new StagingProposalFile
+                {
+                    Id = Guid.NewGuid(), ExternalFileId = name, FileName = name, FileCategory = category,
+                    ContentType = "application/octet-stream", Content = [1], FileSize = 1, ChecksumHex = "00",
+                    CreatedAtUtc = DateTimeOffset.UtcNow
+                });
+            }
             staging.StagingProposals.Add(proposal);
             await staging.SaveChangesAsync();
 
@@ -272,6 +288,13 @@ namespace PAP.Web.Test.Services
             Assert.Equal("foo-bar-2026-2", savedProject.PetName);
             Assert.Equal(savedProject.ID, proposal.PapProjectId);
             Assert.Equal(IntegrationInboxStatus.Failed, proposal.Status);
+
+            // proposal PDF, feasibility query and data set description get their own file type
+            var fileTypes = await pap.Files.Where(f => f.Project.ID == savedProject.ID).ToDictionaryAsync(f => f.FileName, f => f.FileType);
+            Assert.Equal(FileType.ProposalPdf, fileTypes["antrag.pdf"]);
+            Assert.Equal(FileType.FeasibilityQuery, fileTypes["query.json"]);
+            Assert.Equal(FileType.DataRequestDescription, fileTypes["daten.xlsx"]);
+            Assert.Equal(FileType.ProjectDescription, fileTypes["anhang.pdf"]);
             Assert.DoesNotContain("PublicID", proposal.LastError ?? string.Empty);
         }
 

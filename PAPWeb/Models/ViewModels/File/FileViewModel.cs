@@ -35,6 +35,12 @@ namespace PAP.Web.Models.ViewModels.File
         public string Id { get; set; }
         public string LabelColor { get; set; }
         public long SizeBytes { get; set; }
+
+        /// <summary>Label without remove button, e.g. for files of the FDPG import.</summary>
+        public bool ReadOnly { get; set; }
+
+        /// <summary>Optional tooltip of the label.</summary>
+        public string? Hint { get; set; }
         public string SizeMbString =>
             string.Format(CultureInfo.CurrentUICulture, "{0:0.0} MB", SizeBytes / 1024d / 1024d);
     }

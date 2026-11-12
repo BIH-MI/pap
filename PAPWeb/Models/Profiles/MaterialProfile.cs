@@ -202,7 +202,7 @@ namespace PAP.Web.Models.Profiles
                 akronym = src.Project.PetName!,
                 short_desc = desc.Length > 255 ? "Siehe Beschreibung!"
                     : desc.Length > 0 ? desc
-                    : src.Project.DescriptionFiles.Any() ? "Siehe beigefügte Projektbeschreibung." : string.Empty,
+                    : src.Project.DescriptionFiles.Any() || src.Project.ProposalPdfFile is not null ? "Siehe beigefügte Projektbeschreibung." : string.Empty,
                 desc = desc.Length <= 255 ? "" : desc,
 
                 contact_pi_email = external ? (hasExternalPi ? src.Project.SuperiorEmail! : primaryCoordinator?.Email ?? "")

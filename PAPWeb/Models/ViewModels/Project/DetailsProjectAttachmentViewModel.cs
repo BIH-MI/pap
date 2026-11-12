@@ -18,5 +18,8 @@ namespace PAP.Web.Models.ViewModels.Project
     {
         [Display(Name = "Attachments", ResourceType = typeof(Resources.Resource))]
         public IEnumerable<AttachmentViewModel> Attachments { get; set; }
+
+        /// <summary>Feasibility query and data set description of the FDPG import; listed, but not deletable.</summary>
+        public IEnumerable<AttachmentViewModel> ImportedAttachments { get; set; } = [];
     }
 }

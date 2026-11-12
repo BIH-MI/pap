@@ -44,6 +44,15 @@
                     </tr>
                 </thead>
                 <tbody>
+                    @* feasibility query and data set description of the FDPG import: listed, but not deletable *@
+                    @foreach (var imported in Model.ImportedAttachments)
+                    {
+                        <tr class="imported-attachment" title="@Localizer["ImportedFileNotDeletable"]">
+                            <th scope="row" style="width: 20px;"><i class="bi bi-lock-fill text-secondary" aria-hidden="true"></i></th>
+                            <td><a href="@Url.Action("Show", "File", new { id = imported.ID })">@imported.FileName</a></td>
+                            <td>@imported.UploadDate.ToLocalTime().ToString("dd.MM.yyyy HH:mm:ss")</td>
+                        </tr>
+                    }
                     @foreach (var attachment in Model.Attachments)
                     {
                         <partial name="~/Views/File/Shared/_attachmentRow.cshtml" for="@attachment"></partial>

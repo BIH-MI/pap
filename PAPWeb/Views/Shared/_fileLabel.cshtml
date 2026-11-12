@@ -18,12 +18,19 @@
 }
 
 <h6 class="float-start" id="@id">
-    <span class="badge rounded-pill @badgeClass">
+    <span class="badge rounded-pill @badgeClass" title="@Model.Hint">
         <i class="bi bi-file-earmark-check-fill pe-2"></i>
         <span class="filename">@Model.Name</span>
         @if (Model.SizeBytes > 0) {
             <span class="filesize ms-2">(@Model.SizeMbString)</span>
         }   
-        <i class="bi bi-x ps-2" style="cursor: pointer;"></i>
+        @if (Model.ReadOnly)
+        {
+            <i class="bi bi-lock-fill ps-2" aria-hidden="true"></i>
+        }
+        else
+        {
+            <i class="bi bi-x ps-2" style="cursor: pointer;"></i>
+        }
     </span>
 </h6>

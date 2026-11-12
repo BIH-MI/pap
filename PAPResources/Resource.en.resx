@@ -2304,4 +2304,16 @@
   <data name="AssignmentLevelHint" xml:space="preserve">
     <value>Process role: assigned by coordinators and tenant administrators. Administrator role: assigned by tenant administrators; holders of an administrator role with the permission “Assign roles” may assign administrator roles themselves. System only: assigned by the system administrator only.</value>
   </data>
+  <data name="ProposalPdfFiles" xml:space="preserve">
+    <value>Proposal (FDPG, PDF)</value>
+  </data>
+  <data name="FeasibilityQueryFiles" xml:space="preserve">
+    <value>Feasibility query</value>
+  </data>
+  <data name="DataRequestDescriptionFiles" xml:space="preserve">
+    <value>Data set description</value>
+  </data>
+  <data name="ImportedFileNotDeletable" xml:space="preserve">
+    <value>From the FDPG import, cannot be deleted</value>
+  </data>
 </root>
