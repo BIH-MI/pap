@@ -181,30 +181,26 @@ $.when($.ready).then(function () {
 
     let callout = $(".header-callout"); // target only the header callout
 
+    // toggle icon: info icon while the callout is closed, cross while it is open
+    const setCalloutOpen = function (open) {
+        $(".close-callout").toggleClass("callout-open", open).attr("aria-expanded", open);
+    };
+
     // check if the callout for this page has already been closed
     if (localStorage.getItem(calloutKey) !== "true") {
-        $(this).find('i.bi-question-circle').toggleClass('bi-question-circle bi-x-circle-fill');
+        setCalloutOpen(true);
         callout.show('fast');
     }
 
     // close the callout
-    $(".close-callout").on("click", function () {
+    $(".close-callout").on("click", function (e) {
+        e.preventDefault();
+        const wasOpen = callout.is(':visible');
+
         // save the status in localStorage for this page
-        localStorage.setItem(calloutKey, !callout.is(':hidden'));
+        localStorage.setItem(calloutKey, wasOpen);
 
-        // change calloutToggleIcon
-        if (callout.is(':visible')) {
-
-            // x <i class="bi bi-x-circle-fill">
-            //console.log("visible");
-            $(this).find('i.bi-x-circle-fill').toggleClass('bi-x-circle-fill bi-question-circle');
-        } else {
-            // ? <i class="bi bi-x-circle-fill">
-            //console.log("invisible");
-            $(this).find('i.bi-question-circle').toggleClass('bi-question-circle bi-x-circle-fill');
-        }
-
-        // toggle callout
+        setCalloutOpen(!wasOpen);
         callout.toggle();
     });
 });

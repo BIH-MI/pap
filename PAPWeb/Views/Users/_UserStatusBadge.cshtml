@@ -1,0 +1,33 @@
+﻿@* Licensed under the Apache License, Version 2.0 (the "License"); *@
+@* you may not use this file except in compliance with the License. *@
+@* You may obtain a copy of the License at *@
+@* http://www.apache.org/licenses/LICENSE-2.0 *@
+@* Unless required by applicable law or agreed to in writing, *@
+@* software distributed under the License is distributed on an *@
+@* "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, *@
+@* either express or implied. See the License for the specific *@
+@* language governing permissions and limitations under the License. *@
+
+@* main status of an account, one value in a fixed priority: permanently disabled > locked > not approved > approved *@
+@model (bool LockoutPermanent, DateTimeOffset? LockoutEnd, bool IsApproved)
+
+@{
+    string css, icon, text;
+    if (Model.LockoutPermanent)
+    {
+        (css, icon, text) = ("pap-badge-soft-danger", "slash-circle", Localizer["UserStatusPermanentlyDisabled"]);
+    }
+    else if (Model.LockoutEnd is { } end && end > DateTimeOffset.UtcNow)
+    {
+        (css, icon, text) = ("pap-badge-soft-warning", "lock", Localizer["UserStatusLockedUntil", end.ToLocalTime().ToString("dd.MM.yyyy HH:mm")]);
+    }
+    else if (!Model.IsApproved)
+    {
+        (css, icon, text) = ("pap-badge-soft-secondary", "hourglass-split", Localizer["UserStatusNotApproved"]);
+    }
+    else
+    {
+        (css, icon, text) = ("pap-badge-soft-success", "check-circle", Localizer["Approved"]);
+    }
+}
+<span class="badge rounded-pill pap-badge-soft @css fs-6 fw-semibold"><bi-icon name="@icon" class="me-1" />@text</span>

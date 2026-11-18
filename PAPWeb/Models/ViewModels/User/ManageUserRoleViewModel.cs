@@ -24,7 +24,10 @@ namespace PAP.Web.Models.ViewModels.User
         public List<TenantRoleItem> Tenants { get; set; } = [];
 
         [Display(Name = "Roles", ResourceType = typeof(Resources.Resource))]
-        public List<RoleOption> AvailableRoles { get; set; } = []; // roles to choose from
+        public List<RoleOption> AvailableRoles { get; set; } = []; // all roles
+
+        /// <summary>Roles the current user may assign; the others are shown only where already assigned, locked.</summary>
+        public HashSet<string> AssignableRoleIds { get; set; } = [];
     }
 
     public class TenantRoleItem

@@ -305,7 +305,7 @@ namespace PAP.Resources {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Charité - Umlaufverfahren für Anfrage in Revision ähnelt.
+        ///   Sucht eine lokalisierte Zeichenfolge, die PAP - Umlaufverfahren für Anfrage in Revision ähnelt.
         /// </summary>
         public static string informcommittee_header {
             get {

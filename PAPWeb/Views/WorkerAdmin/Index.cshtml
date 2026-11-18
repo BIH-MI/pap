@@ -15,36 +15,51 @@
     ViewData["Title"] = Localizer["WorkerAdministration"];
     Layout = "~/Views/Shared/_Layout.cshtml";
     var isConfigured = ViewData["IsConfigured"] as bool? ?? false;
+
+    // one state only: a failed connection is never shown as paused
+    var (dot, title, text) = !isConfigured
+        ? ("status-dot--unknown", Localizer["WorkerNotConfigured"].Value, null)
+        : !Model.Reachable
+            ? ("status-dot--offline", Localizer["WorkerNotReachable"].Value, null)
+            : Model.Paused == true
+                ? ("status-dot--paused", Localizer["WorkerStatePaused"].Value, Localizer["WorkerPausedText"].Value)
+                : ("status-dot--running", Localizer["WorkerStateRunning"].Value, (string?)Localizer["WorkerRunningText"].Value);
 }
 
-<h1>@Localizer["WorkerAdministration"]</h1>
+<partial name="_HeadingBanner" model="@(Localizer["WorkerAdministration"].Value)">
 
-<hr />
-<div class="row">
-    <div class="col-md-6">
-        @if (!isConfigured)
-        {
-            <div class="alert alert-warning">@Localizer["WorkerNotConfigured"]</div>
-        }
-        else if (!Model.Reachable)
-        {
-            <div class="alert alert-danger">@Localizer["WorkerNotReachable"]</div>
-        }
-        else
-        {
-            <p>
-                @Localizer["WorkerStatus"]:
-                <strong>@(Model.Paused == true ? Localizer["WorkerStatePaused"] : Localizer["WorkerStateRunning"])</strong>
-            </p>
+<section class="pap-card" style="max-width: 900px;" aria-label="@Localizer["WorkerAdministration"]">
+    <div class="p-3 p-md-4 d-flex flex-wrap align-items-center gap-3">
+        <span class="status-dot @dot" aria-hidden="true"></span>
+        <div class="flex-grow-1" style="min-width: 12rem;" role="status" aria-live="polite">
+            <div class="pap-value fs-5 @(dot == "status-dot--offline" ? "text-danger" : "")">@title</div>
+            @if (text is not null)
+            {
+                <div class="text-muted">@text</div>
+            }
+        </div>
 
-            <div class="d-flex gap-2">
-                <form asp-action="Pause" method="post">
-                    <button type="submit" class="btn btn-warning" disabled="@(Model.Paused == true)">@Localizer["WorkerPause"]</button>
-                </form>
-                <form asp-action="Resume" method="post">
-                    <button type="submit" class="btn btn-success" disabled="@(Model.Paused != true)">@Localizer["WorkerResume"]</button>
-                </form>
-            </div>
+        @if (isConfigured && !Model.Reachable)
+        {
+            <a class="btn btn-outline-secondary" asp-action="Index">
+                <bi-icon name="arrow-clockwise" class="me-1" />@Localizer["WorkerReload"]
+            </a>
+        }
+        else if (isConfigured && Model.Paused == true)
+        {
+            <form asp-action="Resume" method="post">
+                <button type="submit" class="btn btn-success">
+                    <bi-icon name="play-circle" class="me-1" />@Localizer["WorkerResume"]
+                </button>
+            </form>
+        }
+        else if (isConfigured)
+        {
+            <form asp-action="Pause" method="post">
+                <button type="submit" class="btn btn-warning">
+                    <bi-icon name="pause-circle" class="me-1" />@Localizer["WorkerPause"]
+                </button>
+            </form>
         }
     </div>
-</div>
+</section>

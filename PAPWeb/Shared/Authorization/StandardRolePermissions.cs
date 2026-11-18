@@ -109,5 +109,33 @@ namespace PAP.Web.Shared.Authorization
             ["Administrator"] = Administrator,
             [IntegrationRole] = Integration,
         };
+
+        /// <summary>Standard role closest to a set of permissions, with the differences to it.</summary>
+        /// <param name="Role">key of <see cref="ByRole"/></param>
+        /// <param name="Missing">permissions of the standard role the set does not contain</param>
+        /// <param name="Extra">permissions of the set the standard role does not contain</param>
+        public sealed record Match(string Role, IReadOnlyList<string> Missing, IReadOnlyList<string> Extra)
+        {
+            public bool IsExact => Missing.Count == 0 && Extra.Count == 0;
+        }
+
+        /// <summary>
+        /// The standard role sharing the most permissions with <paramref name="permissions"/>; on a tie the one
+        /// with the fewest differences. <c>null</c> if no standard role shares a permission.
+        /// </summary>
+        public static Match? FindClosest(IEnumerable<string> permissions)
+        {
+            var set = permissions.ToHashSet(StringComparer.Ordinal);
+
+            return ByRole
+                .Select(r => (r.Key, Common: r.Value.Count(set.Contains),
+                    Missing: (IReadOnlyList<string>)[.. r.Value.Where(p => !set.Contains(p))],
+                    Extra: (IReadOnlyList<string>)[.. set.Where(p => !r.Value.Contains(p)).Order(StringComparer.Ordinal)]))
+                .Where(r => r.Common > 0)
+                .OrderByDescending(r => r.Common)
+                .ThenBy(r => r.Missing.Count + r.Extra.Count)
+                .Select(r => new Match(r.Key, r.Missing, r.Extra))
+                .FirstOrDefault();
+        }
     }
 }

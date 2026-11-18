@@ -314,7 +314,7 @@ cannot be read.</value>
     <value>Reason</value>
   </data>
   <data name="informcommittee_header" xml:space="preserve">
-    <value>MeDIC | ZeBanC - circulation procedure for request in revision</value>
+    <value>PAP - circulation procedure for request in revision</value>
   </data>
   <data name="informcommittee_message" xml:space="preserve">
     <value>Corrections are currently being made to the project {0}. As soon as a vote is required, we will inform you by e-mail.</value>

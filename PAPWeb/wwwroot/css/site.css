@@ -155,14 +155,24 @@ table.dataTable.dtr-inline.collapsed > tbody > tr.parent > td:first-child:before
         color: #000;
     }
 
-    .close-callout i {
+    .close-callout .bi {
         float: right;
         color: #4a4a4a;
         font-size: 1.5rem; /* size of symbol */
     }
 
-    .close-callout:hover i {
+    .close-callout:hover .bi {
         color: #000; /* color of symbol on hover */
+    }
+
+    /* info icon while the callout is closed, cross while it is open */
+    .close-callout .bi-x-circle-fill,
+    .close-callout.callout-open .bi-info-square {
+        display: none;
+    }
+
+    .close-callout.callout-open .bi-x-circle-fill {
+        display: inline-block;
     }
 
 ::-ms-reveal {
@@ -330,5 +340,196 @@ div.dataTables_wrapper div.dataTables_paginate ul.pagination {
     word-break: break-word;
 }
 
+/** admin ui (users, roles, permissions, worker) **/
 
-    
+/* embedded svg icons (bi-icon tag helper), aligned like the icon font */
+.pap-bi {
+    vertical-align: -.125em;
+    flex-shrink: 0;
+}
+
+.pap-card {
+    background-color: var(--pap-white);
+    border: 1px solid var(--bs-border-color, #dee2e6);
+    border-radius: .75rem;
+    box-shadow: 0 .125rem .25rem rgba(var(--pap-blue-rgb), .06);
+}
+
+.pap-card-title {
+    font-family: pap-headline-office-regular;
+    font-size: 1.25rem;
+    margin-bottom: 0;
+}
+
+.pap-section-title {
+    font-family: pap-headline-office-regular;
+    font-size: 1.05rem;
+    color: var(--pap-darkblue);
+    margin-bottom: .75rem;
+}
+
+.pap-label {
+    font-size: .8rem;
+    color: var(--pap-textgrey);
+    margin-bottom: .125rem;
+}
+
+.pap-value {
+    font-family: pap-text-office;
+    word-break: break-word;
+}
+
+.pap-icon-box {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: .5rem;
+    font-size: 1.35rem;
+    color: var(--pap-blue);
+    background-color: rgba(0, 77, 155, .08);
+}
+
+.pap-avatar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 4rem;
+    height: 4rem;
+    border-radius: 50%;
+    font-family: pap-headline-office-regular;
+    font-size: 1.4rem;
+    color: var(--pap-blue);
+    background-color: rgba(0, 77, 155, .1);
+}
+
+.pap-section-muted {
+    background-color: var(--bs-gray-100, #f8f9fa);
+    border: 1px solid var(--bs-border-color, #dee2e6);
+    border-radius: .5rem;
+}
+
+.pap-danger-zone {
+    border: 1px solid rgba(var(--bs-danger-rgb), .45);
+    border-radius: .5rem;
+    background-color: rgba(var(--bs-danger-rgb), .03);
+}
+
+.pap-setting + .pap-setting {
+    border-top: 1px solid var(--bs-border-color, #dee2e6);
+}
+
+.pap-setting .form-check-input {
+    width: 2.5em;
+    height: 1.25em;
+    margin-left: 0;
+    cursor: pointer;
+}
+
+.pap-badge-soft {
+    font-weight: 600;
+    border: 1px solid transparent;
+}
+
+.pap-badge-soft.text-bg-light {
+    border-color: var(--bs-border-color, #dee2e6);
+}
+
+.pap-badge-soft-success { color: #146c43; background-color: rgba(var(--bs-success-rgb), .12); }
+.pap-badge-soft-warning { color: #8a5a00; background-color: rgba(var(--bs-warning-rgb), .2); }
+.pap-badge-soft-danger { color: #b02a37; background-color: rgba(var(--bs-danger-rgb), .12); }
+.pap-badge-soft-secondary { color: var(--pap-textgrey); background-color: rgba(var(--bs-secondary-rgb), .12); }
+.pap-badge-soft-primary { color: var(--pap-blue); background-color: rgba(0, 77, 155, .1); }
+
+/* sticky action bar at the end of a form */
+.pap-actionbar {
+    position: sticky;
+    bottom: 0;
+    z-index: 10;
+    background-color: rgba(255, 255, 255, .96);
+    border-top: 1px solid var(--bs-border-color, #dee2e6);
+    border-bottom-left-radius: .75rem;
+    border-bottom-right-radius: .75rem;
+}
+
+/* role toggles: checkbox (btn-check) plus label */
+.role-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: .375rem;
+    border-radius: .5rem;
+}
+
+.role-chip .bi-check-circle-fill { display: none; }
+.role-chip .bi-plus-circle { display: inline-block; }
+.btn-check:checked + .role-chip .bi-check-circle-fill { display: inline-block; }
+.btn-check:checked + .role-chip .bi-plus-circle { display: none; }
+
+/* permission editor */
+.permission-row {
+    padding: .625rem 0;
+}
+
+.permission-row + .permission-row {
+    border-top: 1px solid var(--bs-border-color, #dee2e6);
+}
+
+.permission-row .form-check-input {
+    width: 2.5em;
+    height: 1.25em;
+    margin-left: 0;
+    cursor: pointer;
+}
+
+.permission-resource {
+    font-size: .75rem;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    color: var(--pap-darkgrey);
+    padding-top: .75rem;
+}
+
+.permission-group-toggle .bi-chevron-down {
+    transition: transform .2s ease-in-out;
+}
+
+.permission-group-toggle.collapsed .bi-chevron-down {
+    transform: rotate(-90deg);
+}
+
+/* status dot of the worker */
+.status-dot {
+    position: relative;
+    display: inline-block;
+    flex-shrink: 0;
+    width: .875rem;
+    height: .875rem;
+    border-radius: 50%;
+    background-color: var(--pap-darkgrey);
+}
+
+.status-dot--running { background-color: var(--bs-success); }
+.status-dot--paused { background-color: var(--bs-warning); }
+.status-dot--offline { background-color: var(--bs-danger); }
+
+.status-dot--running::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background-color: var(--bs-success);
+    animation: status-dot-pulse 1.8s ease-out infinite;
+}
+
+@keyframes status-dot-pulse {
+    0% { transform: scale(1); opacity: .6; }
+    100% { transform: scale(2.4); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .status-dot--running::after { animation: none; }
+    .permission-group-toggle .bi-chevron-down { transition: none; }
+}

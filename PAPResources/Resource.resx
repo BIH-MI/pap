@@ -1950,14 +1950,11 @@
   <data name="WorkerNotReachable" xml:space="preserve">
     <value>Der Worker ist nicht erreichbar.</value>
   </data>
-  <data name="WorkerStatus" xml:space="preserve">
-    <value>Status</value>
-  </data>
   <data name="WorkerStatePaused" xml:space="preserve">
-    <value>pausiert</value>
+    <value>Worker pausiert</value>
   </data>
   <data name="WorkerStateRunning" xml:space="preserve">
-    <value>läuft</value>
+    <value>Worker läuft</value>
   </data>
   <data name="WorkerPause" xml:space="preserve">
     <value>Pausieren</value>
@@ -2318,5 +2315,152 @@
   </data>
   <data name="ImportedFileNotDeletable" xml:space="preserve">
     <value>Aus dem FDPG-Import, nicht löschbar</value>
+  </data>
+  <data name="Inactive" xml:space="preserve">
+    <value>Inaktiv</value>
+  </data>
+  <data name="UserStatusPermanentlyDisabled" xml:space="preserve">
+    <value>Permanent deaktiviert</value>
+  </data>
+  <data name="UserStatusLockedUntil" xml:space="preserve">
+    <value>Gesperrt bis {0}</value>
+  </data>
+  <data name="UserStatusNotApproved" xml:space="preserve">
+    <value>Nicht freigegeben</value>
+  </data>
+  <data name="UserOnlineHint" xml:space="preserve">
+    <value>In den letzten 5 Minuten aktiv</value>
+  </data>
+  <data name="PersonalDetails" xml:space="preserve">
+    <value>Persönliche Angaben</value>
+  </data>
+  <data name="AccountStatusAndSecurity" xml:space="preserve">
+    <value>Kontostatus &amp; Sicherheit</value>
+  </data>
+  <data name="ActivityAndAccountHistory" xml:space="preserve">
+    <value>Aktivität &amp; Kontoverlauf</value>
+  </data>
+  <data name="EditUser" xml:space="preserve">
+    <value>Benutzer bearbeiten</value>
+  </data>
+  <data name="NotSet" xml:space="preserve">
+    <value>Nicht hinterlegt</value>
+  </data>
+  <data name="LanguageGerman" xml:space="preserve">
+    <value>Deutsch</value>
+  </data>
+  <data name="LanguageEnglish" xml:space="preserve">
+    <value>Englisch</value>
+  </data>
+  <data name="ApprovedHint" xml:space="preserve">
+    <value>Zugang wurde genehmigt</value>
+  </data>
+  <data name="EmailConfirmedHint" xml:space="preserve">
+    <value>E-Mail-Adresse ist verifiziert</value>
+  </data>
+  <data name="TwoFactorHint" xml:space="preserve">
+    <value>Zusätzlicher Anmeldeschutz</value>
+  </data>
+  <data name="LockoutEnabledHint" xml:space="preserve">
+    <value>Konto kann nach fehlgeschlagenen Anmeldungen gesperrt werden</value>
+  </data>
+  <data name="LockoutPermanentHint" xml:space="preserve">
+    <value>Administrative Deaktivierung des Kontos – der Benutzer kann sich nicht mehr anmelden</value>
+  </data>
+  <data name="NoPendingChanges" xml:space="preserve">
+    <value>Keine Änderungen</value>
+  </data>
+  <data name="UnsavedChanges" xml:space="preserve">
+    <value>Ungespeicherte Änderungen</value>
+  </data>
+  <data name="UnsavedChangesCount" xml:space="preserve">
+    <value>{0} ungespeicherte Änderung(en)</value>
+  </data>
+  <data name="RolesPerTenant" xml:space="preserve">
+    <value>Rollen je Mandant</value>
+  </data>
+  <data name="ActiveCount" xml:space="preserve">
+    <value>{0} aktiv</value>
+  </data>
+  <data name="RoleNotAssignable" xml:space="preserve">
+    <value>Diese Rolle dürfen Sie nicht vergeben oder entziehen</value>
+  </data>
+  <data name="NoTenantsForUser" xml:space="preserve">
+    <value>Der Benutzer ist keinem Mandanten zugeordnet, den Sie verwalten dürfen.</value>
+  </data>
+  <data name="TenantNeedsOneRole" xml:space="preserve">
+    <value>Mindestens eine Rolle je Mandant ist erforderlich.</value>
+  </data>
+  <data name="PermissionSearch" xml:space="preserve">
+    <value>Berechtigung suchen …</value>
+  </data>
+  <data name="Inactives" xml:space="preserve">
+    <value>Inaktive</value>
+  </data>
+  <data name="Actives" xml:space="preserve">
+    <value>Aktive</value>
+  </data>
+  <data name="ToggleGroup" xml:space="preserve">
+    <value>Alle Berechtigungen der Gruppe an- oder abschalten</value>
+  </data>
+  <data name="DisableGroupTitle" xml:space="preserve">
+    <value>Gruppe deaktivieren</value>
+  </data>
+  <data name="DisableGroupText" xml:space="preserve">
+    <value>Alle Berechtigungen der Gruppe „{0}“ werden entzogen. Die Änderung wird erst beim Speichern übernommen.</value>
+  </data>
+  <data name="Deactivate" xml:space="preserve">
+    <value>Deaktivieren</value>
+  </data>
+  <data name="NoPermissionsFound" xml:space="preserve">
+    <value>Keine Berechtigungen gefunden.</value>
+  </data>
+  <data name="PermissionGroup_Committee" xml:space="preserve">
+    <value>Gremien &amp; Abstimmungen</value>
+  </data>
+  <data name="PermissionGroup_Users" xml:space="preserve">
+    <value>Benutzer &amp; Mandanten</value>
+  </data>
+  <data name="PermissionGroup_Integration" xml:space="preserve">
+    <value>Schnittstelle</value>
+  </data>
+  <data name="PermissionGroup_Other" xml:space="preserve">
+    <value>Weitere Berechtigungen</value>
+  </data>
+  <data name="AssignedPermissions" xml:space="preserve">
+    <value>Zugewiesene Berechtigungen</value>
+  </data>
+  <data name="PermissionsByCategory" xml:space="preserve">
+    <value>Berechtigungen nach Kategorie</value>
+  </data>
+  <data name="CategoriesCount" xml:space="preserve">
+    <value>{0} Bereiche</value>
+  </data>
+  <data name="NoPermissionsAssigned" xml:space="preserve">
+    <value>Dieser Rolle sind keine Berechtigungen zugewiesen.</value>
+  </data>
+  <data name="StandardRoleExact" xml:space="preserve">
+    <value>Entspricht Standardrolle {0}</value>
+  </data>
+  <data name="StandardRoleSimilar" xml:space="preserve">
+    <value>Ähnlich Standardrolle {0}</value>
+  </data>
+  <data name="StandardRoleNone" xml:space="preserve">
+    <value>Individuelle Rolle</value>
+  </data>
+  <data name="StandardRoleMissing" xml:space="preserve">
+    <value>Fehlt gegenüber der Standardrolle</value>
+  </data>
+  <data name="StandardRoleExtra" xml:space="preserve">
+    <value>Zusätzlich zur Standardrolle</value>
+  </data>
+  <data name="WorkerRunningText" xml:space="preserve">
+    <value>Der Worker ist aktiv und verarbeitet Aufträge.</value>
+  </data>
+  <data name="WorkerPausedText" xml:space="preserve">
+    <value>Die Verarbeitung ist angehalten.</value>
+  </data>
+  <data name="WorkerReload" xml:space="preserve">
+    <value>Status neu laden</value>
   </data>
 </root>
