@@ -5333,5 +5333,50 @@ namespace PAP.Resources {
                 return ResourceManager.GetString("WorkerReload", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Nr. ähnelt.
+        /// </summary>
+        public static string ProjectNumberShort {
+            get {
+                return ResourceManager.GetString("ProjectNumberShort", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Aktualisiert ähnelt.
+        /// </summary>
+        public static string ColumnUpdated {
+            get {
+                return ResourceManager.GetString("ColumnUpdated", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Erstellt ähnelt.
+        /// </summary>
+        public static string ColumnCreated {
+            get {
+                return ResourceManager.GetString("ColumnCreated", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Antworten ähnelt.
+        /// </summary>
+        public static string Answers {
+            get {
+                return ResourceManager.GetString("Answers", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Beantwortete / alle Stimmen der aktuellen Abstimmungsrunde ähnelt.
+        /// </summary>
+        public static string AnswersHint {
+            get {
+                return ResourceManager.GetString("AnswersHint", resourceCulture);
+            }
+        }
     }
 }

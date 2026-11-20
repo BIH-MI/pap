@@ -26,5 +26,11 @@ namespace PAP.Web.Models.ViewModels.Committee
         public bool CurrentUserCoordinator { get; set; }
 
         public bool CurrentUserComittee { get; set; }
+
+        /// <summary>Votes of the current voting round, answered or open.</summary>
+        public int VotesTotal { get; set; }
+
+        /// <summary>Answered votes of the current voting round.</summary>
+        public int VotesAnswered => VotesTotal - OpenAnswers;
     }
 }

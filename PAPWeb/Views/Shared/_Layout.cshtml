@@ -74,9 +74,9 @@
                 <div class="d-flex pap-dunkelgrau d-none d-lg-flex mx-4" style="height: 40px;">
                     <div class="vr"></div>
                 </div>
-                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
-                    <ul class="navbar-nav flex-grow-1"> 
-                        <li>
+                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between align-items-center header-bar">
+                    <ul class="navbar-nav flex-grow-1 header-title-nav">
+                        <li class="header-title-nav">
                             <ul class="breadcrumbs bg-transparent">
                                 <li class="page-item">
                                     <a class="page-link" onclick="location.href='@Url.Action("Index", "Home", new { area = "" })'">
@@ -94,11 +94,13 @@
                                         </svg>
                                     </li>
                                 </environment>
-                                <li class="page-item"><div class="text" style="font-size: 25px;">@ViewData["Title"]</div></li>
+                                @* the title takes the remaining width and is shortened with … instead of wrapping *@
+                                <li class="page-item header-title"><div class="text text-truncate" title="@ViewData["Title"]">@ViewData["Title"]</div></li>
                             </ul>
                         </li>
                     </ul>
-                    <ul class="mb-0 me-3 text-muted" style="list-style-type:none;justify-content:space-around;display:flex;">
+                    @* the roles are only listed when there is enough room *@
+                    <ul class="mb-0 me-3 text-muted text-nowrap flex-shrink-0 d-none d-xl-flex" style="list-style-type:none;justify-content:space-around;">
                         
                         @foreach (var rol in await usermananer.GetRolesByEmailAsync(User.Identity?.Name ?? string.Empty ))
                         {
@@ -107,9 +109,9 @@
                             </li>
                         }
                     </ul>
-                    <ul class="list-unstyled m-0">
+                    <ul class="list-unstyled m-0 flex-shrink-0">
                         <li>
-                            <div class="language-switch">
+                            <div class="language-switch text-nowrap">
 
                                 <a href="#" class="lang-link @(lang == "de" ? "active" : "")"
                                    onmousedown="arguments[0].preventDefault();"

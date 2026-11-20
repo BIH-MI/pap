@@ -40,6 +40,7 @@ namespace PAP.Web.Models.Profiles
                 .ForMember(dest => dest.Actions, opt => opt.Ignore())
 
                 .ForMember(dest => dest.DateApproved, opt => opt.Ignore())
+                .ForMember(dest => dest.VotesTotal, opt => opt.MapFrom(src => src.LastVotes.Count()))
 
                 .ForMember(dest => dest.CurrentUserCoordinator, opt => opt.MapFrom((src, dst, _, context)
                     => src.Coordinators.Any(m => m.Email.Equals(context.Items[CURRENTUSEREMAIL]))))

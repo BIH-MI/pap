@@ -30,9 +30,9 @@
     <tr>
         <th class="column">@Localizer["OwnVote"]</th>
         <th data-priority="1" class="column">@Html.DisplayNameForInnerType((IndexCommitteeViewModel m) => m.PublicID)</th>
-        <th data-priority="4" data-width="10%" class="column">@Html.DisplayNameForInnerType((IndexCommitteeViewModel m) => m.Name)</th>
-        <th class="column">@Html.DisplayNameForInnerType((IndexCommitteeViewModel m) => m.OpenAnswers)</th>
-        <th class="column">@Html.DisplayNameForInnerType((IndexCommitteeViewModel m) => m.DateInCommittee)</th>
+        <th data-priority="4" class="column">@Html.DisplayNameForInnerType((IndexCommitteeViewModel m) => m.Name)</th>
+        <th data-priority="5" class="column" title="@Localizer["AnswersHint"]">@Localizer["Answers"]</th>
+        <th data-priority="6" class="column">@Html.DisplayNameForInnerType((IndexCommitteeViewModel m) => m.DateInCommittee)</th>
         <th data-priority="3" class="column">@Localizer["Tenant"]</th>
         <th data-priority="2" class="column">@Html.DisplayNameForInnerType((IndexCommitteeViewModel m) => m.Status)</th>
     </tr>
@@ -69,15 +69,12 @@
                 }
                 
             </td>
-             <td>
-                <span class="d-inline-block text-truncate" style="width: 550px;">
-                    @Html.DisplayFor(m => item.Name)
-                </span>
-             </td>
-            <td>@Html.DisplayFor(m => item.OpenAnswers)</td>
-            <td style="white-space: nowrap;">@Html.DisplayFor(m => item.DateInCommittee)</td>
-            <td><span>@Localizer[(await tenantManager.GetByIdAsync(item.Tenant))?.Name ?? string.Empty]</span></td>
-            <td>@Html.DisplayFor(m => item.Status)</td>
+            <td><span class="d-inline-block text-truncate align-middle" style="width: 350px;" title="@item.Name">@item.Name</span></td>
+            @* answered / total; sorted by the open answers like before *@
+            <td class="text-nowrap" data-order="@item.OpenAnswers" title="@Localizer["OpenAnswers"]: @item.OpenAnswers">@item.VotesAnswered / @item.VotesTotal</td>
+            <partial name="_DateCell" model="item.DateInCommittee" />
+            <td class="text-nowrap">@Localizer[(await tenantManager.GetByIdAsync(item.Tenant))?.Name ?? string.Empty]</td>
+            <td class="text-nowrap">@Html.DisplayFor(m => item.Status)</td>
         </tr>
     } 
 </tbody>
