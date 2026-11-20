@@ -16,7 +16,7 @@
     ViewData["Title"] = Localizer["TenantManagement"];
     Layout = "~/Views/Shared/_Layout.cshtml";
 }
-<partial name="_HeadingBanner" model="@(Localizer["Tenant"] + " - " + @Model.UserName)">
+<partial name="_HeadingBanner" model="@(Localizer["Tenant"] + " - " + @Model.UserName)" />
 
 <!--https: //getbootstrap.com/docs/4.0/utilities/flex/-->
 <div class="d-inline-flex justify-content-center flex-column">

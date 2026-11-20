@@ -23,7 +23,7 @@
     <link rel="stylesheet" href="~/lib/datatables.net-scroller-bs5/scroller.bootstrap5.min.css" />
 }
 
-<partial name="_HeadingBanner" model="@ViewData["Title"]?.ToString()">
+<partial name="_HeadingBanner" model="@ViewData["Title"]?.ToString()" />
 
 <div class="justify-content-center align-items-top shadow-sm" id="table-root">
     <table id="datatable" class="table row-border table-striped table-hover w-100 d-none" @await RenderSectionAsync("TableOrder", required: false)>

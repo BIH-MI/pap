@@ -26,7 +26,7 @@
     var standardRoleName = match is null ? null : Text(match.Role == "Voter" ? "CommitteeMember" : match.Role, match.Role);
 }
 
-<partial name="_HeadingBanner" model="@(Localizer["Details"] + " - " + Localizer["Role"] + " " + Model.Name)">
+<partial name="_HeadingBanner" model="@(Localizer["Details"] + " - " + Localizer["Role"] + " " + Model.Name)" />
 
 <section class="pap-card" style="max-width: 1200px;" aria-labelledby="roleTitle">
     <div class="p-3 p-md-4">

@@ -63,7 +63,7 @@
                     {
                         <li class="list-group-item d-flex justify-content-between align-items-center @((Model[i].DataCategory.Contains(item)) ? "bg-success bg-opacity-10" : "")">
                             @item.GetDisplayName()
-                                <partial name="_CheckmarkTag" model="@Model[i].DataCategory.Contains(item)">
+                                <partial name="_CheckmarkTag" model="@Model[i].DataCategory.Contains(item)" />
                         </li>
                     }
                 </ul>

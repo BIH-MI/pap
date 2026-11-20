@@ -32,7 +32,7 @@
 }
 
 <div class="container py-4 ">
-    <partial name="_HeadingBanner" model="@(Localizer["RequestCreate"] + " - " + Localizer["Samples"])">
+    <partial name="_HeadingBanner" model="@(Localizer["RequestCreate"] + " - " + Localizer["Samples"])" />
 
         <partial name="_Callout" model="@(Localizer["PageInfoBiobankCreate"]?.ToString())" view-data='@(new ViewDataDictionary(ViewData) { { "calloutType", "info" } })' />
 
