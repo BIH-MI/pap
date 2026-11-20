@@ -32,7 +32,7 @@
 }
 
 <div class="container py-4 ">
-    <partial name="_HeadingBanner" model="@(Localizer["ProjectCreate"] + " - " + Localizer["GeneralInformation"])">
+    <partial name="_HeadingBanner" model="@(Localizer["ProjectCreate"] + " - " + Localizer["GeneralInformation"])" />
     <div class="row row-cols-1">
         <form asp-action="Create" asp-controller="Project" method="post" enctype="multipart/form-data">
                 <input asp-for="Tenant" type="hidden" />

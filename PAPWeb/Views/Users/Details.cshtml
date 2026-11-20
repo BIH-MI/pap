@@ -69,7 +69,7 @@
     <link rel="stylesheet" href="~/lib/select2/css/select2.min.css" />
     <link rel="stylesheet" href="~/lib/select2-bootstrap-5-theme/select2-bootstrap-5-theme.min.css" />
 }
-<partial name="_HeadingBanner" model="@(Localizer["Details"] + " - " + @Model.UserName)">
+<partial name="_HeadingBanner" model="@(Localizer["Details"] + " - " + @Model.UserName)" />
     <partial name="_Callout" model="@(Localizer["PageInfoUserDetails"]?.ToString())" view-data='@(new ViewDataDictionary(ViewData) { { "calloutType", "info" } })' />
 
 <div class="row g-4">

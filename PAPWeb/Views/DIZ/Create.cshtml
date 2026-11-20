@@ -22,7 +22,7 @@
 }
 
 <div class="container py-4">
-        <partial name="_HeadingBanner" model="@(Localizer["RequestCreate"] + " - " + Localizer["DataRequest"])">
+        <partial name="_HeadingBanner" model="@(Localizer["RequestCreate"] + " - " + Localizer["DataRequest"])" />
         <partial name="_Callout" model="@(Html.Raw(Localizer["PageInfoDIZCreate"]?.ToString()).ToString())" view-data='@(new ViewDataDictionary(ViewData) { { "calloutType", "info" } })' />
 
         <div class="row row-cols-1">

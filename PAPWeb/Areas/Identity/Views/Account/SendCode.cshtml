@@ -14,7 +14,7 @@
 }
 
 <div class="container pt-4">
-    <partial name="~/Views/Shared/_HeadingBanner.cshtml" model="@(Localizer["TwoFactorAuthentication"].Value + "-" + Localizer["SendCode"].Value)">
+    <partial name="~/Views/Shared/_HeadingBanner.cshtml" model="@(Localizer["TwoFactorAuthentication"].Value + "-" + Localizer["SendCode"].Value)" />
 </div>
 <div class="container">
 <form asp-controller="Account" asp-action="SendCode" asp-route-returnurl="@Model.ReturnUrl" method="post" class="form-horizontal" role="form">

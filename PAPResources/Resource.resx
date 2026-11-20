@@ -1875,4 +1875,19 @@
   <data name="WorkerReload" xml:space="preserve">
     <value>Status neu laden</value>
   </data>
+  <data name="ProjectNumberShort" xml:space="preserve">
+    <value>Nr.</value>
+  </data>
+  <data name="ColumnUpdated" xml:space="preserve">
+    <value>Aktualisiert</value>
+  </data>
+  <data name="ColumnCreated" xml:space="preserve">
+    <value>Erstellt</value>
+  </data>
+  <data name="Answers" xml:space="preserve">
+    <value>Antworten</value>
+  </data>
+  <data name="AnswersHint" xml:space="preserve">
+    <value>Beantwortete / alle Stimmen der aktuellen Abstimmungsrunde</value>
+  </data>
 </root>

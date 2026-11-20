@@ -71,7 +71,7 @@
 	</PropertyGroup>
 
 	<ItemGroup Condition="'$(PrivateBranding)'=='true'">
-		<PackageReference Include="pap-branding" Version="1.1.8" />
+		<PackageReference Include="pap-branding" Version="1.1.10" />
 	</ItemGroup>
 
 </Project>

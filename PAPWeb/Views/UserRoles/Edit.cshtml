@@ -17,7 +17,7 @@
     var activeCount = Model.Tenants.Sum(t => t.SelectedRoleIds.Count);
 }
 
-<partial name="_HeadingBanner" model="@(Localizer["Roles"] + " - " + @Model.UserName)">
+<partial name="_HeadingBanner" model="@(Localizer["Roles"] + " - " + @Model.UserName)" />
 
 <form asp-action="Edit" id="userRolesForm" class="pap-card" style="max-width: 1200px;">
     @Html.HiddenFor(m => m.UserId)

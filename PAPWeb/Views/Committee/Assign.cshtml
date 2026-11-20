@@ -25,7 +25,7 @@
 }
 
 <div class="container py-4 ">
-    <partial name="_HeadingBanner" model="@(Localizer["AssignGremium"] + " - " + Model.PublicID)">
+    <partial name="_HeadingBanner" model="@(Localizer["AssignGremium"] + " - " + Model.PublicID)" />
         <partial name="_Callout" model="@(Localizer["PageInfoCommitteeAssign"]?.ToString())" view-data='@(new ViewDataDictionary(ViewData) { { "calloutType", "info" } })' />
 
         <div class="row row-cols-1">

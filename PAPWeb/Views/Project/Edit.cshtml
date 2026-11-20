@@ -30,7 +30,7 @@
 }
 
 <div class="container py-4 ">
-    <partial name="_HeadingBanner" model="@(Localizer["ProjectEdit"] + " - " + Localizer["GeneralInformation"])">
+    <partial name="_HeadingBanner" model="@(Localizer["ProjectEdit"] + " - " + Localizer["GeneralInformation"])" />
         <div class="row row-cols-1">
             <form id="editform" asp-action="Edit" asp-controller="Project" asp-route-id="@ViewData["id"]" asp-route-returnUrl="@ViewData["returnUrl"]" method="post" enctype="multipart/form-data">
                 <input asp-for="Tenant" type="hidden" />

@@ -20,7 +20,7 @@
 }
 
 <div class="container py-4 ">
-        <partial name="_HeadingBanner" model="@(Localizer["AttachmentFiles"] + " - " + Model.PublicID)">
+        <partial name="_HeadingBanner" model="@(Localizer["AttachmentFiles"] + " - " + Model.PublicID)" />
         @Html.AntiForgeryToken()
         
         @if ((await _projectManager.GetAsync(Model.ID)).Assigned && (await _projectManager.GetAsync(Model.ID)).Coordinators.Select(c => c.Email).Contains(User.Identity.Name)) {

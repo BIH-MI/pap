@@ -18,7 +18,7 @@
 }
 
 <div class="container py-4 ">
-    <partial name="_HeadingBanner" model="@(Localizer["ChooseRequestKind"].Value)">
+    <partial name="_HeadingBanner" model="@(Localizer["ChooseRequestKind"].Value)" />
 
         <partial name="_Callout" model="@(Localizer["PageInfoInitiateRequest"]?.ToString())" view-data='@(new ViewDataDictionary(ViewData) { { "calloutType", "info" } })' />
 

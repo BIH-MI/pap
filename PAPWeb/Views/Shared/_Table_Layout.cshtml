@@ -23,10 +23,10 @@
     <link rel="stylesheet" href="~/lib/datatables.net-scroller-bs5/scroller.bootstrap5.min.css" />
 }
 
-<partial name="_HeadingBanner" model="@ViewData["Title"]?.ToString()">
+<partial name="_HeadingBanner" model="@ViewData["Title"]?.ToString()" />
 
 <div class="justify-content-center align-items-top shadow-sm" id="table-root">
-    <table id="datatable" class="table row-border table-striped table-hover w-100 d-none" @await RenderSectionAsync("TableOrder", required: false)>
+    <table id="datatable" class="table row-border table-striped table-hover w-100 d-none @await RenderSectionAsync("TableClass", required: false)" @await RenderSectionAsync("TableOrder", required: false)>
         <!--data-page-length="10"-->
         <!-- head and body here: <tr class="clickable-row" data-href="Url">-->
         @RenderBody()
@@ -86,7 +86,8 @@
             var table = $('#datatable').DataTable({
                 dom:
                     // Top: Buttons on the left, filter on the right
-                    "<'row align-items-center'<'col-md-6'B><'col-md-6 d-flex justify-content-end'f>>" +
+                    // (the buttons keep their natural width, so they do not wrap between the breakpoints)
+                    "<'row align-items-center g-2'<'col-12 col-md-auto'B><'col-12 col-md d-flex justify-content-md-end'f>>" +
                     // Table
                     "<'row'<'col-12'tr>>" +
                     // Bottom: Length on the left, information in the middle/left, pagination on the right (one line)
@@ -113,6 +114,11 @@
                         renderer: function (api, rowIdx, columns) {
                             let hiddenColumns = 0;
                             var data = $.map(columns, function (col, i) {
+                                // hidden columns without content (e.g. an empty action cell) are left out
+                                if (col.hidden) {
+                                    var cell = $('<div/>').html(col.data);
+                                    if (!cell.text().trim() && !cell.find('svg, button, a, img').length) return '';
+                                }
                                 if(col.hidden) hiddenColumns += 1;
                                 return col.hidden
                                     ? '<tr data-dt-row="' +
@@ -120,11 +126,11 @@
                                             '" data-dt-column="' +
                                             col.columnIndex +
                                             '">' +
-                                            '<td>' +
+                                            '<td class="dtr-label">' +
                                             col.title +
                                             ':' +
                                             '</td> ' +
-                                            '<td>' +
+                                            '<td class="dtr-value">' +
                                             col.data +
                                             '</td>' +
                                             '</tr>'
@@ -140,13 +146,14 @@
                                         '" data-dt-column="' +
                                         '0' +
                                         '">' +
-                                        '<td colspan="' + hiddenColumns + '" style="background-color: var(--pap-lightblue);color: white;opacity: 0.7;padding-left: 5px;">' +
+                                        '<td colspan="2" style="background-color: var(--pap-lightblue);color: white;opacity: 0.7;padding-left: 5px;">' +
                                         ' @Localizer["HiddenColumns"] ' +
                                         '</td>' +
                                         '</tr>').concat(data);
-                                data = data.replace('d-inline-block', '');
+                                // show the full texts: no truncation in the details
+                                data = data.replace(/\b(d-inline-block|text-truncate)\b/g, '');
                             }
-                            return data ? $('<table/>').append(data) : false;
+                            return data ? $('<table class="dtr-details-table"/>').append(data) : false;
                         }
                     }
                 },
@@ -167,12 +174,9 @@
 
         $(document).ready(function ($) {
             $(".clickable-row").click(function (e) {
-                // prevent follow link if only the controls for responsive details are clicked 
-                if (!$(e.target).hasClass('dtr-control')) {
-                    if (!$(e.target).is("i")) {
-                        window.document.location = $(this).attr('data-href');
-                    }
-                }
+                // do not follow the row link for links, buttons, icons and the controls for responsive details
+                if ($(e.target).hasClass('dtr-control') || $(e.target).closest('a, button, i, svg').length) return;
+                window.document.location = $(this).attr('data-href');
             });
         });
     </script>

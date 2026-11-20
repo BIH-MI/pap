@@ -29,48 +29,48 @@
 @Html.AntiForgeryToken()
     <thead>
         <tr>
-            <th data-priority="1" scope="col">@Html.DisplayNameFor(m => m.PublicID)</th>
-            <th data-priority="5" scope="col">@Html.DisplayNameFor(m => m.Name)</th>
-            <th scope="col">@Html.DisplayNameFor(m => m.LastStatusChangeDate)</th>
-            <th scope="col">@Html.DisplayNameFor(m => m.Centrum)</th>
-            <th scope="col">@Html.DisplayNameFor(m => m.RequesterPersonFullName)</th>
-            <th data-priority="4" scope="col">@Localizer["Tenant"]</th>
+            <th data-priority="1" scope="col" title="@Html.DisplayNameFor(m => m.PublicID)">@Localizer["ProjectNumberShort"]</th>
+            <th data-priority="3" scope="col">@Html.DisplayNameFor(m => m.Name)</th>
+            <th data-priority="4" scope="col" title="@Html.DisplayNameFor(m => m.LastStatusChangeDate)">@Localizer["ColumnUpdated"]</th>
+            <th data-priority="9" scope="col" title="@Html.DisplayNameFor(m => m.DateCreated)">@Localizer["ColumnCreated"]</th>
+            <th data-priority="8" scope="col">@Html.DisplayNameFor(m => m.Centrum)</th>
+            <th data-priority="7" scope="col">@Html.DisplayNameFor(m => m.RequesterPersonFullName)</th>
+            <th data-priority="6" scope="col">@Localizer["Tenant"]</th>
             <th data-priority="2" scope="col">@Html.DisplayNameFor(m => m.Status)</th>
-            <th data-priority="3" scope="col">@Localizer["Action"]</th>
+            <th data-priority="5" scope="col"><span class="visually-hidden">@Localizer["Action"]</span></th>
         </tr>
     </thead>
         <tbody>
             @foreach (var item in Model)
             {
+                var centrum = string.IsNullOrEmpty(item.Centrum) ? item.CentrumOther : item.Centrum;
                 <tr class="@(item.IsAccessable ? "clickable-row" : "clickable-row pale")" data-href="@Url.Action("Details", new { id = item.ID })" id="r@(item.ID)">
-
-                    <td>
-                        <a asp-action="Details" asp-route-id="@item.ID" asp-route-returnUrl="@responseUrl" style="text-decoration-line:none;">
-                            @Html.DisplayFor(m => item.PublicID)
-                        </a>
+                    <td class="text-nowrap">
+                        <a asp-action="Details" asp-route-id="@item.ID" asp-route-returnUrl="@responseUrl" class="text-decoration-none">@item.PublicID</a>
                     </td>
+                    <td><span class="d-inline-block text-truncate align-middle" style="width: 250px;" title="@item.Name">@item.Name</span></td>
+                    <partial name="_DateCell" model="item.LastStatusChangeDate" />
+                    <partial name="_DateCell" model="item.DateCreated" />
                     <td>
-                        <span class="d-inline-block text-truncate" style="width: 250px;">
-                            @Html.DisplayFor(m => item.Name)
-                        </span>
+                        @if (string.IsNullOrEmpty(centrum))
+                        {
+                            <span class="text-muted">–</span>
+                        }
+                        else
+                        {
+                            <span class="d-inline-block text-truncate align-middle" style="width: 200px;" title="@centrum">@centrum</span>
+                        }
                     </td>
-                    <td>@Html.DisplayFor(m => item.LastStatusChangeDate)</td>
-                    <td>
-                        <span class="d-inline-block text-truncate" style="width:250px;">
-                            @if(string.IsNullOrEmpty(item.Centrum)) {
-                                @Html.DisplayFor(m => item.CentrumOther)
-                            } else {
-                                @Html.DisplayFor(m => item.Centrum)
-                            }
-                        </span>
-                    </td>
-                    <td>@Html.DisplayFor(m => item.RequesterPersonFullName)</td>
-                    <td><span>@Localizer[(await tenantManager.GetByIdAsync(item.Tenant))?.Name ?? string.Empty]</span></td>
-                    <td>@Html.DisplayFor(m => item.Status)</td>
-                    <td>
+                    <td><span class="d-inline-block text-truncate align-middle" style="width: 150px;" title="@item.RequesterPersonFullName">@item.RequesterPersonFullName</span></td>
+                    <td class="text-nowrap">@Localizer[(await tenantManager.GetByIdAsync(item.Tenant))?.Name ?? string.Empty]</td>
+                    <td class="text-nowrap">@Html.DisplayFor(m => item.Status)</td>
+                    <td class="text-end">
                         @if (item.Isdeletable)
                         {
-                            <i class="bi-x deletable-item" data-bs-toggle="modal" data-bs-target="#confirmDelete" style="position: absolute; font-size: 1.5rem; color: red;z-index:1000;"></i>
+                            <button type="button" class="btn btn-sm btn-link text-danger p-0 deletable-item" data-bs-toggle="modal" data-bs-target="#confirmDelete"
+                                    title="@Localizer["DeleteProject"]" aria-label="@Localizer["DeleteProject"]">
+                                <bi-icon name="trash" />
+                            </button>
                         }
                     </td>
                 </tr>
@@ -96,6 +96,10 @@
     </div>
 </div>
 
+
+@section TableClass {
+    table-sm align-middle
+}
 
 @section TableOrder {
     data-order="[[ 2, &quot;desc&quot; ]]"

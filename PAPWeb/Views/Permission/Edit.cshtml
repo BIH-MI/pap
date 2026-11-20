@@ -23,7 +23,7 @@
     var selectedCount = Model.RolePermissions.Count(p => p.Selected);
 }
 
-<partial name="_HeadingBanner" model="@(Localizer["Rights"] + " " + Localizer["Role"] + " - " + Model.RoleName)">
+<partial name="_HeadingBanner" model="@(Localizer["Rights"] + " " + Localizer["Role"] + " - " + Model.RoleName)" />
 
 <form asp-action="Edit" asp-route-id="@Model.RoleName" id="permissionsForm" class="pap-card">
     @Html.HiddenFor(m => m.RoleName)

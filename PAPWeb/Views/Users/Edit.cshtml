@@ -23,7 +23,7 @@
     };
 }
 
-<partial name="_HeadingBanner" model="@(Localizer["Users"] + " - " + Localizer["Edit"])">
+<partial name="_HeadingBanner" model="@(Localizer["Users"] + " - " + Localizer["Edit"])" />
 
 <form asp-action="Edit" id="editUserForm" class="pap-card" style="max-width: 1200px;">
     <input type="hidden" asp-for="Id" />
