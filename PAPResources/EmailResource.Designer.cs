@@ -169,65 +169,11 @@ namespace PAP.Resources {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Anfrage {0} zugewiesen ähnelt.
-        /// </summary>
-        public static string coordinatorassigned_header {
-            get {
-                return ResourceManager.GetString("coordinatorassigned_header", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die es wurde {0} zu einer neuen Anfrage {1} zugewiesen. ähnelt.
-        /// </summary>
-        public static string coordinatorassigned_message {
-            get {
-                return ResourceManager.GetString("coordinatorassigned_message", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Anfrage zugewiesen ähnelt.
-        /// </summary>
-        public static string coordinatorassigned_subject {
-            get {
-                return ResourceManager.GetString("coordinatorassigned_subject", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Wenn Sie diese Nachricht nicht sehen können ähnelt.
-        /// </summary>
-        public static string email_ifnotseen {
-            get {
-                return ResourceManager.GetString("email_ifnotseen", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die im Browser öffnen ähnelt.
-        /// </summary>
-        public static string email_openinbrowser {
-            get {
-                return ResourceManager.GetString("email_openinbrowser", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Sehr geehrte(r) ähnelt.
         /// </summary>
         public static string email_salutation {
             get {
                 return ResourceManager.GetString("email_salutation", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die E-Mail vom Projektanfrageportal ähnelt.
-        /// </summary>
-        public static string email_title {
-            get {
-                return ResourceManager.GetString("email_title", resourceCulture);
             }
         }
         

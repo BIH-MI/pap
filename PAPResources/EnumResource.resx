@@ -162,17 +162,11 @@
   <data name="ProjectStatus_Rejected" xml:space="preserve">
     <value>Abgelehnt</value>
   </data>
-  <data name="ProjectStatus_Requested" xml:space="preserve">
-    <value>Anfragestellung</value>
-  </data>
   <data name="ProjectStatus_Review" xml:space="preserve">
     <value>Prüfung</value>
   </data>
   <data name="ProjectStatus_Surveyed" xml:space="preserve">
     <value>Befragt</value>
-  </data>
-  <data name="ProjectType_Research" xml:space="preserve">
-    <value>Forschungsprojekt</value>
   </data>
   <data name="VoteStatus_Approved" xml:space="preserve">
     <value>Zustimmung</value>
@@ -327,9 +321,6 @@
   <data name="datacategory_syntheticData" xml:space="preserve">
     <value>Synthetische Testdaten</value>
   </data>
-  <data name="other_common" xml:space="preserve">
-    <value>Andere</value>
-  </data>
   <data name="MaterialStatus_Created" xml:space="preserve">
     <value>erstellt</value>
   </data>
@@ -338,9 +329,6 @@
   </data>
   <data name="LegalBasis_Research_BroadConsent" xml:space="preserve">
     <value>Breite Einwilligung</value>
-  </data>
-  <data name="LegalBasis_Research_OtherLegalBasis" xml:space="preserve">
-    <value>Andere Rechtsgrundlage</value>
   </data>
   <data name="ProjectType_Research_Internal" xml:space="preserve">
     <value>Forschung intern</value>

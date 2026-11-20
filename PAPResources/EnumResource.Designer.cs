@@ -430,15 +430,6 @@ namespace PAP.Resources {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Andere Rechtsgrundlage ähnelt.
-        /// </summary>
-        public static string LegalBasis_Research_OtherLegalBasis {
-            get {
-                return ResourceManager.GetString("LegalBasis_Research_OtherLegalBasis", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Spezifische Einwilligung ähnelt.
         /// </summary>
         public static string LegalBasis_Research_SpecificConsent {
@@ -520,15 +511,6 @@ namespace PAP.Resources {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Andere ähnelt.
-        /// </summary>
-        public static string other_common {
-            get {
-                return ResourceManager.GetString("other_common", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Genehmigt ähnelt.
         /// </summary>
         public static string ProjectStatus_Approved {
@@ -579,15 +561,6 @@ namespace PAP.Resources {
         public static string ProjectStatus_Rejected {
             get {
                 return ResourceManager.GetString("ProjectStatus_Rejected", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Anfragestellung ähnelt.
-        /// </summary>
-        public static string ProjectStatus_Requested {
-            get {
-                return ResourceManager.GetString("ProjectStatus_Requested", resourceCulture);
             }
         }
         
@@ -660,15 +633,6 @@ namespace PAP.Resources {
         public static string ProjectType_qm {
             get {
                 return ResourceManager.GetString("ProjectType_qm", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Forschungsprojekt ähnelt.
-        /// </summary>
-        public static string ProjectType_Research {
-            get {
-                return ResourceManager.GetString("ProjectType_Research", resourceCulture);
             }
         }
         

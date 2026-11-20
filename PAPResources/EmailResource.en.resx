@@ -144,15 +144,6 @@
   <data name="confirmedAccount_subject" xml:space="preserve">
     <value>Access granted</value>
   </data>
-  <data name="coordinatorassigned_header" xml:space="preserve">
-    <value>Request {0} assigned</value>
-  </data>
-  <data name="coordinatorassigned_message" xml:space="preserve">
-    <value>{0} has been assigned to request {1}.</value>
-  </data>
-  <data name="coordinatorassigned_subject" xml:space="preserve">
-    <value>Request has been assigned</value>
-  </data>
   <data name="emailchange_header" xml:space="preserve">
     <value>Change of email address</value>
   </data>
@@ -162,17 +153,8 @@
   <data name="emailchange_verify_email" xml:space="preserve">
     <value>Verify your new email address</value>
   </data>
-  <data name="email_ifnotseen" xml:space="preserve">
-    <value>If you cannot see that message</value>
-  </data>
-  <data name="email_openinbrowser" xml:space="preserve">
-    <value>open in browser</value>
-  </data>
   <data name="email_salutation" xml:space="preserve">
     <value>Dear</value>
-  </data>
-  <data name="email_title" xml:space="preserve">
-    <value>You received an email from project request portal</value>
   </data>
   <data name="forgotpassword_header" xml:space="preserve">
     <value>Reset password</value>

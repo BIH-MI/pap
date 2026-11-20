@@ -61,15 +61,6 @@ namespace PAP.Resources {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Text über diese Seite ähnelt.
-        /// </summary>
-        public static string AboutMessage {
-            get {
-                return ResourceManager.GetString("AboutMessage", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Akademischer Titel ähnelt.
         /// </summary>
         public static string AcademicTitle {
@@ -84,33 +75,6 @@ namespace PAP.Resources {
         public static string Accept {
             get {
                 return ResourceManager.GetString("Accept", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Akzeptiert ähnelt.
-        /// </summary>
-        public static string Accepted {
-            get {
-                return ResourceManager.GetString("Accepted", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Projektanfrage akzeptieren ähnelt.
-        /// </summary>
-        public static string AcceptProject {
-            get {
-                return ResourceManager.GetString("AcceptProject", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Zugang verboten! ähnelt.
-        /// </summary>
-        public static string AccessDenied {
-            get {
-                return ResourceManager.GetString("AccessDenied", resourceCulture);
             }
         }
         
@@ -147,15 +111,6 @@ namespace PAP.Resources {
         public static string AccountAppoved {
             get {
                 return ResourceManager.GetString("AccountAppoved", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Freigabe ähnelt.
-        /// </summary>
-        public static string AccountApproval {
-            get {
-                return ResourceManager.GetString("AccountApproval", resourceCulture);
             }
         }
         
@@ -201,15 +156,6 @@ namespace PAP.Resources {
         public static string Add {
             get {
                 return ResourceManager.GetString("Add", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Alle hinzufügen ähnelt.
-        /// </summary>
-        public static string AddAll {
-            get {
-                return ResourceManager.GetString("AddAll", resourceCulture);
             }
         }
         
@@ -264,24 +210,6 @@ namespace PAP.Resources {
         public static string AdditionalDemand {
             get {
                 return ResourceManager.GetString("AdditionalDemand", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Anfrage hinzufügen ähnelt.
-        /// </summary>
-        public static string AddRequest {
-            get {
-                return ResourceManager.GetString("AddRequest", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Adresse ähnelt.
-        /// </summary>
-        public static string Address {
-            get {
-                return ResourceManager.GetString("Address", resourceCulture);
             }
         }
         
@@ -421,15 +349,6 @@ namespace PAP.Resources {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Alle Abstimmungen ähnelt.
-        /// </summary>
-        public static string AllVotes {
-            get {
-                return ResourceManager.GetString("AllVotes", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die und ähnelt.
         /// </summary>
         public static string And {
@@ -493,24 +412,6 @@ namespace PAP.Resources {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Genehmigungsdatum ähnelt.
-        /// </summary>
-        public static string ApprovedDate {
-            get {
-                return ResourceManager.GetString("ApprovedDate", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die zugestimmt ähnelt.
-        /// </summary>
-        public static string ApprovedTag {
-            get {
-                return ResourceManager.GetString("ApprovedTag", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Benutzer freigeben ähnelt.
         /// </summary>
         public static string ApproveUser {
@@ -534,15 +435,6 @@ namespace PAP.Resources {
         public static string AssignCoordinators {
             get {
                 return ResourceManager.GetString("AssignCoordinators", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Mir zugewiesen ähnelt.
-        /// </summary>
-        public static string AssignedToMe {
-            get {
-                return ResourceManager.GetString("AssignedToMe", resourceCulture);
             }
         }
         
@@ -673,24 +565,6 @@ namespace PAP.Resources {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Zurück zu den Details ähnelt.
-        /// </summary>
-        public static string BackToDetails {
-            get {
-                return ResourceManager.GetString("BackToDetails", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Zurück zur Übersicht ähnelt.
-        /// </summary>
-        public static string BackToList {
-            get {
-                return ResourceManager.GetString("BackToList", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die In Abstimmung seit ähnelt.
         /// </summary>
         public static string BeginCommitteeDate {
@@ -745,15 +619,6 @@ namespace PAP.Resources {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Fälle ähnelt.
-        /// </summary>
-        public static string Cases {
-            get {
-                return ResourceManager.GetString("Cases", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Einrichtung ähnelt.
         /// </summary>
         public static string Centrum {
@@ -799,29 +664,11 @@ namespace PAP.Resources {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Kennwort ändern ähnelt.
-        /// </summary>
-        public static string ChangePasswordButton {
-            get {
-                return ResourceManager.GetString("ChangePasswordButton", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Formular zum Ändern des Kennworts ähnelt.
         /// </summary>
         public static string ChangePasswordForm {
             get {
                 return ResourceManager.GetString("ChangePasswordForm", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Überprüft ähnelt.
-        /// </summary>
-        public static string Checked {
-            get {
-                return ResourceManager.GetString("Checked", resourceCulture);
             }
         }
         
@@ -961,15 +808,6 @@ namespace PAP.Resources {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Stadt ähnelt.
-        /// </summary>
-        public static string City {
-            get {
-                return ResourceManager.GetString("City", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Schließen ähnelt.
         /// </summary>
         public static string Close {
@@ -979,47 +817,11 @@ namespace PAP.Resources {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Gremiumabstimmung Beenden ähnelt.
-        /// </summary>
-        public static string CloseCommittee {
-            get {
-                return ResourceManager.GetString("CloseCommittee", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Gremiumabstimmung Akzeptieren ähnelt.
-        /// </summary>
-        public static string CloseCommitteeAccept {
-            get {
-                return ResourceManager.GetString("CloseCommitteeAccept", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Gremiumabstimmung Ablehnen ähnelt.
-        /// </summary>
-        public static string CloseCommitteeReject {
-            get {
-                return ResourceManager.GetString("CloseCommitteeReject", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Projektanfrage schließen ähnelt.
         /// </summary>
         public static string CloseProject {
             get {
                 return ResourceManager.GetString("CloseProject", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Farbschema ähnelt.
-        /// </summary>
-        public static string ColorScheme {
-            get {
-                return ResourceManager.GetString("ColorScheme", resourceCulture);
             }
         }
         
@@ -1060,15 +862,6 @@ namespace PAP.Resources {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Datum der Gremiumseröffnung ähnelt.
-        /// </summary>
-        public static string CommitteeDate {
-            get {
-                return ResourceManager.GetString("CommitteeDate", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Gremiumsliste ähnelt.
         /// </summary>
         public static string CommitteeList {
@@ -1105,24 +898,6 @@ namespace PAP.Resources {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Gremien ähnelt.
-        /// </summary>
-        public static string Committees {
-            get {
-                return ResourceManager.GetString("Committees", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Zeige Gremiumsabstimmungen {0} bis {1} von {2} ähnelt.
-        /// </summary>
-        public static string CommitteeSliceAndTotalFormat {
-            get {
-                return ResourceManager.GetString("CommitteeSliceAndTotalFormat", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Gremienabstimmung ähnelt.
         /// </summary>
         public static string CommitteeVote {
@@ -1132,38 +907,11 @@ namespace PAP.Resources {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Ergänzungen ähnelt.
-        /// </summary>
-        public static string Complements {
-            get {
-                return ResourceManager.GetString("Complements", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Fertigstellen ähnelt.
         /// </summary>
         public static string Complete {
             get {
                 return ResourceManager.GetString("Complete", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Fertiggestellt ähnelt.
-        /// </summary>
-        public static string Completed {
-            get {
-                return ResourceManager.GetString("Completed", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Projektanfrage fertigstellen ähnelt.
-        /// </summary>
-        public static string CompleteProject {
-            get {
-                return ResourceManager.GetString("CompleteProject", resourceCulture);
             }
         }
         
@@ -1204,15 +952,6 @@ namespace PAP.Resources {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Neues Passwort bestätigen ähnelt.
-        /// </summary>
-        public static string ConfirmNewPassword {
-            get {
-                return ResourceManager.GetString("ConfirmNewPassword", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Passwort bestätigen ähnelt.
         /// </summary>
         public static string ConfirmPassword {
@@ -1227,15 +966,6 @@ namespace PAP.Resources {
         public static string ConsentDetails {
             get {
                 return ResourceManager.GetString("ConsentDetails", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Kontakt ähnelt.
-        /// </summary>
-        public static string Contact {
-            get {
-                return ResourceManager.GetString("Contact", resourceCulture);
             }
         }
         
@@ -1303,15 +1033,6 @@ namespace PAP.Resources {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Land ähnelt.
-        /// </summary>
-        public static string Country {
-            get {
-                return ResourceManager.GetString("Country", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Erstellen ähnelt.
         /// </summary>
         public static string Create {
@@ -1326,15 +1047,6 @@ namespace PAP.Resources {
         public static string CreateAccount {
             get {
                 return ResourceManager.GetString("CreateAccount", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Erstellt ähnelt.
-        /// </summary>
-        public static string Created {
-            get {
-                return ResourceManager.GetString("Created", resourceCulture);
             }
         }
         
@@ -1456,47 +1168,11 @@ namespace PAP.Resources {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Datum ähnelt.
-        /// </summary>
-        public static string Date {
-            get {
-                return ResourceManager.GetString("Date", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Datum: von ähnelt.
-        /// </summary>
-        public static string DateFrom {
-            get {
-                return ResourceManager.GetString("DateFrom", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Datum: bis ähnelt.
-        /// </summary>
-        public static string DateTo {
-            get {
-                return ResourceManager.GetString("DateTo", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Löschen ähnelt.
         /// </summary>
         public static string Delete {
             get {
                 return ResourceManager.GetString("Delete", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Ersetze und Lösche ähnelt.
-        /// </summary>
-        public static string DeleteAndReplace {
-            get {
-                return ResourceManager.GetString("DeleteAndReplace", resourceCulture);
             }
         }
         
@@ -1528,29 +1204,11 @@ namespace PAP.Resources {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die geliefert ähnelt.
-        /// </summary>
-        public static string delivered {
-            get {
-                return ResourceManager.GetString("delivered", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Beschreibung ähnelt.
         /// </summary>
         public static string Description {
             get {
                 return ResourceManager.GetString("Description", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Begleitdokument ähnelt.
-        /// </summary>
-        public static string DescriptionFile {
-            get {
-                return ResourceManager.GetString("DescriptionFile", resourceCulture);
             }
         }
         
@@ -1654,24 +1312,6 @@ namespace PAP.Resources {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Nicht angegeben ähnelt.
-        /// </summary>
-        public static string DontSpecify {
-            get {
-                return ResourceManager.GetString("DontSpecify", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Stimmen Sie ab ähnelt.
-        /// </summary>
-        public static string DoVote {
-            get {
-                return ResourceManager.GetString("DoVote", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Bearbeiten ähnelt.
         /// </summary>
         public static string Edit {
@@ -1695,15 +1335,6 @@ namespace PAP.Resources {
         public static string EditGroup {
             get {
                 return ResourceManager.GetString("EditGroup", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Rollen und Mandanten bearbeiten ähnelt.
-        /// </summary>
-        public static string EditTenantsAndRoles {
-            get {
-                return ResourceManager.GetString("EditTenantsAndRoles", resourceCulture);
             }
         }
         
@@ -1762,15 +1393,6 @@ namespace PAP.Resources {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Email-Addresse ist nicht valide ähnelt.
-        /// </summary>
-        public static string EmailInvalid {
-            get {
-                return ResourceManager.GetString("EmailInvalid", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die E-Mail (ohne Organisations-Account) / Benutzername (mit Organisations-Account) ähnelt.
         /// </summary>
         public static string EmailOrUsername {
@@ -1803,24 +1425,6 @@ namespace PAP.Resources {
         public static string EmailPIConfirm {
             get {
                 return ResourceManager.GetString("EmailPIConfirm", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Emails ähnelt.
-        /// </summary>
-        public static string Emails {
-            get {
-                return ResourceManager.GetString("Emails", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Prüfung der E-Mail Adresse ähnelt.
-        /// </summary>
-        public static string EmailVerification {
-            get {
-                return ResourceManager.GetString("EmailVerification", resourceCulture);
             }
         }
         
@@ -1875,51 +1479,6 @@ namespace PAP.Resources {
         public static string ErrorDeletingPersonLabel {
             get {
                 return ResourceManager.GetString("ErrorDeletingPersonLabel", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Bei der Bearbeitung Ihrer Anfrage ist ein Fehler aufgetreten. ähnelt.
-        /// </summary>
-        public static string ErrorDuringRequest {
-            get {
-                return ResourceManager.GetString("ErrorDuringRequest", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Wenn der Fehler häufig auftritt, wenden Sie sich bitte unter Angabe des Fehlercodes an den Administrator. ähnelt.
-        /// </summary>
-        public static string ErrorDuringRequestMessage {
-            get {
-                return ResourceManager.GetString("ErrorDuringRequestMessage", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Server-Fehler beim Speichern! ähnelt.
-        /// </summary>
-        public static string ErrorServerErrorSave {
-            get {
-                return ResourceManager.GetString("ErrorServerErrorSave", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Ethikantrag ähnelt.
-        /// </summary>
-        public static string EthicsApplication {
-            get {
-                return ResourceManager.GetString("EthicsApplication", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Ethikvotum ähnelt.
-        /// </summary>
-        public static string EthicsCommittee {
-            get {
-                return ResourceManager.GetString("EthicsCommittee", resourceCulture);
             }
         }
         
@@ -2041,29 +1600,11 @@ namespace PAP.Resources {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Faxnummer ähnelt.
-        /// </summary>
-        public static string FaxNumber {
-            get {
-                return ResourceManager.GetString("FaxNumber", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Dateiname ähnelt.
         /// </summary>
         public static string FileName {
             get {
                 return ResourceManager.GetString("FileName", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Filtern ähnelt.
-        /// </summary>
-        public static string Filter {
-            get {
-                return ResourceManager.GetString("Filter", resourceCulture);
             }
         }
         
@@ -2118,15 +1659,6 @@ namespace PAP.Resources {
         public static string FundingOther {
             get {
                 return ResourceManager.GetString("FundingOther", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Allgemein ähnelt.
-        /// </summary>
-        public static string General {
-            get {
-                return ResourceManager.GetString("General", resourceCulture);
             }
         }
         
@@ -2221,29 +1753,11 @@ namespace PAP.Resources {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Hallo ähnelt.
-        /// </summary>
-        public static string Greeting {
-            get {
-                return ResourceManager.GetString("Greeting", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Gremiummitglieder erfolgreich hinzugefügt ähnelt.
         /// </summary>
         public static string GremiumAssigned {
             get {
                 return ResourceManager.GetString("GremiumAssigned", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Hallo ähnelt.
-        /// </summary>
-        public static string hello {
-            get {
-                return ResourceManager.GetString("hello", resourceCulture);
             }
         }
         
@@ -2284,38 +1798,11 @@ namespace PAP.Resources {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Identitätsprüfung ähnelt.
-        /// </summary>
-        public static string IdentityCheck {
-            get {
-                return ResourceManager.GetString("IdentityCheck", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Identitätsprüfung und Freigabe ähnelt.
         /// </summary>
         public static string IdentityCheckAndApproval {
             get {
                 return ResourceManager.GetString("IdentityCheckAndApproval", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Posteingang ähnelt.
-        /// </summary>
-        public static string Inbox {
-            get {
-                return ResourceManager.GetString("Inbox", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Im Gremium ähnelt.
-        /// </summary>
-        public static string InCommittee {
-            get {
-                return ResourceManager.GetString("InCommittee", resourceCulture);
             }
         }
         
@@ -2338,83 +1825,11 @@ namespace PAP.Resources {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Dies wird die Gremiumsabstimmung überspringen und die Projektanfrage automatisch akzeptieren. ähnelt.
-        /// </summary>
-        public static string InfoAcceptProject {
-            get {
-                return ResourceManager.GetString("InfoAcceptProject", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Dies wird die Gremiumsabstimmung beenden und die Projektanfrage akzeptieren. ähnelt.
-        /// </summary>
-        public static string InfoCloseCommitteeAccept {
-            get {
-                return ResourceManager.GetString("InfoCloseCommitteeAccept", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Dies wird die Gremiumsabstimmung beenden und die Projektanfrage ablehnen. ähnelt.
-        /// </summary>
-        public static string InfoCloseCommitteeReject {
-            get {
-                return ResourceManager.GetString("InfoCloseCommitteeReject", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Dies wird die Projektanfrage schließen. Der Anfragende kann sie gegebenenfalls erneut eröffnen. ähnelt.
-        /// </summary>
-        public static string InfoCloseProject {
-            get {
-                return ResourceManager.GetString("InfoCloseProject", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Dies wird die Projektanfrage fertigstellen. Noch offene Anfragen werden dabei abgeschlossen. ähnelt.
-        /// </summary>
-        public static string InfoCompleteProject {
-            get {
-                return ResourceManager.GetString("InfoCompleteProject", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Dies ist das Testsystem ähnelt.
         /// </summary>
         public static string InfoDevelopment {
             get {
                 return ResourceManager.GetString("InfoDevelopment", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Dies wird die Projektanfrage ablehnen. Hinterlassen Sie gegebenenfalls einen Kommentar für den Projektanfragenden. ähnelt.
-        /// </summary>
-        public static string InfoRejectProject {
-            get {
-                return ResourceManager.GetString("InfoRejectProject", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Dies wird die Projektanfrage erneut eröffnen. Sie können dann neue Materialanfragen hinzufügen. Es bedarf keiner weiteren Angaben oder Dokumente. ähnelt.
-        /// </summary>
-        public static string InfoReopenProject {
-            get {
-                return ResourceManager.GetString("InfoReopenProject", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die intern ähnelt.
-        /// </summary>
-        public static string Internal {
-            get {
-                return ResourceManager.GetString("Internal", resourceCulture);
             }
         }
         
@@ -2455,24 +1870,6 @@ namespace PAP.Resources {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Ungülte Eingabe ähnelt.
-        /// </summary>
-        public static string InvalidInput {
-            get {
-                return ResourceManager.GetString("InvalidInput", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Onkologisch ähnelt.
-        /// </summary>
-        public static string IsOncological {
-            get {
-                return ResourceManager.GetString("IsOncological", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Begründung ähnelt.
         /// </summary>
         public static string justification {
@@ -2496,15 +1893,6 @@ namespace PAP.Resources {
         public static string LastActivityDate {
             get {
                 return ResourceManager.GetString("LastActivityDate", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Datum der letzten Änderung ähnelt.
-        /// </summary>
-        public static string LastChangeDate {
-            get {
-                return ResourceManager.GetString("LastChangeDate", resourceCulture);
             }
         }
         
@@ -2541,15 +1929,6 @@ namespace PAP.Resources {
         public static string LastStatusChangeDate {
             get {
                 return ResourceManager.GetString("LastStatusChangeDate", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Seite verlassen ähnelt.
-        /// </summary>
-        public static string Leavesite {
-            get {
-                return ResourceManager.GetString("Leavesite", resourceCulture);
             }
         }
         
@@ -2725,15 +2104,6 @@ namespace PAP.Resources {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Material hinzufügen ähnelt.
-        /// </summary>
-        public static string MaterialAdd {
-            get {
-                return ResourceManager.GetString("MaterialAdd", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Anderes Material ähnelt.
         /// </summary>
         public static string MaterialOther {
@@ -2748,60 +2118,6 @@ namespace PAP.Resources {
         public static string Materials {
             get {
                 return ResourceManager.GetString("Materials", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Material und Dienstleistungen ähnelt.
-        /// </summary>
-        public static string MaterialsAndServices {
-            get {
-                return ResourceManager.GetString("MaterialsAndServices", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Nachricht ähnelt.
-        /// </summary>
-        public static string Message {
-            get {
-                return ResourceManager.GetString("Message", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Die Gremienabstimmung kann nicht beendet werden, da sie nicht aktiv ist. ähnelt.
-        /// </summary>
-        public static string MessageCommitteeCannotBeClosed {
-            get {
-                return ResourceManager.GetString("MessageCommitteeCannotBeClosed", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Gremiumabstimmung kann nicht mehr eröffnet werden. ähnelt.
-        /// </summary>
-        public static string MessageCommitteeCannotBeOpened {
-            get {
-                return ResourceManager.GetString("MessageCommitteeCannotBeOpened", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Gremiumabstimmung ist geschlossen. ähnelt.
-        /// </summary>
-        public static string MessageCommitteeClosed {
-            get {
-                return ResourceManager.GetString("MessageCommitteeClosed", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Gremiumabstimmung nicht gefunden. ähnelt.
-        /// </summary>
-        public static string MessageCommitteeNotFound {
-            get {
-                return ResourceManager.GetString("MessageCommitteeNotFound", resourceCulture);
             }
         }
         
@@ -2833,78 +2149,6 @@ namespace PAP.Resources {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Fehler beim hochladen der Datei ähnelt.
-        /// </summary>
-        public static string MessageErrorUploadFile {
-            get {
-                return ResourceManager.GetString("MessageErrorUploadFile", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Datei nicht gefunden. ähnelt.
-        /// </summary>
-        public static string MessageFileNotFound {
-            get {
-                return ResourceManager.GetString("MessageFileNotFound", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Die Datei wurde erfolgreich hochgeladen ähnelt.
-        /// </summary>
-        public static string MessageFileUploaded {
-            get {
-                return ResourceManager.GetString("MessageFileUploaded", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Das Institut wurde erfolgreich überprüft. ähnelt.
-        /// </summary>
-        public static string MessageInstituteChecked {
-            get {
-                return ResourceManager.GetString("MessageInstituteChecked", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Institut erfolgreich gelöscht. ähnelt.
-        /// </summary>
-        public static string MessageInstituteDeleted {
-            get {
-                return ResourceManager.GetString("MessageInstituteDeleted", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Institut kann nicht gelöscht werden. ähnelt.
-        /// </summary>
-        public static string MessageInstituteDeleteIllegal {
-            get {
-                return ResourceManager.GetString("MessageInstituteDeleteIllegal", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Institut nicht gefunden ähnelt.
-        /// </summary>
-        public static string MessageInstituteNotFound {
-            get {
-                return ResourceManager.GetString("MessageInstituteNotFound", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Ungültige Stimme! ähnelt.
-        /// </summary>
-        public static string MessageInvalidVote {
-            get {
-                return ResourceManager.GetString("MessageInvalidVote", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Material gelöscht ähnelt.
         /// </summary>
         public static string MessageMaterialDeleted {
@@ -2923,24 +2167,6 @@ namespace PAP.Resources {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Materialien konnten nicht hinzugefügt werden. ähnelt.
-        /// </summary>
-        public static string MessageMaterialsNotCreated {
-            get {
-                return ResourceManager.GetString("MessageMaterialsNotCreated", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Nachricht nicht gefunden. ähnelt.
-        /// </summary>
-        public static string MessageMessageNotFound {
-            get {
-                return ResourceManager.GetString("MessageMessageNotFound", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Ihre Abstimmung wurde ignoriert, da keine Änderungen vorliegen. ähnelt.
         /// </summary>
         public static string MessageNoChangeOfVote {
@@ -2950,38 +2176,11 @@ namespace PAP.Resources {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Keine Datenanfrage gefunden ähnelt.
-        /// </summary>
-        public static string MessageNoDataRequest {
-            get {
-                return ResourceManager.GetString("MessageNoDataRequest", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Keine Dateien zum Hochladen ausgewählt. ähnelt.
-        /// </summary>
-        public static string MessageNoFilesUploaded {
-            get {
-                return ResourceManager.GetString("MessageNoFilesUploaded", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Keine Materialien hinzugefügt. ähnelt.
         /// </summary>
         public static string MessageNoMaterials {
             get {
                 return ResourceManager.GetString("MessageNoMaterials", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Zugriff verboten! ähnelt.
-        /// </summary>
-        public static string MessageNotAllowed {
-            get {
-                return ResourceManager.GetString("MessageNotAllowed", resourceCulture);
             }
         }
         
@@ -3004,15 +2203,6 @@ namespace PAP.Resources {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Sie sind nicht authorisiert das Projekt zu akzeptieren. ähnelt.
-        /// </summary>
-        public static string MessageProjectAcceptNotAuthorized {
-            get {
-                return ResourceManager.GetString("MessageProjectAcceptNotAuthorized", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Sie sind nicht authorisiert auf diese Projektanfrage zuzugreifen. ähnelt.
         /// </summary>
         public static string MessageProjectAccessNotAuthorized {
@@ -3022,83 +2212,11 @@ namespace PAP.Resources {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Die Projektanfrage kann jetzt nicht geschlossen werden, da sie nicht fertiggestellt ist. ähnelt.
-        /// </summary>
-        public static string MessageProjectCantBeClosed {
-            get {
-                return ResourceManager.GetString("MessageProjectCantBeClosed", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Die Projektanfrage kann jetzt nicht fertiggestellt werden, da sie nicht aktiv ist. ähnelt.
-        /// </summary>
-        public static string MessageProjectCantBeCompleted {
-            get {
-                return ResourceManager.GetString("MessageProjectCantBeCompleted", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Die Projektanfrage kann jetzt nicht mehr abgelehnt oder zugelassen werden. ähnelt.
-        /// </summary>
-        public static string MessageProjectCantBeRejectedAcceptedAnymore {
-            get {
-                return ResourceManager.GetString("MessageProjectCantBeRejectedAcceptedAnymore", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Sie sind nicht dazu authorisiert das Projekt zu schließen. ähnelt.
-        /// </summary>
-        public static string MessageProjectCloseNotAuthorized {
-            get {
-                return ResourceManager.GetString("MessageProjectCloseNotAuthorized", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Sie sind nicht authorisiert die Gremiumsabstimmung für dieses Projekt zu beenden. ähnelt.
-        /// </summary>
-        public static string MessageProjectCommitteeCloseNotAuthorized {
-            get {
-                return ResourceManager.GetString("MessageProjectCommitteeCloseNotAuthorized", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Sie sind nicht authorisiert, ein Votum für diese Abstimmung abzugeben. ähnelt.
-        /// </summary>
-        public static string MessageProjectCommitteeCreateVoteNotAuthorized {
-            get {
-                return ResourceManager.GetString("MessageProjectCommitteeCreateVoteNotAuthorized", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Sie sind nicht authorisiert die Gremiumsabstimmung für dieses Projekt zu öffnen. ähnelt.
         /// </summary>
         public static string MessageProjectCommitteeOpenNotAuthorized {
             get {
                 return ResourceManager.GetString("MessageProjectCommitteeOpenNotAuthorized", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Sie sind nicht authorisiert die Gremiumsabstimmung für dieses Projekt zu sehen. ähnelt.
-        /// </summary>
-        public static string MessageProjectCommitteeViewNotAuthorized {
-            get {
-                return ResourceManager.GetString("MessageProjectCommitteeViewNotAuthorized", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Sie sind nicht authorisiert die Projektanfrage fertigzustellen. ähnelt.
-        /// </summary>
-        public static string MessageProjectCompleteNotAuthorized {
-            get {
-                return ResourceManager.GetString("MessageProjectCompleteNotAuthorized", resourceCulture);
             }
         }
         
@@ -3121,29 +2239,11 @@ namespace PAP.Resources {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Sie sind nicht der Anfragende für dieses Projekt. ähnelt.
-        /// </summary>
-        public static string MessageProjectNoRequester {
-            get {
-                return ResourceManager.GetString("MessageProjectNoRequester", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Dieses Projekt ist Ihnen nicht als Koordinator zugewiesen. ähnelt.
         /// </summary>
         public static string MessageProjectNotAssignedCoordinator {
             get {
                 return ResourceManager.GetString("MessageProjectNotAssignedCoordinator", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Das Projekt wurde nicht bearbeitet. ähnelt.
-        /// </summary>
-        public static string MessageProjectNotEdited {
-            get {
-                return ResourceManager.GetString("MessageProjectNotEdited", resourceCulture);
             }
         }
         
@@ -3166,29 +2266,11 @@ namespace PAP.Resources {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Sie sind nicht authorisiert das Projekt abzulehnen. ähnelt.
-        /// </summary>
-        public static string MessageProjectRejectNotAuthorized {
-            get {
-                return ResourceManager.GetString("MessageProjectRejectNotAuthorized", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Das Projekt muss im Status &quot;{0}&quot; sein. ähnelt.
         /// </summary>
         public static string MessageProjectStatus {
             get {
                 return ResourceManager.GetString("MessageProjectStatus", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Empfänger nicht gefunden. ähnelt.
-        /// </summary>
-        public static string MessageReceiverNotFound {
-            get {
-                return ResourceManager.GetString("MessageReceiverNotFound", resourceCulture);
             }
         }
         
@@ -3202,15 +2284,6 @@ namespace PAP.Resources {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Nachricht, auf die sie antworten wollen, nicht gefunden ähnelt.
-        /// </summary>
-        public static string MessageReplyMessageNotFound {
-            get {
-                return ResourceManager.GetString("MessageReplyMessageNotFound", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Die Rollen wurden erfolgreich zugewiesen. ähnelt.
         /// </summary>
         public static string MessageRolesAssigned {
@@ -3220,47 +2293,11 @@ namespace PAP.Resources {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Nachrichten ähnelt.
-        /// </summary>
-        public static string Messages {
-            get {
-                return ResourceManager.GetString("Messages", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Vorgesetzter nicht gefunden. ähnelt.
-        /// </summary>
-        public static string MessageSuperiorNotFound {
-            get {
-                return ResourceManager.GetString("MessageSuperiorNotFound", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Dieser Vorgesetzte ist nicht Ihnen zugeordnet. ähnelt.
-        /// </summary>
-        public static string MessageSuperiorNotSubordinate {
-            get {
-                return ResourceManager.GetString("MessageSuperiorNotSubordinate", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Der Benutzer wurde erfolgreich freischaltet. ähnelt.
         /// </summary>
         public static string MessageUserApproved {
             get {
                 return ResourceManager.GetString("MessageUserApproved", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Sie sind nicht dem zum anzeigen des Projektes notwendigen Mandanten zugewiesen. ähnelt.
-        /// </summary>
-        public static string MessageUserHasNotTenant {
-            get {
-                return ResourceManager.GetString("MessageUserHasNotTenant", resourceCulture);
             }
         }
         
@@ -3315,15 +2352,6 @@ namespace PAP.Resources {
         public static string ModalStatusQuestion {
             get {
                 return ResourceManager.GetString("ModalStatusQuestion", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Mehr Projekt-Informationen ähnelt.
-        /// </summary>
-        public static string MoreProjectInfos {
-            get {
-                return ResourceManager.GetString("MoreProjectInfos", resourceCulture);
             }
         }
         
@@ -3418,24 +2446,6 @@ namespace PAP.Resources {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Das neue Kennwort stimmt nicht mit dem Bestätigungskennwort überein. ähnelt.
-        /// </summary>
-        public static string NewPasswordCompare {
-            get {
-                return ResourceManager.GetString("NewPasswordCompare", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Neue Anfrage ähnelt.
-        /// </summary>
-        public static string NewRequest {
-            get {
-                return ResourceManager.GetString("NewRequest", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Sie haben eine neue Aufgabe erhalten. ähnelt.
         /// </summary>
         public static string NewTaskReceived {
@@ -3472,29 +2482,11 @@ namespace PAP.Resources {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Noch kein Mitglied? ähnelt.
-        /// </summary>
-        public static string NoAccount {
-            get {
-                return ResourceManager.GetString("NoAccount", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Es wurden keine Änderungen vorgenommen ähnelt.
         /// </summary>
         public static string NoChanges {
             get {
                 return ResourceManager.GetString("NoChanges", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Kein Kommentar ähnelt.
-        /// </summary>
-        public static string NoComment {
-            get {
-                return ResourceManager.GetString("NoComment", resourceCulture);
             }
         }
         
@@ -3508,38 +2500,11 @@ namespace PAP.Resources {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Keine Gremiumabstimmungen entsprechen der Anfrage. ähnelt.
-        /// </summary>
-        public static string NoCommittees {
-            get {
-                return ResourceManager.GetString("NoCommittees", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Noch keine Emails hochgeladen. ähnelt.
-        /// </summary>
-        public static string NoEmailsUploaded {
-            get {
-                return ResourceManager.GetString("NoEmailsUploaded", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die [Keine Datei hochgeladen] ähnelt.
         /// </summary>
         public static string NoFile {
             get {
                 return ResourceManager.GetString("NoFile", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Noch keine Nachrichten hochgeladen ähnelt.
-        /// </summary>
-        public static string NoMessagesUploaded {
-            get {
-                return ResourceManager.GetString("NoMessagesUploaded", resourceCulture);
             }
         }
         
@@ -3553,56 +2518,11 @@ namespace PAP.Resources {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Sie haben keine privaten Nachrichten. ähnelt.
-        /// </summary>
-        public static string NoPrivateMessages {
-            get {
-                return ResourceManager.GetString("NoPrivateMessages", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Keine Projekte entsprechen der Anfrage. ähnelt.
-        /// </summary>
-        public static string NoProjects {
-            get {
-                return ResourceManager.GetString("NoProjects", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die [Kein Betreff] ähnelt.
-        /// </summary>
-        public static string NoSubject {
-            get {
-                return ResourceManager.GetString("NoSubject", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Keine Vorgesetzten ähnelt.
-        /// </summary>
-        public static string NoSuperiors {
-            get {
-                return ResourceManager.GetString("NoSuperiors", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Nicht zutreffend ähnelt.
         /// </summary>
         public static string NotApplicable {
             get {
                 return ResourceManager.GetString("NotApplicable", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Anmerkung ähnelt.
-        /// </summary>
-        public static string Note {
-            get {
-                return ResourceManager.GetString("Note", resourceCulture);
             }
         }
         
@@ -3616,29 +2536,11 @@ namespace PAP.Resources {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die [Nicht Gelesen] ähnelt.
-        /// </summary>
-        public static string NotRead {
-            get {
-                return ResourceManager.GetString("NotRead", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Keine Abstimmungen vorhanden ähnelt.
         /// </summary>
         public static string NoVotesAvailable {
             get {
                 return ResourceManager.GetString("NoVotesAvailable", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Hausnummer ähnelt.
-        /// </summary>
-        public static string Number {
-            get {
-                return ResourceManager.GetString("Number", resourceCulture);
             }
         }
         
@@ -3675,15 +2577,6 @@ namespace PAP.Resources {
         public static string OneofTwoChoose {
             get {
                 return ResourceManager.GetString("OneofTwoChoose", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Offen ähnelt.
-        /// </summary>
-        public static string Open {
-            get {
-                return ResourceManager.GetString("Open", resourceCulture);
             }
         }
         
@@ -3729,15 +2622,6 @@ namespace PAP.Resources {
         public static string Other {
             get {
                 return ResourceManager.GetString("Other", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Gesendet ähnelt.
-        /// </summary>
-        public static string Outbox {
-            get {
-                return ResourceManager.GetString("Outbox", resourceCulture);
             }
         }
         
@@ -3913,38 +2797,11 @@ namespace PAP.Resources {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Vorherige Nachricht ähnelt.
-        /// </summary>
-        public static string ParentMessage {
-            get {
-                return ResourceManager.GetString("ParentMessage", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Art der Beteiligung ähnelt.
-        /// </summary>
-        public static string participation {
-            get {
-                return ResourceManager.GetString("participation", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Passwort ähnelt.
         /// </summary>
         public static string Password {
             get {
                 return ResourceManager.GetString("Password", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Passwortantwort ähnelt.
-        /// </summary>
-        public static string PasswordAnswer {
-            get {
-                return ResourceManager.GetString("PasswordAnswer", resourceCulture);
             }
         }
         
@@ -3958,29 +2815,11 @@ namespace PAP.Resources {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Das Kennwort stimmt nicht mit dem Bestätigungskennwort überein. ähnelt.
-        /// </summary>
-        public static string PasswordCompare {
-            get {
-                return ResourceManager.GetString("PasswordCompare", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Das {0} muss mindestens {2} Zeichen lang sein. ähnelt.
         /// </summary>
         public static string PasswordLength {
             get {
                 return ResourceManager.GetString("PasswordLength", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Passwortfrage ähnelt.
-        /// </summary>
-        public static string PasswordQuestion {
-            get {
-                return ResourceManager.GetString("PasswordQuestion", resourceCulture);
             }
         }
         
@@ -4008,24 +2847,6 @@ namespace PAP.Resources {
         public static string PasswordResetConfirmationText {
             get {
                 return ResourceManager.GetString("PasswordResetConfirmationText", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Patienteneinwilligung ähnelt.
-        /// </summary>
-        public static string PatientConsent {
-            get {
-                return ResourceManager.GetString("PatientConsent", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Patienteneinwilligungs-Datei ähnelt.
-        /// </summary>
-        public static string PatientConsentFile {
-            get {
-                return ResourceManager.GetString("PatientConsentFile", resourceCulture);
             }
         }
         
@@ -4435,24 +3256,6 @@ namespace PAP.Resources {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Services auswählen... ähnelt.
-        /// </summary>
-        public static string PlaceHolderServices {
-            get {
-                return ResourceManager.GetString("PlaceHolderServices", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Bitte melden Sie sich an ähnelt.
-        /// </summary>
-        public static string PleaseLogInMessage {
-            get {
-                return ResourceManager.GetString("PleaseLogInMessage", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Position ähnelt.
         /// </summary>
         public static string Position {
@@ -4471,29 +3274,11 @@ namespace PAP.Resources {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Mögliche Aktionen als Koordinator ähnelt.
-        /// </summary>
-        public static string PossibleActionsAsCoordinator {
-            get {
-                return ResourceManager.GetString("PossibleActionsAsCoordinator", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Sie scheinen keinen Organisations-Zugang zu haben. ähnelt.
         /// </summary>
         public static string possiblynoadaccount {
             get {
                 return ResourceManager.GetString("possiblynoadaccount", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Postleitzahl ähnelt.
-        /// </summary>
-        public static string PostalCode {
-            get {
-                return ResourceManager.GetString("PostalCode", resourceCulture);
             }
         }
         
@@ -4512,24 +3297,6 @@ namespace PAP.Resources {
         public static string Print {
             get {
                 return ResourceManager.GetString("Print", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Private Nachrichten ähnelt.
-        /// </summary>
-        public static string PrivateMessages {
-            get {
-                return ResourceManager.GetString("PrivateMessages", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Profil ähnelt.
-        /// </summary>
-        public static string Profile {
-            get {
-                return ResourceManager.GetString("Profile", resourceCulture);
             }
         }
         
@@ -4561,15 +3328,6 @@ namespace PAP.Resources {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Projektdetails ähnelt.
-        /// </summary>
-        public static string ProjectDetails {
-            get {
-                return ResourceManager.GetString("ProjectDetails", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Projektanfrage bearbeiten ähnelt.
         /// </summary>
         public static string ProjectEdit {
@@ -4593,15 +3351,6 @@ namespace PAP.Resources {
         public static string ProjectKindOther {
             get {
                 return ResourceManager.GetString("ProjectKindOther", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Projektmanagement ähnelt.
-        /// </summary>
-        public static string ProjectManagement {
-            get {
-                return ResourceManager.GetString("ProjectManagement", resourceCulture);
             }
         }
         
@@ -4642,29 +3391,11 @@ namespace PAP.Resources {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Projektanfragen ähnelt.
-        /// </summary>
-        public static string ProjectRequests {
-            get {
-                return ResourceManager.GetString("ProjectRequests", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Projekte ähnelt.
         /// </summary>
         public static string Projects {
             get {
                 return ResourceManager.GetString("Projects", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Zeige Projekte {0} bis {1} von {2} ähnelt.
-        /// </summary>
-        public static string ProjectSliceAndTotalFormat {
-            get {
-                return ResourceManager.GetString("ProjectSliceAndTotalFormat", resourceCulture);
             }
         }
         
@@ -4732,15 +3463,6 @@ namespace PAP.Resources {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Anfragestellung ähnelt.
-        /// </summary>
-        public static string ProjectStatus_Requested {
-            get {
-                return ResourceManager.GetString("ProjectStatus_Requested", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Befragt ähnelt.
         /// </summary>
         public static string ProjectStatus_Surveyed {
@@ -4795,51 +3517,6 @@ namespace PAP.Resources {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Anzahl ähnelt.
-        /// </summary>
-        public static string Quantity {
-            get {
-                return ResourceManager.GetString("Quantity", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Anzahl Typ ähnelt.
-        /// </summary>
-        public static string QuantityType {
-            get {
-                return ResourceManager.GetString("QuantityType", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Sind Sie sicher, dass die die Datei &quot;{0}&quot; löschen wollen? ähnelt.
-        /// </summary>
-        public static string QuestionDeleteFile {
-            get {
-                return ResourceManager.GetString("QuestionDeleteFile", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Sind Sie sicher, dass den Vorgesetzten &quot;{0}&quot; löschen wollen? ähnelt.
-        /// </summary>
-        public static string QuestionDeleteSuperior {
-            get {
-                return ResourceManager.GetString("QuestionDeleteSuperior", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Gelesen ähnelt.
-        /// </summary>
-        public static string Read {
-            get {
-                return ResourceManager.GetString("Read", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die weniger lesen ähnelt.
         /// </summary>
         public static string ReadLess {
@@ -4854,15 +3531,6 @@ namespace PAP.Resources {
         public static string ReadMore {
             get {
                 return ResourceManager.GetString("ReadMore", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Empfänger ähnelt.
-        /// </summary>
-        public static string Receiver {
-            get {
-                return ResourceManager.GetString("Receiver", resourceCulture);
             }
         }
         
@@ -4885,15 +3553,6 @@ namespace PAP.Resources {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Registrieren Sie sich hier ähnelt.
-        /// </summary>
-        public static string RegisterHere {
-            get {
-                return ResourceManager.GetString("RegisterHere", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Status der Registrierung ähnelt.
         /// </summary>
         public static string RegisterStatus {
@@ -4908,15 +3567,6 @@ namespace PAP.Resources {
         public static string Registration {
             get {
                 return ResourceManager.GetString("Registration", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Ihre Identität wird geprüft. ähnelt.
-        /// </summary>
-        public static string RegistrationReview {
-            get {
-                return ResourceManager.GetString("RegistrationReview", resourceCulture);
             }
         }
         
@@ -4939,47 +3589,11 @@ namespace PAP.Resources {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Abgelehnt ähnelt.
-        /// </summary>
-        public static string Rejected {
-            get {
-                return ResourceManager.GetString("Rejected", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die abgelehnt ähnelt.
-        /// </summary>
-        public static string RejectedTag {
-            get {
-                return ResourceManager.GetString("RejectedTag", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Ablehnung ähnelt.
-        /// </summary>
-        public static string Rejection {
-            get {
-                return ResourceManager.GetString("Rejection", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Ablehnungs-Kommentar ähnelt.
         /// </summary>
         public static string RejectionComment {
             get {
                 return ResourceManager.GetString("RejectionComment", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Projektanfrage ablehnen ähnelt.
-        /// </summary>
-        public static string RejectProject {
-            get {
-                return ResourceManager.GetString("RejectProject", resourceCulture);
             }
         }
         
@@ -5002,15 +3616,6 @@ namespace PAP.Resources {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Mehrfachauswahl möglich ähnelt.
-        /// </summary>
-        public static string ReminderMultipleSelect {
-            get {
-                return ResourceManager.GetString("ReminderMultipleSelect", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Entfernen ähnelt.
         /// </summary>
         public static string Remove {
@@ -5025,51 +3630,6 @@ namespace PAP.Resources {
         public static string Reopen {
             get {
                 return ResourceManager.GetString("Reopen", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Projektanfrage Neueröffnen ähnelt.
-        /// </summary>
-        public static string ReopenProject {
-            get {
-                return ResourceManager.GetString("ReopenProject", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Ersetzen ähnelt.
-        /// </summary>
-        public static string Replace {
-            get {
-                return ResourceManager.GetString("Replace", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Antworten ähnelt.
-        /// </summary>
-        public static string Reply {
-            get {
-                return ResourceManager.GetString("Reply", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Report ähnelt.
-        /// </summary>
-        public static string Report {
-            get {
-                return ResourceManager.GetString("Report", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Reporte ähnelt.
-        /// </summary>
-        public static string Reports {
-            get {
-                return ResourceManager.GetString("Reports", resourceCulture);
             }
         }
         
@@ -5110,24 +3670,6 @@ namespace PAP.Resources {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Bemerkung des Anfragenden ähnelt.
-        /// </summary>
-        public static string RequesterComment {
-            get {
-                return ResourceManager.GetString("RequesterComment", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Anfragenanzahl ähnelt.
-        /// </summary>
-        public static string RequesterCount {
-            get {
-                return ResourceManager.GetString("RequesterCount", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Ich bin der interne Verantwortliche ähnelt.
         /// </summary>
         public static string RequesterIsInternalPI {
@@ -5146,29 +3688,11 @@ namespace PAP.Resources {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Anfragende ähnelt.
-        /// </summary>
-        public static string Requesters {
-            get {
-                return ResourceManager.GetString("Requesters", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Ihre Anfrage wurde abgelehnt ähnelt.
         /// </summary>
         public static string requestRejected {
             get {
                 return ResourceManager.GetString("requestRejected", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Anfragen ähnelt.
-        /// </summary>
-        public static string Requests {
-            get {
-                return ResourceManager.GetString("Requests", resourceCulture);
             }
         }
         
@@ -5232,15 +3756,6 @@ namespace PAP.Resources {
         public static string RetryRedCapTransfer {
             get {
                 return ResourceManager.GetString("RetryRedCapTransfer", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Angefragt ähnelt.
-        /// </summary>
-        public static string Review {
-            get {
-                return ResourceManager.GetString("Review", resourceCulture);
             }
         }
         
@@ -5425,33 +3940,6 @@ namespace PAP.Resources {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Wähle den Koordinator ähnelt.
-        /// </summary>
-        public static string SelectCoordinator {
-            get {
-                return ResourceManager.GetString("SelectCoordinator", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Wähle den Koordinator ähnelt.
-        /// </summary>
-        public static string SelectCoordinator1 {
-            get {
-                return ResourceManager.GetString("SelectCoordinator1", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Wähle die Koordinatoren aus. ähnelt.
-        /// </summary>
-        public static string SelectCoordinators {
-            get {
-                return ResourceManager.GetString("SelectCoordinators", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Ausgewählt ähnelt.
         /// </summary>
         public static string Selected {
@@ -5475,15 +3963,6 @@ namespace PAP.Resources {
         public static string SelectVote {
             get {
                 return ResourceManager.GetString("SelectVote", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Wählen Sie die Germiumsmitglieder aus. ähnelt.
-        /// </summary>
-        public static string SelectVoters {
-            get {
-                return ResourceManager.GetString("SelectVoters", resourceCulture);
             }
         }
         
@@ -5520,33 +3999,6 @@ namespace PAP.Resources {
         public static string SendReminder {
             get {
                 return ResourceManager.GetString("SendReminder", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Dienstleistung ähnelt.
-        /// </summary>
-        public static string Service {
-            get {
-                return ResourceManager.GetString("Service", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Dienstleistungen ähnelt.
-        /// </summary>
-        public static string Services {
-            get {
-                return ResourceManager.GetString("Services", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Einstellungen ähnelt.
-        /// </summary>
-        public static string Settings {
-            get {
-                return ResourceManager.GetString("Settings", resourceCulture);
             }
         }
         
@@ -5605,15 +4057,6 @@ namespace PAP.Resources {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Spezifikation ähnelt.
-        /// </summary>
-        public static string Specification {
-            get {
-                return ResourceManager.GetString("Specification", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Daten- und Probenanfrage starten ähnelt.
         /// </summary>
         public static string startBiobankDIZRequest {
@@ -5668,24 +4111,6 @@ namespace PAP.Resources {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Bundesland ähnelt.
-        /// </summary>
-        public static string State {
-            get {
-                return ResourceManager.GetString("State", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Statistik ähnelt.
-        /// </summary>
-        public static string Statistics {
-            get {
-                return ResourceManager.GetString("Statistics", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Status ähnelt.
         /// </summary>
         public static string Status {
@@ -5722,15 +4147,6 @@ namespace PAP.Resources {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Die Statuswechsel ist ungültig ähnelt.
-        /// </summary>
-        public static string StatusChangeInvalid {
-            get {
-                return ResourceManager.GetString("StatusChangeInvalid", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Der gewünschte Statuswechsel ist im aktuellen Status „{0}“ nicht erlaubt. Bitte prüfen Sie Ihre Berechtigungen und die Voraussetzungen für diese Aktion. ähnelt.
         /// </summary>
         public static string StatusChangeNotAllowed {
@@ -5740,29 +4156,11 @@ namespace PAP.Resources {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Straße ähnelt.
-        /// </summary>
-        public static string Street {
-            get {
-                return ResourceManager.GetString("Street", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Studiencode (z.B. EPa-Nr., wenn vorhanden) ähnelt.
         /// </summary>
         public static string StudyCode {
             get {
                 return ResourceManager.GetString("StudyCode", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Betreff ähnelt.
-        /// </summary>
-        public static string Subject {
-            get {
-                return ResourceManager.GetString("Subject", resourceCulture);
             }
         }
         
@@ -5857,15 +4255,6 @@ namespace PAP.Resources {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Der Status wurde erfolgreich geändert. ähnelt.
-        /// </summary>
-        public static string SuccessStatusChanged {
-            get {
-                return ResourceManager.GetString("SuccessStatusChanged", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Der Benutzer wurde erfolgreich angelegt. ähnelt.
         /// </summary>
         public static string SuccessUserCreated {
@@ -5884,38 +4273,11 @@ namespace PAP.Resources {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Verantwortlichen Wissenschaftler anlegen ähnelt.
-        /// </summary>
-        public static string SuperiorCreate {
-            get {
-                return ResourceManager.GetString("SuperiorCreate", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Verantwortlichen Wissenschaftler bearbeiten ähnelt.
-        /// </summary>
-        public static string SuperiorEdit {
-            get {
-                return ResourceManager.GetString("SuperiorEdit", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die E-Mail verantwortlicher Wissenschaftler ähnelt.
         /// </summary>
         public static string SuperiorEmail {
             get {
                 return ResourceManager.GetString("SuperiorEmail", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Vorgesetzte ähnelt.
-        /// </summary>
-        public static string Superiors {
-            get {
-                return ResourceManager.GetString("Superiors", resourceCulture);
             }
         }
         
@@ -5952,15 +4314,6 @@ namespace PAP.Resources {
         public static string TelephoneChanged {
             get {
                 return ResourceManager.GetString("TelephoneChanged", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Telefonnummer ähnelt.
-        /// </summary>
-        public static string TelNumber {
-            get {
-                return ResourceManager.GetString("TelNumber", resourceCulture);
             }
         }
         
@@ -6163,42 +4516,6 @@ namespace PAP.Resources {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Hochgeladene Datei ähnelt.
-        /// </summary>
-        public static string UploadedFileName {
-            get {
-                return ResourceManager.GetString("UploadedFileName", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Emails hochladen ähnelt.
-        /// </summary>
-        public static string UploadEmails {
-            get {
-                return ResourceManager.GetString("UploadEmails", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Nur PDF und Word Dokumente erlaubt. ähnelt.
-        /// </summary>
-        public static string UploadError {
-            get {
-                return ResourceManager.GetString("UploadError", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Nachrichten hochladen ähnelt.
-        /// </summary>
-        public static string UploadMessages {
-            get {
-                return ResourceManager.GetString("UploadMessages", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Probenliste hochladen ähnelt.
         /// </summary>
         public static string UploadSampleFile {
@@ -6298,15 +4615,6 @@ namespace PAP.Resources {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die prüfen ähnelt.
-        /// </summary>
-        public static string Verify {
-            get {
-                return ResourceManager.GetString("Verify", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Authenticator-Code überprüfen ähnelt.
         /// </summary>
         public static string VerifyAuthenticatorCode {
@@ -6339,15 +4647,6 @@ namespace PAP.Resources {
         public static string Vote {
             get {
                 return ResourceManager.GetString("Vote", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Abgestimmt ähnelt.
-        /// </summary>
-        public static string Voted {
-            get {
-                return ResourceManager.GetString("Voted", resourceCulture);
             }
         }
         
@@ -6406,15 +4705,6 @@ namespace PAP.Resources {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Abstimmungen ähnelt.
-        /// </summary>
-        public static string Votings {
-            get {
-                return ResourceManager.GetString("Votings", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Warnung ähnelt.
         /// </summary>
         public static string Warning {
@@ -6456,33 +4746,6 @@ namespace PAP.Resources {
         public static string WarningUserNotCreated {
             get {
                 return ResourceManager.GetString("WarningUserNotCreated", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Willkommen auf dem Projektanfrageportal 2.0 ähnelt.
-        /// </summary>
-        public static string WelcomeMessage {
-            get {
-                return ResourceManager.GetString("WelcomeMessage", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Mit Auflagen ähnelt.
-        /// </summary>
-        public static string WithConditions {
-            get {
-                return ResourceManager.GetString("WithConditions", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Unter Vorbehalt ähnelt.
-        /// </summary>
-        public static string WithReservations {
-            get {
-                return ResourceManager.GetString("WithReservations", resourceCulture);
             }
         }
         
@@ -6586,24 +4849,6 @@ namespace PAP.Resources {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Fügen Sie einen Kommentar für die Gremiumsmitglieder hinzu. ähnelt.
-        /// </summary>
-        public static string WriteCommitteeComment {
-            get {
-                return ResourceManager.GetString("WriteCommitteeComment", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Sie haben diese Aktion mehr als {x} Mal in den letzten {n} Sekunden durchgeführt. ähnelt.
-        /// </summary>
-        public static string XRequest_Message {
-            get {
-                return ResourceManager.GetString("XRequest_Message", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Ja ähnelt.
         /// </summary>
         public static string Yes {
@@ -6618,15 +4863,6 @@ namespace PAP.Resources {
         public static string YourAuthorisations {
             get {
                 return ResourceManager.GetString("YourAuthorisations", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Ihr Centrum ähnelt.
-        /// </summary>
-        public static string YourCentrum {
-            get {
-                return ResourceManager.GetString("YourCentrum", resourceCulture);
             }
         }
         

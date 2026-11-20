@@ -127,9 +127,6 @@
   <data name="RangeAttribute" xml:space="preserve">
     <value>Das Feld {0} muss zwischen {1} und {2} liegen.</value>
   </data>
-  <data name="RegexAttribute" xml:space="preserve">
-    <value>Das Feld {0} muss dem regulären Ausdruck '{1}' entsprechen.</value>
-  </data>
   <data name="RequiredAttribute" xml:space="preserve">
     <value>Das Feld {0} ist erforderlich.</value>
   </data>
@@ -144,12 +141,6 @@
   </data>
   <data name="FieldRequiredIfOtherFieldValue" xml:space="preserve">
     <value>Das Feld {0} ist erforderlich.</value>
-  </data>
-  <data name="EmailUsernameRequired" xml:space="preserve">
-    <value>Die E-Mail oder Benutzername ist ein Pflichtfeld</value>
-  </data>
-  <data name="InvalidUsernameOrPassword" xml:space="preserve">
-    <value>Falscher Benutzername oder Kennwort!</value>
   </data>
   <data name="ADUsernameRequired" xml:space="preserve">
     <value>Sie müssen einen Benutzernamen oder eine E-Mail Adresse eingeben.</value>

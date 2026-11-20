@@ -115,15 +115,6 @@ namespace PAP.Resources {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Die E-Mail oder Benutzername ist ein Pflichtfeld ähnelt.
-        /// </summary>
-        public static string EmailUsernameRequired {
-            get {
-                return ResourceManager.GetString("EmailUsernameRequired", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die {0} oder {1} müssen ausgefüllt werden. ähnelt.
         /// </summary>
         public static string FieldRequiredIfOtherField {
@@ -147,15 +138,6 @@ namespace PAP.Resources {
         public static string FileExtensionsAttribute {
             get {
                 return ResourceManager.GetString("FileExtensionsAttribute", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Falscher Benutzername oder Kennwort! ähnelt.
-        /// </summary>
-        public static string InvalidUsernameOrPassword {
-            get {
-                return ResourceManager.GetString("InvalidUsernameOrPassword", resourceCulture);
             }
         }
         
@@ -219,15 +201,6 @@ namespace PAP.Resources {
         public static string RangeAttribute {
             get {
                 return ResourceManager.GetString("RangeAttribute", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Das Feld {0} muss dem regulären Ausdruck &apos;{1}&apos; entsprechen. ähnelt.
-        /// </summary>
-        public static string RegexAttribute {
-            get {
-                return ResourceManager.GetString("RegexAttribute", resourceCulture);
             }
         }
         
