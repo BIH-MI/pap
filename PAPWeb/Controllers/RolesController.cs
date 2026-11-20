@@ -57,7 +57,9 @@ namespace PAP.Web.Controllers
                 return NotFound();
             }
 
-            return View(mapper.Map<ApplicationRole, RoleViewModel>(applicationRole));
+            var model = mapper.Map<ApplicationRole, RoleViewModel>(applicationRole);
+            model.StandardRoleMatch = StandardRolePermissions.FindClosest(model.RolePermissions ?? []);
+            return View(model);
         }
 
         // GET: Roles/Create

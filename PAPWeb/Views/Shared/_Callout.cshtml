@@ -10,8 +10,10 @@
 
 @model string
 @* info, warning, danger *@
-    <a class="text-decoration-none close-callout" href="#" aria-label="@Localizer["Close"]">
-        <i class="bi bi-question-circle"></i>
+    @* site.js switches between the info icon (closed) and the cross (open) via the class callout-open *@
+    <a class="text-decoration-none close-callout" href="#" role="button" aria-expanded="false" aria-label="@Localizer["PageInfoHeader"]">
+        <bi-icon name="info-square" />
+        <bi-icon name="x-circle-fill" />
     </a>
     <div class="bd-callout bd-callout-@ViewData["calloutType"] header-callout mb3" style="display: none;">
         <h5>@Localizer["PageInfoHeader"]</h5>

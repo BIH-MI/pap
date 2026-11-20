@@ -1,4 +1,4 @@
-﻿@* Licensed under the Apache License, Version 2.0 (the "License"); *@
+﻿﻿@* Licensed under the Apache License, Version 2.0 (the "License"); *@
 @* you may not use this file except in compliance with the License. *@
 @* You may obtain a copy of the License at *@
 @* http://www.apache.org/licenses/LICENSE-2.0 *@
@@ -15,95 +15,187 @@
 @{
     ViewData["Title"] = Localizer["UserManagement"];
     Layout = "~/Views/Shared/_Layout.cshtml";
+
+    var languages = new List<SelectListItem>
+    {
+        new(Localizer["LanguageGerman"].Value, "de", Model.Language == "de"),
+        new(Localizer["LanguageEnglish"].Value, "en", Model.Language == "en"),
+    };
 }
 
 <partial name="_HeadingBanner" model="@(Localizer["Users"] + " - " + Localizer["Edit"])">
 
-<div class="row">
-    <div class="col-md-4">
-        <form asp-action="Edit">
-            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
-            <div class="form-group form-switch">
-                <label class="form-check-label">
-                    <input class="form-check-input" role="switch" asp-for="IsApproved" /> <label asp-for="IsApproved"></label>
-                </label>
-            </div>
-            <div class="form-group">
-                <label asp-for="Language" class="control-label"></label>
-                    <select class="form-select form-select-sm" asp-for="Language" asp-items="@(new SelectList(new List<string>() { "de", "en"}, Model.Language))">
-                    </select>
+<form asp-action="Edit" id="editUserForm" class="pap-card" style="max-width: 1200px;">
+    <input type="hidden" asp-for="Id" />
 
-                @* <input asp-for="Language" class="form-control" /> *@
-                <span asp-validation-for="Language" class="text-danger"></span>
+    <div class="p-3 p-md-4">
+        <div class="d-flex flex-wrap align-items-center gap-3">
+            <span class="pap-icon-box" aria-hidden="true"><bi-icon name="person" /></span>
+            <div class="flex-grow-1" style="min-width: 0;">
+                <h2 class="pap-card-title">@Localizer["EditUser"]</h2>
+                <small class="text-muted text-break">@Model.FirstName @Model.LastName</small>
             </div>
-            <div class="form-group">
-                <label asp-for="AcademicTitle"></label>
-                <select class="form-select form-select-sm" asp-for="AcademicTitle" asp-items="Html.GetEnumSelectList<AcademicTitle>()">
-                </select>
-                <span asp-validation-for="AcademicTitle" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="FirstName" class="control-label"></label>
-                <input asp-for="FirstName" class="form-control" />
-                <span asp-validation-for="FirstName" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="LastName" class="control-label"></label>
-                <input asp-for="LastName" class="form-control" />
-                <span asp-validation-for="LastName" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="ADUserName" class="control-label"></label>
-                <p class="bg-light bg-gradient border text-uppercase form-control">@Model.ADUserName</p>
-            </div>
-            <input type="hidden" asp-for="Id" />
-            
-            <div class="form-group">
-                <label asp-for="Email" class="control-label"></label>
-                <input asp-for="Email" class="form-control" />
-                <span asp-validation-for="Email" class="text-danger"></span>
-            </div>
+            <partial name="_UserStatusBadge" model="(Model.LockoutPermanent, Model.LockoutEnd, Model.IsApproved)" />
+        </div>
 
-                <div class="form-group form-switch">
-                <label class="form-check-label">
-                        <input class="form-check-input" role="switch" asp-for="EmailConfirmed" /> @Html.DisplayNameFor(model => model.EmailConfirmed)
-                </label>
-            </div>
-                <div class="form-group form-switch">
-                <label class="form-check-label">
-                        <input class="form-check-input" role="switch" asp-for="TwoFactorEnabled" /> @Html.DisplayNameFor(model => model.TwoFactorEnabled)
-                </label>
-            </div>
-            <div class="form-group">
-                <label asp-for="LockoutEnd" class="control-label"></label>
-                <input asp-for="LockoutEnd" class="form-control" />
-                <span asp-validation-for="LockoutEnd" class="text-danger"></span>
-            </div>
-            <div class="form-group form-switch">
-                <label class="form-check-label">
-                    <input class="form-check-input" role="switch" asp-for="LockoutEnabled" /> @Html.DisplayNameFor(model => model.LockoutEnabled)
-                </label>
-            </div>
-            <div class="form-group">
-                <label asp-for="AccessFailedCount" class="control-label"></label>
-                <input asp-for="AccessFailedCount" class="form-control" />
-                <span asp-validation-for="AccessFailedCount" class="text-danger"></span>
-            </div>
-            <div class="form-group form-switch">
-                <label class="form-check-label">
-                    <input class="form-check-input" role="switch" asp-for="LockoutPermanent" /> @Html.DisplayNameFor(model => model.LockoutPermanent)
-                </label>
-            </div>
-            <div class="py-3">
-                <a class="btn btn-secondary" asp-action="Index">@Localizer["Back"]</a>
-                <input type="submit" value="@Localizer["Save"]" class="btn btn-primary" />
-            </div>
-        </form>
+        <hr class="my-4" />
+
+        <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+
+        <div class="row g-4">
+            @* personal details *@
+            <fieldset class="col-12 col-lg-6">
+                <legend class="pap-section-title d-flex align-items-center gap-2">
+                    <bi-icon name="person-vcard" />@Localizer["PersonalDetails"]
+                </legend>
+
+                <div class="mb-3">
+                    <label asp-for="AcademicTitle" class="form-label"></label>
+                    <select class="form-select" asp-for="AcademicTitle" asp-items="Html.GetEnumSelectList<AcademicTitle>()"></select>
+                    <span asp-validation-for="AcademicTitle" class="text-danger"></span>
+                </div>
+                <div class="row g-3 mb-3">
+                    <div class="col-12 col-sm-6">
+                        <label asp-for="FirstName" class="form-label"></label>
+                        <input asp-for="FirstName" class="form-control" />
+                        <span asp-validation-for="FirstName" class="text-danger"></span>
+                    </div>
+                    <div class="col-12 col-sm-6">
+                        <label asp-for="LastName" class="form-label"></label>
+                        <input asp-for="LastName" class="form-control" />
+                        <span asp-validation-for="LastName" class="text-danger"></span>
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="Email" class="form-label"></label>
+                    <input asp-for="Email" class="form-control" />
+                    <span asp-validation-for="Email" class="text-danger"></span>
+                </div>
+                <div class="mb-3">
+                    <label for="adUserName" class="form-label">@Html.DisplayNameFor(model => model.ADUserName)</label>
+                    <input id="adUserName" type="text" class="form-control bg-light text-uppercase" readonly
+                           value="@Model.ADUserName" placeholder="@Localizer["NotSet"]" />
+                </div>
+                <div class="mb-3">
+                    <label asp-for="Language" class="form-label"></label>
+                    <select class="form-select" asp-for="Language" asp-items="languages"></select>
+                    <span asp-validation-for="Language" class="text-danger"></span>
+                </div>
+            </fieldset>
+
+            @* account status and security *@
+            <fieldset class="col-12 col-lg-6">
+                <legend class="pap-section-title d-flex align-items-center gap-2">
+                    <bi-icon name="shield-lock" />@Localizer["AccountStatusAndSecurity"]
+                </legend>
+
+                <div class="pap-section-muted p-3">
+                    <div class="pap-setting d-flex justify-content-between align-items-center gap-3 py-2">
+                        <label class="form-check-label" for="IsApproved">
+                            <span class="pap-value d-block">@Html.DisplayNameFor(model => model.IsApproved)</span>
+                            <small class="text-muted">@Localizer["ApprovedHint"]</small>
+                        </label>
+                        <div class="form-check form-switch m-0">
+                            <input class="form-check-input" type="checkbox" role="switch" asp-for="IsApproved" />
+                        </div>
+                    </div>
+                    <div class="pap-setting d-flex justify-content-between align-items-center gap-3 py-2">
+                        <label class="form-check-label" for="EmailConfirmed">
+                            <span class="pap-value d-block">@Html.DisplayNameFor(model => model.EmailConfirmed)</span>
+                            <small class="text-muted">@Localizer["EmailConfirmedHint"]</small>
+                        </label>
+                        <div class="form-check form-switch m-0">
+                            <input class="form-check-input" type="checkbox" role="switch" asp-for="EmailConfirmed" />
+                        </div>
+                    </div>
+                    <div class="pap-setting d-flex justify-content-between align-items-center gap-3 py-2">
+                        <label class="form-check-label" for="TwoFactorEnabled">
+                            <span class="pap-value d-block">@Html.DisplayNameFor(model => model.TwoFactorEnabled)</span>
+                            <small class="text-muted">@Localizer["TwoFactorHint"]</small>
+                        </label>
+                        <div class="form-check form-switch m-0">
+                            <input class="form-check-input" type="checkbox" role="switch" asp-for="TwoFactorEnabled" />
+                        </div>
+                    </div>
+                    <div class="pap-setting d-flex justify-content-between align-items-center gap-3 py-2">
+                        <label class="form-check-label" for="LockoutEnabled">
+                            <span class="pap-value d-block">@Html.DisplayNameFor(model => model.LockoutEnabled)</span>
+                            <small class="text-muted">@Localizer["LockoutEnabledHint"]</small>
+                        </label>
+                        <div class="form-check form-switch m-0">
+                            <input class="form-check-input" type="checkbox" role="switch" asp-for="LockoutEnabled" />
+                        </div>
+                    </div>
+
+                    <div class="row g-3 pt-2">
+                        <div class="col-12 col-sm-7">
+                            <label asp-for="LockoutEnd" class="form-label"></label>
+                            <input asp-for="LockoutEnd" class="form-control" />
+                            <span asp-validation-for="LockoutEnd" class="text-danger"></span>
+                        </div>
+                        <div class="col-12 col-sm-5">
+                            <label asp-for="AccessFailedCount" class="form-label"></label>
+                            <input asp-for="AccessFailedCount" class="form-control" min="0" />
+                            <span asp-validation-for="AccessFailedCount" class="text-danger"></span>
+                        </div>
+                    </div>
+                </div>
+
+                @* permanent deactivation is set apart: it blocks the account completely *@
+                <div class="pap-danger-zone p-3 mt-3 d-flex justify-content-between align-items-center gap-3">
+                    <label class="form-check-label" for="LockoutPermanent">
+                        <span class="pap-value d-block text-danger">
+                            <bi-icon name="exclamation-octagon" class="me-1" />@Html.DisplayNameFor(model => model.LockoutPermanent)
+                        </span>
+                        <small class="text-muted">@Localizer["LockoutPermanentHint"]</small>
+                    </label>
+                    <div class="form-check form-switch m-0">
+                        <input class="form-check-input" type="checkbox" role="switch" asp-for="LockoutPermanent" />
+                    </div>
+                </div>
+            </fieldset>
+        </div>
     </div>
- </div>
+
+    <div class="pap-actionbar d-flex flex-wrap align-items-center gap-2 px-3 px-md-4 py-3">
+        <small id="changeState" class="text-muted me-auto" aria-live="polite">@Localizer["NoPendingChanges"]</small>
+        <a class="btn btn-secondary" asp-action="Index"><bi-icon name="arrow-left" class="me-1" />@Localizer["Back"]</a>
+        <button type="button" id="resetForm" class="btn btn-outline-secondary" disabled>
+            <bi-icon name="arrow-counterclockwise" class="me-1" />@Localizer["Reset"]
+        </button>
+        <button type="submit" class="btn btn-primary"><bi-icon name="save" class="me-1" />@Localizer["Save"]</button>
+    </div>
+</form>
 
 
 @section Scripts {
     @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
 
+    <script>
+        $(function () {
+            const $form = $('#editUserForm');
+            const $state = $('#changeState');
+            const $reset = $('#resetForm');
+            const texts = {
+                none: @Json.Serialize(Localizer["NoPendingChanges"].Value),
+                changed: @Json.Serialize(Localizer["UnsavedChanges"].Value)
+            };
+            const initial = $form.serialize();
+
+            function update() {
+                const changed = $form.serialize() !== initial;
+                $state.text(changed ? texts.changed : texts.none)
+                    .toggleClass('text-muted', !changed)
+                    .toggleClass('text-primary fw-semibold', changed);
+                $reset.prop('disabled', !changed);
+            }
+
+            $form.on('input change', update);
+            $reset.on('click', function () {
+                $form[0].reset();
+                $form.validate().resetForm();
+                update();
+            });
+        });
+    </script>
 }

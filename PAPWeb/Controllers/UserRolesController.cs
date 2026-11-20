@@ -67,6 +67,7 @@ namespace PAP.Web.Controllers
                 AvailableRoles = [.. (await roleManager.Roles.ToListAsync()).Select(r => new RoleOption() { RoleId = r.Id, RoleName = r.Name! })]
 
             };
+            model.AssignableRoleIds = [.. model.AvailableRoles.Select(r => r.RoleId)];
 
             if (!await _authService.IsSystemAdminAsync(User))
             {
@@ -87,7 +88,8 @@ namespace PAP.Web.Controllers
                         }
                     }
                 }
-                model.AvailableRoles = [.. model.AvailableRoles.Where(r => assignable.Contains(r.RoleId))];
+                // roles assigned but not assignable stay listed (locked) so that the POST keeps them
+                model.AssignableRoleIds = assignable;
             }
 
             return View(model);

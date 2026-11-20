@@ -26,5 +26,11 @@ namespace PAP.Web.Models.ViewModels.User
 
         [Display(Name = "Permissions", ResourceType = typeof(Resources.Resource))]
         public IEnumerable<string> RolePermissions { get; set; }
+
+        [Display(Name = "AssignmentLevel", ResourceType = typeof(Resources.Resource))]
+        public PAP.Domain.Models.Identity.RoleAssignmentLevel AssignmentLevel { get; set; }
+
+        /// <summary>Standard role closest to the permissions of the role; set by the controller.</summary>
+        public PAP.Web.Shared.Authorization.StandardRolePermissions.Match? StandardRoleMatch { get; set; }
     }
 }

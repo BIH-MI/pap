@@ -314,7 +314,7 @@ können nicht gelesen werden.</value>
     <value>Begründung</value>
   </data>
   <data name="informcommittee_header" xml:space="preserve">
-    <value>Charité - Umlaufverfahren für Anfrage in Revision</value>
+    <value>PAP - Umlaufverfahren für Anfrage in Revision</value>
   </data>
   <data name="informcommittee_message" xml:space="preserve">
     <value>es werden an dem Projekt {0} zur Zeit Korrekturen durchgeführt. Sobald ein Votum benötigt wird werden wir Sie per E-Mail informieren.</value>

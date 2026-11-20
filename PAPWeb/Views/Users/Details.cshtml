@@ -8,6 +8,7 @@
 @* either express or implied. See the License for the specific *@
 @* language governing permissions and limitations under the License. *@
 
+@using System.ComponentModel
 @using PAP.Web.Models.ViewModels.User;
 @using PAP.Web.Shared.Role
 @using PAP.Web.Shared.Tenant
@@ -19,6 +20,49 @@
 @{
     ViewData["Title"] = @Localizer["Details"];
     Layout = "~/Views/Shared/_Layout.cshtml";
+
+    var canEdit = await _authService.AuthorizePermissionAsync(User, PAPPermissions.Users.Edit);
+    var canApprove = !Model.IsApproved && (await _authService.AuthorizeAsync(User, PAPPermissions.Users.Approve)).Succeeded;
+
+    var initials = string.Concat(new[] { Model.FirstName, Model.LastName }
+        .Where(n => !string.IsNullOrWhiteSpace(n)).Select(n => char.ToUpperInvariant(n.Trim()[0])));
+    if (initials.Length == 0 && !string.IsNullOrEmpty(Model.Email))
+    {
+        initials = char.ToUpperInvariant(Model.Email[0]).ToString();
+    }
+    var titlePrefix = Model.AcademicTitle.GetAttributeOfType<DescriptionAttribute>()?.FirstOrDefault()?.Description;
+    var fullName = string.Join(" ", new[] { titlePrefix, Model.FirstName, Model.LastName }.Where(s => !string.IsNullOrWhiteSpace(s)));
+    var language = Model.Language switch
+    {
+        "de" => Localizer["LanguageGerman"].Value,
+        "en" => Localizer["LanguageEnglish"].Value,
+        _ => Model.Language
+    };
+    var isLocked = Model.LockoutEnd is { } end && end > DateTimeOffset.UtcNow;
+}
+
+@* yes/no indicator with icon and text, so the state does not depend on color only *@
+@functions {
+    private Microsoft.AspNetCore.Html.IHtmlContent Flag(bool value, string? yes = null, string? no = null)
+    {
+        var text = value ? (yes ?? Localizer["Yes"].Value) : (no ?? Localizer["No"].Value);
+        var icon = value
+            ? PAP.Web.Taghelpers.BootstrapIcons.Svg("check-circle-fill", "text-success me-1")
+            : PAP.Web.Taghelpers.BootstrapIcons.Svg("x-circle", "text-danger me-1");
+        return new Microsoft.AspNetCore.Html.HtmlString(
+            $"<span class=\"pap-value\">{icon}{System.Net.WebUtility.HtmlEncode(text)}</span>");
+    }
+
+    private Microsoft.AspNetCore.Html.IHtmlContent Timestamp(DateTimeOffset? value)
+    {
+        if (value is not { } v)
+        {
+            return new Microsoft.AspNetCore.Html.HtmlString("<span class=\"pap-value text-muted\">–</span>");
+        }
+        var local = v.ToLocalTime();
+        return new Microsoft.AspNetCore.Html.HtmlString(
+            $"<span class=\"pap-value d-block\">{local:dd.MM.yyyy}</span><small class=\"text-muted\">{local:HH:mm:ss}</small>");
+    }
 }
 
 @section Styles {
@@ -28,131 +72,155 @@
 <partial name="_HeadingBanner" model="@(Localizer["Details"] + " - " + @Model.UserName)">
     <partial name="_Callout" model="@(Localizer["PageInfoUserDetails"]?.ToString())" view-data='@(new ViewDataDictionary(ViewData) { { "calloutType", "info" } })' />
 
-    <div>
-        <ul class="list-group list-group-flush w-50">
-            <li class="list-group-item d-flex justify-content-between align-items-center">
-                <small>
-                    @Html.DisplayNameFor(model => model.ADUserName)
-                </small>
-                <small class="text-uppercase">@Model.ADUserName</small>
-            </li>
-            <li class="list-group-item d-flex justify-content-between align-items-center">
-                <small>
-                    @Html.DisplayNameFor(model => model.AcademicTitle)
-                </small>
-                <small>@Html.DisplayFor(m => m.AcademicTitle)</small>
-            </li>
-            <li class="list-group-item d-flex justify-content-between align-items-center">
-                <small>
-                    @Html.DisplayNameFor(model => model.FirstName)
-                </small>
-                <small>@Model.FirstName</small>
-            </li>
-            <li class="list-group-item d-flex justify-content-between align-items-center">
-                <small>
-                    @Html.DisplayNameFor(model => model.LastName)
-                </small>
-                <small>@Model.LastName</small>
-            </li>
-            <li class="list-group-item d-flex justify-content-between align-items-center">
-                <small>
-                    @Html.DisplayNameFor(model => model.Email)
-                </small>
-                <small>@Model.Email</small>
-            </li>
-            <li class="list-group-item d-flex justify-content-between align-items-center">
-                <small>
-                    @Html.DisplayNameFor(model => model.EmailConfirmed)
-                </small>
-                <small><partial name="_CheckmarkTag" for="@Model.EmailConfirmed"></small>
-            </li>
-            <li class="list-group-item d-flex justify-content-between align-items-center">
-                <small>
-                    @Html.DisplayNameFor(model => model.IsApproved)
-                </small>
-                @if (!Model.IsApproved && (await _authService.AuthorizeAsync(User, PAPPermissions.Users.Approve)).Succeeded)
-                {
-                    <button type="button" class="btn btn-success ms-3" data-bs-toggle="modal" data-bs-target="#approveuser">
-                        @Localizer["Approve"]
-                    </button>
-                }
-                else
-                {
-                    <small><partial name="_CheckmarkTag" for="@Model.IsApproved"></small>
-                }
-            </li>
-            <li class="list-group-item d-flex justify-content-between align-items-center">
-                <small>
-                    @Html.DisplayNameFor(model => model.LockoutPermanent)
-                </small>
-                <small><partial name="_CheckmarkTag" for="@Model.LockoutPermanent"></small>
-            </li>
+<div class="row g-4">
+    <div class="col-12 col-xl-7">
+        @* identity and account status *@
+        <section class="pap-card p-3 p-md-4 h-100" aria-labelledby="userIdentityTitle">
+            <div class="d-flex flex-wrap align-items-start gap-3">
+                <span class="pap-avatar" aria-hidden="true">@initials</span>
+                <div class="flex-grow-1" style="min-width: 0;">
+                    <h2 id="userIdentityTitle" class="pap-card-title text-break">@fullName</h2>
+                    <div class="text-break">@Model.Email</div>
+                    <small class="text-muted">
+                        @Html.DisplayNameFor(model => model.ADUserName):
+                        <span class="text-uppercase">@(string.IsNullOrWhiteSpace(Model.ADUserName) ? "–" : Model.ADUserName)</span>
+                    </small>
+                </div>
+                <div class="ms-auto">
+                    <partial name="_UserStatusBadge" model="(Model.LockoutPermanent, Model.LockoutEnd, Model.IsApproved)" />
+                </div>
+            </div>
 
-            @if (await _authService.AuthorizePermissionAsync(User, PAPPermissions.Users.Edit))
-            {
-                <li class="list-group-item d-flex justify-content-between align-items-center">
-                    <small>
-                        @Html.DisplayNameFor(model => model.DateCreated)</small>
-                    <small>@Html.DisplayFor(model => model.DateCreated)</small>
-                </li>
-                <li class="list-group-item d-flex justify-content-between align-items-center">
-                    <small>
-                        @Html.DisplayNameFor(model => model.UpdatedAt)
-                    </small>
-                    <small>@Html.DisplayFor(model => model.UpdatedAt)</small>
-                </li>
-                <li class="list-group-item d-flex justify-content-between align-items-center">
-                    <small>
-                        @Html.DisplayNameFor(model => model.LastActivityDate)
-                    </small>
-                    <small>@Html.DisplayFor(model => model.LastActivityDate)</small>
-                </li>
-                <li class="list-group-item d-flex justify-content-between align-items-center">
-                    <small>
-                        @Html.DisplayNameFor(model => model.LastLoginDate)
-                    </small>
-                    <small>@Html.DisplayFor(model => model.LastLoginDate)</small>
-                </li>
-                <li class="list-group-item d-flex justify-content-between align-items-center">
-                    <small>
-                        @Html.DisplayNameFor(model => model.IsActive)
-                    </small>
-                    <small><partial name="_CheckmarkTag" for="@Model.IsActive"></small>
-                </li>
-            
-                <li class="list-group-item d-flex justify-content-between align-items-center">
-                    <small>
-                        @Html.DisplayNameFor(model => model.Language)
-                    </small>
-                    <small>@Model.Language</small>
-                </li>
-            
-                <li class="list-group-item d-flex justify-content-between align-items-center">
-                    <small>
-                        @Html.DisplayNameFor(model => model.TwoFactorEnabled)
-                    </small>
-                    <small><partial name="_CheckmarkTag" for="@Model.TwoFactorEnabled"></small>
-                </li>
-                <li class="list-group-item d-flex justify-content-between align-items-center">
-                    <small>
-                        @Html.DisplayNameFor(model => model.LockoutEnabled)
-                    </small>
-                    <small><partial name="_CheckmarkTag" for="@Model.LockoutEnabled"></small>
-                </li>
-                <li class="list-group-item d-flex justify-content-between align-items-center">
-                    <small>
-                        @Html.DisplayNameFor(model => model.LockoutEnd)
-                    </small>
-                    <small>@Html.DisplayFor(model => model.LockoutEnd)</small>
-                </li>
-                <li class="list-group-item d-flex justify-content-between align-items-center">
-                    <small>
-                        @Html.DisplayNameFor(model => model.AccessFailedCount)
-                    </small>
-                    <small>@Model.AccessFailedCount</small>
-                </li>
-            }
-        </ul>
+            <hr class="my-4" />
+
+            <div class="row row-cols-2 row-cols-md-4 g-3">
+                <div class="col">
+                    <div class="pap-label">@Html.DisplayNameFor(model => model.IsApproved)</div>
+                    @if (canApprove)
+                    {
+                        <button type="button" class="btn btn-success btn-sm" data-bs-toggle="modal" data-bs-target="#approveuser">
+                            <bi-icon name="check2-circle" class="me-1" />@Localizer["Approve"]
+                        </button>
+                    }
+                    else
+                    {
+                        @Flag(Model.IsApproved)
+                    }
+                </div>
+                <div class="col">
+                    <div class="pap-label">@Html.DisplayNameFor(model => model.EmailConfirmed)</div>
+                    @Flag(Model.EmailConfirmed)
+                </div>
+                <div class="col">
+                    <div class="pap-label">@Html.DisplayNameFor(model => model.TwoFactorEnabled)</div>
+                    @Flag(Model.TwoFactorEnabled, Localizer["Active"].Value, Localizer["Inactive"].Value)
+                </div>
+                @if (canEdit)
+                {
+                    <div class="col">
+                        <div class="pap-label" title="@Localizer["UserOnlineHint"]">@Html.DisplayNameFor(model => model.IsActive)</div>
+                        @Flag(Model.IsActive)
+                    </div>
+                }
+            </div>
+
+            <hr class="my-4" />
+
+            <dl class="row row-cols-1 row-cols-sm-2 g-3 mb-0">
+                <div class="col">
+                    <dt class="pap-label fw-normal">@Html.DisplayNameFor(model => model.AcademicTitle)</dt>
+                    <dd class="pap-value mb-0">@Html.DisplayFor(m => m.AcademicTitle)</dd>
+                </div>
+                @if (canEdit)
+                {
+                    <div class="col">
+                        <dt class="pap-label fw-normal">@Html.DisplayNameFor(model => model.Language)</dt>
+                        <dd class="pap-value mb-0">@(string.IsNullOrWhiteSpace(language) ? "–" : language)</dd>
+                    </div>
+                }
+                <div class="col">
+                    <dt class="pap-label fw-normal">@Html.DisplayNameFor(model => model.LockoutPermanent)</dt>
+                    <dd class="mb-0">
+                        @if (Model.LockoutPermanent)
+                        {
+                            <span class="pap-value text-danger"><bi-icon name="slash-circle" class="me-1" />@Localizer["Yes"]</span>
+                        }
+                        else
+                        {
+                            <span class="pap-value">@Localizer["No"]</span>
+                        }
+                    </dd>
+                </div>
+            </dl>
+        </section>
+    </div>
+
+    @if (canEdit)
+    {
+        <div class="col-12 col-xl-5">
+            @* timestamps and lockout *@
+            <section class="pap-card p-3 p-md-4 h-100" aria-labelledby="userActivityTitle">
+                <h2 id="userActivityTitle" class="pap-section-title d-flex align-items-center gap-2">
+                    <bi-icon name="clock-history" />@Localizer["ActivityAndAccountHistory"]
+                </h2>
+                <dl class="row row-cols-2 g-3 mb-0">
+                    <div class="col">
+                        <dt class="pap-label fw-normal">@Html.DisplayNameFor(model => model.DateCreated)</dt>
+                        <dd class="mb-0">@Timestamp(Model.DateCreated)</dd>
+                    </div>
+                    <div class="col">
+                        <dt class="pap-label fw-normal">@Html.DisplayNameFor(model => model.UpdatedAt)</dt>
+                        <dd class="mb-0">@Timestamp(Model.UpdatedAt)</dd>
+                    </div>
+                    <div class="col">
+                        <dt class="pap-label fw-normal">@Html.DisplayNameFor(model => model.LastLoginDate)</dt>
+                        <dd class="mb-0">@Timestamp(Model.LastLoginDate)</dd>
+                    </div>
+                    <div class="col">
+                        <dt class="pap-label fw-normal">@Html.DisplayNameFor(model => model.LastActivityDate)</dt>
+                        <dd class="mb-0">@Timestamp(Model.LastActivityDate)</dd>
+                    </div>
+                </dl>
+
+                <hr class="my-4" />
+
+                <ul class="list-unstyled mb-0">
+                    <li class="d-flex justify-content-between align-items-center py-1">
+                        <span>@Html.DisplayNameFor(model => model.LockoutEnabled)</span>
+                        @Flag(Model.LockoutEnabled)
+                    </li>
+                    <li class="d-flex justify-content-between align-items-center py-1">
+                        <span>@Html.DisplayNameFor(model => model.AccessFailedCount)</span>
+                        @if (Model.AccessFailedCount > 0)
+                        {
+                            <span class="badge rounded-pill pap-badge-soft pap-badge-soft-warning fs-6">@Model.AccessFailedCount</span>
+                        }
+                        else
+                        {
+                            <span class="pap-value">0</span>
+                        }
+                    </li>
+                    <li class="d-flex justify-content-between align-items-center py-1 gap-2">
+                        <span>@Html.DisplayNameFor(model => model.LockoutEnd)</span>
+                        @if (Model.LockoutEnd is { } lockoutEnd)
+                        {
+                            <span class="pap-value text-end @(isLocked ? "text-danger" : "")">
+                                @if (isLocked)
+                                {
+                                    <bi-icon name="lock" class="me-1" />
+                                }
+                                @lockoutEnd.ToLocalTime().ToString("dd.MM.yyyy HH:mm:ss")
+                            </span>
+                        }
+                        else
+                        {
+                            <span class="pap-value">–</span>
+                        }
+                    </li>
+                </ul>
+            </section>
+        </div>
+    }
 </div>
 
     <div class="modal fade" id="approveuser" tabindex="-1" aria-labelledby="approveModalTitle" style="display: none;" aria-hidden="true">
@@ -217,13 +285,12 @@
         </div>
     </div>
 
-
-<div class="py-3">
-    <a class="btn btn-secondary" asp-action="Index">@Localizer["Back"]</a>
-        @if (await _authService.AuthorizePermissionAsync(User, PAPPermissions.Users.Edit))
-        {
-            <a class="btn btn-primary" asp-action="Edit" asp-route-id="@Model?.Id">@Localizer["Edit"]</a>
-        }
+<div class="d-flex flex-wrap gap-2 py-4">
+    <a class="btn btn-secondary" asp-action="Index"><bi-icon name="arrow-left" class="me-1" />@Localizer["Back"]</a>
+    @if (canEdit)
+    {
+        <a class="btn btn-primary" asp-action="Edit" asp-route-id="@Model?.Id"><bi-icon name="pencil" class="me-1" />@Localizer["Edit"]</a>
+    }
 </div>
 
 

@@ -1950,14 +1950,11 @@
   <data name="WorkerNotReachable" xml:space="preserve">
     <value>The worker is not reachable.</value>
   </data>
-  <data name="WorkerStatus" xml:space="preserve">
-    <value>Status</value>
-  </data>
   <data name="WorkerStatePaused" xml:space="preserve">
-    <value>paused</value>
+    <value>Worker is paused</value>
   </data>
   <data name="WorkerStateRunning" xml:space="preserve">
-    <value>running</value>
+    <value>Worker is running</value>
   </data>
   <data name="WorkerPause" xml:space="preserve">
     <value>Pause</value>
@@ -2315,5 +2312,152 @@
   </data>
   <data name="ImportedFileNotDeletable" xml:space="preserve">
     <value>From the FDPG import, cannot be deleted</value>
+  </data>
+  <data name="Inactive" xml:space="preserve">
+    <value>Inactive</value>
+  </data>
+  <data name="UserStatusPermanentlyDisabled" xml:space="preserve">
+    <value>Permanently disabled</value>
+  </data>
+  <data name="UserStatusLockedUntil" xml:space="preserve">
+    <value>Locked until {0}</value>
+  </data>
+  <data name="UserStatusNotApproved" xml:space="preserve">
+    <value>Not approved</value>
+  </data>
+  <data name="UserOnlineHint" xml:space="preserve">
+    <value>Active within the last 5 minutes</value>
+  </data>
+  <data name="PersonalDetails" xml:space="preserve">
+    <value>Personal details</value>
+  </data>
+  <data name="AccountStatusAndSecurity" xml:space="preserve">
+    <value>Account status &amp; security</value>
+  </data>
+  <data name="ActivityAndAccountHistory" xml:space="preserve">
+    <value>Activity &amp; account history</value>
+  </data>
+  <data name="EditUser" xml:space="preserve">
+    <value>Edit user</value>
+  </data>
+  <data name="NotSet" xml:space="preserve">
+    <value>Not set</value>
+  </data>
+  <data name="LanguageGerman" xml:space="preserve">
+    <value>German</value>
+  </data>
+  <data name="LanguageEnglish" xml:space="preserve">
+    <value>English</value>
+  </data>
+  <data name="ApprovedHint" xml:space="preserve">
+    <value>Access has been granted</value>
+  </data>
+  <data name="EmailConfirmedHint" xml:space="preserve">
+    <value>Email address is verified</value>
+  </data>
+  <data name="TwoFactorHint" xml:space="preserve">
+    <value>Additional sign-in protection</value>
+  </data>
+  <data name="LockoutEnabledHint" xml:space="preserve">
+    <value>Account can be locked after failed sign-ins</value>
+  </data>
+  <data name="LockoutPermanentHint" xml:space="preserve">
+    <value>Administrative deactivation of the account – the user can no longer sign in</value>
+  </data>
+  <data name="NoPendingChanges" xml:space="preserve">
+    <value>No changes</value>
+  </data>
+  <data name="UnsavedChanges" xml:space="preserve">
+    <value>Unsaved changes</value>
+  </data>
+  <data name="UnsavedChangesCount" xml:space="preserve">
+    <value>{0} unsaved change(s)</value>
+  </data>
+  <data name="RolesPerTenant" xml:space="preserve">
+    <value>Roles per tenant</value>
+  </data>
+  <data name="ActiveCount" xml:space="preserve">
+    <value>{0} active</value>
+  </data>
+  <data name="RoleNotAssignable" xml:space="preserve">
+    <value>You may not assign or remove this role</value>
+  </data>
+  <data name="NoTenantsForUser" xml:space="preserve">
+    <value>The user is not assigned to any tenant you may manage.</value>
+  </data>
+  <data name="TenantNeedsOneRole" xml:space="preserve">
+    <value>At least one role per tenant is required.</value>
+  </data>
+  <data name="PermissionSearch" xml:space="preserve">
+    <value>Search permission …</value>
+  </data>
+  <data name="Inactives" xml:space="preserve">
+    <value>Inactive</value>
+  </data>
+  <data name="Actives" xml:space="preserve">
+    <value>Active</value>
+  </data>
+  <data name="ToggleGroup" xml:space="preserve">
+    <value>Turn all permissions of the group on or off</value>
+  </data>
+  <data name="DisableGroupTitle" xml:space="preserve">
+    <value>Disable group</value>
+  </data>
+  <data name="DisableGroupText" xml:space="preserve">
+    <value>All permissions of the group “{0}” will be removed. The change takes effect when saved.</value>
+  </data>
+  <data name="Deactivate" xml:space="preserve">
+    <value>Deactivate</value>
+  </data>
+  <data name="NoPermissionsFound" xml:space="preserve">
+    <value>No permissions found.</value>
+  </data>
+  <data name="PermissionGroup_Committee" xml:space="preserve">
+    <value>Committees &amp; votes</value>
+  </data>
+  <data name="PermissionGroup_Users" xml:space="preserve">
+    <value>Users &amp; tenants</value>
+  </data>
+  <data name="PermissionGroup_Integration" xml:space="preserve">
+    <value>Interface</value>
+  </data>
+  <data name="PermissionGroup_Other" xml:space="preserve">
+    <value>Further permissions</value>
+  </data>
+  <data name="AssignedPermissions" xml:space="preserve">
+    <value>Assigned permissions</value>
+  </data>
+  <data name="PermissionsByCategory" xml:space="preserve">
+    <value>Permissions by category</value>
+  </data>
+  <data name="CategoriesCount" xml:space="preserve">
+    <value>{0} areas</value>
+  </data>
+  <data name="NoPermissionsAssigned" xml:space="preserve">
+    <value>No permissions are assigned to this role.</value>
+  </data>
+  <data name="StandardRoleExact" xml:space="preserve">
+    <value>Matches standard role {0}</value>
+  </data>
+  <data name="StandardRoleSimilar" xml:space="preserve">
+    <value>Similar to standard role {0}</value>
+  </data>
+  <data name="StandardRoleNone" xml:space="preserve">
+    <value>Custom role</value>
+  </data>
+  <data name="StandardRoleMissing" xml:space="preserve">
+    <value>Missing compared to the standard role</value>
+  </data>
+  <data name="StandardRoleExtra" xml:space="preserve">
+    <value>In addition to the standard role</value>
+  </data>
+  <data name="WorkerRunningText" xml:space="preserve">
+    <value>The worker is active and processing jobs.</value>
+  </data>
+  <data name="WorkerPausedText" xml:space="preserve">
+    <value>Processing is on hold.</value>
+  </data>
+  <data name="WorkerReload" xml:space="preserve">
+    <value>Reload status</value>
   </data>
 </root>

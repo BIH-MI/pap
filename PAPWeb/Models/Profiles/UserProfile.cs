@@ -86,7 +86,8 @@ namespace PAP.Web.Models.Profiles
             CreateMap<ApplicationRole, RoleViewModel>()
                 .ForMember(dest => dest.RolePermissions, opt => opt.MapFrom(src => src.RoleClaims
                 .Where(c => c.ClaimType!.Equals(PAPClaimTypes.Permission)).OrderBy(o => o.ClaimValue)
-                .Select(r => r.ClaimValue)));
+                .Select(r => r.ClaimValue)))
+                .ForMember(dest => dest.StandardRoleMatch, opt => opt.Ignore());
 
             CreateMap<ApplicationRole, EditRoleViewModel>().ReverseMap();
 
