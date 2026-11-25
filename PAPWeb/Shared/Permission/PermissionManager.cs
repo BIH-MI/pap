@@ -18,7 +18,6 @@ using PAP.Web.Shared.Common;
 
 namespace PAP.Web.Shared.Permission
 {
-    // poss. TODO: Caching permissions IMemoryCache
     public class PermissionManager(PermissionStore permissionStore) : ManagerBase<IdentityContext, PermissionStore>(permissionStore)
     {
         private readonly UpperInvariantLookupNormalizer _keyNormalizer = new();

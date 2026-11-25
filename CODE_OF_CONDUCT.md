@@ -49,7 +49,8 @@ when an individual is representing the project or its community.
 ## Enforcement
 
 Instances of abusive, harassing, or otherwise unacceptable behavior may be reported  
-by contacting the project maintainers through GitLab [Issues](https://git.bihealth.org/biobank/projectrequest_core/-/issues/new) or directly via email (see repository contact information).
+by contacting the project maintainers via e-mail at <projektanfrageportal@charite.de>.
+Reports that do not require confidentiality can also be raised as GitHub [Issues](https://github.com/BIH-MI/pap/issues).
 
 All complaints will be reviewed and investigated promptly and fairly.
 

@@ -21,7 +21,10 @@ The following versions of this project are currently supported with security upd
 ## Reporting a Vulnerability
 
 If you discover a security vulnerability, **please do not create a public issue**.  
-Instead, contact the maintainers privately via email or GitHub’s security advisory feature.
+Instead, report it privately through one of these channels:
+
+- **GitHub private vulnerability reporting:** [Report a vulnerability](https://github.com/BIH-MI/pap/security/advisories/new) (Security tab → *Report a vulnerability*)
+- **E-mail:** <projektanfrageportal@charite.de> (subject: "Security")
 
 ### Steps
 1. Send a short description of the issue and reproduction steps (if possible).  

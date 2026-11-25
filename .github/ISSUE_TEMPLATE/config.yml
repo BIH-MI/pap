@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security vulnerability
+    url: https://github.com/BIH-MI/pap/security/advisories/new
+    about: Please report security issues privately, not as a public issue.
+  - name: Documentation
+    url: https://github.com/BIH-MI/pap/blob/main/README.md
+    about: Installation guide, first steps and FAQ.
+  - name: Contact the PAP team
+    url: https://github.com/BIH-MI/pap#support
+    about: Questions about using PAP at your institution (e-mail projektanfrageportal@charite.de).

@@ -17,12 +17,12 @@ This document explains how to contribute and what standards we follow.
 ## 🧩 How to Contribute
 
 ### 1. Report Issues
-- Use the [issue templates](../../issues) on GitHub.  
+- Use the [issue templates](https://github.com/BIH-MI/pap/issues/new/choose) on GitHub.  
 - Describe the bug or feature request as clearly as possible.  
 - Include logs, screenshots, or code samples if relevant.  
 
 ### 2. Suggest Improvements
-- Open a **Discussion** or **Enhancement Issue** to propose new ideas.  
+- Open an [enhancement request](https://github.com/BIH-MI/pap/issues/new/choose) to propose new ideas.  
 - We'll discuss feasibility and potential implementation together.
 
 ### 3. Submit Code (Pull Requests)
@@ -78,7 +78,7 @@ under the same terms as this project (MIT License).
 
 ## 💬 Communication
 
-- Use [GitHub Discussions](../../discussions) for general questions.  
+- For general questions, open a [GitHub issue](https://github.com/BIH-MI/pap/issues) or write to <projektanfrageportal@charite.de>.  
 - For large changes, open an issue before starting implementation.  
 - Be respectful and constructive — we follow the [Code of Conduct](./CODE_OF_CONDUCT.md).
 

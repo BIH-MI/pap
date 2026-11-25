@@ -57,7 +57,8 @@ namespace PAPWorker.Test
             using var issued = request.Create(ca, from, to, serial);
 
             // with private key and exportable (Kestrel and HttpClientHandler need it)
-            return new X509Certificate2(issued.CopyWithPrivateKey(key).Export(X509ContentType.Pfx));
+            // Exportable is required on Windows, otherwise the tests cannot write the certificate to a .pfx file again
+            return new X509Certificate2(issued.CopyWithPrivateKey(key).Export(X509ContentType.Pfx), (string?)null, X509KeyStorageFlags.Exportable);
         }
     }
 }

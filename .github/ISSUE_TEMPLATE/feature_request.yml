@@ -1,0 +1,32 @@
+name: Feature request
+description: Suggest a new feature for PAP.
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: Thank you for your suggestion. Please check the existing issues first to avoid duplicates.
+  - type: textarea
+    id: description
+    attributes:
+      label: Description of the feature
+      description: Describe the feature you would like to see.
+    validations:
+      required: true
+  - type: textarea
+    id: motivation
+    attributes:
+      label: Motivation
+      description: Explain why this feature would be useful.
+    validations:
+      required: true
+  - type: textarea
+    id: use-cases
+    attributes:
+      label: Use cases
+      description: Describe possible use cases for this feature.
+  - type: textarea
+    id: additional
+    attributes:
+      label: Additional information
+      description: Mock-ups, diagrams or other context.

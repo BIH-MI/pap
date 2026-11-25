@@ -1,4 +1,4 @@
-# Quick Start Guide — Project Request Portal (PAP)
+# Quick Start Guide — Project Application Portal (PAP)
 
 Run PAP on your own machine with **one command** and the default settings: no `.env` file,
 no certificate, no registry. This setup is for trying PAP out and for development, not for

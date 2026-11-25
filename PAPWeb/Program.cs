@@ -512,11 +512,11 @@ using (var scope = app.Services.CreateScope())
     await SeedData.Initialize(
         services,
         string.IsNullOrWhiteSpace(initialAdminPwd) ? "admin123$" : initialAdminPwd,
-        string.IsNullOrWhiteSpace(adminEmail) ? "admin@pap.de" : adminEmail);
+        string.IsNullOrWhiteSpace(adminEmail) ? "admin@example.test" : adminEmail);
 
     await SeedData.EnsureSystemAdminAsync(
         services,
-        string.IsNullOrWhiteSpace(adminEmail) ? "admin@pap.de" : adminEmail);
+        string.IsNullOrWhiteSpace(adminEmail) ? "admin@example.test" : adminEmail);
 
     await SeedCatalogs.Seed(services);
 

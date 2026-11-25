@@ -1,0 +1,27 @@
+name: Enhancement request
+description: Suggest an improvement to an existing function of PAP.
+title: "[Enhancement]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: Thank you for your suggestion. Please check the existing issues first to avoid duplicates.
+  - type: textarea
+    id: description
+    attributes:
+      label: Description of the enhancement
+      description: Describe the improvement and which existing function it concerns.
+    validations:
+      required: true
+  - type: textarea
+    id: motivation
+    attributes:
+      label: Motivation
+      description: Explain why this improvement would be useful.
+    validations:
+      required: true
+  - type: textarea
+    id: additional
+    attributes:
+      label: Additional information
+      description: Mock-ups, diagrams or other context.

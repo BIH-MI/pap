@@ -30,7 +30,7 @@
                         <i class="bi-clipboard-data text-center bg-light pt-3" style="font-size: 5rem; color: var(--pap-lightblue);line-height:normal;"></i>
                         <div class="card-body">
                             <h5 class="card-title fw-semibold">@Localizer["Data"]</h5>
-                            <blockquote class="card-text blockquote">@Html.Raw(Localizer["startDIZText", "https://medic.charite.de/", "https://health-data.charite.de/"])</blockquote>
+                            <blockquote class="card-text blockquote">@Html.Raw(Localizer["startDIZText"])</blockquote>
                         </div>
                         <div class="d-grid">
                                 <a asp-controller="Project" asp-action="Create" asp-route-module="@TenantManager.TENANT_DIZ" class="btn btn-primary"
@@ -47,7 +47,7 @@
                         <i class="bi-box2-heart text-center bg-light pt-3" style="font-size: 5rem; color: var(--pap-lightblue);line-height:normal;"></i>
                         <div class="card-body">
                             <h5 class="card-title fw-semibold">@Localizer["Samples"]</h5>
-                            <blockquote class="card-text blockquote">@Html.Raw(Localizer["startBiobankText", "https://biobank.charite.de/"])</blockquote>
+                            <blockquote class="card-text blockquote">@Html.Raw(Localizer["startBiobankText"])</blockquote>
                         </div>
                         <div class="d-grid">
                                 <a asp-controller="Project" asp-action="Create" asp-route-module="@TenantManager.TENANT_BIOBANK" class="btn btn-primary"
@@ -64,7 +64,7 @@
                         <i class="bi-bar-chart-steps text-center bg-light pt-3" style="font-size: 5rem; color: var(--pap-lightblue);line-height:normal;"></i>
                         <div class="card-body">
                             <h5 class="card-title fw-semibold">@Localizer["DataAndSamples"]</h5>
-                            <blockquote class="blockquote card-text">@Html.Raw(Localizer["startBiobankDIZText", "https://biobank.charite.de/", "https://medic.charite.de/", "https://health-data.charite.de/"])</blockquote>
+                            <blockquote class="blockquote card-text">@Html.Raw(Localizer["startBiobankDIZText"])</blockquote>
                         </div>
                         <div class="d-grid">
                                 <a asp-controller="Project" asp-action="Create" asp-route-module="@TenantManager.TENANT_BIODIZ" class="btn btn-primary"

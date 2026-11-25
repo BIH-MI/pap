@@ -4,7 +4,7 @@
 
 ## Introduction
 
-This document covers the initial start-up of the project request portal, the customisation to your own needs in order to integrate this seamlessly into your processes and an overview of the main functions.
+This document covers the initial start-up of the Project Application Portal, the customisation to your own needs in order to integrate this seamlessly into your processes and an overview of the main functions.
 
 ## Prerequisites
 
@@ -155,7 +155,7 @@ A `PAP project` represents the framework of all processes in the context of an r
 
 ### Processes
 
-The generic processes for requests for data and samples have been implemented in the project request portal. These can be found in the statuses and corresponding transitions shown below.
+The generic processes for requests for data and samples have been implemented in the Project Application Portal. These can be found in the statuses and corresponding transitions shown below.
 
 ![state diagram](images/PAP-machine.png)
 

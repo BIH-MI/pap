@@ -116,26 +116,26 @@ namespace PAP.Web.Data
             var tenantManager = serviceProvider.GetRequiredService<TenantManager>();
             var allTenants = await tenantManager.GetAllAsync();
 
-            var papUser = await EnsureUser(serviceProvider, initialUserPwd, "mario@pap.de");
+            var papUser = await EnsureUser(serviceProvider, initialUserPwd, "mario@example.test");
             await EnsureRoleTenant(serviceProvider, papUser, nameof(Coordinator), allTenants.First(t => t.Name == TenantManager.TENANT_BIOBANK).Id);
 
-            papUser = await EnsureUser(serviceProvider, initialUserPwd, "moritz@mueller.de");
+            papUser = await EnsureUser(serviceProvider, initialUserPwd, "moritz@example.test");
             await EnsureRoleTenant(serviceProvider, papUser, nameof(Voter), allTenants.First(t => t.Name == TenantManager.TENANT_BIOBANK).Id);
 
-            papUser = await EnsureUser(serviceProvider, initialUserPwd, "bea@beispiel.de");
+            papUser = await EnsureUser(serviceProvider, initialUserPwd, "bea@example.test");
             await EnsureRoleTenant(serviceProvider, papUser, nameof(Requester), [.. allTenants.Where(t => t.Name == TenantManager.TENANT_BIOBANK 
                                                                                     || t.Name == TenantManager.TENANT_DIZ).Select(t => t.Id)]);
 
-            papUser = await EnsureUser(serviceProvider, initialUserPwd, "max@mustermann.de");
+            papUser = await EnsureUser(serviceProvider, initialUserPwd, "max@example.test");
             await EnsureRoleTenant(serviceProvider, papUser, nameof(Voter), allTenants.First(t => t.Name == TenantManager.TENANT_BIOBANK).Id);
 
-            papUser = await EnsureUser(serviceProvider, initialUserPwd, "marie@mustermann.de");
+            papUser = await EnsureUser(serviceProvider, initialUserPwd, "marie@example.test");
             await EnsureRoleTenant(serviceProvider, papUser, nameof(Coordinator), allTenants.First(t => t.Name == TenantManager.TENANT_BIOBANK).Id);
 
-            papUser = await EnsureUser(serviceProvider, initialUserPwd, "demo@user.de");
+            papUser = await EnsureUser(serviceProvider, initialUserPwd, "demo@example.test");
             await EnsureRoleTenant(serviceProvider, papUser, nameof(Administrator), [.. allTenants.Select(t => t.Id)]);
 
-            papUser = await EnsureUser(serviceProvider, initialUserPwd, "michael@mustermann.de");
+            papUser = await EnsureUser(serviceProvider, initialUserPwd, "michael@example.test");
             await EnsureRoleTenant(serviceProvider, papUser, nameof(Coordinator), allTenants.First(t => t.Name == TenantManager.TENANT_BIOBANK).Id);
         }
 
@@ -348,8 +348,8 @@ namespace PAP.Web.Data
                     FirstName = "Michael",
                     LastName = "Mustermann",
                     AcademicTitle = AcademicTitle.None,
-                    Email = "michael@mustermann.de",
-                    PrincipalId = (await userManager.FindByEmailAsync("michael@mustermann.de")).Id,
+                    Email = "michael@example.test",
+                    PrincipalId = (await userManager.FindByEmailAsync("michael@example.test")).Id,
                     LastUpdated = DateTime.UtcNow,
                     TelephoneNumber = "0012/110220",
                 });
@@ -359,8 +359,8 @@ namespace PAP.Web.Data
                     FirstName = "Demo",
                     LastName = "User",
                     AcademicTitle = AcademicTitle.None,
-                    Email = "demo@user.de",
-                    PrincipalId = (await userManager.FindByEmailAsync("demo@user.de")).Id,
+                    Email = "demo@example.test",
+                    PrincipalId = (await userManager.FindByEmailAsync("demo@example.test")).Id,
                     LastUpdated = DateTime.UtcNow,
                     TelephoneNumber = "4567/456789",
                 });
@@ -370,8 +370,8 @@ namespace PAP.Web.Data
                     FirstName = "Marie",
                     LastName = "Mustermann",
                     AcademicTitle = AcademicTitle.None,
-                    Email = "marie@mustermann.de",
-                    PrincipalId = (await userManager.FindByEmailAsync("marie@mustermann.de")).Id,
+                    Email = "marie@example.test",
+                    PrincipalId = (await userManager.FindByEmailAsync("marie@example.test")).Id,
                     LastUpdated = DateTime.UtcNow,
                     TelephoneNumber = "4567/456789",
                 });
@@ -381,8 +381,8 @@ namespace PAP.Web.Data
                     FirstName = "Max",
                     LastName = "Mustermann",
                     AcademicTitle = AcademicTitle.ProfDr,
-                    Email = "max@mustermann.de",
-                    PrincipalId = (await userManager.FindByEmailAsync("max@mustermann.de")).Id,
+                    Email = "max@example.test",
+                    PrincipalId = (await userManager.FindByEmailAsync("max@example.test")).Id,
                     LastUpdated = DateTime.UtcNow,
                     TelephoneNumber = "0123/456789",
                 });
@@ -392,8 +392,8 @@ namespace PAP.Web.Data
                     FirstName = "Bea",
                     LastName = "Beispiel",
                     AcademicTitle = AcademicTitle.ProfDr,
-                    Email = "bea@beispiel.de",
-                    PrincipalId = (await userManager.FindByEmailAsync("bea@beispiel.de")).Id,
+                    Email = "bea@example.test",
+                    PrincipalId = (await userManager.FindByEmailAsync("bea@example.test")).Id,
                     TelephoneNumber = "1234/567890",
                 });
             context.Persons.Add(
@@ -402,8 +402,8 @@ namespace PAP.Web.Data
                     FirstName = "Moritz",
                     LastName = "Müller",
                     AcademicTitle = AcademicTitle.None,
-                    Email = "moritz@mueller.de",
-                    PrincipalId = (await userManager.FindByEmailAsync("moritz@mueller.de")).Id,
+                    Email = "moritz@example.test",
+                    PrincipalId = (await userManager.FindByEmailAsync("moritz@example.test")).Id,
                     LastUpdated = DateTime.UtcNow.AddDays(-1),
                     TelephoneNumber = "0012/000010",
                 });
@@ -413,8 +413,8 @@ namespace PAP.Web.Data
                     FirstName = "Mario",
                     LastName = "Core",
                     AcademicTitle = AcademicTitle.None,
-                    Email = "mario@pap.de",
-                    PrincipalId = (await userManager.FindByEmailAsync("mario@pap.de")).Id,
+                    Email = "mario@example.test",
+                    PrincipalId = (await userManager.FindByEmailAsync("mario@example.test")).Id,
                     LastUpdated = DateTime.UtcNow.AddDays(-3),
                     TelephoneNumber = "030/123456",
                 });
