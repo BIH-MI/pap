@@ -1,0 +1,4 @@
+# Known gitleaks false positives (fingerprint per finding).
+# Docker COPY of the PAPIntegration project path flagged as generic-api-key.
+67d6e99190ae40e942f1e41de9cd366730ada4ed:PAPWeb/Dockerfile:generic-api-key:53
+cbc03b396bc751edfe399d520942c113f14c8ea3:PAPWorker/Dockerfile:generic-api-key:19
