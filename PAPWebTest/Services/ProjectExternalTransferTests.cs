@@ -210,9 +210,9 @@ namespace PAP.Web.Test.Services
             mapper.Setup(x => x.Map<ProjectRecord>(It.IsAny<object>())).Returns(new ProjectRecord
             {
                 record_id = "hash", title = "Test", akronym = "test", short_desc = "Test description",
-                contact_email = "coord1@charite.de", contact2_email = "coord2@charite.de",
+                contact_email = "coord1@example.test", contact2_email = "coord2@example.test",
                 org_other = "", legal_basis_other = "", financing_other = "", scope_other = "",
-                type_other = "", data_categories_other = "", contact_pi_email = "coord1@charite.de"
+                type_other = "", data_categories_other = "", contact_pi_email = "coord1@example.test"
             });
             await service.TransferSubmittedAsync(project.ID);
             await service.TransferApprovedAsync(project.ID);
@@ -234,8 +234,8 @@ namespace PAP.Web.Test.Services
             var record = new ProjectRecord
             {
                 record_id = "hash", title = "Test", akronym = "test", short_desc = "Test description",
-                contact_email = "coord1@charite.de", contact2_email = "coord2@charite.de",
-                contact_pi_email = "pi@charite.de", org_other = "", legal_basis_other = "",
+                contact_email = "coord1@example.test", contact2_email = "coord2@example.test",
+                contact_pi_email = "pi@example.test", org_other = "", legal_basis_other = "",
                 financing_other = "", scope_other = "", type_other = "", data_categories_other = ""
             };
             mapper.Setup(x => x.Map<ProjectRecord>(It.IsAny<object>())).Returns(record);
@@ -252,35 +252,35 @@ namespace PAP.Web.Test.Services
         public void ServicePrincipal_MapsCoordinatorsAndOptionalPiToRedCap()
         {
             project.Requester.PrincipalType = PrincipalType.ServicePrincipal;
-            project.PrimaryCoordinator = new Person("coord1", "coord1@charite.de") { FirstName = "Primary", LastName = "Coordinator" };
-            project.SecondaryCoordinator = new Person("coord2", "coord2@charite.de") { FirstName = "Secondary", LastName = "Coordinator" };
-            project.SuperiorEmail = "pi@charite.de";
+            project.PrimaryCoordinator = new Person("coord1", "coord1@example.test") { FirstName = "Primary", LastName = "Coordinator" };
+            project.SecondaryCoordinator = new Person("coord2", "coord2@example.test") { FirstName = "Secondary", LastName = "Coordinator" };
+            project.SuperiorEmail = "pi@example.test";
             project.Superior = "Research Lead";
             var configuration = new ConfigurationBuilder().AddInMemoryCollection(new Dictionary<string, string?>
                 { ["Hashing:Salt"] = Convert.ToBase64String([1, 2, 3]) }).Build();
             var converter = new DataRequestToProjectRecordConverter(new IntHashResolver(new IntHasher(configuration)));
 
             var record = converter.Convert(project.DataRequests.First(), null!, null!);
-            Assert.Equal("coord1@charite.de", record.contact_email);
+            Assert.Equal("coord1@example.test", record.contact_email);
             Assert.Equal("Primary Coordinator", record.contact);
-            Assert.Equal("coord2@charite.de", record.contact2_email);
+            Assert.Equal("coord2@example.test", record.contact2_email);
             Assert.Equal("Secondary Coordinator", record.contact2);
-            Assert.Equal("pi@charite.de", record.contact_pi_email);
+            Assert.Equal("pi@example.test", record.contact_pi_email);
             Assert.Equal("Research Lead", record.contact_pi);
 
             project.SuperiorEmail = null;
             record = converter.Convert(project.DataRequests.First(), null!, null!);
-            Assert.Equal("coord1@charite.de", record.contact_pi_email);
+            Assert.Equal("coord1@example.test", record.contact_pi_email);
             Assert.Equal("Primary Coordinator", record.contact_pi);
 
             project.Superior = null;
             record = converter.Convert(project.DataRequests.First(), null!, null!);
-            Assert.Equal("coord1@charite.de", record.contact_pi_email);
+            Assert.Equal("coord1@example.test", record.contact_pi_email);
             Assert.Equal("Primary Coordinator", record.contact_pi);
 
-            project.SuperiorEmail = "pi@charite.de";
+            project.SuperiorEmail = "pi@example.test";
             record = converter.Convert(project.DataRequests.First(), null!, null!);
-            Assert.Equal("coord1@charite.de", record.contact_pi_email);
+            Assert.Equal("coord1@example.test", record.contact_pi_email);
             Assert.Equal("Primary Coordinator", record.contact_pi);
         }
 
@@ -415,7 +415,7 @@ namespace PAP.Web.Test.Services
             mapper.Setup(x => x.Map<ProjectRecord>(It.IsAny<object>())).Returns(new ProjectRecord
             {
                 record_id = "hash", title = "Test", akronym = "test", short_desc = "Test description",
-                contact_email = "coord1@charite.de", contact2_email = "coord2@charite.de", contact_pi_email = "coord1@charite.de",
+                contact_email = "coord1@example.test", contact2_email = "coord2@example.test", contact_pi_email = "coord1@example.test",
                 org_other = "", legal_basis_other = "", financing_other = "", scope_other = "", type_other = "", data_categories_other = ""
             });
 
@@ -503,11 +503,11 @@ namespace PAP.Web.Test.Services
 
         [Theory]
         [InlineData(true, "requester@example.test", "Test User")]
-        [InlineData(false, "pi@charite.de", "Research Lead")]
+        [InlineData(false, "pi@example.test", "Research Lead")]
         public void InternalProject_MapsRequesterOrNamedPi(bool requesterIsPi, string email, string name)
         {
             project.RequesterIsPI = requesterIsPi;
-            project.SuperiorEmail = "pi@charite.de";
+            project.SuperiorEmail = "pi@example.test";
             project.Superior = "Research Lead";
             var configuration = new ConfigurationBuilder().AddInMemoryCollection(new Dictionary<string, string?>
                 { ["Hashing:Salt"] = Convert.ToBase64String([1, 2, 3]) }).Build();

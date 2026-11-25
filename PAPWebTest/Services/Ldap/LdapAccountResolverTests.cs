@@ -17,7 +17,7 @@ namespace PAP.Web.Test.Services.Ldap
 {
     public class LdapAccountResolverTests
     {
-        private static LdapUser LdapUser(string email = "user@charite.de") => new()
+        private static LdapUser LdapUser(string email = "user@example.test") => new()
         {
             Email = email,
             Username = "user"
@@ -27,26 +27,26 @@ namespace PAP.Web.Test.Services.Ldap
         public async Task AllowedEmailWithLdapAccount_IsOrganisational()
         {
             var ldap = new Mock<ILdapService>();
-            ldap.Setup(x => x.IsEmailFromAllowedDomain("user@charite.de")).Returns(true);
-            ldap.Setup(x => x.SearchUserByEmailAsync("user@charite.de")).ReturnsAsync(LdapUser());
+            ldap.Setup(x => x.IsEmailFromAllowedDomain("user@example.test")).Returns(true);
+            ldap.Setup(x => x.SearchUserByEmailAsync("user@example.test")).ReturnsAsync(LdapUser());
 
-            var result = await LdapAccountResolver.FindAsync(ldap.Object, "user@charite.de");
+            var result = await LdapAccountResolver.FindAsync(ldap.Object, "user@example.test");
 
             Assert.NotNull(result);
-            ldap.Verify(x => x.SearchUserByEmailAsync("user@charite.de"), Times.Once);
+            ldap.Verify(x => x.SearchUserByEmailAsync("user@example.test"), Times.Once);
         }
 
         [Fact]
         public async Task AllowedEmailWithoutLdapAccount_IsNotOrganisational()
         {
             var ldap = new Mock<ILdapService>();
-            ldap.Setup(x => x.IsEmailFromAllowedDomain("user@charite.de")).Returns(true);
-            ldap.Setup(x => x.SearchUserByEmailAsync("user@charite.de")).ReturnsAsync((LdapUser?)null);
+            ldap.Setup(x => x.IsEmailFromAllowedDomain("user@example.test")).Returns(true);
+            ldap.Setup(x => x.SearchUserByEmailAsync("user@example.test")).ReturnsAsync((LdapUser?)null);
 
-            var result = await LdapAccountResolver.FindAsync(ldap.Object, "user@charite.de");
+            var result = await LdapAccountResolver.FindAsync(ldap.Object, "user@example.test");
 
             Assert.Null(result);
-            ldap.Verify(x => x.SearchUserByEmailAsync("user@charite.de"), Times.Once);
+            ldap.Verify(x => x.SearchUserByEmailAsync("user@example.test"), Times.Once);
         }
 
         [Fact]

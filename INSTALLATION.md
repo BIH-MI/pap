@@ -1,4 +1,4 @@
-# Installation Guide: Deployment of the Project request Portal (PAP)
+# Installation Guide: Deployment of the Project Application Portal (PAP)
 
 ## Table of Contents
 - [Introduction](#introduction)
@@ -17,7 +17,7 @@
 
 ## Introduction
 
-The **Project Request Portal (PAP)** is a web application that enables institutions to use a standardized application and approval process for managing project requests (requests for data and samples).  
+The **Project Application Portal (PAP)** is a web application that enables institutions to use a standardized application and approval process for managing project requests (requests for data and samples).  
 It also provides support for the execution and documentation of the entire approval workflow.
 
 This document describes how to deploy PAP using **Docker**, **Kestrel**, and **PostgreSQL**, and how to configure environment variables, certificates, branding, and runtime behavior.

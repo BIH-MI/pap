@@ -21,7 +21,7 @@ namespace PAP.Web.Shared.Filters
     public class ProjectFoundFilter : ProjectFilterAttribute
     {
         /// <summary>
-        /// TODO: check https://code-maze.com/action-filters-aspnetcore/.
+        /// Redirects to the project list with a notification if the project referenced by the route value does not exist.
         /// </summary>
         /// <param name="projectManager"></param>
         /// <param name="identifier"></param>

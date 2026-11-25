@@ -27,24 +27,24 @@ namespace PAP.Web.Test.Services.Ldap
                 NullLogger<LdapService>.Instance);
 
         [Theory]
-        [InlineData("user@charite.de")]
-        [InlineData("USER@BIH-CHARITE.DE")]
-        [InlineData("user@dhzc-charite.de")]
+        [InlineData("user@example.test")]
+        [InlineData("USER@BIH-EXAMPLE.TEST")]
+        [InlineData("user@dhzc-example.test")]
         public void IsEmailFromAllowedDomain_AllowsConfiguredDomains(string email)
         {
-            var service = CreateService("charite.de,bih-charite.de,dhzc-charite.de");
+            var service = CreateService("example.test,bih-example.test,dhzc-example.test");
 
             Assert.True(service.IsEmailFromAllowedDomain(email));
         }
 
         [Theory]
         [InlineData("user@other.de")]
-        [InlineData("user@evil-bih-charite.de")]
-        [InlineData("user@notcharite.de")]
-        [InlineData("user@bih-charite.de.attacker.example")]
+        [InlineData("user@evil-bih-example.test")]
+        [InlineData("user@notexample.test")]
+        [InlineData("user@bih-example.test.attacker.example")]
         public void IsEmailFromAllowedDomain_RejectsUnconfiguredDomains(string email)
         {
-            var service = CreateService("charite.de,bih-charite.de,dhzc-charite.de");
+            var service = CreateService("example.test,bih-example.test,dhzc-example.test");
 
             Assert.False(service.IsEmailFromAllowedDomain(email));
         }
@@ -52,10 +52,10 @@ namespace PAP.Web.Test.Services.Ldap
         [Fact]
         public void IsEmailFromAllowedDomain_RejectsInvalidEmail()
         {
-            var service = CreateService("charite.de");
+            var service = CreateService("example.test");
 
             Assert.False(service.IsEmailFromAllowedDomain("not-an-email"));
-            Assert.False(service.IsEmailFromAllowedDomain("user@@charite.de"));
+            Assert.False(service.IsEmailFromAllowedDomain("user@@example.test"));
             Assert.False(service.IsEmailFromAllowedDomain("user@"));
         }
     }

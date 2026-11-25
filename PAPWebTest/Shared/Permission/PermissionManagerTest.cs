@@ -62,7 +62,7 @@ namespace PAP.Web.Test.Shared.Permission
                 var user = await context.Users.AddAsync(new ApplicationUser
                 {
                     Id = TestUserId,
-                    UserName = "testuser@charite.de",
+                    UserName = "testuser@example.test",
                 });
 
                 var role = await context.Roles.AddAsync(new ApplicationRole
@@ -126,7 +126,7 @@ namespace PAP.Web.Test.Shared.Permission
             await using (var context = new IdentityContext(_options, new MyAccessor()))
             {
                 await PermissionManagerExtension.DBContextInitialized(context);
-                var user = await context.Users.AddAsync(new ApplicationUser { Id = TestUserId, UserName = "testuser@charite.de" });
+                var user = await context.Users.AddAsync(new ApplicationUser { Id = TestUserId, UserName = "testuser@example.test" });
 
                 var role = await context.Roles.AddAsync(new ApplicationRole
                 { Name = TestRoleName, NormalizedName = TestRoleNameNormalized });

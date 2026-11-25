@@ -4,7 +4,7 @@
 
 ## 1. General information
 
-### What is this Project Request Portal (PAP)?
+### What is this Project Application Portal (PAP)?
 
 PAP is a web portal for the creation, control, monitoring and documentation of requests for samples and data as well as the full support of the associated coordination and use and access procedures as a communication platform.
 
@@ -24,7 +24,7 @@ PAP supports all common browsers (as of November 2024). PAP has been extensively
 
 If you have forgotten your password, you can reset your password on the login page using the link _Forgot password_. This will take you to the password reset form. Enter your e-mail address and confirm it. You will now receive an e-mail with a link that you can use to reset your password.
 
-You can also change your password in the [profile area](faqs.md#how-do-I-change-my-email-address-or-other-personal-information).
+You can also change your password in the [profile area](#how-do-i-change-my-e-mail-address-or-other-personal-information).
 
 ### How do I change my e-mail address or other personal information?
 

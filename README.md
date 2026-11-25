@@ -1,70 +1,47 @@
 <p align="center">
-  <img src="images/logo.png" width="200" alt="logo">
+  <img src="images/logo.png" width="200" alt="PAP logo">
 </p>
 
-# Projektanfrageportal
+# PAP – Project Application Portal
 
-Welcome to the Project Request Portal. 
+PAP (Projektanfrageportal) is an open-source web application for the governance of access to biomedical data and biospecimens. It enables institutions to use a standardised application and approval procedure for project requests (requests for data and samples) and to document the entire approval process: application, review, committee decision and handover to delivery.
 
-## Overview
-
-The Project Request Portal is a web application that enables institutions to use a standardised application and approval procedure for the implementation of project requests (requests for data and samples) as well as the implementation and documentation of the approval process.
+Product page: <https://pap-project.org>
 
 ## Installation
 
-Use our installation guide [Installation](INSTALLATION.md)
+See the [installation guide](INSTALLATION.md). For a local test setup, use the [quick start guide](QUICKSTART.md).
 
-## Usage and examples
+## Usage
 
-Here are practical application examples and instructions for using the product.
+The [first steps guide](FIRST_STEPS.md) walks you through the main workflows. Answers to common questions are collected in the [FAQ](FAQ.md).
 
-You can use our [quick start guide](FIRST_STEPS.md) to run the first steps with PAP.
+Further documentation:
+
+- [How to extend PAP](EXTEND_PAP.md) (tenants, labels, customisation)
+- [Environment variable schema](.env.schema.md)
+- [Rate limiting](RATE_LIMITING.md)
+- [Umami monitoring](UMAMI_MONITORING.md)
 
 ## Support
 
-Please contact <projektanfrageportal@charite.de>
+Please contact <projektanfrageportal@charite.de>.
 
-### Bug Reports
+To report a bug or suggest a feature, open an issue using one of the [issue templates](https://github.com/BIH-MI/pap/issues/new/choose):
 
-Report any errors you have found in the application here. Please make sure that you provide all the necessary information to reproduce the problem.
+- **Bug report:** description of the problem, steps to reproduce, expected and actual behaviour, environment
+- **Feature request:** description, motivation, use cases
+- **Enhancement request:** improvement of an existing function
 
-- Description of the problem
-- Steps to reproduce
-- Expected behaviour
-- Actual behaviour
-- Environment (production system or test system)
-
-[Bug Report Template](https://git.bihealth.org/biobank/projectrequest_core/-/issues/new?issuable_template=bug_report)
-
-### Feature Requests
-
-Suggest new functions here that you would like to see in the application. Enter a detailed description and possible use cases.
-
-- Description of the feature
-- Motivation
-- Use cases
-- Additional information
-
-[Feature Request Template](https://git.bihealth.org/biobank/projectrequest_core/-/issues/new?issuable_template=feature_request)
-
-### General information
-
-Here you will find general information about the project, including documentation and [Frequently asked questions (FAQs)](FAQ.md).
-
-Security, operational request limits, and usage analytics are documented in
-the [Security Policy](SECURITY.md), [Rate Limiting Guide](RATE_LIMITING.md),
-and [Umami Monitoring Guide](UMAMI_MONITORING.md).
-
-## Roadmap
-
-Here follow ideas for releases in the future.
+Security vulnerabilities must not be reported as public issues; see the [security policy](SECURITY.md).
 
 ## Contributing
 
-We are open to [Contribution](CONTRIBUTING.md).
-How can you extend the portal: [extend the portal](EXTEND_PAP.md)
+We welcome contributions; please read the [contributing guide](CONTRIBUTING.md) and our [code of conduct](CODE_OF_CONDUCT.md).
 
-## Authors and acknowledgment
+## Funding
+
+PAP is developed at the Berlin Institute of Health at Charité – Universitätsmedizin Berlin. This work was funded by the German Federal Ministry of Research, Technology and Space (BMFTR), grant number 01KX2626.
 
 ## License
 
@@ -74,7 +51,8 @@ Licensed under the Apache License, Version 2.0 (the "License"); you may not use 
 
 Unless required by applicable law or agreed to in writing, software distributed under the License is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions and limitations under the License.
 
+Third-party components and their licences are listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
 ## Project status
 
-> Development
-
+PAP is in production use.

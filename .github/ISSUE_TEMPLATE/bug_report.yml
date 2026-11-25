@@ -1,0 +1,63 @@
+name: Bug report
+description: Report an error so we can improve PAP.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for reporting a bug. Please do **not** report security vulnerabilities here; see [SECURITY.md](https://github.com/BIH-MI/pap/blob/main/SECURITY.md) instead.
+        Do not include personal data, credentials or real project data in this issue.
+  - type: dropdown
+    id: environment
+    attributes:
+      label: Environment
+      description: Where did the problem occur?
+      options:
+        - Production system
+        - Test system
+        - Local development
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: PAP version
+      description: Release tag or commit, e.g. v1.0.0
+  - type: textarea
+    id: description
+    attributes:
+      label: Description of the problem
+      description: Describe the problem in detail.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: List the steps needed to reproduce the problem.
+      placeholder: |
+        1. Go to ...
+        2. Click on ...
+        3. See error
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behaviour
+      description: Describe what should have happened.
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behaviour
+      description: Describe what actually happened.
+    validations:
+      required: true
+  - type: textarea
+    id: additional
+    attributes:
+      label: Additional information
+      description: Screenshots, log excerpts (without personal data), browser and operating system, etc.

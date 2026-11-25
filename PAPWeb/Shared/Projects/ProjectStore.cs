@@ -137,8 +137,6 @@ namespace PAP.Web.Shared.Projects
                 where person.PrincipalId.Equals(user.Id)
                 from project in Projects
                 where project.Votes.Any(v => v.PersonID.Equals(person.ID))
-
-                // TODO: the condition has to be more exact to identify if a status change was directly after members assigned (initial votes created)
                 && project.Timeline.Any(t => t.Status.Equals(ProjectStatus.InCommittee))
                 select project;
 

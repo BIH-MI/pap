@@ -105,7 +105,6 @@ namespace PAP.Web.Shared.User
             return users;
         }
 
-        // TODO : Implement this method to update the user in the store
         public override async Task<IdentityResult> RemoveFromRolesAsync(ApplicationUser user, IEnumerable<string> roles)
         {
             return await base.RemoveFromRolesAsync(user, roles);
@@ -162,7 +161,6 @@ namespace PAP.Web.Shared.User
             Task.Run(() => SetLanguageAsync(userName, language)).Wait();
         }
 
-        // TODO: check if we need this in all scenarios and if it is already handled internal
         public async Task SetLastLoginDateAsync(string userName, DateTimeOffset date)
         {
             if (Store is not UserStore store) throw new InvalidCastException("Store is not of type UserStore");

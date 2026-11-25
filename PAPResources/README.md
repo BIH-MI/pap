@@ -121,4 +121,4 @@ This setup ensures smooth localization and fallback handling throughout the appl
 
 ## Extend the resources
 
-Weitere Informationen finden Sie in der Dokumentation: [How to Extend PAP — Customise Labels](../EXTEND_PAP#customise-labels).
+For more information, see [How to Extend PAP — Customise Labels](../EXTEND_PAP.md#customise-labels).
