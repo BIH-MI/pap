@@ -40,10 +40,18 @@
                             <!-- Dummy-Option for group -->
                             <option style="cursor:pointer;" class="group-header" value="group-@list.Id" disabled>@list.Name</option>
 
-                            <!-- Group members -->
+                            <!-- Group members; members who are no longer eligible in the tenant cannot be selected -->
                             @foreach (var member in list.Members)
                             {
-                                <option value="@member.ID" data-parent="group-@list.Id">@member.FullName</option>
+                                if (Model.EligibleMemberIds.Contains(member.ID))
+                                {
+                                    <option value="@member.ID" data-parent="group-@list.Id">@member.FullName</option>
+                                }
+                                else
+                                {
+                                    <option value="@member.ID" data-parent="group-@list.Id" class="ineligible-member" disabled
+                                            title="Keine Berechtigung als Gremiumsmitglied in diesem Mandanten">@member.FullName (nicht berechtigt)</option>
+                                }
                             }
                         }
                         <optgroup label="Einzelne Mitglieder" id="singles-group">
@@ -402,9 +410,10 @@
                             if (!value) return;  // Sicherheit
                             
 
+            // members of the list who are no longer eligible are disabled and never selected
             const $groupMembers = $select.find('option').filter(function() {
                 const prevGroup = $(this).prevAll('option.group-header').first();
-                return prevGroup.val() === value && !$(this).hasClass('group-header');
+                return prevGroup.val() === value && !$(this).hasClass('group-header') && !$(this).prop('disabled');
                 });
 
             // console.log($groupMembers);

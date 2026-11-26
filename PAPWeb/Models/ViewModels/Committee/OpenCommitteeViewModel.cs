@@ -31,6 +31,12 @@ namespace PAP.Web.Models.ViewModels.Committee
         [Display(Name = "CommitteeList", ResourceType = typeof(Resources.Resource))]
         public IEnumerable<PersonList> GremiumList { get; set; } = [];
 
+        /// <summary>
+        /// Persons who may be assigned as committee members in the project tenant now. Members of a saved list who are
+        /// not in it are shown but cannot be selected.
+        /// </summary>
+        public IReadOnlySet<int> EligibleMemberIds { get; set; } = new HashSet<int>();
+
         [Display(Name = "VoteDeadline", ResourceType = typeof(Resources.Resource))]
         [DataType(DataType.Text)]
         public DateTimeOffset? VoteDeadline { get; set; }

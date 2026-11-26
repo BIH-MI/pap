@@ -337,25 +337,11 @@ namespace PAP.Web.Controllers
         [Permission(PAPPermissions.Committee.AssignMembers)]
         public async Task<ActionResult> Assign(
             int id,
-            [FromServices] PermissionManager permissionManager,
-            [FromServices] TenantManager tenantManager)
+            [FromServices] PermissionManager permissionManager)
         {
             var project = await _projectManager.GetAsync(id);
-            var tenant = await tenantManager.GetByIdAsync(project!.Tenant);
-            // candidates: eligible committee members of the project tenant (approved, not locked)
-            var committee = await permissionManager.GetUsersWithAllPermissionsAsync(EligibilityProfiles.CommitteeMember, tenant!.Id);
-
-            var persons = await _personManager.GetByUserIdsAsync([.. committee.Select(c => c.Id)]);
-
             var model = _mapper.Map<OpenCommitteeViewModel>(project);
-            var members = new List<CommitteeMemberViewModel>();
-            foreach (var person in persons)
-            {
-                members.Add(_mapper.Map<CommitteeMemberViewModel>(person));
-            }
-
-            model.Members = members.OrderByDescending(x => x.CommitteeCount);
-            model.GremiumList = await _personManager.GetAllGremiumListAsync(project.Tenant);
+            await FillAssignFormAsync(model, project!.Tenant, permissionManager);
 
             return View(model);
         }
@@ -371,33 +357,36 @@ namespace PAP.Web.Controllers
             [FromServices] PermissionManager permissionManager,
             [FromServices] TenantManager tenantManager)
         {
+            var project = await _projectManager.GetAsync(id);
+
             if (!ModelState.IsValid)
             {
-                return View(model);
+                return await AssignFormAgainAsync(model, project!, permissionManager);
             }
-
-            var project = await _projectManager.GetAsync(id);
 
             var tenant = await tenantManager.GetByIdAsync(project!.Tenant);
             if (tenant is null) { return BadRequest($"Tenant {project.Tenant} not found."); }
             var uniqueMembers = new HashSet<int>(model.CommitteeMembers);
 
-            var persons = uniqueMembers.Select(s => _personManager.GetByPersonIdAsync(s).Result);
-            // members must be eligible committee members of the project tenant
-            var check = await AreEligibleCommitteeMembersAsync(uniqueMembers, project.Tenant, permissionManager);
-            if (!check)
+            // members must be eligible committee members of the project tenant; the form keeps the input and names them
+            var ineligible = await GetIneligibleCommitteeMembersAsync(uniqueMembers, project.Tenant, permissionManager);
+            if (ineligible.Count > 0)
             {
-                this.AddNotification(_localizer["AssignFailedUserPermission"], NotificationType.Alert);
+                Logger.LogWarning("Committee assignment for project {ProjectId} rejected: persons {PersonIds} are not eligible committee members in tenant {TenantId}.",
+                    id, string.Join(", ", ineligible.Select(p => p.Id)), project.Tenant);
+                this.AddNotification($"{_localizer["AssignFailedUserPermission"]} {string.Join(", ", ineligible.Select(p => p.Name))}", NotificationType.Alert);
 
-                return RedirectToAction(nameof(Assign), new { id });
+                return await AssignFormAgainAsync(model, project, permissionManager);
             }
 
-            check = persons.All(p => tenantManager.HasTenantAsync(p!.PrincipalId, tenant.Name).Result);
+            var persons = uniqueMembers.Select(s => _personManager.GetByPersonIdAsync(s).Result).ToList();
+            var check = persons.All(p => tenantManager.HasTenantAsync(p!.PrincipalId, tenant.Name).Result);
             if (!check)
             {
+                Logger.LogWarning("Committee assignment for project {ProjectId} rejected: a member has no role in tenant {TenantId}.", id, project.Tenant);
                 this.AddNotification(_localizer["AssignFailedUserTenant"], NotificationType.Alert);
 
-                return RedirectToAction(nameof(Assign), new { id });
+                return await AssignFormAgainAsync(model, project, permissionManager);
             }
 
             var dateOfLastGremium = project.Timeline.Where(t => t.Status == ProjectStatus.InCommittee)
@@ -646,23 +635,54 @@ namespace PAP.Web.Controllers
             && await _authService.AuthorizePermissionInTenantAsync(User, project.Tenant, PAPPermissions.Committee.Comment);
 
         /// <summary>Committee members must be eligible (<see cref="EligibilityProfiles.CommitteeMember"/>) in the tenant of the list or project.</summary>
-        private async Task<bool> AreEligibleCommitteeMembersAsync(IEnumerable<int>? personIds, string tenantId, PermissionManager permissionManager)
+        private async Task<bool> AreEligibleCommitteeMembersAsync(IEnumerable<int>? personIds, string tenantId, PermissionManager permissionManager) =>
+            (await GetIneligibleCommitteeMembersAsync(personIds, tenantId, permissionManager)).Count == 0;
+
+        /// <summary>The given persons who are not eligible committee members in the tenant (unknown persons included).</summary>
+        private async Task<List<(int Id, string Name)>> GetIneligibleCommitteeMembersAsync(IEnumerable<int>? personIds, string tenantId, PermissionManager permissionManager)
         {
             var ids = (personIds ?? []).Distinct().ToList();
             if (ids.Count == 0)
-                return true;
+                return [];
 
             var eligible = (await permissionManager.GetUsersWithAllPermissionsAsync(EligibilityProfiles.CommitteeMember, tenantId))
                 .Select(u => u.Id).ToHashSet();
+            var ineligible = new List<(int Id, string Name)>();
             foreach (var personId in ids)
             {
                 var member = await _personManager.GetByPersonIdAsync(personId);
                 if (string.IsNullOrEmpty(member?.PrincipalId) || !eligible.Contains(member.PrincipalId))
-                    return false;
+                    ineligible.Add((personId, member?.FullName ?? $"#{personId}"));
             }
 
-            return true;
+            return ineligible;
         }
 
+        /// <summary>
+        /// Candidates and saved lists of the assignment form. Candidates are the eligible committee members of the tenant
+        /// (approved, not locked); members of saved lists are checked against them, because a list keeps members who
+        /// lost their eligibility after it was saved.
+        /// </summary>
+        private async Task FillAssignFormAsync(OpenCommitteeViewModel model, string tenantId, PermissionManager permissionManager)
+        {
+            var committee = await permissionManager.GetUsersWithAllPermissionsAsync(EligibilityProfiles.CommitteeMember, tenantId);
+            var persons = await _personManager.GetByUserIdsAsync([.. committee.Select(c => c.Id)]);
+
+            model.Members = persons.Select(p => _mapper.Map<CommitteeMemberViewModel>(p)).OrderByDescending(x => x.CommitteeCount).ToList();
+            model.EligibleMemberIds = model.Members.Select(m => m.ID).ToHashSet();
+            model.GremiumList = await _personManager.GetAllGremiumListAsync(tenantId);
+        }
+
+        /// <summary>The form again after a rejected assignment, with the selection, deadline and comment of the user.</summary>
+        private async Task<ActionResult> AssignFormAgainAsync(OpenCommitteeViewModel posted, Project project, PermissionManager permissionManager)
+        {
+            var model = _mapper.Map<OpenCommitteeViewModel>(project);
+            model.CommitteeMembers = posted.CommitteeMembers;
+            model.VoteDeadline = posted.VoteDeadline;
+            model.Comment = posted.Comment;
+            await FillAssignFormAsync(model, project.Tenant, permissionManager);
+
+            return View(nameof(Assign), model);
+        }
     }
 }
