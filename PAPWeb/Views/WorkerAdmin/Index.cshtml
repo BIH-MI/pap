@@ -30,7 +30,15 @@
 
 <section class="pap-card" style="max-width: 900px;" aria-label="@Localizer["WorkerAdministration"]">
     <div class="p-3 p-md-4 d-flex flex-wrap align-items-center gap-3">
-        <span class="status-dot @dot" aria-hidden="true"></span>
+        @if (dot == "status-dot--running")
+        {
+            @* running: pulsing green spinner *@
+            <span class="spinner-grow text-success worker-running" aria-hidden="true"></span>
+        }
+        else
+        {
+            <span class="status-dot @dot" aria-hidden="true"></span>
+        }
         <div class="flex-grow-1" style="min-width: 12rem;" role="status" aria-live="polite">
             <div class="pap-value fs-5 @(dot == "status-dot--offline" ? "text-danger" : "")">@title</div>
             @if (text is not null)

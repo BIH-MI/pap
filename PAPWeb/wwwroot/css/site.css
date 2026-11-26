@@ -381,9 +381,8 @@ table.dtr-details-table td.dtr-value {
 
 /** admin ui (users, roles, permissions, worker) **/
 
-/* embedded svg icons (bi-icon tag helper), aligned like the icon font */
+/* embedded svg icons (bi-icon tag helper); on the baseline, a shift like the icon font (-.125em) sets them below the text of the PAP font */
 .pap-bi {
-    vertical-align: -.125em;
     flex-shrink: 0;
 }
 
@@ -550,25 +549,16 @@ table.dtr-details-table td.dtr-value {
     background-color: var(--pap-darkgrey);
 }
 
-.status-dot--running { background-color: var(--bs-success); }
 .status-dot--paused { background-color: var(--bs-warning); }
 .status-dot--offline { background-color: var(--bs-danger); }
 
-.status-dot--running::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: 50%;
-    background-color: var(--bs-success);
-    animation: status-dot-pulse 1.8s ease-out infinite;
-}
-
-@keyframes status-dot-pulse {
-    0% { transform: scale(1); opacity: .6; }
-    100% { transform: scale(2.4); opacity: 0; }
+/* running worker: Bootstrap growing spinner, a bit larger than the status dot */
+.worker-running {
+    --bs-spinner-width: 1.25rem;
+    --bs-spinner-height: 1.25rem;
+    flex-shrink: 0;
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .status-dot--running::after { animation: none; }
     .permission-group-toggle .bi-chevron-down { transition: none; }
 }
