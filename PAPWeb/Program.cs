@@ -29,6 +29,7 @@ using PAP.Domain.Models.Identity;
 using PAP.Resources;
 using PAP.Web.Data;
 using PAP.Web.Extensions;
+using PAP.Web.Models.Mappers;
 using PAP.Web.Models.ModelBinder;
 using PAP.Web.Models.ViewModels.Email;
 using PAP.Web.Services.BackgroundServices;
@@ -267,6 +268,7 @@ builder.Services.AddMvc(o =>
 });
 
 // AutoMapper
+builder.Services.AddPapMappers();
 builder.Services.AddAutoMapper(
     _ => { },
     typeof(Program).Assembly,

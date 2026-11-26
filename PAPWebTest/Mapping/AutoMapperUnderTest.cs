@@ -31,92 +31,92 @@ using PAPIntegration.Contracts;
 namespace PAP.Web.Test.Mapping
 {
     /// <summary>Reference implementation: the AutoMapper calls exactly as made by the controllers and services.</summary>
-    public sealed class AutoMapperUnderTest(IMapper mapper) : IMappingUnderTest
+    public class AutoMapperUnderTest(IMapper mapper) : IMappingUnderTest
     {
         // Enums
-        public string EnumToText(Enum value) => mapper.Map<string>(value);
-        public KeyValuePair<string, string> ProjectStatusToPair(ProjectStatus status) => mapper.Map<KeyValuePair<string, string>>(status);
-        public IDictionary<string, string> VoteStatusOptions() => mapper.Map<IDictionary<string, string>>(Enum.GetValues(typeof(VoteStatus)));
-        public ProjectLegalBasis ToProjectLegalBasis(LegalBasis value, int projectId) => mapper.Map<ProjectLegalBasis>(value, o => o.SetProjectId(projectId));
-        public LegalBasis FromProjectLegalBasis(ProjectLegalBasis value) => mapper.Map<LegalBasis>(value);
-        public ProjectFinanciation ToProjectFinanciation(Financiation value, int projectId) => mapper.Map<ProjectFinanciation>(value, o => o.SetProjectId(projectId));
-        public Financiation FromProjectFinanciation(ProjectFinanciation value) => mapper.Map<Financiation>(value);
-        public ProjectScope ToProjectScope(Scope value, int projectId) => mapper.Map<ProjectScope>(value, o => o.SetProjectId(projectId));
-        public Scope FromProjectScope(ProjectScope value) => mapper.Map<Scope>(value);
-        public PProjectKind ToProjectKind(ProjectKind value, int projectId) => mapper.Map<PProjectKind>(value, o => o.SetProjectId(projectId));
-        public ProjectKind FromProjectKind(PProjectKind value) => mapper.Map<ProjectKind>(value);
-        public DataCategory ToDataCategory(Category value, int requestId) => mapper.Map<DataCategory>(value, o => o.SetRequestId(requestId));
-        public Category FromDataCategory(DataCategory value) => mapper.Map<Category>(value);
+        public virtual string EnumToText(Enum value) => mapper.Map<string>(value);
+        public virtual KeyValuePair<string, string> ProjectStatusToPair(ProjectStatus status) => mapper.Map<KeyValuePair<string, string>>(status);
+        public virtual IDictionary<string, string> VoteStatusOptions() => mapper.Map<IDictionary<string, string>>(Enum.GetValues(typeof(VoteStatus)));
+        public virtual ProjectLegalBasis ToProjectLegalBasis(LegalBasis value, int projectId) => mapper.Map<ProjectLegalBasis>(value, o => o.SetProjectId(projectId));
+        public virtual LegalBasis FromProjectLegalBasis(ProjectLegalBasis value) => mapper.Map<LegalBasis>(value);
+        public virtual ProjectFinanciation ToProjectFinanciation(Financiation value, int projectId) => mapper.Map<ProjectFinanciation>(value, o => o.SetProjectId(projectId));
+        public virtual Financiation FromProjectFinanciation(ProjectFinanciation value) => mapper.Map<Financiation>(value);
+        public virtual ProjectScope ToProjectScope(Scope value, int projectId) => mapper.Map<ProjectScope>(value, o => o.SetProjectId(projectId));
+        public virtual Scope FromProjectScope(ProjectScope value) => mapper.Map<Scope>(value);
+        public virtual PProjectKind ToProjectKind(ProjectKind value, int projectId) => mapper.Map<PProjectKind>(value, o => o.SetProjectId(projectId));
+        public virtual ProjectKind FromProjectKind(PProjectKind value) => mapper.Map<ProjectKind>(value);
+        public virtual DataCategory ToDataCategory(Category value, int requestId) => mapper.Map<DataCategory>(value, o => o.SetRequestId(requestId));
+        public virtual Category FromDataCategory(DataCategory value) => mapper.Map<Category>(value);
 
         // Project
-        public AttachmentViewModel ToAttachment(PAPFile file) => mapper.Map<AttachmentViewModel>(file);
-        public FileViewModel ToFile(PAPFile file) => mapper.Map<FileViewModel>(file);
-        public ProjectTimelineViewModel ToTimeline(ProjectTimeline timeline) => mapper.Map<ProjectTimelineViewModel>(timeline);
-        public EditProjectViewModel ToEditProject(Project project) => mapper.Map<EditProjectViewModel>(project);
-        public Project FromEditProject(EditProjectViewModel model, int projectId) => mapper.Map<Project>(model, o => o.SetProjectId(projectId));
-        public CreateProjectViewModel ToCreateProject(Project project) => mapper.Map<CreateProjectViewModel>(project);
-        public Project FromCreateProject(CreateProjectViewModel model) => mapper.Map<Project>(model, o => o.SetProjectId());
-        public BaseProjectViewModel ToBaseProject(Project project) => mapper.Map<BaseProjectViewModel>(project);
-        public DetailsProjectAttachmentViewModel ToProjectAttachments(Project project) => mapper.Map<DetailsProjectAttachmentViewModel>(project);
-        public InDepthProjectViewModel ToInDepthProject(Project project) => mapper.Map<InDepthProjectViewModel>(project);
-        public List<IndexProjectViewModel> ToIndexProjects(List<Project> projects, string currentUserEmail)
+        public virtual AttachmentViewModel ToAttachment(PAPFile file) => mapper.Map<AttachmentViewModel>(file);
+        public virtual FileViewModel ToFile(PAPFile file) => mapper.Map<FileViewModel>(file);
+        public virtual ProjectTimelineViewModel ToTimeline(ProjectTimeline timeline) => mapper.Map<ProjectTimelineViewModel>(timeline);
+        public virtual EditProjectViewModel ToEditProject(Project project) => mapper.Map<EditProjectViewModel>(project);
+        public virtual Project FromEditProject(EditProjectViewModel model, int projectId) => mapper.Map<Project>(model, o => o.SetProjectId(projectId));
+        public virtual CreateProjectViewModel ToCreateProject(Project project) => mapper.Map<CreateProjectViewModel>(project);
+        public virtual Project FromCreateProject(CreateProjectViewModel model) => mapper.Map<Project>(model, o => o.SetProjectId());
+        public virtual BaseProjectViewModel ToBaseProject(Project project) => mapper.Map<BaseProjectViewModel>(project);
+        public virtual DetailsProjectAttachmentViewModel ToProjectAttachments(Project project) => mapper.Map<DetailsProjectAttachmentViewModel>(project);
+        public virtual InDepthProjectViewModel ToInDepthProject(Project project) => mapper.Map<InDepthProjectViewModel>(project);
+        public virtual List<IndexProjectViewModel> ToIndexProjects(List<Project> projects, string currentUserEmail)
             => mapper.Map<List<IndexProjectViewModel>>(projects, o => o.Items[ProjectProfile.CURRENTUSEREMAIL] = currentUserEmail);
-        public AssignCoordinatorsProjectViewModel ToAssignCoordinators(Project project) => mapper.Map<AssignCoordinatorsProjectViewModel>(project);
-        public DetailsProjectRequesterViewModel ToProjectRequester(Project project) => mapper.Map<DetailsProjectRequesterViewModel>(project);
-        public DetailsProjectViewModel ToProjectDetails(Project project) => mapper.Map<DetailsProjectViewModel>(project);
+        public virtual AssignCoordinatorsProjectViewModel ToAssignCoordinators(Project project) => mapper.Map<AssignCoordinatorsProjectViewModel>(project);
+        public virtual DetailsProjectRequesterViewModel ToProjectRequester(Project project) => mapper.Map<DetailsProjectRequesterViewModel>(project);
+        public virtual DetailsProjectViewModel ToProjectDetails(Project project) => mapper.Map<DetailsProjectViewModel>(project);
 
         // Material and data requests
-        public Dictionary<string, int> DiseaseOptions(IReadOnlyList<Disease> diseases) => mapper.Map<Dictionary<string, int>>(diseases);
-        public Dictionary<string, int> MaterialOptions(List<Material> materials) => mapper.Map<Dictionary<string, int>>(materials);
-        public Dictionary<string, int> QuantityOptions(List<Quantity> quantities) => mapper.Map<Dictionary<string, int>>(quantities);
-        public MaterialRequestViewModel ToMaterialRequest(MaterialRequest request) => mapper.Map<MaterialRequestViewModel>(request);
-        public MaterialListRequestViewModel ToMaterialListRequest(MaterialListRequest request) => mapper.Map<MaterialListRequestViewModel>(request);
-        public List<CreateMateriaListViewModel> ToCreateMaterialList(List<MaterialRequest> requests) => mapper.Map<List<CreateMateriaListViewModel>>(requests);
-        public MaterialRequest FromCreateMaterialList(CreateMateriaListViewModel model) => mapper.Map<MaterialRequest>(model);
-        public ProjectRecord ToProjectRecord(DataRequest request) => mapper.Map<ProjectRecord>(request);
-        public DataRequestViewModel ToDataRequest(DataRequest request, int requestId) => mapper.Map<DataRequestViewModel>(request, o => o.SetRequestId(requestId));
-        public DataRequest FromDataRequest(DataRequestViewModel model, int requestId) => mapper.Map<DataRequest>(model, o => o.SetRequestId(requestId));
-        public IndexDataRequestViewModel ToIndexDataRequest(DataRequest request) => mapper.Map<IndexDataRequestViewModel>(request);
-        public ProjectTemplate ToProjectTemplate(DataRequest request) => mapper.Map<ProjectTemplate>(request);
-        public IndexMaterialRequestViewModel ToIndexMaterialRequest(MaterialRequest request) => mapper.Map<IndexMaterialRequestViewModel>(request);
-        public IndexMaterialListRequestViewModel ToIndexMaterialListRequest(MaterialListRequest request) => mapper.Map<IndexMaterialListRequestViewModel>(request);
-        public CreateMateriaListViewModel FromCreateMaterial(CreateMaterialViewModel model) => mapper.Map<CreateMateriaListViewModel>(model);
-        public CreateMateriaListViewModel FromCreateMaterialForm(CreateMaterialFormViewModel model) => mapper.Map<CreateMateriaListViewModel>(model);
+        public virtual Dictionary<string, int> DiseaseOptions(IReadOnlyList<Disease> diseases) => mapper.Map<Dictionary<string, int>>(diseases);
+        public virtual Dictionary<string, int> MaterialOptions(List<Material> materials) => mapper.Map<Dictionary<string, int>>(materials);
+        public virtual Dictionary<string, int> QuantityOptions(List<Quantity> quantities) => mapper.Map<Dictionary<string, int>>(quantities);
+        public virtual MaterialRequestViewModel ToMaterialRequest(MaterialRequest request) => mapper.Map<MaterialRequestViewModel>(request);
+        public virtual MaterialListRequestViewModel ToMaterialListRequest(MaterialListRequest request) => mapper.Map<MaterialListRequestViewModel>(request);
+        public virtual List<CreateMateriaListViewModel> ToCreateMaterialList(List<MaterialRequest> requests) => mapper.Map<List<CreateMateriaListViewModel>>(requests);
+        public virtual MaterialRequest FromCreateMaterialList(CreateMateriaListViewModel model) => mapper.Map<MaterialRequest>(model);
+        public virtual ProjectRecord ToProjectRecord(DataRequest request) => mapper.Map<ProjectRecord>(request);
+        public virtual DataRequestViewModel ToDataRequest(DataRequest request, int requestId) => mapper.Map<DataRequestViewModel>(request, o => o.SetRequestId(requestId));
+        public virtual DataRequest FromDataRequest(DataRequestViewModel model, int requestId) => mapper.Map<DataRequest>(model, o => o.SetRequestId(requestId));
+        public virtual IndexDataRequestViewModel ToIndexDataRequest(DataRequest request) => mapper.Map<IndexDataRequestViewModel>(request);
+        public virtual ProjectTemplate ToProjectTemplate(DataRequest request) => mapper.Map<ProjectTemplate>(request);
+        public virtual IndexMaterialRequestViewModel ToIndexMaterialRequest(MaterialRequest request) => mapper.Map<IndexMaterialRequestViewModel>(request);
+        public virtual IndexMaterialListRequestViewModel ToIndexMaterialListRequest(MaterialListRequest request) => mapper.Map<IndexMaterialListRequestViewModel>(request);
+        public virtual CreateMateriaListViewModel FromCreateMaterial(CreateMaterialViewModel model) => mapper.Map<CreateMateriaListViewModel>(model);
+        public virtual CreateMateriaListViewModel FromCreateMaterialForm(CreateMaterialFormViewModel model) => mapper.Map<CreateMateriaListViewModel>(model);
 
         // Committee
-        public CommitteeCommentViewModel ToCommitteeComment(CommitteeComment comment) => mapper.Map<CommitteeCommentViewModel>(comment);
-        public CommitteeMemberViewModel ToCommitteeMember(Person person) => mapper.Map<CommitteeMemberViewModel>(person);
-        public BaseCommitteeViewModel ToBaseCommittee(Project project) => mapper.Map<BaseCommitteeViewModel>(project);
-        public IEnumerable<IndexCommitteeViewModel> ToIndexCommittees(List<Project> projects, string currentUserEmail)
+        public virtual CommitteeCommentViewModel ToCommitteeComment(CommitteeComment comment) => mapper.Map<CommitteeCommentViewModel>(comment);
+        public virtual CommitteeMemberViewModel ToCommitteeMember(Person person) => mapper.Map<CommitteeMemberViewModel>(person);
+        public virtual BaseCommitteeViewModel ToBaseCommittee(Project project) => mapper.Map<BaseCommitteeViewModel>(project);
+        public virtual IEnumerable<IndexCommitteeViewModel> ToIndexCommittees(List<Project> projects, string currentUserEmail)
             => mapper.Map<IEnumerable<IndexCommitteeViewModel>>(projects, o => o.Items[CommitteeProfile.CURRENTUSEREMAIL] = currentUserEmail);
-        public CreateCommitteeCommentViewModel ToCreateCommitteeComment(Project project) => mapper.Map<CreateCommitteeCommentViewModel>(project);
-        public DetailsCommitteeViewModel ToCommitteeDetails(Project project) => mapper.Map<DetailsCommitteeViewModel>(project);
-        public OpenCommitteeViewModel ToOpenCommittee(Project project) => mapper.Map<OpenCommitteeViewModel>(project);
-        public CloseCommitteeViewModel ToCloseCommittee(Project project) => mapper.Map<CloseCommitteeViewModel>(project);
-        public ReminderCommitteeViewModel ToReminderCommittee(Project project) => mapper.Map<ReminderCommitteeViewModel>(project);
-        public KeyValuePair<string, string> VoteStatusToPair(VoteStatus status) => mapper.Map<KeyValuePair<string, string>>(status);
-        public VoteViewModel ToVote(Vote vote) => mapper.Map<VoteViewModel>(vote);
-        public CreateVoteViewModel? ToCreateVote(Vote? vote) => mapper.Map<CreateVoteViewModel>(vote);
-        public Vote FromCreateVote(CreateVoteViewModel model) => mapper.Map<Vote>(model);
-        public ReminderVoteViewModel ToReminderVote(Vote vote) => mapper.Map<ReminderVoteViewModel>(vote);
+        public virtual CreateCommitteeCommentViewModel ToCreateCommitteeComment(Project project) => mapper.Map<CreateCommitteeCommentViewModel>(project);
+        public virtual DetailsCommitteeViewModel ToCommitteeDetails(Project project) => mapper.Map<DetailsCommitteeViewModel>(project);
+        public virtual OpenCommitteeViewModel ToOpenCommittee(Project project) => mapper.Map<OpenCommitteeViewModel>(project);
+        public virtual CloseCommitteeViewModel ToCloseCommittee(Project project) => mapper.Map<CloseCommitteeViewModel>(project);
+        public virtual ReminderCommitteeViewModel ToReminderCommittee(Project project) => mapper.Map<ReminderCommitteeViewModel>(project);
+        public virtual KeyValuePair<string, string> VoteStatusToPair(VoteStatus status) => mapper.Map<KeyValuePair<string, string>>(status);
+        public virtual VoteViewModel ToVote(Vote vote) => mapper.Map<VoteViewModel>(vote);
+        public virtual CreateVoteViewModel? ToCreateVote(Vote? vote) => mapper.Map<CreateVoteViewModel>(vote);
+        public virtual Vote FromCreateVote(CreateVoteViewModel model) => mapper.Map<Vote>(model);
+        public virtual ReminderVoteViewModel ToReminderVote(Vote vote) => mapper.Map<ReminderVoteViewModel>(vote);
 
         // Users, roles, tenants, persons
-        public EditUserViewModel ToEditUser(ApplicationUser user) => mapper.Map<ApplicationUser, EditUserViewModel>(user);
-        public ApplicationUser FromEditUser(EditUserViewModel model, ApplicationUser existing) => mapper.Map(model, existing);
-        public UserDetailsViewModel ToUserDetails(ApplicationUser user) => mapper.Map<ApplicationUser, UserDetailsViewModel>(user);
-        public IEnumerable<UserViewModel> ToUsers(IEnumerable<ApplicationUser> users) => mapper.Map<IEnumerable<ApplicationUser>, IEnumerable<UserViewModel>>(users);
-        public RoleViewModel ToRole(ApplicationRole role) => mapper.Map<ApplicationRole, RoleViewModel>(role);
-        public EditRoleViewModel ToEditRole(ApplicationRole role) => mapper.Map<ApplicationRole, EditRoleViewModel>(role);
-        public ApplicationRole FromEditRole(EditRoleViewModel model, ApplicationRole existing) => mapper.Map(model, existing);
-        public EditTenantViewModel ToEditTenant(ApplicationTenant tenant) => mapper.Map<ApplicationTenant, EditTenantViewModel>(tenant);
-        public ApplicationTenant FromEditTenant(EditTenantViewModel model, ApplicationTenant existing) => mapper.Map(model, existing);
-        public Dictionary<int, string> PersonOptions(List<Person> persons) => mapper.Map<Dictionary<int, string>>(persons);
-        public UserDetailsViewModel AddPersonToUserDetails(Person person, UserDetailsViewModel existing) => mapper.Map(person, existing);
-        public EditUserViewModel AddPersonToEditUser(Person person, EditUserViewModel existing) => mapper.Map(person, existing);
-        public Person FromEditUserToPerson(EditUserViewModel model, Person existing) => mapper.Map(model, existing);
+        public virtual EditUserViewModel ToEditUser(ApplicationUser user) => mapper.Map<ApplicationUser, EditUserViewModel>(user);
+        public virtual ApplicationUser FromEditUser(EditUserViewModel model, ApplicationUser existing) => mapper.Map(model, existing);
+        public virtual UserDetailsViewModel ToUserDetails(ApplicationUser user) => mapper.Map<ApplicationUser, UserDetailsViewModel>(user);
+        public virtual IEnumerable<UserViewModel> ToUsers(IEnumerable<ApplicationUser> users) => mapper.Map<IEnumerable<ApplicationUser>, IEnumerable<UserViewModel>>(users);
+        public virtual RoleViewModel ToRole(ApplicationRole role) => mapper.Map<ApplicationRole, RoleViewModel>(role);
+        public virtual EditRoleViewModel ToEditRole(ApplicationRole role) => mapper.Map<ApplicationRole, EditRoleViewModel>(role);
+        public virtual ApplicationRole FromEditRole(EditRoleViewModel model, ApplicationRole existing) => mapper.Map(model, existing);
+        public virtual EditTenantViewModel ToEditTenant(ApplicationTenant tenant) => mapper.Map<ApplicationTenant, EditTenantViewModel>(tenant);
+        public virtual ApplicationTenant FromEditTenant(EditTenantViewModel model, ApplicationTenant existing) => mapper.Map(model, existing);
+        public virtual Dictionary<int, string> PersonOptions(List<Person> persons) => mapper.Map<Dictionary<int, string>>(persons);
+        public virtual UserDetailsViewModel AddPersonToUserDetails(Person person, UserDetailsViewModel existing) => mapper.Map(person, existing);
+        public virtual EditUserViewModel AddPersonToEditUser(Person person, EditUserViewModel existing) => mapper.Map(person, existing);
+        public virtual Person FromEditUserToPerson(EditUserViewModel model, Person existing) => mapper.Map(model, existing);
 
         // FDPG staging import
-        public Project FromProjectImport(ProjectImportPayload payload) => mapper.Map<Project>(payload);
-        public DataRequest FromDataRequestImport(DataRequestImportPayload payload) => mapper.Map<DataRequest>(payload);
+        public virtual Project FromProjectImport(ProjectImportPayload payload) => mapper.Map<Project>(payload);
+        public virtual DataRequest FromDataRequestImport(DataRequestImportPayload payload) => mapper.Map<DataRequest>(payload);
     }
 }

@@ -15,6 +15,7 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using PAP.Domain.DAL;
 using PAP.Domain.Models.Identity;
+using PAP.Web.Models.Mappers;
 using PAP.Web.Models.Profiles;
 using PAP.Web.Shared.Projects;
 using PAP.Web.Shared.Tenant;
@@ -46,6 +47,7 @@ namespace PAP.Web.Test.Mapping
             services.AddScoped<TenantStore>();
             services.AddScoped<TenantManager>();
 
+            services.AddPapMappers();
             services.AddAutoMapper(_ => { },
                 typeof(ProjectProfile).Assembly,
                 typeof(IdentityContext).Assembly,
