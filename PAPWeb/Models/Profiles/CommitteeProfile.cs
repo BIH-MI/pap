@@ -91,6 +91,7 @@ namespace PAP.Web.Models.Profiles
                 .ForMember(m => m.CommitteeMembers, opt => opt.MapFrom(s => s.LastVotes.Select(m => m.PersonID).ToArray()))
                 .ForMember(m => m.VoteDeadline, opt => opt.MapFrom(s => s.VoteDeadline))
                 .ForMember(m => m.GremiumList, opt => opt.Ignore())
+                .ForMember(m => m.EligibleMemberIds, opt => opt.Ignore())
                 ;
 
             CreateMap<Project, CloseCommitteeViewModel>()
