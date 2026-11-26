@@ -1,4 +1,8 @@
 # Known gitleaks false positives (fingerprint per finding).
 # Docker COPY of the PAPIntegration project path flagged as generic-api-key.
+# Commits as on GitHub (used by the secret scan workflow):
+9b742812644c9c566c1eab42cf1aadc29741c1ea:PAPWeb/Dockerfile:generic-api-key:53
+aca7798c18c48c14badf6fbfe9c2e32abfcbe24d:PAPWorker/Dockerfile:generic-api-key:19
+# The same commits in clones with git replace refs (rewritten history), for local scans:
 67d6e99190ae40e942f1e41de9cd366730ada4ed:PAPWeb/Dockerfile:generic-api-key:53
 cbc03b396bc751edfe399d520942c113f14c8ea3:PAPWorker/Dockerfile:generic-api-key:19

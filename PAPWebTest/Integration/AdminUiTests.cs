@@ -70,7 +70,8 @@ namespace PAP.Web.Test.Integration
             Assert.Contains("Koordinator", role.QuerySelector(".pap-badge-soft-success")?.TextContent ?? "");
 
             var worker = await client.GetHtmlAsync("/WorkerAdmin");
-            Assert.NotNull(worker.QuerySelector(".status-dot"));
+            Assert.NotNull(worker.QuerySelector(".spinner-grow.text-success.worker-running")); // running worker: pulsing green spinner
+            Assert.Null(worker.QuerySelector(".status-dot"));
 
             // the icons are embedded svgs, not the icon font
             foreach (var page in new[] { details, edit, roles, permissions, role, worker })
