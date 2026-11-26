@@ -1,0 +1,278 @@
+## Full 1
+DetailsCommitteeViewModel {
+  Actions: [
+  ]
+  Approved: null
+  CanComment: false
+  CommitteeComment: "InternalComment_1"
+  CommitteeComments: [
+    CommitteeCommentViewModel {
+      AuthorFullName: "Dr. FirstName_11 LastName_11"
+      DateCreated: 2026-03-12T11:55:00.0000000+00:00
+      Text: "Text_11"
+    }
+    CommitteeCommentViewModel {
+      AuthorFullName: "FirstName_12 LastName_12"
+      DateCreated: 2026-03-13T11:55:00.0000000+00:00
+      Text: "Text_12"
+    }
+  ]
+  DateInCommittee: null
+  ID: 40
+  LastVotes: [
+    VoteViewModel {
+      Actions: [
+      ]
+      Comment: "Comment_11"
+      CommitteeLabel: ""
+      CommitteeMember: "Dr. FirstName_11 LastName_11"
+      DateCreated: 2026-03-12T11:55:00.0000000+00:00
+      ID: 50
+      MemberPersonId: 83
+      Name: "Name_11"
+      PetName: ""
+      PublicID: "PublicID_11"
+      Status: "Ablehnung"
+      Tenant: "Tenant_11"
+      VoteDate: 2026-03-12T12:23:00.0000000+00:00
+    }
+    VoteViewModel {
+      Actions: [
+      ]
+      Comment: "Comment_12"
+      CommitteeLabel: ""
+      CommitteeMember: "FirstName_12 LastName_12"
+      DateCreated: 2026-03-13T11:55:00.0000000+00:00
+      ID: 51
+      MemberPersonId: 84
+      Name: "Name_12"
+      PetName: ""
+      PublicID: "PublicID_12"
+      Status: "Zustimmung unter Vorbehalt"
+      Tenant: "Tenant_12"
+      VoteDate: 2026-03-13T12:23:00.0000000+00:00
+    }
+  ]
+  Mentionable: [
+  ]
+  Name: "Name_1"
+  OpenAnswers: 0
+  PetName: "PetName_1"
+  PublicID: "PublicID_1"
+  Status: ProjectStatus.InCommittee
+  Tenant: "Tenant_1"
+  UserComment: CreateCommitteeCommentViewModel {
+    Actions: [
+    ]
+    ID: 40
+    MentionedUserIds: null
+    Name: "Name_1"
+    PetName: "PetName_1"
+    PublicID: "PublicID_1"
+    Tenant: "Tenant_1"
+    Text: null
+  }
+  UserVote: null
+  VoteDeadline: 2026-03-02T17:49:00.0000000+00:00
+  VotesCluster: [
+  ]
+}
+
+## Full 2
+DetailsCommitteeViewModel {
+  Actions: [
+  ]
+  Approved: false
+  CanComment: false
+  CommitteeComment: "InternalComment_2"
+  CommitteeComments: [
+    CommitteeCommentViewModel {
+      AuthorFullName: "Dr. FirstName_21 LastName_21"
+      DateCreated: 2026-03-22T11:55:00.0000000+00:00
+      Text: "Text_21"
+    }
+    CommitteeCommentViewModel {
+      AuthorFullName: "FirstName_22 LastName_22"
+      DateCreated: 2026-03-23T11:55:00.0000000+00:00
+      Text: "Text_22"
+    }
+  ]
+  DateInCommittee: null
+  ID: 41
+  LastVotes: [
+    VoteViewModel {
+      Actions: [
+      ]
+      Comment: "Comment_21"
+      CommitteeLabel: ""
+      CommitteeMember: "Dr. FirstName_21 LastName_21"
+      DateCreated: 2026-03-22T11:55:00.0000000+00:00
+      ID: 60
+      MemberPersonId: 3
+      Name: "Name_21"
+      PetName: ""
+      PublicID: "PublicID_21"
+      Status: "Offen"
+      Tenant: "Tenant_21"
+      VoteDate: 2026-03-22T12:23:00.0000000+00:00
+    }
+    VoteViewModel {
+      Actions: [
+      ]
+      Comment: "Comment_22"
+      CommitteeLabel: ""
+      CommitteeMember: "FirstName_22 LastName_22"
+      DateCreated: 2026-03-23T11:55:00.0000000+00:00
+      ID: 61
+      MemberPersonId: 4
+      Name: "Name_22"
+      PetName: ""
+      PublicID: "PublicID_22"
+      Status: "Zustimmung"
+      Tenant: "Tenant_22"
+      VoteDate: 2026-03-23T12:23:00.0000000+00:00
+    }
+  ]
+  Mentionable: [
+  ]
+  Name: "Name_2"
+  OpenAnswers: 1
+  PetName: "PetName_2"
+  PublicID: "PublicID_2"
+  Status: ProjectStatus.Rejected
+  Tenant: "Tenant_2"
+  UserComment: CreateCommitteeCommentViewModel {
+    Actions: [
+    ]
+    ID: 41
+    MentionedUserIds: null
+    Name: "Name_2"
+    PetName: "PetName_2"
+    PublicID: "PublicID_2"
+    Tenant: "Tenant_2"
+    Text: null
+  }
+  UserVote: null
+  VoteDeadline: 2026-03-03T17:49:00.0000000+00:00
+  VotesCluster: [
+  ]
+}
+
+## Full 3
+DetailsCommitteeViewModel {
+  Actions: [
+  ]
+  Approved: true
+  CanComment: false
+  CommitteeComment: "InternalComment_3"
+  CommitteeComments: [
+    CommitteeCommentViewModel {
+      AuthorFullName: "Dr. FirstName_31 LastName_31"
+      DateCreated: 2026-04-01T11:55:00.0000000+00:00
+      Text: "Text_31"
+    }
+    CommitteeCommentViewModel {
+      AuthorFullName: "FirstName_32 LastName_32"
+      DateCreated: 2026-04-02T11:55:00.0000000+00:00
+      Text: "Text_32"
+    }
+  ]
+  DateInCommittee: null
+  ID: 42
+  LastVotes: [
+    VoteViewModel {
+      Actions: [
+      ]
+      Comment: "Comment_31"
+      CommitteeLabel: ""
+      CommitteeMember: "Dr. FirstName_31 LastName_31"
+      DateCreated: 2026-04-01T11:55:00.0000000+00:00
+      ID: 70
+      MemberPersonId: 13
+      Name: "Name_31"
+      PetName: ""
+      PublicID: "PublicID_31"
+      Status: "Ablehnung"
+      Tenant: "Tenant_31"
+      VoteDate: 2026-04-01T12:23:00.0000000+00:00
+    }
+    VoteViewModel {
+      Actions: [
+      ]
+      Comment: "Comment_32"
+      CommitteeLabel: ""
+      CommitteeMember: "FirstName_32 LastName_32"
+      DateCreated: 2026-04-02T11:55:00.0000000+00:00
+      ID: 71
+      MemberPersonId: 14
+      Name: "Name_32"
+      PetName: ""
+      PublicID: "PublicID_32"
+      Status: "Zustimmung unter Vorbehalt"
+      Tenant: "Tenant_32"
+      VoteDate: 2026-04-02T12:23:00.0000000+00:00
+    }
+  ]
+  Mentionable: [
+  ]
+  Name: "Name_3"
+  OpenAnswers: 0
+  PetName: "PetName_3"
+  PublicID: "PublicID_3"
+  Status: ProjectStatus.Approved
+  Tenant: "Tenant_3"
+  UserComment: CreateCommitteeCommentViewModel {
+    Actions: [
+    ]
+    ID: 42
+    MentionedUserIds: null
+    Name: "Name_3"
+    PetName: "PetName_3"
+    PublicID: "PublicID_3"
+    Tenant: "Tenant_3"
+    Text: null
+  }
+  UserVote: null
+  VoteDeadline: 2026-03-04T17:49:00.0000000+00:00
+  VotesCluster: [
+  ]
+}
+
+## Sparse 1
+DetailsCommitteeViewModel {
+  Actions: [
+  ]
+  Approved: null
+  CanComment: false
+  CommitteeComment: null
+  CommitteeComments: [
+  ]
+  DateInCommittee: null
+  ID: 40
+  LastVotes: [
+  ]
+  Mentionable: [
+  ]
+  Name: null
+  OpenAnswers: 0
+  PetName: null
+  PublicID: null
+  Status: ProjectStatus.InCommittee
+  Tenant: null
+  UserComment: CreateCommitteeCommentViewModel {
+    Actions: [
+    ]
+    ID: 40
+    MentionedUserIds: null
+    Name: null
+    PetName: null
+    PublicID: null
+    Tenant: null
+    Text: null
+  }
+  UserVote: null
+  VoteDeadline: 2026-03-02T17:49:00.0000000+00:00
+  VotesCluster: [
+  ]
+}
+

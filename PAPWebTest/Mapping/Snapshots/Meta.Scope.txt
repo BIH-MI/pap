@@ -1,0 +1,42 @@
+## Local
+ProjectScope {
+  MetaDate: Scope.Local
+  Project: null
+  ProjectId: 0
+}
+
+## Regional
+ProjectScope {
+  MetaDate: Scope.Regional
+  Project: null
+  ProjectId: 0
+}
+
+## National
+ProjectScope {
+  MetaDate: Scope.National
+  Project: null
+  ProjectId: 0
+}
+
+## EU
+ProjectScope {
+  MetaDate: Scope.EU
+  Project: null
+  ProjectId: 0
+}
+
+## International
+ProjectScope {
+  MetaDate: Scope.International
+  Project: null
+  ProjectId: 0
+}
+
+## Other
+ProjectScope {
+  MetaDate: Scope.Other
+  Project: null
+  ProjectId: 0
+}
+

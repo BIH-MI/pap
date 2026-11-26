@@ -1,0 +1,44 @@
+## Full 1
+MaterialListRequestViewModel {
+  Comment: "Comment_1"
+  DateCreated: 2026-03-02T11:55:00.0000000+00:00
+  FileId: 2
+  RequestId: 40
+  SampleFile: null
+  SampleFileName: "FileName_1"
+  Status: "erstellt"
+}
+
+## Full 2
+MaterialListRequestViewModel {
+  Comment: "Comment_2"
+  DateCreated: 2026-03-03T11:55:00.0000000+00:00
+  FileId: 3
+  RequestId: 41
+  SampleFile: null
+  SampleFileName: "FileName_2"
+  Status: "angefragt"
+}
+
+## Full 3
+MaterialListRequestViewModel {
+  Comment: "Comment_3"
+  DateCreated: 2026-03-04T11:55:00.0000000+00:00
+  FileId: 4
+  RequestId: 42
+  SampleFile: null
+  SampleFileName: "FileName_3"
+  Status: "ncht verfügbar"
+}
+
+## Sparse 1
+MaterialListRequestViewModel {
+  Comment: null
+  DateCreated: 2026-03-02T11:55:00.0000000+00:00
+  FileId: 2
+  RequestId: 40
+  SampleFile: null
+  SampleFileName: null
+  Status: "erstellt"
+}
+

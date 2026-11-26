@@ -1,0 +1,44 @@
+## Full 1
+ImportedFilePayload {
+  ChecksumAlgorithm: "SHA256"
+  ChecksumHex: null
+  ContentType: "application/msexcel"
+  ExternalFileId: "Id_1"
+  FileName: "FileName_1"
+  FileRole: null
+  FileSize: 0
+}
+
+## Full 2
+ImportedFilePayload {
+  ChecksumAlgorithm: "SHA256"
+  ChecksumHex: null
+  ContentType: "application/mspowerpoint"
+  ExternalFileId: "Id_2"
+  FileName: "FileName_2"
+  FileRole: null
+  FileSize: 0
+}
+
+## Full 3
+ImportedFilePayload {
+  ChecksumAlgorithm: "SHA256"
+  ChecksumHex: null
+  ContentType: "application/msword"
+  ExternalFileId: "Id_3"
+  FileName: "FileName_3"
+  FileRole: null
+  FileSize: 0
+}
+
+## Sparse 1
+ImportedFilePayload {
+  ChecksumAlgorithm: "SHA256"
+  ChecksumHex: null
+  ContentType: "application/msexcel"
+  ExternalFileId: null
+  FileName: ""
+  FileRole: null
+  FileSize: 0
+}
+

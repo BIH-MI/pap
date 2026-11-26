@@ -1,0 +1,8 @@
+## all
+dictionary {
+  "Approved": "Zustimmung"
+  "Open": "Offen"
+  "Rejected": "Ablehnung"
+  "WithReservations": "Zustimmung unter Vorbehalt"
+}
+

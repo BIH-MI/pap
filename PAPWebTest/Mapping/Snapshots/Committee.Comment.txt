@@ -1,0 +1,28 @@
+## Full 1
+CommitteeCommentViewModel {
+  AuthorFullName: "Dr. FirstName_1 LastName_1"
+  DateCreated: 2026-03-02T11:55:00.0000000+00:00
+  Text: "Text_1"
+}
+
+## Full 2
+CommitteeCommentViewModel {
+  AuthorFullName: "FirstName_2 LastName_2"
+  DateCreated: 2026-03-03T11:55:00.0000000+00:00
+  Text: "Text_2"
+}
+
+## Full 3
+CommitteeCommentViewModel {
+  AuthorFullName: "Prof. FirstName_3 LastName_3"
+  DateCreated: 2026-03-04T11:55:00.0000000+00:00
+  Text: "Text_3"
+}
+
+## Sparse 1
+CommitteeCommentViewModel {
+  AuthorFullName: null
+  DateCreated: 2026-03-02T11:55:00.0000000+00:00
+  Text: null
+}
+

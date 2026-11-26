@@ -1,0 +1,27 @@
+## Unknown
+["Unknown" => "Unknown"]
+
+## Draft
+["Draft" => "Entwurf"]
+
+## Review
+["Review" => "Prüfung"]
+
+## InCommittee
+["InCommittee" => "Abstimmung"]
+
+## Rejected
+["Rejected" => "Abgelehnt"]
+
+## Approved
+["Approved" => "Genehmigt"]
+
+## Completed
+["Completed" => "Fertiggestellt"]
+
+## Closed
+["Closed" => "Geschlossen"]
+
+## Surveyed
+["Surveyed" => "Befragt"]
+

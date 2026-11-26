@@ -1,0 +1,68 @@
+## Full 1
+MaterialRequestViewModel {
+  AliquotAmount: 20.5
+  AliquotUnitName: "Name_1"
+  Comment: "Comment_1"
+  DateCreated: 2026-03-02T11:55:00.0000000+00:00
+  DiseaseDescription: "Description_1"
+  DiseaseName: "Name_1"
+  MaterialDescription: "Description_1"
+  MaterialName: "Name_1"
+  MaterialOther: "MaterialOther_1"
+  NumCases: 88
+  NumSamples: 6
+  RequestId: 40
+  Status: "erstellt"
+}
+
+## Full 2
+MaterialRequestViewModel {
+  AliquotAmount: 21.5
+  AliquotUnitName: "Name_2"
+  Comment: "Comment_2"
+  DateCreated: 2026-03-03T11:55:00.0000000+00:00
+  DiseaseDescription: "Description_2"
+  DiseaseName: "Name_2"
+  MaterialDescription: "Description_2"
+  MaterialName: "Name_2"
+  MaterialOther: "MaterialOther_2"
+  NumCases: 89
+  NumSamples: 7
+  RequestId: 41
+  Status: "angefragt"
+}
+
+## Full 3
+MaterialRequestViewModel {
+  AliquotAmount: 22.5
+  AliquotUnitName: "Name_3"
+  Comment: "Comment_3"
+  DateCreated: 2026-03-04T11:55:00.0000000+00:00
+  DiseaseDescription: "Description_3"
+  DiseaseName: "Name_3"
+  MaterialDescription: "Description_3"
+  MaterialName: "Name_3"
+  MaterialOther: "MaterialOther_3"
+  NumCases: 90
+  NumSamples: 8
+  RequestId: 42
+  Status: "ncht verfügbar"
+}
+
+## Sparse 1
+MaterialRequestViewModel {
+  AliquotAmount: 20.5
+  AliquotUnitName: ""
+  Comment: null
+  DateCreated: 2026-03-02T11:55:00.0000000+00:00
+  DiseaseDescription: null
+  DiseaseName: null
+  MaterialDescription: null
+  MaterialName: null
+  MaterialOther: null
+  NumCases: 88
+  NumSamples: 6
+  RequestId: 40
+  Status: "erstellt"
+}
+

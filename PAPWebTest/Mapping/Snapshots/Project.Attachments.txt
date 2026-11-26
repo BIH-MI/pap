@@ -1,0 +1,81 @@
+## Full 1
+DetailsProjectAttachmentViewModel {
+  Actions: [
+  ]
+  Attachments: [
+    AttachmentViewModel {
+      FileName: "FileName_11"
+      FileType: FileType.ProjectAttachment
+      ID: 50
+      UploadDate: 2026-03-12T10:42:00.0000000+00:00
+      UploadedFile: null
+    }
+  ]
+  ID: 40
+  ImportedAttachments: [
+  ]
+  Name: "Name_1"
+  PetName: "PetName_1"
+  PublicID: "PublicID_1"
+  Tenant: "Tenant_1"
+}
+
+## Full 2
+DetailsProjectAttachmentViewModel {
+  Actions: [
+  ]
+  Attachments: [
+  ]
+  ID: 41
+  ImportedAttachments: [
+    AttachmentViewModel {
+      FileName: "FileName_22"
+      FileType: FileType.FeasibilityQuery
+      ID: 61
+      UploadDate: 2026-03-23T10:42:00.0000000+00:00
+      UploadedFile: null
+    }
+  ]
+  Name: "Name_2"
+  PetName: "PetName_2"
+  PublicID: "PublicID_2"
+  Tenant: "Tenant_2"
+}
+
+## Full 3
+DetailsProjectAttachmentViewModel {
+  Actions: [
+  ]
+  Attachments: [
+    AttachmentViewModel {
+      FileName: "FileName_32"
+      FileType: FileType.ProjectAttachment
+      ID: 71
+      UploadDate: 2026-04-02T10:42:00.0000000+00:00
+      UploadedFile: null
+    }
+  ]
+  ID: 42
+  ImportedAttachments: [
+  ]
+  Name: "Name_3"
+  PetName: "PetName_3"
+  PublicID: "PublicID_3"
+  Tenant: "Tenant_3"
+}
+
+## Sparse 1
+DetailsProjectAttachmentViewModel {
+  Actions: [
+  ]
+  Attachments: [
+  ]
+  ID: 40
+  ImportedAttachments: [
+  ]
+  Name: null
+  PetName: null
+  PublicID: null
+  Tenant: null
+}
+

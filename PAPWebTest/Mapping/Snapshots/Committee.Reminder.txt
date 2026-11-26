@@ -1,0 +1,176 @@
+## Full 1
+ReminderCommitteeViewModel {
+  Actions: [
+  ]
+  DateInCommittee: null
+  ID: 40
+  LastVotes: [
+    ReminderVoteViewModel {
+      Actions: [
+      ]
+      Comment: "Comment_11"
+      CommitteeLabel: ""
+      CommitteeMember: "Dr. FirstName_11 LastName_11"
+      DateCreated: 2026-03-12T11:55:00.0000000+00:00
+      Email: "Email_11"
+      ID: 50
+      LastReminder: 0001-01-01T00:00:00.0000000+00:00
+      MemberPersonId: 83
+      Name: "Name_11"
+      PetName: ""
+      PublicID: "PublicID_11"
+      Selected: false
+      Status: "Ablehnung"
+      Tenant: "Tenant_11"
+      VoteDate: 2026-03-12T12:23:00.0000000+00:00
+      VoterId: 50
+    }
+    ReminderVoteViewModel {
+      Actions: [
+      ]
+      Comment: "Comment_12"
+      CommitteeLabel: ""
+      CommitteeMember: "FirstName_12 LastName_12"
+      DateCreated: 2026-03-13T11:55:00.0000000+00:00
+      Email: "Email_12"
+      ID: 51
+      LastReminder: 0001-01-01T00:00:00.0000000+00:00
+      MemberPersonId: 84
+      Name: "Name_12"
+      PetName: ""
+      PublicID: "PublicID_12"
+      Selected: false
+      Status: "Zustimmung unter Vorbehalt"
+      Tenant: "Tenant_12"
+      VoteDate: 2026-03-13T12:23:00.0000000+00:00
+      VoterId: 51
+    }
+  ]
+  Name: "Name_1"
+  PetName: "PetName_1"
+  PublicID: "PublicID_1"
+  Tenant: "Tenant_1"
+}
+
+## Full 2
+ReminderCommitteeViewModel {
+  Actions: [
+  ]
+  DateInCommittee: null
+  ID: 41
+  LastVotes: [
+    ReminderVoteViewModel {
+      Actions: [
+      ]
+      Comment: "Comment_21"
+      CommitteeLabel: ""
+      CommitteeMember: "Dr. FirstName_21 LastName_21"
+      DateCreated: 2026-03-22T11:55:00.0000000+00:00
+      Email: "Email_21"
+      ID: 60
+      LastReminder: 0001-01-01T00:00:00.0000000+00:00
+      MemberPersonId: 3
+      Name: "Name_21"
+      PetName: ""
+      PublicID: "PublicID_21"
+      Selected: false
+      Status: "Offen"
+      Tenant: "Tenant_21"
+      VoteDate: 2026-03-22T12:23:00.0000000+00:00
+      VoterId: 60
+    }
+    ReminderVoteViewModel {
+      Actions: [
+      ]
+      Comment: "Comment_22"
+      CommitteeLabel: ""
+      CommitteeMember: "FirstName_22 LastName_22"
+      DateCreated: 2026-03-23T11:55:00.0000000+00:00
+      Email: "Email_22"
+      ID: 61
+      LastReminder: 0001-01-01T00:00:00.0000000+00:00
+      MemberPersonId: 4
+      Name: "Name_22"
+      PetName: ""
+      PublicID: "PublicID_22"
+      Selected: false
+      Status: "Zustimmung"
+      Tenant: "Tenant_22"
+      VoteDate: 2026-03-23T12:23:00.0000000+00:00
+      VoterId: 61
+    }
+  ]
+  Name: "Name_2"
+  PetName: "PetName_2"
+  PublicID: "PublicID_2"
+  Tenant: "Tenant_2"
+}
+
+## Full 3
+ReminderCommitteeViewModel {
+  Actions: [
+  ]
+  DateInCommittee: null
+  ID: 42
+  LastVotes: [
+    ReminderVoteViewModel {
+      Actions: [
+      ]
+      Comment: "Comment_31"
+      CommitteeLabel: ""
+      CommitteeMember: "Dr. FirstName_31 LastName_31"
+      DateCreated: 2026-04-01T11:55:00.0000000+00:00
+      Email: "Email_31"
+      ID: 70
+      LastReminder: 0001-01-01T00:00:00.0000000+00:00
+      MemberPersonId: 13
+      Name: "Name_31"
+      PetName: ""
+      PublicID: "PublicID_31"
+      Selected: false
+      Status: "Ablehnung"
+      Tenant: "Tenant_31"
+      VoteDate: 2026-04-01T12:23:00.0000000+00:00
+      VoterId: 70
+    }
+    ReminderVoteViewModel {
+      Actions: [
+      ]
+      Comment: "Comment_32"
+      CommitteeLabel: ""
+      CommitteeMember: "FirstName_32 LastName_32"
+      DateCreated: 2026-04-02T11:55:00.0000000+00:00
+      Email: "Email_32"
+      ID: 71
+      LastReminder: 0001-01-01T00:00:00.0000000+00:00
+      MemberPersonId: 14
+      Name: "Name_32"
+      PetName: ""
+      PublicID: "PublicID_32"
+      Selected: false
+      Status: "Zustimmung unter Vorbehalt"
+      Tenant: "Tenant_32"
+      VoteDate: 2026-04-02T12:23:00.0000000+00:00
+      VoterId: 71
+    }
+  ]
+  Name: "Name_3"
+  PetName: "PetName_3"
+  PublicID: "PublicID_3"
+  Tenant: "Tenant_3"
+}
+
+## Sparse 1
+ReminderCommitteeViewModel {
+  Actions: [
+  ]
+  DateInCommittee: null
+  ID: 40
+  LastVotes: [
+  ]
+  Name: null
+  PetName: null
+  PublicID: null
+  Tenant: null
+}
+

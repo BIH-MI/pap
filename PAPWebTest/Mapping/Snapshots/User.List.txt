@@ -1,0 +1,96 @@
+## Full 1
+[
+  UserViewModel {
+    ADUserName: "ADUserName_1"
+    Email: "UserName_1"
+    Id: "Id_1"
+    IsActive: false
+    IsApproved: false
+    IsLockedOutPermanent: false
+    UserRoleTenants: dictionary {
+    }
+  }
+  UserViewModel {
+    ADUserName: "ADUserName_5"
+    Email: "UserName_5"
+    Id: "Id_5"
+    IsActive: false
+    IsApproved: false
+    IsLockedOutPermanent: false
+    UserRoleTenants: dictionary {
+    }
+  }
+]
+
+## Full 2
+[
+  UserViewModel {
+    ADUserName: "ADUserName_2"
+    Email: "UserName_2"
+    Id: "Id_2"
+    IsActive: false
+    IsApproved: true
+    IsLockedOutPermanent: false
+    UserRoleTenants: dictionary {
+    }
+  }
+  UserViewModel {
+    ADUserName: "ADUserName_6"
+    Email: "UserName_6"
+    Id: "Id_6"
+    IsActive: false
+    IsApproved: true
+    IsLockedOutPermanent: false
+    UserRoleTenants: dictionary {
+    }
+  }
+]
+
+## Full 3
+[
+  UserViewModel {
+    ADUserName: "ADUserName_3"
+    Email: "UserName_3"
+    Id: "Id_3"
+    IsActive: false
+    IsApproved: false
+    IsLockedOutPermanent: false
+    UserRoleTenants: dictionary {
+    }
+  }
+  UserViewModel {
+    ADUserName: "ADUserName_7"
+    Email: "UserName_7"
+    Id: "Id_7"
+    IsActive: false
+    IsApproved: false
+    IsLockedOutPermanent: false
+    UserRoleTenants: dictionary {
+    }
+  }
+]
+
+## Sparse 1
+[
+  UserViewModel {
+    ADUserName: null
+    Email: null
+    Id: null
+    IsActive: false
+    IsApproved: false
+    IsLockedOutPermanent: false
+    UserRoleTenants: dictionary {
+    }
+  }
+  UserViewModel {
+    ADUserName: null
+    Email: null
+    Id: null
+    IsActive: false
+    IsApproved: false
+    IsLockedOutPermanent: false
+    UserRoleTenants: dictionary {
+    }
+  }
+]
+

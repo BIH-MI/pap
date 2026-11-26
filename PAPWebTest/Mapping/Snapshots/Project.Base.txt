@@ -1,0 +1,44 @@
+## Full 1
+BaseProjectViewModel {
+  Actions: [
+  ]
+  ID: 40
+  Name: "Name_1"
+  PetName: "PetName_1"
+  PublicID: "PublicID_1"
+  Tenant: "Tenant_1"
+}
+
+## Full 2
+BaseProjectViewModel {
+  Actions: [
+  ]
+  ID: 41
+  Name: "Name_2"
+  PetName: "PetName_2"
+  PublicID: "PublicID_2"
+  Tenant: "Tenant_2"
+}
+
+## Full 3
+BaseProjectViewModel {
+  Actions: [
+  ]
+  ID: 42
+  Name: "Name_3"
+  PetName: "PetName_3"
+  PublicID: "PublicID_3"
+  Tenant: "Tenant_3"
+}
+
+## Sparse 1
+BaseProjectViewModel {
+  Actions: [
+  ]
+  ID: 40
+  Name: null
+  PetName: null
+  PublicID: null
+  Tenant: null
+}
+

@@ -1,0 +1,55 @@
+## Full 1
+ApplicationTenant {
+  Description: "Description_1"
+  Id: "Id_5"
+  Name: "Name_5"
+  ServicePrincipalRoleTenants: [
+  ]
+  UserRoleTenants: [
+  ]
+}
+
+## Full 2
+ApplicationTenant {
+  Description: "Description_2"
+  Id: "Id_5"
+  Name: "Name_5"
+  ServicePrincipalRoleTenants: [
+  ]
+  UserRoleTenants: [
+  ]
+}
+
+## Full 3
+ApplicationTenant {
+  Description: "Description_3"
+  Id: "Id_5"
+  Name: "Name_5"
+  ServicePrincipalRoleTenants: [
+  ]
+  UserRoleTenants: [
+  ]
+}
+
+## Sparse 1
+ApplicationTenant {
+  Description: null
+  Id: "Id_5"
+  Name: "Name_5"
+  ServicePrincipalRoleTenants: [
+  ]
+  UserRoleTenants: [
+  ]
+}
+
+## blank description
+ApplicationTenant {
+  Description: null
+  Id: "Id_5"
+  Name: "Name_5"
+  ServicePrincipalRoleTenants: [
+  ]
+  UserRoleTenants: [
+  ]
+}
+

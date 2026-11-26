@@ -1,0 +1,105 @@
+## Full 1
+CreateMateriaListViewModel {
+  Added: false
+  AliquotAmount: 20.5
+  AliquotUnitName: null
+  Comment: "Comment_1"
+  DateCreated: 0001-01-01T00:00:00.0000000+00:00
+  DiseaseDescription: null
+  DiseaseName: null
+  MaterialDescription: null
+  MaterialName: null
+  MaterialOther: null
+  NumCases: 88
+  NumSamples: 6
+  RequestId: 0
+  SelectedAliquotUnitID: 86
+  SelectedDiseaseID: 49
+  SelectedMaterialID: 34
+  Status: "erstellt"
+}
+
+## Full 2
+CreateMateriaListViewModel {
+  Added: false
+  AliquotAmount: 21.5
+  AliquotUnitName: null
+  Comment: "Comment_2"
+  DateCreated: 0001-01-01T00:00:00.0000000+00:00
+  DiseaseDescription: null
+  DiseaseName: null
+  MaterialDescription: null
+  MaterialName: null
+  MaterialOther: null
+  NumCases: 89
+  NumSamples: 7
+  RequestId: 0
+  SelectedAliquotUnitID: 87
+  SelectedDiseaseID: 50
+  SelectedMaterialID: 35
+  Status: "erstellt"
+}
+
+## Full 3
+CreateMateriaListViewModel {
+  Added: false
+  AliquotAmount: 22.5
+  AliquotUnitName: null
+  Comment: "Comment_3"
+  DateCreated: 0001-01-01T00:00:00.0000000+00:00
+  DiseaseDescription: null
+  DiseaseName: null
+  MaterialDescription: null
+  MaterialName: null
+  MaterialOther: null
+  NumCases: 90
+  NumSamples: 8
+  RequestId: 0
+  SelectedAliquotUnitID: 88
+  SelectedDiseaseID: 51
+  SelectedMaterialID: 36
+  Status: "erstellt"
+}
+
+## Sparse 1
+CreateMateriaListViewModel {
+  Added: false
+  AliquotAmount: 20.5
+  AliquotUnitName: null
+  Comment: null
+  DateCreated: 0001-01-01T00:00:00.0000000+00:00
+  DiseaseDescription: null
+  DiseaseName: null
+  MaterialDescription: null
+  MaterialName: null
+  MaterialOther: null
+  NumCases: 88
+  NumSamples: 6
+  RequestId: 0
+  SelectedAliquotUnitID: 86
+  SelectedDiseaseID: 49
+  SelectedMaterialID: 34
+  Status: "erstellt"
+}
+
+## other material
+CreateMateriaListViewModel {
+  Added: false
+  AliquotAmount: 20.5
+  AliquotUnitName: null
+  Comment: "Comment_1"
+  DateCreated: 0001-01-01T00:00:00.0000000+00:00
+  DiseaseDescription: null
+  DiseaseName: null
+  MaterialDescription: null
+  MaterialName: null
+  MaterialOther: "MaterialOther_1"
+  NumCases: 88
+  NumSamples: 6
+  RequestId: 0
+  SelectedAliquotUnitID: 86
+  SelectedDiseaseID: 49
+  SelectedMaterialID: 2147483647
+  Status: "erstellt"
+}
+

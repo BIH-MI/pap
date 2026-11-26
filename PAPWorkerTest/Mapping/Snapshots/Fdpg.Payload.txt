@@ -1,0 +1,180 @@
+## Full 1
+ProposalImportPayload {
+  DataRequest: DataRequestImportPayload {
+    CtoNo: "noch in Abstimmung"
+    DataDescription: "DataInfo_1\nPatientInfo_1\nAnzahl:45,5"
+    DataProtection: "InVote"
+    DateCreatedUtc: 2026-03-02T19:04:00.0000000+00:00
+    Status: "Requested"
+  }
+  ExternalRequestId: "Id_1"
+  Files: [
+    ImportedFilePayload {
+      ChecksumAlgorithm: "ChecksumAlgorithm_1"
+      ChecksumHex: "ChecksumHex_1"
+      ContentType: "ContentType_1"
+      ExternalFileId: "ExternalFileId_1"
+      FileName: "FileName_1"
+      FileRole: "FileRole_1"
+      FileSize: 62
+    }
+  ]
+  ImportedAtUtc: <now>
+  Project: ProjectImportPayload {
+    CentrumOther: "Name_1"
+    DateCreatedUtc: 2026-03-02T19:04:00.0000000+00:00
+    Description: "SimpleProjectDescription_1\n\nSiehe Anlage Projektantrag"
+    EthicsCommitteeLater: true
+    Financiation: [
+      "Other"
+    ]
+    FinanciationOther: "ProjectFunding_1"
+    Name: "ProjectTitle_1"
+    Petname: "ProjectAbbreviation_1"
+    ProjectKind: [
+      "Other"
+    ]
+    ProjectKindOther: "FDPG Nutzungsprojekt"
+    Status: "Draft"
+  }
+  RawProposalId: "Id_1"
+  SourceSystem: "FDPG"
+  TenantId: 6f2a9c1e-0000-0000-0000-000000000001
+  Title: null
+}
+
+## Full 2
+ProposalImportPayload {
+  DataRequest: DataRequestImportPayload {
+    CtoNo: "noch in Abstimmung"
+    DataDescription: "DataInfo_2\nPatientInfo_2\nAnzahl:46,5"
+    DataProtection: "InVote"
+    DateCreatedUtc: 2026-03-03T19:04:00.0000000+00:00
+    Status: "Requested"
+  }
+  ExternalRequestId: "Id_2"
+  Files: [
+    ImportedFilePayload {
+      ChecksumAlgorithm: "ChecksumAlgorithm_1"
+      ChecksumHex: "ChecksumHex_1"
+      ContentType: "ContentType_1"
+      ExternalFileId: "ExternalFileId_1"
+      FileName: "FileName_1"
+      FileRole: "FileRole_1"
+      FileSize: 62
+    }
+  ]
+  ImportedAtUtc: <now>
+  Project: ProjectImportPayload {
+    CentrumOther: "Name_2"
+    DateCreatedUtc: 2026-03-03T19:04:00.0000000+00:00
+    Description: "SimpleProjectDescription_2\n\nSiehe Anlage Projektantrag"
+    EthicsCommitteeLater: true
+    Financiation: [
+      "Other"
+    ]
+    FinanciationOther: "ProjectFunding_2"
+    Name: "ProjectTitle_2"
+    Petname: "ProjectAbbreviation_2"
+    ProjectKind: [
+      "Other"
+    ]
+    ProjectKindOther: "FDPG Nutzungsprojekt"
+    Status: "Draft"
+  }
+  RawProposalId: "Id_2"
+  SourceSystem: "FDPG"
+  TenantId: 6f2a9c1e-0000-0000-0000-000000000001
+  Title: null
+}
+
+## Full 3
+ProposalImportPayload {
+  DataRequest: DataRequestImportPayload {
+    CtoNo: "noch in Abstimmung"
+    DataDescription: "DataInfo_3\nPatientInfo_3\nAnzahl:47,5"
+    DataProtection: "InVote"
+    DateCreatedUtc: 2026-03-04T19:04:00.0000000+00:00
+    Status: "Requested"
+  }
+  ExternalRequestId: "Id_3"
+  Files: [
+    ImportedFilePayload {
+      ChecksumAlgorithm: "ChecksumAlgorithm_1"
+      ChecksumHex: "ChecksumHex_1"
+      ContentType: "ContentType_1"
+      ExternalFileId: "ExternalFileId_1"
+      FileName: "FileName_1"
+      FileRole: "FileRole_1"
+      FileSize: 62
+    }
+  ]
+  ImportedAtUtc: <now>
+  Project: ProjectImportPayload {
+    CentrumOther: "Name_3"
+    DateCreatedUtc: 2026-03-04T19:04:00.0000000+00:00
+    Description: "SimpleProjectDescription_3\n\nSiehe Anlage Projektantrag"
+    EthicsCommitteeLater: true
+    Financiation: [
+      "Other"
+    ]
+    FinanciationOther: "ProjectFunding_3"
+    Name: "ProjectTitle_3"
+    Petname: "ProjectAbbreviation_3"
+    ProjectKind: [
+      "Other"
+    ]
+    ProjectKindOther: "FDPG Nutzungsprojekt"
+    Status: "Draft"
+  }
+  RawProposalId: "Id_3"
+  SourceSystem: "FDPG"
+  TenantId: 6f2a9c1e-0000-0000-0000-000000000001
+  Title: null
+}
+
+## Sparse 1
+ProposalImportPayload {
+  DataRequest: DataRequestImportPayload {
+    CtoNo: "noch in Abstimmung"
+    DataDescription: null
+    DataProtection: "InVote"
+    DateCreatedUtc: 2026-03-02T19:04:00.0000000+00:00
+    Status: "Requested"
+  }
+  ExternalRequestId: null
+  Files: [
+    ImportedFilePayload {
+      ChecksumAlgorithm: "ChecksumAlgorithm_1"
+      ChecksumHex: "ChecksumHex_1"
+      ContentType: "ContentType_1"
+      ExternalFileId: "ExternalFileId_1"
+      FileName: "FileName_1"
+      FileRole: "FileRole_1"
+      FileSize: 62
+    }
+  ]
+  ImportedAtUtc: <now>
+  Project: ProjectImportPayload {
+    CentrumOther: null
+    DateCreatedUtc: 2026-03-02T19:04:00.0000000+00:00
+    Description: null
+    EthicsCommitteeLater: false
+    Financiation: [
+      "Other"
+    ]
+    FinanciationOther: null
+    Name: null
+    Petname: null
+    ProjectKind: [
+      "Other"
+    ]
+    ProjectKindOther: "FDPG Nutzungsprojekt"
+    Status: "Draft"
+  }
+  RawProposalId: null
+  SourceSystem: "FDPG"
+  TenantId: 6f2a9c1e-0000-0000-0000-000000000001
+  Title: null
+}
+

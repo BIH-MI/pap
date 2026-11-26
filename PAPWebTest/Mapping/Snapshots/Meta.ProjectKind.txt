@@ -1,0 +1,77 @@
+## Audit
+PProjectKind {
+  MetaDate: ProjectKind.Audit
+  Project: null
+  ProjectId: 7
+}
+
+## QualityManagement
+PProjectKind {
+  MetaDate: ProjectKind.QualityManagement
+  Project: null
+  ProjectId: 7
+}
+
+## Cdss
+PProjectKind {
+  MetaDate: ProjectKind.Cdss
+  Project: null
+  ProjectId: 7
+}
+
+## Infrastructure
+PProjectKind {
+  MetaDate: ProjectKind.Infrastructure
+  Project: null
+  ProjectId: 7
+}
+
+## FeasableStudy
+PProjectKind {
+  MetaDate: ProjectKind.FeasableStudy
+  Project: null
+  ProjectId: 7
+}
+
+## Service
+PProjectKind {
+  MetaDate: ProjectKind.Service
+  Project: null
+  ProjectId: 7
+}
+
+## ResearchInternal
+PProjectKind {
+  MetaDate: ProjectKind.ResearchInternal
+  Project: null
+  ProjectId: 7
+}
+
+## ResearchExternal
+PProjectKind {
+  MetaDate: ProjectKind.ResearchExternal
+  Project: null
+  ProjectId: 7
+}
+
+## ResearchJointResearch
+PProjectKind {
+  MetaDate: ProjectKind.ResearchJointResearch
+  Project: null
+  ProjectId: 7
+}
+
+## ContractResearch
+PProjectKind {
+  MetaDate: ProjectKind.ContractResearch
+  Project: null
+  ProjectId: 7
+}
+
+## Other
+PProjectKind {
+  MetaDate: ProjectKind.Other
+  Project: null
+  ProjectId: 7
+}
+

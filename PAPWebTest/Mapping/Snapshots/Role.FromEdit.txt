@@ -1,0 +1,64 @@
+## Full 1
+ApplicationRole {
+  AssignmentLevel: RoleAssignmentLevel.Process
+  ConcurrencyStamp: "ConcurrencyStamp_5"
+  Description: "Description_1"
+  Id: "Id_1"
+  Name: "Name_1"
+  NormalizedName: "NormalizedName_5"
+  RoleClaims: [
+  ]
+  ServicePrincipalRoleTenants: [
+  ]
+  UserRoleTenants: [
+  ]
+}
+
+## Full 2
+ApplicationRole {
+  AssignmentLevel: RoleAssignmentLevel.TenantAdmin
+  ConcurrencyStamp: "ConcurrencyStamp_5"
+  Description: "Description_2"
+  Id: "Id_2"
+  Name: "Name_2"
+  NormalizedName: "NormalizedName_5"
+  RoleClaims: [
+  ]
+  ServicePrincipalRoleTenants: [
+  ]
+  UserRoleTenants: [
+  ]
+}
+
+## Full 3
+ApplicationRole {
+  AssignmentLevel: RoleAssignmentLevel.SystemOnly
+  ConcurrencyStamp: "ConcurrencyStamp_5"
+  Description: "Description_3"
+  Id: "Id_3"
+  Name: "Name_3"
+  NormalizedName: "NormalizedName_5"
+  RoleClaims: [
+  ]
+  ServicePrincipalRoleTenants: [
+  ]
+  UserRoleTenants: [
+  ]
+}
+
+## Sparse 1
+ApplicationRole {
+  AssignmentLevel: RoleAssignmentLevel.Process
+  ConcurrencyStamp: "ConcurrencyStamp_5"
+  Description: null
+  Id: null
+  Name: null
+  NormalizedName: "NormalizedName_5"
+  RoleClaims: [
+  ]
+  ServicePrincipalRoleTenants: [
+  ]
+  UserRoleTenants: [
+  ]
+}
+

@@ -1,0 +1,443 @@
+## Full 1
+DataRequest {
+  CTONo: "CTONo_1"
+  Comment: "Comment_1"
+  DataCategory: [
+    DataCategory {
+      DataRequestId: 9
+      MetaDate: Category.Biobank
+    }
+    DataCategory {
+      DataRequestId: 9
+      MetaDate: Category.Diagnoses
+    }
+  ]
+  DataDescription: "DataDescription_1"
+  DataProtection: DataProtection.PositiveVote
+  DateCreated: 2026-03-02T11:55:00.0000000+00:00
+  HpcRequired: true
+  ID: 23
+  Project: Project {
+    Approved: null
+    Assigned: false
+    Centrum: null
+    CentrumId: null
+    CentrumOther: null
+    CommitteeApproved: true
+    CommitteeComments: [
+    ]
+    CommitteeMembers: [
+    ]
+    ConsentDetails: null
+    ContributingInstitution: false
+    Coordinators: [
+      null
+      null
+    ]
+    DataRequestDescriptionFile: null
+    DataRequests: [
+    ]
+    DateCreated: 0001-01-01T00:00:00.0000000+00:00
+    DateInCommittee: null
+    Description: null
+    DescriptionFiles: [
+    ]
+    EthicsCommitteeLater: false
+    EthicsFiles: [
+    ]
+    FeasibilityQueryFile: null
+    Files: [
+    ]
+    Financiation: [
+    ]
+    FinanciationOther: null
+    ID: 43
+    ImportedFiles: [
+    ]
+    InternalComment: null
+    LastReminder: [
+    ]
+    LastVotes: [
+    ]
+    LatestTimelineEntry: null
+    LegalBasis: [
+    ]
+    LegalBasisOther: null
+    MaterialListRequests: [
+    ]
+    MaterialRequests: [
+    ]
+    Messages: [
+    ]
+    Name: null
+    OpenAnswers: 0
+    OpenDataRequests: [
+    ]
+    OpenMaterialRequests: [
+    ]
+    OpenVotes: [
+    ]
+    PersonLabels: [
+    ]
+    PetName: null
+    Position: null
+    PrimaryCoordinator: null
+    ProjectKind: [
+    ]
+    ProjectKindOther: null
+    ProposalPdfFile: null
+    PublicID: null
+    Requester: null
+    RequesterIsPI: false
+    ResearchPartner: null
+    Scope: [
+    ]
+    ScopeOther: null
+    SecondaryCoordinator: null
+    Status: ProjectStatus.Unknown
+    StudyCode: null
+    Superior: null
+    SuperiorEmail: null
+    Tenant: null
+    Timeline: [
+    ]
+    VoteDeadline: null
+    Votes: [
+    ]
+    WasSubmitted: true
+  }
+  Pseudonymization: Pseudonymization.PseudonymsDefined
+  Status: RequestStatus.Requested
+}
+
+## Full 2
+DataRequest {
+  CTONo: "CTONo_2"
+  Comment: "Comment_2"
+  DataCategory: [
+    DataCategory {
+      DataRequestId: 9
+      MetaDate: Category.Omics
+    }
+    DataCategory {
+      DataRequestId: 9
+      MetaDate: Category.Procedures
+    }
+  ]
+  DataDescription: "DataDescription_2"
+  DataProtection: DataProtection.NotApplicable
+  DateCreated: 2026-03-03T11:55:00.0000000+00:00
+  HpcRequired: false
+  ID: 24
+  Project: Project {
+    Approved: null
+    Assigned: false
+    Centrum: null
+    CentrumId: null
+    CentrumOther: null
+    CommitteeApproved: true
+    CommitteeComments: [
+    ]
+    CommitteeMembers: [
+    ]
+    ConsentDetails: null
+    ContributingInstitution: false
+    Coordinators: [
+      null
+      null
+    ]
+    DataRequestDescriptionFile: null
+    DataRequests: [
+    ]
+    DateCreated: 0001-01-01T00:00:00.0000000+00:00
+    DateInCommittee: null
+    Description: null
+    DescriptionFiles: [
+    ]
+    EthicsCommitteeLater: false
+    EthicsFiles: [
+    ]
+    FeasibilityQueryFile: null
+    Files: [
+    ]
+    Financiation: [
+    ]
+    FinanciationOther: null
+    ID: 44
+    ImportedFiles: [
+    ]
+    InternalComment: null
+    LastReminder: [
+    ]
+    LastVotes: [
+    ]
+    LatestTimelineEntry: null
+    LegalBasis: [
+    ]
+    LegalBasisOther: null
+    MaterialListRequests: [
+    ]
+    MaterialRequests: [
+    ]
+    Messages: [
+    ]
+    Name: null
+    OpenAnswers: 0
+    OpenDataRequests: [
+    ]
+    OpenMaterialRequests: [
+    ]
+    OpenVotes: [
+    ]
+    PersonLabels: [
+    ]
+    PetName: null
+    Position: null
+    PrimaryCoordinator: null
+    ProjectKind: [
+    ]
+    ProjectKindOther: null
+    ProposalPdfFile: null
+    PublicID: null
+    Requester: null
+    RequesterIsPI: false
+    ResearchPartner: null
+    Scope: [
+    ]
+    ScopeOther: null
+    SecondaryCoordinator: null
+    Status: ProjectStatus.Unknown
+    StudyCode: null
+    Superior: null
+    SuperiorEmail: null
+    Tenant: null
+    Timeline: [
+    ]
+    VoteDeadline: null
+    Votes: [
+    ]
+    WasSubmitted: true
+  }
+  Pseudonymization: Pseudonymization.PSeudonymsCreate
+  Status: RequestStatus.NotAvailable
+}
+
+## Full 3
+DataRequest {
+  CTONo: "CTONo_3"
+  Comment: "Comment_3"
+  DataCategory: [
+    DataCategory {
+      DataRequestId: 9
+      MetaDate: Category.Demographics
+    }
+    DataCategory {
+      DataRequestId: 9
+      MetaDate: Category.Diagnostics
+    }
+  ]
+  DataDescription: "DataDescription_3"
+  DataProtection: DataProtection.InVote
+  DateCreated: 2026-03-04T11:55:00.0000000+00:00
+  HpcRequired: true
+  ID: 25
+  Project: Project {
+    Approved: null
+    Assigned: false
+    Centrum: null
+    CentrumId: null
+    CentrumOther: null
+    CommitteeApproved: true
+    CommitteeComments: [
+    ]
+    CommitteeMembers: [
+    ]
+    ConsentDetails: null
+    ContributingInstitution: false
+    Coordinators: [
+      null
+      null
+    ]
+    DataRequestDescriptionFile: null
+    DataRequests: [
+    ]
+    DateCreated: 0001-01-01T00:00:00.0000000+00:00
+    DateInCommittee: null
+    Description: null
+    DescriptionFiles: [
+    ]
+    EthicsCommitteeLater: false
+    EthicsFiles: [
+    ]
+    FeasibilityQueryFile: null
+    Files: [
+    ]
+    Financiation: [
+    ]
+    FinanciationOther: null
+    ID: 45
+    ImportedFiles: [
+    ]
+    InternalComment: null
+    LastReminder: [
+    ]
+    LastVotes: [
+    ]
+    LatestTimelineEntry: null
+    LegalBasis: [
+    ]
+    LegalBasisOther: null
+    MaterialListRequests: [
+    ]
+    MaterialRequests: [
+    ]
+    Messages: [
+    ]
+    Name: null
+    OpenAnswers: 0
+    OpenDataRequests: [
+    ]
+    OpenMaterialRequests: [
+    ]
+    OpenVotes: [
+    ]
+    PersonLabels: [
+    ]
+    PetName: null
+    Position: null
+    PrimaryCoordinator: null
+    ProjectKind: [
+    ]
+    ProjectKindOther: null
+    ProposalPdfFile: null
+    PublicID: null
+    Requester: null
+    RequesterIsPI: false
+    ResearchPartner: null
+    Scope: [
+    ]
+    ScopeOther: null
+    SecondaryCoordinator: null
+    Status: ProjectStatus.Unknown
+    StudyCode: null
+    Superior: null
+    SuperiorEmail: null
+    Tenant: null
+    Timeline: [
+    ]
+    VoteDeadline: null
+    Votes: [
+    ]
+    WasSubmitted: true
+  }
+  Pseudonymization: Pseudonymization.AnonymousData
+  Status: RequestStatus.PartiallyDelivered
+}
+
+## Sparse 1
+DataRequest {
+  CTONo: null
+  Comment: null
+  DataCategory: [
+  ]
+  DataDescription: null
+  DataProtection: DataProtection.PositiveVote
+  DateCreated: 2026-03-02T11:55:00.0000000+00:00
+  HpcRequired: true
+  ID: 23
+  Project: Project {
+    Approved: null
+    Assigned: false
+    Centrum: null
+    CentrumId: null
+    CentrumOther: null
+    CommitteeApproved: true
+    CommitteeComments: [
+    ]
+    CommitteeMembers: [
+    ]
+    ConsentDetails: null
+    ContributingInstitution: false
+    Coordinators: [
+      null
+      null
+    ]
+    DataRequestDescriptionFile: null
+    DataRequests: [
+    ]
+    DateCreated: 0001-01-01T00:00:00.0000000+00:00
+    DateInCommittee: null
+    Description: null
+    DescriptionFiles: [
+    ]
+    EthicsCommitteeLater: false
+    EthicsFiles: [
+    ]
+    FeasibilityQueryFile: null
+    Files: [
+    ]
+    Financiation: [
+    ]
+    FinanciationOther: null
+    ID: 43
+    ImportedFiles: [
+    ]
+    InternalComment: null
+    LastReminder: [
+    ]
+    LastVotes: [
+    ]
+    LatestTimelineEntry: null
+    LegalBasis: [
+    ]
+    LegalBasisOther: null
+    MaterialListRequests: [
+    ]
+    MaterialRequests: [
+    ]
+    Messages: [
+    ]
+    Name: null
+    OpenAnswers: 0
+    OpenDataRequests: [
+    ]
+    OpenMaterialRequests: [
+    ]
+    OpenVotes: [
+    ]
+    PersonLabels: [
+    ]
+    PetName: null
+    Position: null
+    PrimaryCoordinator: null
+    ProjectKind: [
+    ]
+    ProjectKindOther: null
+    ProposalPdfFile: null
+    PublicID: null
+    Requester: null
+    RequesterIsPI: false
+    ResearchPartner: null
+    Scope: [
+    ]
+    ScopeOther: null
+    SecondaryCoordinator: null
+    Status: ProjectStatus.Unknown
+    StudyCode: null
+    Superior: null
+    SuperiorEmail: null
+    Tenant: null
+    Timeline: [
+    ]
+    VoteDeadline: null
+    Votes: [
+    ]
+    WasSubmitted: true
+  }
+  Pseudonymization: Pseudonymization.PseudonymsDefined
+  Status: RequestStatus.Requested
+}
+
+## status as display name
+<throws ArgumentException>
+

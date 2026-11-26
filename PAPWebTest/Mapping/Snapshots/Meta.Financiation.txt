@@ -1,0 +1,35 @@
+## NotApplicable
+ProjectFinanciation {
+  MetaDate: Financiation.NotApplicable
+  Project: null
+  ProjectId: 7
+}
+
+## Thirdparty
+ProjectFinanciation {
+  MetaDate: Financiation.Thirdparty
+  Project: null
+  ProjectId: 7
+}
+
+## Departmental
+ProjectFinanciation {
+  MetaDate: Financiation.Departmental
+  Project: null
+  ProjectId: 7
+}
+
+## ServiceAgreement
+ProjectFinanciation {
+  MetaDate: Financiation.ServiceAgreement
+  Project: null
+  ProjectId: 7
+}
+
+## Other
+ProjectFinanciation {
+  MetaDate: Financiation.Other
+  Project: null
+  ProjectId: 7
+}
+

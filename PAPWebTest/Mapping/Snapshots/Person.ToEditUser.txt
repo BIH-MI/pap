@@ -1,0 +1,72 @@
+## Full 1
+EditUserViewModel {
+  ADUserName: "ADUserName_5"
+  AcademicTitle: AcademicTitle.Dr
+  AccessFailedCount: 73
+  Email: "Email_1"
+  EmailConfirmed: false
+  FirstName: "FirstName_1"
+  Id: "Id_5"
+  IsApproved: false
+  Language: "Language_5"
+  LastName: "LastName_1"
+  LockoutEnabled: true
+  LockoutEnd: 2026-03-06T14:57:00.0000000+00:00
+  LockoutPermanent: false
+  TwoFactorEnabled: true
+}
+
+## Full 2
+EditUserViewModel {
+  ADUserName: "ADUserName_5"
+  AcademicTitle: AcademicTitle.None
+  AccessFailedCount: 73
+  Email: "Email_2"
+  EmailConfirmed: false
+  FirstName: "FirstName_2"
+  Id: "Id_5"
+  IsApproved: false
+  Language: "Language_5"
+  LastName: "LastName_2"
+  LockoutEnabled: true
+  LockoutEnd: 2026-03-06T14:57:00.0000000+00:00
+  LockoutPermanent: false
+  TwoFactorEnabled: true
+}
+
+## Full 3
+EditUserViewModel {
+  ADUserName: "ADUserName_5"
+  AcademicTitle: AcademicTitle.Prof
+  AccessFailedCount: 73
+  Email: "Email_3"
+  EmailConfirmed: false
+  FirstName: "FirstName_3"
+  Id: "Id_5"
+  IsApproved: false
+  Language: "Language_5"
+  LastName: "LastName_3"
+  LockoutEnabled: true
+  LockoutEnd: 2026-03-06T14:57:00.0000000+00:00
+  LockoutPermanent: false
+  TwoFactorEnabled: true
+}
+
+## Sparse 1
+EditUserViewModel {
+  ADUserName: "ADUserName_5"
+  AcademicTitle: AcademicTitle.Dr
+  AccessFailedCount: 73
+  Email: null
+  EmailConfirmed: false
+  FirstName: null
+  Id: "Id_5"
+  IsApproved: false
+  Language: "Language_5"
+  LastName: null
+  LockoutEnabled: true
+  LockoutEnd: 2026-03-06T14:57:00.0000000+00:00
+  LockoutPermanent: false
+  TwoFactorEnabled: true
+}
+

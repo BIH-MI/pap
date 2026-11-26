@@ -1,0 +1,70 @@
+## Full 1
+DetailsProjectRequesterViewModel {
+  Centrum: "Name_1"
+  CentrumOther: "CentrumOther_1"
+  IsServicePrincipal: false
+  PersonEmail: "Email_1"
+  PersonFullName: "Dr. FirstName_1 LastName_1"
+  PersonTelephoneNumber: "TelephoneNumber_1"
+  PositionName: "Position_1"
+  RequesterIsPI: false
+  Superior: "Superior_1"
+  SuperiorEmail: "SuperiorEmail_1"
+}
+
+## Full 2
+DetailsProjectRequesterViewModel {
+  Centrum: "Name_2"
+  CentrumOther: "CentrumOther_2"
+  IsServicePrincipal: true
+  PersonEmail: "Email_2"
+  PersonFullName: "FirstName_2 LastName_2"
+  PersonTelephoneNumber: "TelephoneNumber_2"
+  PositionName: "Position_2"
+  RequesterIsPI: true
+  Superior: "Superior_2"
+  SuperiorEmail: "SuperiorEmail_2"
+}
+
+## Full 3
+DetailsProjectRequesterViewModel {
+  Centrum: "Name_3"
+  CentrumOther: "CentrumOther_3"
+  IsServicePrincipal: false
+  PersonEmail: "Email_3"
+  PersonFullName: "Prof. FirstName_3 LastName_3"
+  PersonTelephoneNumber: "TelephoneNumber_3"
+  PositionName: "Position_3"
+  RequesterIsPI: false
+  Superior: "Superior_3"
+  SuperiorEmail: "SuperiorEmail_3"
+}
+
+## Sparse 1
+DetailsProjectRequesterViewModel {
+  Centrum: null
+  CentrumOther: null
+  IsServicePrincipal: false
+  PersonEmail: null
+  PersonFullName: null
+  PersonTelephoneNumber: null
+  PositionName: null
+  RequesterIsPI: false
+  Superior: null
+  SuperiorEmail: null
+}
+
+## service principal requester
+DetailsProjectRequesterViewModel {
+  Centrum: "Name_2"
+  CentrumOther: "CentrumOther_2"
+  IsServicePrincipal: true
+  PersonEmail: "Email_2"
+  PersonFullName: "FirstName_2 LastName_2"
+  PersonTelephoneNumber: "TelephoneNumber_2"
+  PositionName: "Position_2"
+  RequesterIsPI: true
+  Superior: "Superior_2"
+  SuperiorEmail: "SuperiorEmail_2"
+}
+

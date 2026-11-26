@@ -1,0 +1,36 @@
+## Full 1
+DataRequestImportPayload {
+  CtoNo: "noch in Abstimmung"
+  DataDescription: "DataInfo_1\nPatientInfo_1\nAnzahl:45,5"
+  DataProtection: "InVote"
+  DateCreatedUtc: 2026-03-02T19:04:00.0000000+00:00
+  Status: "Requested"
+}
+
+## Full 2
+DataRequestImportPayload {
+  CtoNo: "noch in Abstimmung"
+  DataDescription: "DataInfo_2\nPatientInfo_2\nAnzahl:46,5"
+  DataProtection: "InVote"
+  DateCreatedUtc: 2026-03-03T19:04:00.0000000+00:00
+  Status: "Requested"
+}
+
+## Full 3
+DataRequestImportPayload {
+  CtoNo: "noch in Abstimmung"
+  DataDescription: "DataInfo_3\nPatientInfo_3\nAnzahl:47,5"
+  DataProtection: "InVote"
+  DateCreatedUtc: 2026-03-04T19:04:00.0000000+00:00
+  Status: "Requested"
+}
+
+## Sparse 1
+DataRequestImportPayload {
+  CtoNo: "noch in Abstimmung"
+  DataDescription: null
+  DataProtection: "InVote"
+  DateCreatedUtc: 2026-03-02T19:04:00.0000000+00:00
+  Status: "Requested"
+}
+

@@ -1,0 +1,790 @@
+## Full 1
+DetailsProjectViewModel {
+  Actions: [
+  ]
+  Centrum: "Name_1"
+  CentrumOther: "CentrumOther_1"
+  ConsentDetails: "ConsentDetails_1"
+  ContributingInstitution: true
+  Data: [
+    IndexDataRequestViewModel {
+      CTONo: "CTONo_11"
+      Comment: "Comment_11"
+      DataCategory: [
+        Category.Billing
+        Category.ImageData
+      ]
+      DataDescription: "DataDescription_11"
+      DataProtection: DataProtection.NotApplicable
+      DateCreated: 2026-03-12T11:55:00.0000000+00:00
+      HpcRequired: true
+      ProjectID: 50
+      ProjectId: 50
+      ProjectName: "Name_11"
+      Pseudonymization: Pseudonymization.PseudonymsDefined
+      RequestId: 50
+      Status: "abgegeben"
+    }
+    IndexDataRequestViewModel {
+      CTONo: "CTONo_12"
+      Comment: "Comment_12"
+      DataCategory: [
+        Category.LaboratoryFindings
+        Category.Medication
+      ]
+      DataDescription: "DataDescription_12"
+      DataProtection: DataProtection.InVote
+      DateCreated: 2026-03-13T11:55:00.0000000+00:00
+      HpcRequired: false
+      ProjectID: 51
+      ProjectId: 51
+      ProjectName: "Name_12"
+      Pseudonymization: Pseudonymization.PSeudonymsCreate
+      RequestId: 51
+      Status: "vollständig"
+    }
+  ]
+  DataRequestDescriptionFiles: [
+  ]
+  DateCreated: 2026-03-02T11:55:00.0000000+00:00
+  Description: "Description_1"
+  DescriptionFiles: [
+  ]
+  EthicsCommitteeFiles: [
+    FileViewModel {
+      FileType: FileType.EthicsCommittee
+      Hint: null
+      Id: "51"
+      LabelColor: null
+      Name: "FileName_12"
+      ReadOnly: false
+      SizeBytes: 0
+      SizeMbString: "0,0 MB"
+    }
+  ]
+  EthicsCommitteeLater: false
+  FeasibilityQueryFiles: [
+  ]
+  Financiation: [
+    Financiation.Departmental
+    Financiation.ServiceAgreement
+  ]
+  FinanciationOther: "FinanciationOther_1"
+  ID: 40
+  InternalComment: "InternalComment_1"
+  IsAccessable: false
+  IsAssigned: true
+  LastStatusChangeDate: 2026-03-13T15:28:00.0000000+00:00
+  LegalBasis: [
+    LegalBasis.Other
+    LegalBasis.HealthCare
+  ]
+  LegalBasisOther: "LegalBasisOther_1"
+  Materials: [
+    IndexMaterialRequestViewModel {
+      AliquotAmount: 30.5
+      AliquotUnitName: "Name_11"
+      Comment: "Comment_11"
+      DateCreated: 2026-03-12T11:55:00.0000000+00:00
+      DiseaseDescription: "Description_11"
+      DiseaseName: "Name_11"
+      MaterialDescription: "Description_11"
+      MaterialName: "Name_11"
+      MaterialOther: "MaterialOther_11"
+      NumCases: 8
+      NumSamples: 16
+      ProjectID: 50
+      ProjectName: "Name_11"
+      RequestId: 50
+      Status: "abgegeben"
+    }
+    IndexMaterialRequestViewModel {
+      AliquotAmount: 31.5
+      AliquotUnitName: "Name_12"
+      Comment: "Comment_12"
+      DateCreated: 2026-03-13T11:55:00.0000000+00:00
+      DiseaseDescription: "Description_12"
+      DiseaseName: "Name_12"
+      MaterialDescription: "Description_12"
+      MaterialName: "Name_12"
+      MaterialOther: "MaterialOther_12"
+      NumCases: 9
+      NumSamples: 17
+      ProjectID: 51
+      ProjectName: "Name_12"
+      RequestId: 51
+      Status: "vollständig"
+    }
+  ]
+  MessagesCount: 1
+  Name: "Name_1"
+  PetName: "PetName_1"
+  Position: "Position_1"
+  PrimaryCoordinatorFullname: "Dr. FirstName_1 LastName_1"
+  ProjectAttachments: [
+    AttachmentViewModel {
+      FileName: "FileName_11"
+      FileType: FileType.ProjectAttachment
+      ID: 50
+      UploadDate: 2026-03-12T10:42:00.0000000+00:00
+      UploadedFile: null
+    }
+  ]
+  ProjectKind: [
+    ProjectKind.Audit
+    ProjectKind.QualityManagement
+  ]
+  ProjectKindOther: "ProjectKindOther_1"
+  ProposalPdfFiles: [
+  ]
+  PublicID: "PublicID_1"
+  Requester: DetailsProjectRequesterViewModel {
+    Centrum: "Name_1"
+    CentrumOther: "CentrumOther_1"
+    IsServicePrincipal: false
+    PersonEmail: "Email_1"
+    PersonFullName: "Dr. FirstName_1 LastName_1"
+    PersonTelephoneNumber: "TelephoneNumber_1"
+    PositionName: "Position_1"
+    RequesterIsPI: false
+    Superior: "Superior_1"
+    SuperiorEmail: "SuperiorEmail_1"
+  }
+  RequesterIsPI: false
+  ResearchPartner: "ResearchPartner_1"
+  SampleLists: [
+    IndexMaterialListRequestViewModel {
+      Comment: "Comment_11"
+      DateCreated: 2026-03-12T11:55:00.0000000+00:00
+      FileId: 12
+      ProjectID: 50
+      ProjectName: "Name_11"
+      RequestId: 50
+      SampleFile: null
+      SampleFileName: "FileName_11"
+      Status: "abgegeben"
+    }
+    IndexMaterialListRequestViewModel {
+      Comment: "Comment_12"
+      DateCreated: 2026-03-13T11:55:00.0000000+00:00
+      FileId: 13
+      ProjectID: 51
+      ProjectName: "Name_12"
+      RequestId: 51
+      SampleFile: null
+      SampleFileName: "FileName_12"
+      Status: "vollständig"
+    }
+  ]
+  Scope: [
+    Scope.Regional
+    Scope.National
+  ]
+  ScopeOther: "ScopeOther_1"
+  SecondaryCoordinatorFullName: "Dr. FirstName_1 LastName_1"
+  Status: ProjectStatus.InCommittee
+  StudyCode: "StudyCode_1"
+  Superior: "Superior_1"
+  SuperiorEmail: "SuperiorEmail_1"
+  Tenant: "Tenant_1"
+  Timeline: [
+    ProjectTimelineViewModel {
+      Comment: "Comment_11"
+      CreationDate: 2026-03-12T15:28:00.0000000+00:00
+      Person: Person {
+        AcademicTitle: AcademicTitle.Dr
+        CommitteeCount: 0
+        Email: "Email_11"
+        FirstName: "FirstName_11"
+        FullName: "Dr. FirstName_11 LastName_11"
+        ID: 50
+        LastName: "LastName_11"
+        LastUpdated: 2026-03-12T11:34:00.0000000+00:00
+        OpenCommitteeAnswers: 0
+        PrincipalId: "PrincipalId_11"
+        PrincipalType: PrincipalType.User
+        TelephoneNumber: "TelephoneNumber_11"
+        VotedCommitteeAnswers: 0
+      }
+      Status: ProjectStatus.Rejected
+    }
+    ProjectTimelineViewModel {
+      Comment: "Comment_12"
+      CreationDate: 2026-03-13T15:28:00.0000000+00:00
+      Person: Person {
+        AcademicTitle: AcademicTitle.None
+        CommitteeCount: 0
+        Email: "Email_12"
+        FirstName: "FirstName_12"
+        FullName: "FirstName_12 LastName_12"
+        ID: 51
+        LastName: "LastName_12"
+        LastUpdated: 2026-03-13T11:34:00.0000000+00:00
+        OpenCommitteeAnswers: 0
+        PrincipalId: "PrincipalId_12"
+        PrincipalType: PrincipalType.ServicePrincipal
+        TelephoneNumber: "TelephoneNumber_12"
+        VotedCommitteeAnswers: 0
+      }
+      Status: ProjectStatus.Approved
+    }
+  ]
+  VoteDeadline: 2026-03-02T17:49:00.0000000+00:00
+  VotesCluster: [
+  ]
+}
+
+## Full 2
+DetailsProjectViewModel {
+  Actions: [
+  ]
+  Centrum: "Name_2"
+  CentrumOther: "CentrumOther_2"
+  ConsentDetails: "ConsentDetails_2"
+  ContributingInstitution: false
+  Data: [
+    IndexDataRequestViewModel {
+      CTONo: "CTONo_21"
+      Comment: "Comment_21"
+      DataCategory: [
+        Category.Diagnostics
+        Category.ConsentStatus
+      ]
+      DataDescription: "DataDescription_21"
+      DataProtection: DataProtection.InVote
+      DateCreated: 2026-03-22T11:55:00.0000000+00:00
+      HpcRequired: true
+      ProjectID: 60
+      ProjectId: 60
+      ProjectName: "Name_21"
+      Pseudonymization: Pseudonymization.PseudonymsDefined
+      RequestId: 60
+      Status: "ncht verfügbar"
+    }
+    IndexDataRequestViewModel {
+      CTONo: "CTONo_22"
+      Comment: "Comment_22"
+      DataCategory: [
+        Category.StructuralData
+        Category.StudyData
+      ]
+      DataDescription: "DataDescription_22"
+      DataProtection: DataProtection.PositiveVote
+      DateCreated: 2026-03-23T11:55:00.0000000+00:00
+      HpcRequired: false
+      ProjectID: 61
+      ProjectId: 61
+      ProjectName: "Name_22"
+      Pseudonymization: Pseudonymization.PSeudonymsCreate
+      RequestId: 61
+      Status: "teilweise abgegeben"
+    }
+  ]
+  DataRequestDescriptionFiles: [
+  ]
+  DateCreated: 2026-03-03T11:55:00.0000000+00:00
+  Description: "Description_2"
+  DescriptionFiles: [
+  ]
+  EthicsCommitteeFiles: [
+  ]
+  EthicsCommitteeLater: true
+  FeasibilityQueryFiles: [
+    FileViewModel {
+      FileType: FileType.FeasibilityQuery
+      Hint: null
+      Id: "61"
+      LabelColor: null
+      Name: "FileName_22"
+      ReadOnly: false
+      SizeBytes: 0
+      SizeMbString: "0,0 MB"
+    }
+  ]
+  Financiation: [
+    Financiation.Departmental
+    Financiation.ServiceAgreement
+  ]
+  FinanciationOther: "FinanciationOther_2"
+  ID: 41
+  InternalComment: "InternalComment_2"
+  IsAccessable: false
+  IsAssigned: true
+  LastStatusChangeDate: 2026-03-23T15:28:00.0000000+00:00
+  LegalBasis: [
+    LegalBasis.InfectionProtectionAct
+    LegalBasis.QualityAssurance
+  ]
+  LegalBasisOther: "LegalBasisOther_2"
+  Materials: [
+    IndexMaterialRequestViewModel {
+      AliquotAmount: 40.5
+      AliquotUnitName: "Name_21"
+      Comment: "Comment_21"
+      DateCreated: 2026-03-22T11:55:00.0000000+00:00
+      DiseaseDescription: "Description_21"
+      DiseaseName: "Name_21"
+      MaterialDescription: "Description_21"
+      MaterialName: "Name_21"
+      MaterialOther: "MaterialOther_21"
+      NumCases: 18
+      NumSamples: 26
+      ProjectID: 60
+      ProjectName: "Name_21"
+      RequestId: 60
+      Status: "ncht verfügbar"
+    }
+    IndexMaterialRequestViewModel {
+      AliquotAmount: 41.5
+      AliquotUnitName: "Name_22"
+      Comment: "Comment_22"
+      DateCreated: 2026-03-23T11:55:00.0000000+00:00
+      DiseaseDescription: "Description_22"
+      DiseaseName: "Name_22"
+      MaterialDescription: "Description_22"
+      MaterialName: "Name_22"
+      MaterialOther: "MaterialOther_22"
+      NumCases: 19
+      NumSamples: 27
+      ProjectID: 61
+      ProjectName: "Name_22"
+      RequestId: 61
+      Status: "teilweise abgegeben"
+    }
+  ]
+  MessagesCount: 0
+  Name: "Name_2"
+  PetName: "PetName_2"
+  Position: "Position_2"
+  PrimaryCoordinatorFullname: "FirstName_2 LastName_2"
+  ProjectAttachments: [
+  ]
+  ProjectKind: [
+    ProjectKind.Other
+    ProjectKind.Audit
+  ]
+  ProjectKindOther: "ProjectKindOther_2"
+  ProposalPdfFiles: [
+    FileViewModel {
+      FileType: FileType.ProposalPdf
+      Hint: null
+      Id: "60"
+      LabelColor: null
+      Name: "FileName_21"
+      ReadOnly: false
+      SizeBytes: 0
+      SizeMbString: "0,0 MB"
+    }
+  ]
+  PublicID: "PublicID_2"
+  Requester: DetailsProjectRequesterViewModel {
+    Centrum: "Name_2"
+    CentrumOther: "CentrumOther_2"
+    IsServicePrincipal: true
+    PersonEmail: "Email_2"
+    PersonFullName: "FirstName_2 LastName_2"
+    PersonTelephoneNumber: "TelephoneNumber_2"
+    PositionName: "Position_2"
+    RequesterIsPI: true
+    Superior: "Superior_2"
+    SuperiorEmail: "SuperiorEmail_2"
+  }
+  RequesterIsPI: true
+  ResearchPartner: "ResearchPartner_2"
+  SampleLists: [
+    IndexMaterialListRequestViewModel {
+      Comment: "Comment_21"
+      DateCreated: 2026-03-22T11:55:00.0000000+00:00
+      FileId: 22
+      ProjectID: 60
+      ProjectName: "Name_21"
+      RequestId: 60
+      SampleFile: null
+      SampleFileName: "FileName_21"
+      Status: "ncht verfügbar"
+    }
+    IndexMaterialListRequestViewModel {
+      Comment: "Comment_22"
+      DateCreated: 2026-03-23T11:55:00.0000000+00:00
+      FileId: 23
+      ProjectID: 61
+      ProjectName: "Name_22"
+      RequestId: 61
+      SampleFile: null
+      SampleFileName: "FileName_22"
+      Status: "teilweise abgegeben"
+    }
+  ]
+  Scope: [
+    Scope.Other
+    Scope.Local
+  ]
+  ScopeOther: "ScopeOther_2"
+  SecondaryCoordinatorFullName: "FirstName_2 LastName_2"
+  Status: ProjectStatus.Rejected
+  StudyCode: "StudyCode_2"
+  Superior: "Superior_2"
+  SuperiorEmail: "SuperiorEmail_2"
+  Tenant: "Tenant_2"
+  Timeline: [
+    ProjectTimelineViewModel {
+      Comment: "Comment_21"
+      CreationDate: 2026-03-22T15:28:00.0000000+00:00
+      Person: Person {
+        AcademicTitle: AcademicTitle.Dr
+        CommitteeCount: 0
+        Email: "Email_21"
+        FirstName: "FirstName_21"
+        FullName: "Dr. FirstName_21 LastName_21"
+        ID: 60
+        LastName: "LastName_21"
+        LastUpdated: 2026-03-22T11:34:00.0000000+00:00
+        OpenCommitteeAnswers: 0
+        PrincipalId: "PrincipalId_21"
+        PrincipalType: PrincipalType.User
+        TelephoneNumber: "TelephoneNumber_21"
+        VotedCommitteeAnswers: 0
+      }
+      Status: ProjectStatus.Approved
+    }
+    ProjectTimelineViewModel {
+      Comment: "Comment_22"
+      CreationDate: 2026-03-23T15:28:00.0000000+00:00
+      Person: Person {
+        AcademicTitle: AcademicTitle.None
+        CommitteeCount: 0
+        Email: "Email_22"
+        FirstName: "FirstName_22"
+        FullName: "FirstName_22 LastName_22"
+        ID: 61
+        LastName: "LastName_22"
+        LastUpdated: 2026-03-23T11:34:00.0000000+00:00
+        OpenCommitteeAnswers: 0
+        PrincipalId: "PrincipalId_22"
+        PrincipalType: PrincipalType.ServicePrincipal
+        TelephoneNumber: "TelephoneNumber_22"
+        VotedCommitteeAnswers: 0
+      }
+      Status: ProjectStatus.Completed
+    }
+  ]
+  VoteDeadline: 2026-03-03T17:49:00.0000000+00:00
+  VotesCluster: [
+  ]
+}
+
+## Full 3
+DetailsProjectViewModel {
+  Actions: [
+  ]
+  Centrum: "Name_3"
+  CentrumOther: "CentrumOther_3"
+  ConsentDetails: "ConsentDetails_3"
+  ContributingInstitution: true
+  Data: [
+    IndexDataRequestViewModel {
+      CTONo: "CTONo_31"
+      Comment: "Comment_31"
+      DataCategory: [
+        Category.LaboratoryFindings
+        Category.Medication
+      ]
+      DataDescription: "DataDescription_31"
+      DataProtection: DataProtection.PositiveVote
+      DateCreated: 2026-04-01T11:55:00.0000000+00:00
+      HpcRequired: true
+      ProjectID: 70
+      ProjectId: 70
+      ProjectName: "Name_31"
+      Pseudonymization: Pseudonymization.PseudonymsDefined
+      RequestId: 70
+      Status: "erstellt"
+    }
+    IndexDataRequestViewModel {
+      CTONo: "CTONo_32"
+      Comment: "Comment_32"
+      DataCategory: [
+        Category.ImageData
+        Category.Biobank
+      ]
+      DataDescription: "DataDescription_32"
+      DataProtection: DataProtection.NotApplicable
+      DateCreated: 2026-04-02T11:55:00.0000000+00:00
+      HpcRequired: false
+      ProjectID: 71
+      ProjectId: 71
+      ProjectName: "Name_32"
+      Pseudonymization: Pseudonymization.PSeudonymsCreate
+      RequestId: 71
+      Status: "angefragt"
+    }
+  ]
+  DataRequestDescriptionFiles: [
+  ]
+  DateCreated: 2026-03-04T11:55:00.0000000+00:00
+  Description: "Description_3"
+  DescriptionFiles: [
+    FileViewModel {
+      FileType: FileType.ProjectDescription
+      Hint: null
+      Id: "70"
+      LabelColor: null
+      Name: "FileName_31"
+      ReadOnly: false
+      SizeBytes: 0
+      SizeMbString: "0,0 MB"
+    }
+  ]
+  EthicsCommitteeFiles: [
+  ]
+  EthicsCommitteeLater: false
+  FeasibilityQueryFiles: [
+  ]
+  Financiation: [
+    Financiation.Departmental
+    Financiation.ServiceAgreement
+  ]
+  FinanciationOther: "FinanciationOther_3"
+  ID: 42
+  InternalComment: "InternalComment_3"
+  IsAccessable: false
+  IsAssigned: true
+  LastStatusChangeDate: 2026-04-02T15:28:00.0000000+00:00
+  LegalBasis: [
+    LegalBasis.ResearchSpecificConsent
+    LegalBasis.ResearchBroadConsent
+  ]
+  LegalBasisOther: "LegalBasisOther_3"
+  Materials: [
+    IndexMaterialRequestViewModel {
+      AliquotAmount: 50.5
+      AliquotUnitName: "Name_31"
+      Comment: "Comment_31"
+      DateCreated: 2026-04-01T11:55:00.0000000+00:00
+      DiseaseDescription: "Description_31"
+      DiseaseName: "Name_31"
+      MaterialDescription: "Description_31"
+      MaterialName: "Name_31"
+      MaterialOther: "MaterialOther_31"
+      NumCases: 28
+      NumSamples: 36
+      ProjectID: 70
+      ProjectName: "Name_31"
+      RequestId: 70
+      Status: "erstellt"
+    }
+    IndexMaterialRequestViewModel {
+      AliquotAmount: 51.5
+      AliquotUnitName: "Name_32"
+      Comment: "Comment_32"
+      DateCreated: 2026-04-02T11:55:00.0000000+00:00
+      DiseaseDescription: "Description_32"
+      DiseaseName: "Name_32"
+      MaterialDescription: "Description_32"
+      MaterialName: "Name_32"
+      MaterialOther: "MaterialOther_32"
+      NumCases: 29
+      NumSamples: 37
+      ProjectID: 71
+      ProjectName: "Name_32"
+      RequestId: 71
+      Status: "angefragt"
+    }
+  ]
+  MessagesCount: 1
+  Name: "Name_3"
+  PetName: "PetName_3"
+  Position: "Position_3"
+  PrimaryCoordinatorFullname: "Prof. FirstName_3 LastName_3"
+  ProjectAttachments: [
+    AttachmentViewModel {
+      FileName: "FileName_32"
+      FileType: FileType.ProjectAttachment
+      ID: 71
+      UploadDate: 2026-04-02T10:42:00.0000000+00:00
+      UploadedFile: null
+    }
+  ]
+  ProjectKind: [
+    ProjectKind.ContractResearch
+    ProjectKind.Other
+  ]
+  ProjectKindOther: "ProjectKindOther_3"
+  ProposalPdfFiles: [
+  ]
+  PublicID: "PublicID_3"
+  Requester: DetailsProjectRequesterViewModel {
+    Centrum: "Name_3"
+    CentrumOther: "CentrumOther_3"
+    IsServicePrincipal: false
+    PersonEmail: "Email_3"
+    PersonFullName: "Prof. FirstName_3 LastName_3"
+    PersonTelephoneNumber: "TelephoneNumber_3"
+    PositionName: "Position_3"
+    RequesterIsPI: false
+    Superior: "Superior_3"
+    SuperiorEmail: "SuperiorEmail_3"
+  }
+  RequesterIsPI: false
+  ResearchPartner: "ResearchPartner_3"
+  SampleLists: [
+    IndexMaterialListRequestViewModel {
+      Comment: "Comment_31"
+      DateCreated: 2026-04-01T11:55:00.0000000+00:00
+      FileId: 32
+      ProjectID: 70
+      ProjectName: "Name_31"
+      RequestId: 70
+      SampleFile: null
+      SampleFileName: "FileName_31"
+      Status: "erstellt"
+    }
+    IndexMaterialListRequestViewModel {
+      Comment: "Comment_32"
+      DateCreated: 2026-04-02T11:55:00.0000000+00:00
+      FileId: 33
+      ProjectID: 71
+      ProjectName: "Name_32"
+      RequestId: 71
+      SampleFile: null
+      SampleFileName: "FileName_32"
+      Status: "angefragt"
+    }
+  ]
+  Scope: [
+    Scope.EU
+    Scope.International
+  ]
+  ScopeOther: "ScopeOther_3"
+  SecondaryCoordinatorFullName: "Prof. FirstName_3 LastName_3"
+  Status: ProjectStatus.Approved
+  StudyCode: "StudyCode_3"
+  Superior: "Superior_3"
+  SuperiorEmail: "SuperiorEmail_3"
+  Tenant: "Tenant_3"
+  Timeline: [
+    ProjectTimelineViewModel {
+      Comment: "Comment_31"
+      CreationDate: 2026-04-01T15:28:00.0000000+00:00
+      Person: Person {
+        AcademicTitle: AcademicTitle.Dr
+        CommitteeCount: 0
+        Email: "Email_31"
+        FirstName: "FirstName_31"
+        FullName: "Dr. FirstName_31 LastName_31"
+        ID: 70
+        LastName: "LastName_31"
+        LastUpdated: 2026-04-01T11:34:00.0000000+00:00
+        OpenCommitteeAnswers: 0
+        PrincipalId: "PrincipalId_31"
+        PrincipalType: PrincipalType.User
+        TelephoneNumber: "TelephoneNumber_31"
+        VotedCommitteeAnswers: 0
+      }
+      Status: ProjectStatus.Completed
+    }
+    ProjectTimelineViewModel {
+      Comment: "Comment_32"
+      CreationDate: 2026-04-02T15:28:00.0000000+00:00
+      Person: Person {
+        AcademicTitle: AcademicTitle.None
+        CommitteeCount: 0
+        Email: "Email_32"
+        FirstName: "FirstName_32"
+        FullName: "FirstName_32 LastName_32"
+        ID: 71
+        LastName: "LastName_32"
+        LastUpdated: 2026-04-02T11:34:00.0000000+00:00
+        OpenCommitteeAnswers: 0
+        PrincipalId: "PrincipalId_32"
+        PrincipalType: PrincipalType.ServicePrincipal
+        TelephoneNumber: "TelephoneNumber_32"
+        VotedCommitteeAnswers: 0
+      }
+      Status: ProjectStatus.Closed
+    }
+  ]
+  VoteDeadline: 2026-03-04T17:49:00.0000000+00:00
+  VotesCluster: [
+  ]
+}
+
+## Sparse 1
+DetailsProjectViewModel {
+  Actions: [
+  ]
+  Centrum: null
+  CentrumOther: null
+  ConsentDetails: null
+  ContributingInstitution: true
+  Data: [
+  ]
+  DataRequestDescriptionFiles: [
+  ]
+  DateCreated: 2026-03-02T11:55:00.0000000+00:00
+  Description: null
+  DescriptionFiles: [
+  ]
+  EthicsCommitteeFiles: [
+  ]
+  EthicsCommitteeLater: false
+  FeasibilityQueryFiles: [
+  ]
+  Financiation: [
+  ]
+  FinanciationOther: null
+  ID: 40
+  InternalComment: null
+  IsAccessable: false
+  IsAssigned: false
+  LastStatusChangeDate: 2026-03-02T11:55:00.0000000+00:00
+  LegalBasis: [
+  ]
+  LegalBasisOther: null
+  Materials: [
+  ]
+  MessagesCount: 0
+  Name: null
+  PetName: null
+  Position: null
+  PrimaryCoordinatorFullname: null
+  ProjectAttachments: [
+  ]
+  ProjectKind: [
+  ]
+  ProjectKindOther: null
+  ProposalPdfFiles: [
+  ]
+  PublicID: null
+  Requester: DetailsProjectRequesterViewModel {
+    Centrum: null
+    CentrumOther: null
+    IsServicePrincipal: false
+    PersonEmail: null
+    PersonFullName: null
+    PersonTelephoneNumber: null
+    PositionName: null
+    RequesterIsPI: false
+    Superior: null
+    SuperiorEmail: null
+  }
+  RequesterIsPI: false
+  ResearchPartner: null
+  SampleLists: [
+  ]
+  Scope: [
+  ]
+  ScopeOther: null
+  SecondaryCoordinatorFullName: null
+  Status: ProjectStatus.InCommittee
+  StudyCode: null
+  Superior: null
+  SuperiorEmail: null
+  Tenant: null
+  Timeline: [
+  ]
+  VoteDeadline: 2026-03-02T17:49:00.0000000+00:00
+  VotesCluster: [
+  ]
+}
+
