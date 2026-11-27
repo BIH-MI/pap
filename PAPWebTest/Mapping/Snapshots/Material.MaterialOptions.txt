@@ -6,5 +6,7 @@ dictionary {
 }
 
 ## duplicate names
-<throws ArgumentException>
+dictionary {
+  "Same": 40
+}
 

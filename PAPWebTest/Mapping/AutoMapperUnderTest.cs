@@ -18,6 +18,7 @@ using PAP.Domain.Models.PAP.Request;
 using PAP.Domain.Models.PAP.User;
 using PAP.Web.Extensions;
 using PAP.Web.Models.GitLab;
+using PAP.Web.Models.Mappers;
 using PAP.Web.Models.Profiles;
 using PAP.Web.Models.RedCap;
 using PAP.Web.Models.ViewModels.Committee;
@@ -66,9 +67,14 @@ namespace PAP.Web.Test.Mapping
         public virtual DetailsProjectViewModel ToProjectDetails(Project project) => mapper.Map<DetailsProjectViewModel>(project);
 
         // Material and data requests
-        public virtual Dictionary<string, int> DiseaseOptions(IReadOnlyList<Disease> diseases) => mapper.Map<Dictionary<string, int>>(diseases);
-        public virtual Dictionary<string, int> MaterialOptions(List<Material> materials) => mapper.Map<Dictionary<string, int>>(materials);
-        public virtual Dictionary<string, int> QuantityOptions(List<Quantity> quantities) => mapper.Map<Dictionary<string, int>>(quantities);
+        // Select lists: intentional change of the migration. AutoMapper threw for duplicate keys; now the first entry is
+        // kept. The entries themselves still come from AutoMapper.
+        public virtual Dictionary<string, int> DiseaseOptions(IReadOnlyList<Disease> diseases) => FirstPerKey<Disease, string, int>(diseases);
+        public virtual Dictionary<string, int> MaterialOptions(List<Material> materials) => FirstPerKey<Material, string, int>(materials);
+        public virtual Dictionary<string, int> QuantityOptions(List<Quantity> quantities) => FirstPerKey<Quantity, string, int>(quantities);
+
+        private Dictionary<TKey, TValue> FirstPerKey<T, TKey, TValue>(IEnumerable<T> items) where TKey : notnull
+            => SelectOptions.Of(items.Select(i => mapper.Map<KeyValuePair<TKey, TValue>>(i)), p => p.Key, p => p.Value);
         public virtual MaterialRequestViewModel ToMaterialRequest(MaterialRequest request) => mapper.Map<MaterialRequestViewModel>(request);
         public virtual MaterialListRequestViewModel ToMaterialListRequest(MaterialListRequest request) => mapper.Map<MaterialListRequestViewModel>(request);
         public virtual List<CreateMateriaListViewModel> ToCreateMaterialList(List<MaterialRequest> requests) => mapper.Map<List<CreateMateriaListViewModel>>(requests);
@@ -110,7 +116,7 @@ namespace PAP.Web.Test.Mapping
         public virtual ApplicationRole FromEditRole(EditRoleViewModel model, ApplicationRole existing) => mapper.Map(model, existing);
         public virtual EditTenantViewModel ToEditTenant(ApplicationTenant tenant) => mapper.Map<ApplicationTenant, EditTenantViewModel>(tenant);
         public virtual ApplicationTenant FromEditTenant(EditTenantViewModel model, ApplicationTenant existing) => mapper.Map(model, existing);
-        public virtual Dictionary<int, string> PersonOptions(List<Person> persons) => mapper.Map<Dictionary<int, string>>(persons);
+        public virtual Dictionary<int, string> PersonOptions(List<Person> persons) => FirstPerKey<Person, int, string>(persons);
         public virtual UserDetailsViewModel AddPersonToUserDetails(Person person, UserDetailsViewModel existing) => mapper.Map(person, existing);
         public virtual EditUserViewModel AddPersonToEditUser(Person person, EditUserViewModel existing) => mapper.Map(person, existing);
         public virtual Person FromEditUserToPerson(EditUserViewModel model, Person existing) => mapper.Map(model, existing);

@@ -20,6 +20,8 @@ namespace PAP.Web.Models.Mappers
     {
         public static IServiceCollection AddPapMappers(this IServiceCollection services)
         {
+            services.AddSingleton<DataRequestExportMapper>();
+            services.AddScoped<ProjectFormMapper>();
             return services;
         }
     }

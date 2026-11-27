@@ -101,7 +101,8 @@ namespace PAP.Web.Test.Mapping
                 case DateTime dt:
                     builder.Append(IsNow(dt.Kind == DateTimeKind.Local ? dt.ToUniversalTime() : dt) ? "<now>" : dt.ToString("O", CultureInfo.InvariantCulture) + $" ({dt.Kind})");
                     return;
-                case byte[] bytes:
+                // exact type: arrays of byte-based enums are also "byte[]" for the runtime and are written as lists
+                case byte[] bytes when value.GetType() == typeof(byte[]):
                     builder.Append("bytes:").Append(Convert.ToBase64String(bytes));
                     return;
                 case IFormattable formattable when value.GetType().IsPrimitive || value is decimal || value is Guid || value is TimeSpan || value is DateOnly:

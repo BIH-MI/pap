@@ -6,5 +6,7 @@ dictionary {
 }
 
 ## duplicate ids
-<throws ArgumentException>
+dictionary {
+  4: "Dr. FirstName_1 LastName_1"
+}
 

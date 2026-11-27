@@ -67,4 +67,28 @@ namespace PAPWorker.Test.Mapping
         public void MappingMatchesSnapshot(string caseName)
             => SnapshotAssert.Matches(caseName, FdpgMappingCatalogue.Cases[caseName](new FdpgAutoMapperUnderTest()));
     }
+
+    /// <summary>The written-out FDPG mapping (no AutoMapper), called the way the worker calls it.</summary>
+    public sealed class FdpgMapperUnderTest : IFdpgMappingUnderTest
+    {
+        public ProposalImportPayload ToPayload(ProposalDetailsDto details, Guid tenantId, IReadOnlyCollection<ImportedFilePayload> files)
+        {
+            var payload = FdpgImportMapper.ToPayload(details);
+            payload.TenantId = tenantId;
+            payload.ImportedAtUtc = DateTime.UtcNow;
+            payload.Files = [.. files];
+            return payload;
+        }
+        public ProjectImportPayload ToProjectPayload(ProposalDetailsDto details) => FdpgImportMapper.ToProjectPayload(details);
+        public DataRequestImportPayload ToDataRequestPayload(ProposalDetailsDto details) => FdpgImportMapper.ToDataRequestPayload(details);
+        public ImportedFilePayload ToFilePayload(UploadGetDto upload) => FdpgImportMapper.ToFilePayload(upload);
+    }
+
+    public sealed class FdpgMapperSnapshotTests
+    {
+        [Theory]
+        [MemberData(nameof(FdpgMappingCatalogue.CaseNames), MemberType = typeof(FdpgMappingCatalogue))]
+        public void MappingMatchesSnapshot(string caseName)
+            => SnapshotAssert.Matches(caseName, FdpgMappingCatalogue.Cases[caseName](new FdpgMapperUnderTest()));
+    }
 }

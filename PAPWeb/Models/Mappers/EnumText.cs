@@ -28,5 +28,9 @@ namespace PAP.Web.Models.Mappers
 
         /// <summary>Key/value pair of the value name and its display text, as used for select lists.</summary>
         public static KeyValuePair<string, string> Pair(Enum value) => new(value.ToString(), Of(value));
+
+        /// <summary>All values of an enum as select list entries (value name → display text), in declaration order.</summary>
+        public static IDictionary<string, string> Options<TEnum>() where TEnum : struct, Enum
+            => Enum.GetValues<TEnum>().ToDictionary(v => v.ToString(), v => Of(v));
     }
 }
