@@ -10,23 +10,18 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-using AutoMapper;
-using Microsoft.Extensions.Logging.Abstractions;
 using PAPIntegration.Contracts;
 using PAPIntegration.Dtos;
-using PAPWorker.Mapping;
+using PAPIntegration.Mapping;
 
 namespace PAPWorker.Test
 {
-    public class FdpgImportProfileTests
+    public class FdpgImportMapperTests
     {
         [Fact]
         public void DataDescription_StartsWithTheDataInfo()
         {
-            var mapper = new MapperConfiguration(
-                cfg => cfg.AddProfile<FdpgImportProfile>(), NullLoggerFactory.Instance).CreateMapper();
-
-            var payload = mapper.Map<DataRequestImportPayload>(new ProposalDetailsDto
+            var payload = FdpgImportMapper.ToDataRequestPayload(new ProposalDetailsDto
             {
                 RequestedData = new RequestedDataDto
                 {

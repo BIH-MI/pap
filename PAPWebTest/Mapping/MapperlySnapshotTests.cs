@@ -10,12 +10,11 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-using AutoMapper;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace PAP.Web.Test.Mapping
 {
-    /// <summary>The Mapperly mappers must reproduce the snapshots recorded with AutoMapper.</summary>
+    /// <summary>The Mapperly mappers must reproduce the recorded snapshots (first recorded with AutoMapper before the migration).</summary>
     public sealed class MapperlySnapshotTests : IDisposable
     {
         private readonly ServiceProvider _services = MappingTestServices.Create();
@@ -25,7 +24,7 @@ namespace PAP.Web.Test.Mapping
         public void MappingMatchesSnapshot(string caseName)
         {
             using var scope = _services.CreateScope();
-            var mapping = new MapperlyUnderTest(scope.ServiceProvider.GetRequiredService<IMapper>(), scope.ServiceProvider);
+            var mapping = new MapperlyUnderTest(scope.ServiceProvider);
 
             SnapshotAssert.Matches(caseName, MappingCatalogue.Cases[caseName](mapping));
         }

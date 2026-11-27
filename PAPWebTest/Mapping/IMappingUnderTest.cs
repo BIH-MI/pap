@@ -28,8 +28,8 @@ using PAPIntegration.Contracts;
 namespace PAP.Web.Test.Mapping
 {
     /// <summary>
-    /// Every mapping operation of PAPWeb, called the way the application calls it. Implemented once with AutoMapper
-    /// (reference) and once with Mapperly; both must produce the same snapshots.
+    /// Every mapping operation of PAPWeb, called the way the application calls it. The snapshots were recorded with
+    /// AutoMapper before the migration; the Mapperly implementation must keep producing them.
     /// </summary>
     public interface IMappingUnderTest
     {

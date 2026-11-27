@@ -14,7 +14,6 @@ using Microsoft.Extensions.Options;
 using PAPIntegration.Checksums;
 using PAPIntegration.Mapping;
 using PAPIntegration.Tracing;
-using PAPWorker.Mapping;
 using PAPWorker.Options;
 using PAPWorker.Services;
 
@@ -28,12 +27,6 @@ namespace PAPWorker.Extensions
             services.Configure<KeycloakOptions>(configuration.GetSection("Keycloak"));
             services.Configure<FDPG_ApiOptions>(configuration.GetSection("FDPGApi"));
             services.Configure<FdpgImportOptions>(configuration.GetSection("FdpgImport"));
-
-            // AutoMapper
-            services.AddAutoMapper(cfg =>
-            {
-                cfg.AddProfile<FdpgImportProfile>();
-            });
 
             // FDPG import infrastructure
             services.AddSingleton<ICorrelationIdFactory, CorrelationIdFactory>();

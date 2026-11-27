@@ -267,13 +267,8 @@ builder.Services.AddMvc(o =>
         factory.Create(typeof(Resource));
 });
 
-// AutoMapper
+// Mappers (Mapperly, generated at compile time)
 builder.Services.AddPapMappers();
-builder.Services.AddAutoMapper(
-    _ => { },
-    typeof(Program).Assembly,
-    typeof(IdentityContext).Assembly,
-    typeof(Resource).Assembly);
 
 // Business / Auth / Integration
 builder.Services.AddPapManagersAndStores();

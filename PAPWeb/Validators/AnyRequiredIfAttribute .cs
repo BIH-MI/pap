@@ -10,7 +10,6 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-using AutoMapper.Configuration.Annotations;
 using Microsoft.AspNetCore.Mvc.ModelBinding.Validation;
 using System.Collections;
 using System.ComponentModel;

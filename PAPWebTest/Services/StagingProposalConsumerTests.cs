@@ -24,7 +24,6 @@ using PAP.Domain.Models.PAP.Files;
 using PAP.Domain.Models.PAP.Request;
 using PAP.Domain.Models.PAP.User;
 using PAP.Domain.Models.Staging;
-using PAP.Web.Models.Profiles;
 using PAP.Web.Services.BackgroundServices;
 using PAP.Web.Shared.Claims;
 using PAP.Web.Shared.Person;

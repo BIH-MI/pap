@@ -10,13 +10,10 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-using AutoMapper;
-using Microsoft.Extensions.Logging.Abstractions;
 using PAP.Web.Test.Mapping;
 using PAPIntegration.Contracts;
 using PAPIntegration.Dtos;
 using PAPIntegration.Mapping;
-using PAPWorker.Mapping;
 
 namespace PAPWorker.Test.Mapping
 {
@@ -27,24 +24,6 @@ namespace PAPWorker.Test.Mapping
         ProjectImportPayload ToProjectPayload(ProposalDetailsDto details);
         DataRequestImportPayload ToDataRequestPayload(ProposalDetailsDto details);
         ImportedFilePayload ToFilePayload(UploadGetDto upload);
-    }
-
-    /// <summary>Reference implementation with AutoMapper.</summary>
-    public sealed class FdpgAutoMapperUnderTest : IFdpgMappingUnderTest
-    {
-        private readonly IMapper _mapper = new MapperConfiguration(cfg => cfg.AddProfile<FdpgImportProfile>(), NullLoggerFactory.Instance).CreateMapper();
-
-        public ProposalImportPayload ToPayload(ProposalDetailsDto details, Guid tenantId, IReadOnlyCollection<ImportedFilePayload> files)
-        {
-            var payload = _mapper.Map<ProposalImportPayload>(details);
-            payload.TenantId = tenantId;
-            payload.ImportedAtUtc = DateTime.UtcNow;
-            payload.Files = [.. files];
-            return payload;
-        }
-        public ProjectImportPayload ToProjectPayload(ProposalDetailsDto details) => _mapper.Map<ProjectImportPayload>(details);
-        public DataRequestImportPayload ToDataRequestPayload(ProposalDetailsDto details) => _mapper.Map<DataRequestImportPayload>(details);
-        public ImportedFilePayload ToFilePayload(UploadGetDto upload) => _mapper.Map<ImportedFilePayload>(upload);
     }
 
     public static class FdpgMappingCatalogue
@@ -66,15 +45,7 @@ namespace PAPWorker.Test.Mapping
             => SnapshotWriter.Run(Variants.Select(v => ($"{v.Mode} {v.Seed}", (Func<object?>)(() => map(ObjectFiller.Create<TSource>(v.Mode, v.Seed))))));
     }
 
-    public sealed class FdpgAutoMapperSnapshotTests
-    {
-        [Theory]
-        [MemberData(nameof(FdpgMappingCatalogue.CaseNames), MemberType = typeof(FdpgMappingCatalogue))]
-        public void MappingMatchesSnapshot(string caseName)
-            => SnapshotAssert.Matches(caseName, FdpgMappingCatalogue.Cases[caseName](new FdpgAutoMapperUnderTest()));
-    }
-
-    /// <summary>The written-out FDPG mapping (no AutoMapper), called the way the worker calls it.</summary>
+    /// <summary>The written-out FDPG mapping, called the way the worker calls it.</summary>
     public sealed class FdpgMapperUnderTest : IFdpgMappingUnderTest
     {
         public ProposalImportPayload ToPayload(ProposalDetailsDto details, Guid tenantId, IReadOnlyCollection<ImportedFilePayload> files)
