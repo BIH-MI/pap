@@ -10,7 +10,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-using AutoMapper;
+using PAP.Web.Models.Mappers;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Localization;
 using PAP.Domain.Models.PAP.Request;
@@ -28,14 +28,12 @@ namespace PAP.Web.Controllers
 {
     // module diz
     public class DIZController(
-        IMapper mapper, 
         RequestManager requestManager, 
         ProjectManager projectManager,
         ILogger<DIZController> logger) : BaseController<DIZController>(logger)
     {
         private readonly RequestManager _requestManager = requestManager;
         private readonly ProjectManager _projectManager = projectManager;
-        private readonly IMapper _mapper = mapper;
 
         // GET: DIZController/Create
         [TypeFilter<ProjectFoundFilter>(Arguments = ["id"])]
@@ -48,7 +46,7 @@ namespace PAP.Web.Controllers
 
             if (existingRequests.Count > 0)
             {
-                var dataRequestModel = _mapper.Map<DataRequestViewModel>(existingRequests[0], options => options.SetRequestId(existingRequests[0].ID));
+                var dataRequestModel = MaterialMapper.ToDataRequest(existingRequests[0]);
 
                 return View(dataRequestModel);
             }
@@ -76,7 +74,7 @@ namespace PAP.Web.Controllers
             }
 
             var project = await _projectManager.GetAsync(id);
-            var request = _mapper.Map<DataRequest>(model, options => options.SetRequestId(model.RequestId));
+            var request = MaterialMapper.FromDataRequest(model, model.RequestId);
 
             request.Status = RequestStatus.Requested;
             if (request.ID > 0)

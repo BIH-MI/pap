@@ -50,7 +50,7 @@ namespace PAP.Web.Test.Services
         }
 
         private ProjectController CreateController(ClaimsPrincipal user) =>
-            new(null!, projects, mapper.Object, null!, null!, null!, null!, NullLogger<ProjectController>.Instance)
+            new(null!, projects, null!, null!, null!, null!, null!, NullLogger<ProjectController>.Instance)
             {
                 ControllerContext = new ControllerContext { HttpContext = new DefaultHttpContext { User = user } }
             };
@@ -261,7 +261,7 @@ namespace PAP.Web.Test.Services
             var cards = CreateCards();
             project.Requester.PrincipalType = PrincipalType.ServicePrincipal;
             project.Status = ProjectStatus.Review;
-            mapper.Setup(x => x.Map<PAP.Web.Models.RedCap.ProjectRecord>(It.IsAny<object>())).Returns(new PAP.Web.Models.RedCap.ProjectRecord
+            mapper.Setup(x => x.ToProjectRecord(It.IsAny<DataRequest>())).Returns(new PAP.Web.Models.RedCap.ProjectRecord
             {
                 record_id = "hash", title = "Test", akronym = "test", short_desc = "Test description",
                 contact_email = "coord@example.test", contact2_email = "coord@example.test", contact_pi_email = "coord@example.test",

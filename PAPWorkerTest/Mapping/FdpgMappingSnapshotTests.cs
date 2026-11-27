@@ -35,7 +35,13 @@ namespace PAPWorker.Test.Mapping
         private readonly IMapper _mapper = new MapperConfiguration(cfg => cfg.AddProfile<FdpgImportProfile>(), NullLoggerFactory.Instance).CreateMapper();
 
         public ProposalImportPayload ToPayload(ProposalDetailsDto details, Guid tenantId, IReadOnlyCollection<ImportedFilePayload> files)
-            => new ProposalImportPayloadMapper(_mapper).Map(details, tenantId, files);
+        {
+            var payload = _mapper.Map<ProposalImportPayload>(details);
+            payload.TenantId = tenantId;
+            payload.ImportedAtUtc = DateTime.UtcNow;
+            payload.Files = [.. files];
+            return payload;
+        }
         public ProjectImportPayload ToProjectPayload(ProposalDetailsDto details) => _mapper.Map<ProjectImportPayload>(details);
         public DataRequestImportPayload ToDataRequestPayload(ProposalDetailsDto details) => _mapper.Map<DataRequestImportPayload>(details);
         public ImportedFilePayload ToFilePayload(UploadGetDto upload) => _mapper.Map<ImportedFilePayload>(upload);
@@ -72,13 +78,7 @@ namespace PAPWorker.Test.Mapping
     public sealed class FdpgMapperUnderTest : IFdpgMappingUnderTest
     {
         public ProposalImportPayload ToPayload(ProposalDetailsDto details, Guid tenantId, IReadOnlyCollection<ImportedFilePayload> files)
-        {
-            var payload = FdpgImportMapper.ToPayload(details);
-            payload.TenantId = tenantId;
-            payload.ImportedAtUtc = DateTime.UtcNow;
-            payload.Files = [.. files];
-            return payload;
-        }
+            => new ProposalImportPayloadMapper().Map(details, tenantId, files);
         public ProjectImportPayload ToProjectPayload(ProposalDetailsDto details) => FdpgImportMapper.ToProjectPayload(details);
         public DataRequestImportPayload ToDataRequestPayload(ProposalDetailsDto details) => FdpgImportMapper.ToDataRequestPayload(details);
         public ImportedFilePayload ToFilePayload(UploadGetDto upload) => FdpgImportMapper.ToFilePayload(upload);

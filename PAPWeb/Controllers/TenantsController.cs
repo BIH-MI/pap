@@ -11,7 +11,7 @@
 // limitations under the License.
 
 using Microsoft.AspNetCore.Authorization;
-using AutoMapper;
+using PAP.Web.Models.Mappers;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Localization;
 using PAP.Domain.Models.Identity;
@@ -26,7 +26,6 @@ namespace PAP.Web.Controllers
 {
     public class TenantsController(
         TenantManager tenantManager, 
-        IMapper mapper, 
         IStringLocalizer<Resource> localizer,
         ILogger<TenantsController> logger) : BaseController<TenantsController>(logger)
     {
@@ -80,7 +79,7 @@ namespace PAP.Web.Controllers
                 return NotFound();
             }
 
-            return View(mapper.Map<ApplicationTenant, EditTenantViewModel>(applicationTenant));
+            return View(UserMapper.ToEditTenant(applicationTenant));
         }
 
         // POST: Tenants/Edit/5
@@ -105,7 +104,8 @@ namespace PAP.Web.Controllers
                 return View(editTenantViewModel);
             }
 
-            await tenantManager.UpdateAsync(mapper.Map(editTenantViewModel, applicationTenant));
+            UserMapper.UpdateTenant(editTenantViewModel, applicationTenant);
+            await tenantManager.UpdateAsync(applicationTenant);
             this.AddNotification(localizer["TenantEdited"], NotificationType.Success);
 
             return RedirectToAction(nameof(Index));

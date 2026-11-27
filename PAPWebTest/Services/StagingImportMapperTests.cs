@@ -10,10 +10,8 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-using AutoMapper;
-using Microsoft.Extensions.Logging.Abstractions;
 using PAP.Domain.Models.PAP.Request;
-using PAP.Web.Models.Profiles;
+using PAP.Web.Models.Mappers;
 using PAPIntegration.Contracts;
 
 namespace PAP.Web.Test.Services
@@ -22,13 +20,10 @@ namespace PAP.Web.Test.Services
     /// Interface texts (FDPG) may contain HTML: descriptions are stored sanitized, "other financing" without tags,
     /// plain text stays as it is.
     /// </summary>
-    public class StagingImportProfileTests
+    public class StagingImportMapperTests
     {
-        private readonly IMapper _mapper = new MapperConfiguration(
-            cfg => cfg.AddProfile<StagingImportProfile>(), NullLoggerFactory.Instance).CreateMapper();
-
-        private Project MapProject(string? description, string? financiationOther = null) =>
-            _mapper.Map<Project>(new ProjectImportPayload
+        private static Project MapProject(string? description, string? financiationOther = null) =>
+            StagingImportMapper.ToProject(new ProjectImportPayload
             {
                 Name = "Imported",
                 Description = description,
@@ -50,7 +45,7 @@ namespace PAP.Web.Test.Services
         [Fact]
         public void HtmlDataDescription_IsStoredSanitized()
         {
-            var request = _mapper.Map<DataRequest>(new DataRequestImportPayload
+            var request = StagingImportMapper.ToDataRequest(new DataRequestImportPayload
             {
                 DataDescription = "<p>Labor</p><iframe src=\"https://evil.example\"></iframe>\n<p>Patienten</p>\nAnzahl:10"
             });
@@ -64,7 +59,7 @@ namespace PAP.Web.Test.Services
         public void PlainText_StaysUnchanged(string text)
         {
             Assert.Equal(text, MapProject(text).Description);
-            Assert.Equal(text, _mapper.Map<DataRequest>(new DataRequestImportPayload { DataDescription = text }).DataDescription);
+            Assert.Equal(text, StagingImportMapper.ToDataRequest(new DataRequestImportPayload { DataDescription = text }).DataDescription);
         }
 
         [Theory]

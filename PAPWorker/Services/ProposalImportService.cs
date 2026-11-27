@@ -10,7 +10,6 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-using AutoMapper;
 using Microsoft.Extensions.Options;
 using PAP.Domain.Models.Staging;
 using PAPIntegration.Contracts;
@@ -27,7 +26,6 @@ namespace PAPWorker.Services
 
         private readonly IProposalService _proposalService;
         private readonly IProposalImportPayloadMapper _payloadMapper;
-        private readonly IMapper _mapper;
         private readonly ICorrelationIdFactory _correlationIdFactory;
         private readonly IStagingProposalWriter _stagingProposalWriter;
         private readonly IStagingProposalFileFactory _stagingProposalFileFactory;
@@ -42,7 +40,6 @@ namespace PAPWorker.Services
         public ProposalImportService(
             IProposalService proposalService,
             IProposalImportPayloadMapper payloadMapper,
-            IMapper mapper,
             ICorrelationIdFactory correlationIdFactory,
             IStagingProposalWriter stagingProposalWriter,
             IStagingProposalFileFactory stagingProposalFileFactory,
@@ -51,7 +48,6 @@ namespace PAPWorker.Services
         {
             _proposalService = proposalService ?? throw new ArgumentNullException(nameof(proposalService));
             _payloadMapper = payloadMapper ?? throw new ArgumentNullException(nameof(payloadMapper));
-            _mapper = mapper ?? throw new ArgumentNullException(nameof(mapper));
             _correlationIdFactory = correlationIdFactory ?? throw new ArgumentNullException(nameof(correlationIdFactory));
             _stagingProposalWriter = stagingProposalWriter ?? throw new ArgumentNullException(nameof(stagingProposalWriter));
             _stagingProposalFileFactory = stagingProposalFileFactory ?? throw new ArgumentNullException(nameof(stagingProposalFileFactory));
@@ -281,7 +277,7 @@ namespace PAPWorker.Services
 
                 stagedFiles.Add(stagingFile);
 
-                var payloadFile = _mapper.Map<ImportedFilePayload>(upload);
+                var payloadFile = FdpgImportMapper.ToFilePayload(upload);
                 payloadFile.FileSize = stagingFile.FileSize;
                 payloadFile.ChecksumAlgorithm = stagingFile.ChecksumAlgorithm;
                 payloadFile.ChecksumHex = stagingFile.ChecksumHex;

@@ -10,7 +10,6 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-using AutoMapper;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -20,7 +19,7 @@ using PAP.Domain.Models.PAP.Request;
 using PAP.Domain.Models.PAP.User;
 using PAP.Resources;
 using PAP.Web.Extensions;
-using PAP.Web.Models.Profiles;
+using PAP.Web.Models.Mappers;
 using PAP.Web.Models.ViewModels.Committee;
 using PAP.Web.Models.ViewModels.Project;
 using PAP.Web.Services.EmailService;
@@ -39,7 +38,6 @@ using System.Text.Json;
 namespace PAP.Web.Controllers
 {
     public class CommitteeController(
-        IMapper mapper, 
         ProjectManager projectManager, 
         IStringLocalizer<Resource> localizer,
         IAuthorizationService authService, 
@@ -49,7 +47,6 @@ namespace PAP.Web.Controllers
     {
         private readonly ProjectManager _projectManager = projectManager;
         private readonly IStringLocalizer<Resource> _localizer = localizer;
-        private readonly IMapper _mapper = mapper;
         private readonly IAuthorizationService _authService = authService;
         private readonly PersonManager _personManager = personManager;
         private readonly ProjectActionEvaluator _projectActionEvaluator = projectActionEvaluator;
@@ -108,7 +105,7 @@ namespace PAP.Web.Controllers
             projects = [.. rawProjects.Where(p => permittedTenants.Contains(p.Tenant))];
 
             /** Mapping **/
-            var model = _mapper.Map<IEnumerable<IndexCommitteeViewModel>>(projects.ToList(), opt => opt.Items[CommitteeProfile.CURRENTUSEREMAIL] = User!.Identity!.Name);
+            var model = CommitteeMapper.ToIndexCommittees(projects, User!.Identity!.Name!);
 
             return View(model);
         }
@@ -141,7 +138,7 @@ namespace PAP.Web.Controllers
             if (!allowed)
                 return Forbid();
 
-            var actualVote = _mapper.Map<Vote>(model);
+            var actualVote = CommitteeMapper.FromCreateVote(model);
 
             // option chosen?
             if (actualVote.Status == VoteStatus.Open)
@@ -217,11 +214,11 @@ namespace PAP.Web.Controllers
             var user = await userManager.FindByEmailAsync(User.Identity!.Name!);
             var person = await _personManager.GetByUserIdAsync(user!.Id);
 
-            var model = _mapper.Map<DetailsCommitteeViewModel>(project);
+            var model = CommitteeMapper.ToCommitteeDetails(project!);
             model.Actions = await _projectActionEvaluator.EvaluateAsync(id, User);
             var votes = await _projectManager.GetVotesForPersonAsync(project!.ID, person!.ID);
-            var userVote = _mapper.Map<CreateVoteViewModel>(votes.OrderBy(d => d.DateCreated).LastOrDefault()); // vote of a user
-            var options = _mapper.Map<IDictionary<string, string>>(Enum.GetValues(typeof(VoteStatus)));
+            var userVote = CommitteeMapper.ToCreateVote(votes.OrderBy(d => d.DateCreated).LastOrDefault()); // vote of a user
+            var options = EnumText.Options<VoteStatus>();
             options.Remove(nameof(VoteStatus.Open));
 
             if (userVote != null) userVote.VoteOptions = options;
@@ -255,8 +252,8 @@ namespace PAP.Web.Controllers
                 return Forbid();
 
             var votes = await _projectManager.GetVotesForPersonAsync(project.ID, personId);
-            var userVote = _mapper.Map<CreateVoteViewModel>(votes.OrderBy(d => d.DateCreated).LastOrDefault()); // last vote of a user
-            var options = _mapper.Map<IDictionary<string, string>>(Enum.GetValues(typeof(VoteStatus)));
+            var userVote = CommitteeMapper.ToCreateVote(votes.OrderBy(d => d.DateCreated).LastOrDefault()); // last vote of a user
+            var options = EnumText.Options<VoteStatus>();
             options.Remove(nameof(VoteStatus.Open));
 
             if (userVote != null)
@@ -340,7 +337,7 @@ namespace PAP.Web.Controllers
             [FromServices] PermissionManager permissionManager)
         {
             var project = await _projectManager.GetAsync(id);
-            var model = _mapper.Map<OpenCommitteeViewModel>(project);
+            var model = CommitteeMapper.ToOpenCommittee(project!);
             await FillAssignFormAsync(model, project!.Tenant, permissionManager);
 
             return View(model);
@@ -506,7 +503,7 @@ namespace PAP.Web.Controllers
             }
 
             var project = await _projectManager.GetAsync(id);
-            var model = _mapper.Map<ReminderCommitteeViewModel>(project);
+            var model = CommitteeMapper.ToReminderCommittee(project!);
 
             return View(model);
         }
@@ -668,7 +665,7 @@ namespace PAP.Web.Controllers
             var committee = await permissionManager.GetUsersWithAllPermissionsAsync(EligibilityProfiles.CommitteeMember, tenantId);
             var persons = await _personManager.GetByUserIdsAsync([.. committee.Select(c => c.Id)]);
 
-            model.Members = persons.Select(p => _mapper.Map<CommitteeMemberViewModel>(p)).OrderByDescending(x => x.CommitteeCount).ToList();
+            model.Members = persons.Select(CommitteeMapper.ToCommitteeMember).OrderByDescending(x => x.CommitteeCount).ToList();
             model.EligibleMemberIds = model.Members.Select(m => m.ID).ToHashSet();
             model.GremiumList = await _personManager.GetAllGremiumListAsync(tenantId);
         }
@@ -676,7 +673,7 @@ namespace PAP.Web.Controllers
         /// <summary>The form again after a rejected assignment, with the selection, deadline and comment of the user.</summary>
         private async Task<ActionResult> AssignFormAgainAsync(OpenCommitteeViewModel posted, Project project, PermissionManager permissionManager)
         {
-            var model = _mapper.Map<OpenCommitteeViewModel>(project);
+            var model = CommitteeMapper.ToOpenCommittee(project);
             model.CommitteeMembers = posted.CommitteeMembers;
             model.VoteDeadline = posted.VoteDeadline;
             model.Comment = posted.Comment;

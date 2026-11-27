@@ -13,7 +13,7 @@
 using Microsoft.Extensions.Configuration;
 using PAP.Domain.Models.PAP.Request;
 using PAP.Domain.Models.PAP.User;
-using PAP.Web.Models.Profiles;
+using PAP.Web.Models.Mappers;
 using PAP.Web.Models.RedCap;
 using PAP.Web.Shared.Projects;
 
@@ -35,7 +35,7 @@ namespace PAP.Web.Test.Services
             new() { Project = project, DataDescription = "Requested data", HpcRequired = true };
 
         private static ProjectRecord Map(DataRequest request) =>
-            new DataRequestToProjectRecordConverter(new IntHashResolver(Hasher)).Convert(request, null!, null!);
+            new DataRequestExportMapper(Hasher).ToProjectRecord(request);
 
         [Fact]
         public void HumanRequester_IsContactAndPrincipalInvestigator()

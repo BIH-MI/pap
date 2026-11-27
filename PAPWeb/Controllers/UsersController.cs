@@ -10,7 +10,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-using AutoMapper;
+using PAP.Web.Models.Mappers;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
@@ -39,7 +39,6 @@ namespace PAP.Web.Controllers
         TenantManager tenantManager,
         PersonManager personManager,
         RoleManager<ApplicationRole> roleManager,
-        IMapper mapper,
         IStringLocalizer<Resource> localizer,
         IAuthorizationService authService,
         ILogger<UsersController> logger) : BaseController<UsersController>(logger)
@@ -108,7 +107,7 @@ namespace PAP.Web.Controllers
             users = [.. users.UnionBy(pending, u => u.Id)];
 
             // 3. Mapping into the ViewModel
-            var model = mapper.Map<IEnumerable<ApplicationUser>, IEnumerable<UserViewModel>>(users);
+            var model = UserMapper.ToUsers(users);
             return model != null ? View(model) : Problem("Entity set 'IdentityContext.Users' is null.");
         }
 
@@ -127,7 +126,7 @@ namespace PAP.Web.Controllers
                 return UserNotFound();
             }
 
-            var model = mapper.Map<ApplicationUser, UserDetailsViewModel>(applicationUser);
+            var model = UserMapper.ToUserDetails(applicationUser);
 
             // the approval dialog offers only the tenants of the approver and the roles he may assign there;
             // the POST checks every change again
@@ -160,7 +159,8 @@ namespace PAP.Web.Controllers
                 });
             }
 
-            return View(mapper.Map<Person, UserDetailsViewModel>((await personManager.GetByUserAsync(applicationUser))!, model));
+            PersonMapper.AddToUserDetails((await personManager.GetByUserAsync(applicationUser))!, model);
+            return View(model);
         }
 
         // POST: Users/Approve/5
@@ -300,9 +300,10 @@ namespace PAP.Web.Controllers
                 return Forbid();
             }
 
-            var model = mapper.Map<ApplicationUser, EditUserViewModel>(applicationUser);
+            var model = UserMapper.ToEditUser(applicationUser);
 
-            return View(mapper.Map<Person, EditUserViewModel>((await personManager.GetByUserAsync(applicationUser))!, model));
+            PersonMapper.AddToEditUser((await personManager.GetByUserAsync(applicationUser))!, model);
+            return View(model);
         }
 
         // POST: Users/Edit/5
@@ -334,8 +335,8 @@ namespace PAP.Web.Controllers
 
             if (ModelState.IsValid)
             {
-                applicationUser = mapper.Map(EditUserViewModel, applicationUser);
-                person = mapper.Map(EditUserViewModel, person);
+                UserMapper.UpdateUser(EditUserViewModel, applicationUser);
+                PersonMapper.UpdatePerson(EditUserViewModel, person);
                 try
                 {
                     await userManager.UpdateAsync(applicationUser);

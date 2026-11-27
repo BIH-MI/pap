@@ -11,7 +11,6 @@
 // limitations under the License.
 
 using System.Security.Claims;
-using AutoMapper;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
@@ -23,7 +22,7 @@ using PAP.Domain.Models.PAP.Files;
 using PAP.Domain.Models.PAP.Request;
 using PAP.Domain.Models.PAP.User;
 using PAP.Web.Controllers;
-using PAP.Web.Models.Profiles;
+using PAP.Web.Models.Mappers;
 using PAP.Web.Models.ViewModels.Project;
 using PAP.Web.Shared.Projects;
 using PAP.Web.Shared.Person;
@@ -38,7 +37,6 @@ namespace PAP.Web.Test.Shared.Projects
         private readonly Project project;
         private readonly ProjectManager projects;
         private readonly IAuthorizationService authorization;
-        private readonly IMapper mapper;
         private readonly PAPFile attachment;
 
         public ProjectAttachmentAccessTests()
@@ -70,8 +68,6 @@ namespace PAP.Web.Test.Shared.Projects
                     It.IsAny<IEnumerable<IAuthorizationRequirement>>()))
                 .ReturnsAsync(AuthorizationResult.Success());
             authorization = auth.Object;
-            var config = new MapperConfiguration(cfg => cfg.AddProfile<ProjectProfile>(), NullLoggerFactory.Instance);
-            mapper = config.CreateMapper();
         }
 
         private static ClaimsPrincipal User(string email) =>
@@ -84,11 +80,11 @@ namespace PAP.Web.Test.Shared.Projects
             Assert.True(await ProjectAttachmentAccess.CanViewAsync(project, user, authorization));
             Assert.False(await ProjectAttachmentAccess.CanManageAsync(project, user, authorization));
 
-            var details = mapper.Map<DetailsProjectViewModel>(project);
+            var details = ProjectMapper.ToProjectDetails(project);
             Assert.Equal("report.pdf", Assert.Single(details.ProjectAttachments).FileName);
             Assert.DoesNotContain(details.ProjectAttachments, file => file.FileName == "description.pdf");
 
-            var projectController = new ProjectController(null!, projects, mapper, null!, null!, authorization, null!,
+            var projectController = new ProjectController(null!, projects, null!, null!, null!, authorization, null!,
                 NullLogger<ProjectController>.Instance)
             {
                 ControllerContext = new ControllerContext { HttpContext = new DefaultHttpContext { User = user } }
@@ -110,7 +106,7 @@ namespace PAP.Web.Test.Shared.Projects
         {
             var user = User(project.PrimaryCoordinator!.Email);
             Assert.True(await ProjectAttachmentAccess.CanManageAsync(project, user, authorization));
-            var projectController = new ProjectController(null!, projects, mapper, null!, null!, authorization, null!,
+            var projectController = new ProjectController(null!, projects, null!, null!, null!, authorization, null!,
                 NullLogger<ProjectController>.Instance)
             {
                 ControllerContext = new ControllerContext { HttpContext = new DefaultHttpContext { User = user } }

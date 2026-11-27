@@ -10,7 +10,6 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-using AutoMapper;
 using Microsoft.Data.Sqlite;
 using Microsoft.AspNetCore.Authorization;
 using System.Security.Claims;
@@ -24,7 +23,7 @@ using PAP.Domain.Models.PAP.Files;
 using PAP.Domain.Models.PAP.Request;
 using PAP.Domain.Models.PAP.User;
 using PAP.Web.Models.GitLab;
-using PAP.Web.Models.Profiles;
+using PAP.Web.Models.Mappers;
 using PAP.Web.Models.RedCap;
 using PAP.Web.Services.EmailService;
 using PAP.Web.Services.ExternalDataService;
@@ -44,7 +43,9 @@ namespace PAP.Web.Test.Services
             .UseInMemoryDatabase(Guid.NewGuid().ToString()).Options, new MyAccessor());
         private readonly Mock<IExternalService<ProjectRecord, ProjectRecord, ProjectRecord>> redcap = new();
         private readonly Mock<IExternalService<ProjectTemplate, UpdateIssueModel, GitLabIssue>> gitlab = new();
-        private readonly Mock<IMapper> mapper = new();
+        private static readonly IntHasher Hasher = new(new ConfigurationBuilder().AddInMemoryCollection(
+            new Dictionary<string, string?> { ["Hashing:Salt"] = Convert.ToBase64String([1, 2, 3]) }).Build());
+        private readonly Mock<DataRequestExportMapper> mapper = new(Hasher);
         private readonly Mock<ILdapService> ldap = new();
         private readonly Project project;
         private readonly ProjectManager projects;
@@ -86,8 +87,8 @@ namespace PAP.Web.Test.Services
                 .ReturnsAsync((string _, string marker) => comments.Any(c => c.Contains(marker, StringComparison.Ordinal)));
             gitlab.As<IExternalCommentService>().Setup(x => x.AddCommentAsync("42", It.IsAny<string>()))
                 .Callback((string _, string body) => comments.Add(body)).ReturnsAsync(true);
-            mapper.Setup(x => x.Map<ProjectTemplate>(It.IsAny<object>())).Returns(new ProjectTemplate { RecordId = "hash" });
-            mapper.Setup(x => x.Map<ProjectRecord>(It.IsAny<object>())).Returns(new ProjectRecord
+            mapper.Setup(x => x.ToProjectTemplate(It.IsAny<DataRequest>())).Returns(new ProjectTemplate { RecordId = "hash" });
+            mapper.Setup(x => x.ToProjectRecord(It.IsAny<DataRequest>())).Returns(new ProjectRecord
             {
                 record_id = "hash", title = "Test", akronym = "test", short_desc = "Test description",
                 contact_pi_email = "pi@example.test", contact_email = "requester@example.test", org_other = "",
@@ -128,7 +129,7 @@ namespace PAP.Web.Test.Services
             await service.TransferApprovedAsync(project.ID);
             redcap.Verify(x => x.CreateProjectAsync(It.IsAny<ProjectRecord>()), Times.Once);
             Assert.Contains("<!-- pap-datarequest:hash:20 -->", Assert.Single(comments));
-            mapper.Verify(x => x.Map<ProjectTemplate>(It.Is<DataRequest>(r => r.ID == 20)), Times.Exactly(2));
+            mapper.Verify(x => x.ToProjectTemplate(It.Is<DataRequest>(r => r.ID == 20)), Times.Exactly(2));
         }
 
         [Fact]
@@ -198,8 +199,8 @@ namespace PAP.Web.Test.Services
         {
             project.Status = status;
             await service.TransferApprovedAsync(project.ID);
-            mapper.Verify(x => x.Map<ProjectRecord>(It.IsAny<object>()), Times.Never);
-            mapper.Verify(x => x.Map<ProjectTemplate>(It.IsAny<object>()), Times.Never);
+            mapper.Verify(x => x.ToProjectRecord(It.IsAny<DataRequest>()), Times.Never);
+            mapper.Verify(x => x.ToProjectTemplate(It.IsAny<DataRequest>()), Times.Never);
         }
 
         [Fact]
@@ -207,7 +208,7 @@ namespace PAP.Web.Test.Services
         {
             project.Requester.PrincipalType = PrincipalType.ServicePrincipal;
             project.PetName = "Bad Name/2026";
-            mapper.Setup(x => x.Map<ProjectRecord>(It.IsAny<object>())).Returns(new ProjectRecord
+            mapper.Setup(x => x.ToProjectRecord(It.IsAny<DataRequest>())).Returns(new ProjectRecord
             {
                 record_id = "hash", title = "Test", akronym = "test", short_desc = "Test description",
                 contact_email = "coord1@example.test", contact2_email = "coord2@example.test",
@@ -238,7 +239,7 @@ namespace PAP.Web.Test.Services
                 contact_pi_email = "pi@example.test", org_other = "", legal_basis_other = "",
                 financing_other = "", scope_other = "", type_other = "", data_categories_other = ""
             };
-            mapper.Setup(x => x.Map<ProjectRecord>(It.IsAny<object>())).Returns(record);
+            mapper.Setup(x => x.ToProjectRecord(It.IsAny<DataRequest>())).Returns(record);
             ldap.Setup(x => x.IsEmailFromAllowedDomain(It.IsAny<string>())).Returns<string>(email => !email.EndsWith("@other.de"));
             if (field == "contact_email") record.contact_email = "coord1@other.de";
             if (field == "contact2_email") record.contact2_email = "coord2@other.de";
@@ -258,9 +259,9 @@ namespace PAP.Web.Test.Services
             project.Superior = "Research Lead";
             var configuration = new ConfigurationBuilder().AddInMemoryCollection(new Dictionary<string, string?>
                 { ["Hashing:Salt"] = Convert.ToBase64String([1, 2, 3]) }).Build();
-            var converter = new DataRequestToProjectRecordConverter(new IntHashResolver(new IntHasher(configuration)));
+            var exportMapper = new DataRequestExportMapper(new IntHasher(configuration));
 
-            var record = converter.Convert(project.DataRequests.First(), null!, null!);
+            var record = exportMapper.ToProjectRecord(project.DataRequests.First());
             Assert.Equal("coord1@example.test", record.contact_email);
             Assert.Equal("Primary Coordinator", record.contact);
             Assert.Equal("coord2@example.test", record.contact2_email);
@@ -269,17 +270,17 @@ namespace PAP.Web.Test.Services
             Assert.Equal("Research Lead", record.contact_pi);
 
             project.SuperiorEmail = null;
-            record = converter.Convert(project.DataRequests.First(), null!, null!);
+            record = exportMapper.ToProjectRecord(project.DataRequests.First());
             Assert.Equal("coord1@example.test", record.contact_pi_email);
             Assert.Equal("Primary Coordinator", record.contact_pi);
 
             project.Superior = null;
-            record = converter.Convert(project.DataRequests.First(), null!, null!);
+            record = exportMapper.ToProjectRecord(project.DataRequests.First());
             Assert.Equal("coord1@example.test", record.contact_pi_email);
             Assert.Equal("Primary Coordinator", record.contact_pi);
 
             project.SuperiorEmail = "pi@example.test";
-            record = converter.Convert(project.DataRequests.First(), null!, null!);
+            record = exportMapper.ToProjectRecord(project.DataRequests.First());
             Assert.Equal("coord1@example.test", record.contact_pi_email);
             Assert.Equal("Primary Coordinator", record.contact_pi);
         }
@@ -302,8 +303,8 @@ namespace PAP.Web.Test.Services
 
             var configuration = new ConfigurationBuilder().AddInMemoryCollection(new Dictionary<string, string?>
                 { ["Hashing:Salt"] = Convert.ToBase64String([1, 2, 3]) }).Build();
-            var converter = new DataRequestToProjectRecordConverter(new IntHashResolver(new IntHasher(configuration)));
-            var record = converter.Convert(project.DataRequests.First(), null!, null!);
+            var exportMapper = new DataRequestExportMapper(new IntHasher(configuration));
+            var record = exportMapper.ToProjectRecord(project.DataRequests.First());
 
             Assert.Equal(length > 255 ? "Siehe Beschreibung!" : hasDocument ? "Siehe beigefügte Projektbeschreibung."
                 : project.Description ?? "", record.short_desc);
@@ -313,7 +314,7 @@ namespace PAP.Web.Test.Services
         [Fact]
         public async Task NoDescriptionOrDocument_RejectsRedCapTransfer()
         {
-            mapper.Setup(x => x.Map<ProjectRecord>(It.IsAny<object>())).Returns(new ProjectRecord
+            mapper.Setup(x => x.ToProjectRecord(It.IsAny<DataRequest>())).Returns(new ProjectRecord
             {
                 record_id = "hash", title = "Test", akronym = "test", short_desc = "",
                 contact_pi_email = "pi@example.test", contact_email = "requester@example.test", org_other = "",
@@ -336,9 +337,9 @@ namespace PAP.Web.Test.Services
             });
             var configuration = new ConfigurationBuilder().AddInMemoryCollection(new Dictionary<string, string?>
                 { ["Hashing:Salt"] = Convert.ToBase64String([1, 2, 3]) }).Build();
-            var converter = new DataRequestToProjectRecordConverter(new IntHashResolver(new IntHasher(configuration)));
+            var exportMapper = new DataRequestExportMapper(new IntHasher(configuration));
 
-            var record = converter.Convert(project.DataRequests.First(), null!, null!);
+            var record = exportMapper.ToProjectRecord(project.DataRequests.First());
             Assert.Equal("Siehe beigefügte Projektbeschreibung.", record.short_desc);
             Assert.Equal("", record.desc);
         }
@@ -356,9 +357,9 @@ namespace PAP.Web.Test.Services
             });
             var configuration = new ConfigurationBuilder().AddInMemoryCollection(new Dictionary<string, string?>
                 { ["Hashing:Salt"] = Convert.ToBase64String([1, 2, 3]) }).Build();
-            var converter = new DataRequestToProjectRecordConverter(new IntHashResolver(new IntHasher(configuration)));
+            var exportMapper = new DataRequestExportMapper(new IntHasher(configuration));
 
-            var record = converter.Convert(project.DataRequests.First(), null!, null!);
+            var record = exportMapper.ToProjectRecord(project.DataRequests.First());
             Assert.Equal("Siehe beigefügte Projektbeschreibung.", record.short_desc);
             Assert.Equal("", record.desc);
         }
@@ -412,7 +413,7 @@ namespace PAP.Web.Test.Services
         {
             project.Status = status;
             project.Requester.PrincipalType = PrincipalType.ServicePrincipal;
-            mapper.Setup(x => x.Map<ProjectRecord>(It.IsAny<object>())).Returns(new ProjectRecord
+            mapper.Setup(x => x.ToProjectRecord(It.IsAny<DataRequest>())).Returns(new ProjectRecord
             {
                 record_id = "hash", title = "Test", akronym = "test", short_desc = "Test description",
                 contact_email = "coord1@example.test", contact2_email = "coord2@example.test", contact_pi_email = "coord1@example.test",
@@ -511,9 +512,9 @@ namespace PAP.Web.Test.Services
             project.Superior = "Research Lead";
             var configuration = new ConfigurationBuilder().AddInMemoryCollection(new Dictionary<string, string?>
                 { ["Hashing:Salt"] = Convert.ToBase64String([1, 2, 3]) }).Build();
-            var converter = new DataRequestToProjectRecordConverter(new IntHashResolver(new IntHasher(configuration)));
+            var exportMapper = new DataRequestExportMapper(new IntHasher(configuration));
 
-            var record = converter.Convert(project.DataRequests.First(), null!, null!);
+            var record = exportMapper.ToProjectRecord(project.DataRequests.First());
             Assert.Equal(email, record.contact_pi_email);
             Assert.Equal(name, record.contact_pi);
             Assert.Equal("requester@example.test", record.contact_email);

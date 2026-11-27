@@ -23,11 +23,12 @@ namespace PAP.Web.Models.Mappers
     /// Transfers an approved data request to the downstream systems: the REDCap project record and the GitLab project
     /// template. Both identify the project by its hashed id.
     /// </summary>
+    /// <remarks>The methods are virtual so that tests of the transfer can replace the records.</remarks>
     public class DataRequestExportMapper(IntHasher hasher)
     {
         public const string NoOrganisation = "Keine Einrichtung angegeben";
 
-        public ProjectRecord ToProjectRecord(DataRequest src)
+        public virtual ProjectRecord ToProjectRecord(DataRequest src)
         {
             var external = src.Project.Requester.PrincipalType == PrincipalType.ServicePrincipal;
             var desc = string.IsNullOrWhiteSpace(src.Project.Description)
@@ -113,7 +114,7 @@ namespace PAP.Web.Models.Mappers
             };
         }
 
-        public ProjectTemplate ToProjectTemplate(DataRequest src) => new()
+        public virtual ProjectTemplate ToProjectTemplate(DataRequest src) => new()
         {
             RecordId = hasher.HashInt(src.Project.ID),
             Title = src.Project.Name,
