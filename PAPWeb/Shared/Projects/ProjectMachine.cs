@@ -292,15 +292,25 @@ namespace PAP.Web.Shared.Projects
         /// <summary>
         /// Requests needed for the submission: at least one request; a mixed request of a person (tenant BiobankDIZ)
         /// needs a data request and a material or material list request. Imports of service principals contain only
-        /// a data request.
+        /// a data request. A follow-up request (reopened project) needs at least one new request: the requests of the
+        /// earlier rounds were completed and do not count.
         /// </summary>
         public bool HasRequiredRequests()
         {
             var project = projectManager.Get(_projectId)!;
+            if (Reopened())
+            {
+                return project.DataRequests.Any(r => IsOpen(r.Status))
+                    || project.MaterialRequests.Any(r => IsOpen(r.Status))
+                    || project.MaterialListRequests.Any(r => IsOpen(r.Status));
+            }
+
             var hasData = project.DataRequests.Any();
             var hasMaterial = project.MaterialRequests.Any() || project.MaterialListRequests.Any();
             return IsMixedRequest() ? hasData && hasMaterial : hasData || hasMaterial;
         }
+
+        private static bool IsOpen(RequestStatus status) => status is RequestStatus.Created or RequestStatus.Requested;
 
         public bool IsMixedRequest()
         {

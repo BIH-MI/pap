@@ -51,9 +51,16 @@ namespace PAP.Web.Services.ExternalDataService
         public async Task TransferSubmittedAsync(int projectId)
         {
             var project = await projectManager.GetAsync(projectId);
-            if (project?.Status == ProjectStatus.Review
-                && project.Requester.PrincipalType != PrincipalType.ServicePrincipal)
-                await TransferAsync(projectId, ProjectTransferTarget.RedCap);
+            if (project?.Status != ProjectStatus.Review
+                || project.Requester.PrincipalType == PrincipalType.ServicePrincipal)
+                return;
+
+            // a follow-up data request (reopened project) goes to GitLab on approval; the REDCap record exists already
+            var reopened = project.Timeline.Any(t => t.Status == ProjectStatus.Completed);
+            if (reopened && project.DataRequests.Count > 1)
+                return;
+
+            await TransferAsync(projectId, ProjectTransferTarget.RedCap);
         }
 
         public static bool IsTransferStatusAllowed(ProjectStatus status, ProjectTransferTarget target) => target switch

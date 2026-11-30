@@ -163,5 +163,48 @@ namespace PAP.Web.Test.Shared.Projects
                 Assert.Equal(ProjectStatus.Draft, project.Status);
             }
         }
+
+        [Theory]
+        // the requests of the completed round do not count for the follow-up
+        [InlineData("none", false)]
+        [InlineData("data", true)]
+        [InlineData("material", true)]
+        public async Task ReopenedDraft_NeedsANewRequest(string newRequest, bool expected)
+        {
+            await using var context = new PAPContext(new DbContextOptionsBuilder<PAPContext>()
+                .UseInMemoryDatabase(Guid.NewGuid().ToString()).Options, null!);
+            var requester = new Person("requester", "requester@example.test") { FirstName = "Test", LastName = "Requester" };
+            var project = new Project
+            {
+                PublicID = "reopened-1", Name = "Test", Tenant = "tenant", Status = ProjectStatus.Draft, Requester = requester
+            };
+            project.Timeline.Add(new ProjectTimeline { Status = ProjectStatus.Completed, CreationDate = DateTimeOffset.UtcNow.AddDays(-2) });
+            project.Timeline.Add(new ProjectTimeline { Status = ProjectStatus.Draft, CreationDate = DateTimeOffset.UtcNow.AddDays(-1) });
+            var firstData = new DataRequest { DataDescription = "First round" };
+            var firstMaterial = new MaterialRequest { Material = new Material { Name = "Sample", Description = "Sample" } };
+            project.DataRequests.Add(firstData);
+            project.MaterialRequests.Add(firstMaterial);
+            context.Projects.Add(project);
+            await context.SaveChangesAsync();
+
+            // the context sets new requests to "requested"; the requests of the first round were completed since
+            firstData.Status = RequestStatus.Completed;
+            firstMaterial.Status = RequestStatus.Completed;
+            if (newRequest == "data")
+                project.DataRequests.Add(new DataRequest { DataDescription = "Follow-up" });
+            if (newRequest == "material")
+                project.MaterialRequests.Add(new MaterialRequest { Material = new Material { Name = "Sample 2", Description = "Sample" } });
+            await context.SaveChangesAsync();
+
+            var identity = new IdentityContext(new DbContextOptionsBuilder<IdentityContext>()
+                .UseInMemoryDatabase(Guid.NewGuid().ToString()).Options, null!) { DisableTenantFilter = true };
+            identity.Tenants.Add(new ApplicationTenant { Id = "tenant", Name = "BiobankDIZ" });
+            await identity.SaveChangesAsync();
+
+            var machine = new ProjectMachine(new ProjectManager(new ProjectStore(context)), null!, null!, null!, null!,
+                new TenantManager(new TenantStore(identity)), null!, null!);
+            Assert.True(machine.InitializeMachine(project.ID));
+            Assert.Equal(expected, machine.IstriggerAllowed(ProjectMachine.ProjectTriggers.BeginReview));
+        }
     }
 }

@@ -588,6 +588,24 @@ namespace PAP.Web.Test.Services
             redcap.Verify(x => x.CreateProjectAsync(It.IsAny<ProjectRecord>()), Times.Once);
         }
 
+        [Fact]
+        public async Task FollowUpDataRequest_IsNotSentToRedCapOnSubmission_ButToGitLabOnApproval()
+        {
+            // reopened project: the first round was completed, the follow-up brings a new data request
+            project.Timeline.Add(new ProjectTimeline { Status = ProjectStatus.Completed, CreationDate = DateTimeOffset.UtcNow.AddDays(-2) });
+            project.Timeline.Add(new ProjectTimeline { Status = ProjectStatus.Draft, CreationDate = DateTimeOffset.UtcNow.AddDays(-1) });
+            await context.SaveChangesAsync();
+
+            project.Status = ProjectStatus.Review;
+            await service.TransferSubmittedAsync(project.ID);
+            redcap.As<IExternalRecordLookup>().Verify(x => x.RecordExistsAsync(It.IsAny<string>()), Times.Never);
+            redcap.Verify(x => x.CreateProjectAsync(It.IsAny<ProjectRecord>()), Times.Never);
+
+            project.Status = ProjectStatus.Approved;
+            await service.TransferApprovedAsync(project.ID);
+            Assert.Contains("<!-- pap-datarequest:hash:20 -->", Assert.Single(comments));
+        }
+
         public void Dispose()
         {
             context.Dispose();
