@@ -1,0 +1,234 @@
+## Full 1
+CreateProjectViewModel {
+  CentrumOther: "CentrumOther_1"
+  CentrumsId: null
+  CentrumsList: [
+    Centrum {
+      ID: 255
+      Name: "Andere Einrichtung"
+    }
+  ]
+  ConsentDetails: "ConsentDetails_1"
+  ContributingInstitution: true
+  Description: "Description_1"
+  DescriptionFiles: [
+  ]
+  EthicsCommitteeFiles: [
+  ]
+  EthicsCommitteeLater: false
+  Financiation: [
+    Financiation.Departmental
+    Financiation.ServiceAgreement
+  ]
+  FinanciationOther: "FinanciationOther_1"
+  LegalBasis: [
+    LegalBasis.Other
+    LegalBasis.HealthCare
+  ]
+  LegalBasisOther: "LegalBasisOther_1"
+  Name: "Name_1"
+  PetName: "PetName_1"
+  Position: "Position_1"
+  ProjectKind: [
+    ProjectKind.Audit
+    ProjectKind.QualityManagement
+  ]
+  ProjectKindOther: "ProjectKindOther_1"
+  RequesterIsPI: true
+  ResearchPartner: "ResearchPartner_1"
+  Scope: [
+    Scope.Regional
+    Scope.National
+  ]
+  ScopeOther: "ScopeOther_1"
+  StudyCode: "StudyCode_1"
+  Superior: "Superior_1"
+  SuperiorEmail: "SuperiorEmail_1"
+  SuperiorEmailComfirm: null
+  Tenant: "Tenant_1"
+}
+
+## Full 2
+CreateProjectViewModel {
+  CentrumOther: "CentrumOther_2"
+  CentrumsId: null
+  CentrumsList: [
+    Centrum {
+      ID: 255
+      Name: "Andere Einrichtung"
+    }
+  ]
+  ConsentDetails: "ConsentDetails_2"
+  ContributingInstitution: false
+  Description: "Description_2"
+  DescriptionFiles: [
+  ]
+  EthicsCommitteeFiles: [
+  ]
+  EthicsCommitteeLater: true
+  Financiation: [
+    Financiation.Departmental
+    Financiation.ServiceAgreement
+  ]
+  FinanciationOther: "FinanciationOther_2"
+  LegalBasis: [
+    LegalBasis.InfectionProtectionAct
+    LegalBasis.QualityAssurance
+  ]
+  LegalBasisOther: "LegalBasisOther_2"
+  Name: "Name_2"
+  PetName: "PetName_2"
+  Position: "Position_2"
+  ProjectKind: [
+    ProjectKind.Other
+    ProjectKind.Audit
+  ]
+  ProjectKindOther: "ProjectKindOther_2"
+  RequesterIsPI: true
+  ResearchPartner: "ResearchPartner_2"
+  Scope: [
+    Scope.Other
+    Scope.Local
+  ]
+  ScopeOther: "ScopeOther_2"
+  StudyCode: "StudyCode_2"
+  Superior: "Superior_2"
+  SuperiorEmail: "SuperiorEmail_2"
+  SuperiorEmailComfirm: null
+  Tenant: "Tenant_2"
+}
+
+## Full 3
+CreateProjectViewModel {
+  CentrumOther: "CentrumOther_3"
+  CentrumsId: null
+  CentrumsList: [
+    Centrum {
+      ID: 255
+      Name: "Andere Einrichtung"
+    }
+  ]
+  ConsentDetails: "ConsentDetails_3"
+  ContributingInstitution: true
+  Description: "Description_3"
+  DescriptionFiles: [
+  ]
+  EthicsCommitteeFiles: [
+  ]
+  EthicsCommitteeLater: false
+  Financiation: [
+    Financiation.Departmental
+    Financiation.ServiceAgreement
+  ]
+  FinanciationOther: "FinanciationOther_3"
+  LegalBasis: [
+    LegalBasis.ResearchSpecificConsent
+    LegalBasis.ResearchBroadConsent
+  ]
+  LegalBasisOther: "LegalBasisOther_3"
+  Name: "Name_3"
+  PetName: "PetName_3"
+  Position: "Position_3"
+  ProjectKind: [
+    ProjectKind.ContractResearch
+    ProjectKind.Other
+  ]
+  ProjectKindOther: "ProjectKindOther_3"
+  RequesterIsPI: true
+  ResearchPartner: "ResearchPartner_3"
+  Scope: [
+    Scope.EU
+    Scope.International
+  ]
+  ScopeOther: "ScopeOther_3"
+  StudyCode: "StudyCode_3"
+  Superior: "Superior_3"
+  SuperiorEmail: "SuperiorEmail_3"
+  SuperiorEmailComfirm: null
+  Tenant: "Tenant_3"
+}
+
+## Sparse 1
+CreateProjectViewModel {
+  CentrumOther: null
+  CentrumsId: null
+  CentrumsList: [
+    Centrum {
+      ID: 255
+      Name: "Andere Einrichtung"
+    }
+  ]
+  ConsentDetails: null
+  ContributingInstitution: true
+  Description: null
+  DescriptionFiles: [
+  ]
+  EthicsCommitteeFiles: [
+  ]
+  EthicsCommitteeLater: false
+  Financiation: [
+  ]
+  FinanciationOther: null
+  LegalBasis: [
+  ]
+  LegalBasisOther: null
+  Name: null
+  PetName: null
+  Position: null
+  ProjectKind: [
+  ]
+  ProjectKindOther: null
+  RequesterIsPI: true
+  ResearchPartner: null
+  Scope: [
+  ]
+  ScopeOther: null
+  StudyCode: null
+  Superior: null
+  SuperiorEmail: null
+  SuperiorEmailComfirm: null
+  Tenant: null
+}
+
+## new project
+CreateProjectViewModel {
+  CentrumOther: null
+  CentrumsId: null
+  CentrumsList: [
+    Centrum {
+      ID: 255
+      Name: "Andere Einrichtung"
+    }
+  ]
+  ConsentDetails: null
+  ContributingInstitution: false
+  Description: null
+  DescriptionFiles: [
+  ]
+  EthicsCommitteeFiles: [
+  ]
+  EthicsCommitteeLater: false
+  Financiation: [
+  ]
+  FinanciationOther: null
+  LegalBasis: [
+  ]
+  LegalBasisOther: null
+  Name: null
+  PetName: null
+  Position: null
+  ProjectKind: [
+  ]
+  ProjectKindOther: null
+  RequesterIsPI: true
+  ResearchPartner: null
+  Scope: [
+  ]
+  ScopeOther: null
+  StudyCode: null
+  Superior: null
+  SuperiorEmail: null
+  SuperiorEmailComfirm: null
+  Tenant: null
+}
+

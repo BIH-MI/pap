@@ -10,7 +10,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-using AutoMapper;
+using PAP.Web.Models.Mappers;
 using System.ComponentModel.DataAnnotations;
 using PAP.Domain.Models.PAP.Files;
 using PAP.Domain.Models.PAP.Request;
@@ -31,7 +31,7 @@ namespace PAP.Web.Services.ExternalDataService
         ProjectManager projectManager,
         RequestManager requestManager,
         TenantManager tenantManager,
-        IMapper mapper,
+        DataRequestExportMapper exportMapper,
         IExternalService<ProjectRecord, ProjectRecord, ProjectRecord> redcap,
         IExternalService<ProjectTemplate, UpdateIssueModel, GitLabIssue> gitlab,
         ILdapService ldapService,
@@ -117,7 +117,7 @@ namespace PAP.Web.Services.ExternalDataService
             if (redcap is not IExternalRecordLookup lookup)
                 throw new InvalidOperationException("REDCap record lookup is unavailable.");
 
-            var record = mapper.Map<ProjectRecord>(request);
+            var record = exportMapper.ToProjectRecord(request);
             if (await lookup.RecordExistsAsync(record.record_id))
                 return ProjectTransferOutcome.AlreadyPresent;
 
@@ -202,7 +202,7 @@ namespace PAP.Web.Services.ExternalDataService
 
         private async Task<ProjectTransferOutcome> TransferGitLabAsync(DataRequest request)
         {
-            var template = mapper.Map<ProjectTemplate>(request);
+            var template = exportMapper.ToProjectTemplate(request);
             if (gitlab is not IExternalMasterIssueLookup lookup)
                 throw new InvalidOperationException("GitLab master issue lookup is unavailable.");
             var issue = await lookup.FindMasterIssueAsync(template.RecordId)

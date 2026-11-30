@@ -1,0 +1,76 @@
+## Full 1
+ProjectImportPayload {
+  CentrumOther: "Name_1"
+  DateCreatedUtc: 2026-03-02T19:04:00.0000000+00:00
+  Description: "SimpleProjectDescription_1\n\nSiehe Anlage Projektantrag"
+  EthicsCommitteeLater: true
+  Financiation: [
+    "Other"
+  ]
+  FinanciationOther: "ProjectFunding_1"
+  Name: "ProjectTitle_1"
+  Petname: "ProjectAbbreviation_1"
+  ProjectKind: [
+    "Other"
+  ]
+  ProjectKindOther: "FDPG Nutzungsprojekt"
+  Status: "Draft"
+}
+
+## Full 2
+ProjectImportPayload {
+  CentrumOther: "Name_2"
+  DateCreatedUtc: 2026-03-03T19:04:00.0000000+00:00
+  Description: "SimpleProjectDescription_2\n\nSiehe Anlage Projektantrag"
+  EthicsCommitteeLater: true
+  Financiation: [
+    "Other"
+  ]
+  FinanciationOther: "ProjectFunding_2"
+  Name: "ProjectTitle_2"
+  Petname: "ProjectAbbreviation_2"
+  ProjectKind: [
+    "Other"
+  ]
+  ProjectKindOther: "FDPG Nutzungsprojekt"
+  Status: "Draft"
+}
+
+## Full 3
+ProjectImportPayload {
+  CentrumOther: "Name_3"
+  DateCreatedUtc: 2026-03-04T19:04:00.0000000+00:00
+  Description: "SimpleProjectDescription_3\n\nSiehe Anlage Projektantrag"
+  EthicsCommitteeLater: true
+  Financiation: [
+    "Other"
+  ]
+  FinanciationOther: "ProjectFunding_3"
+  Name: "ProjectTitle_3"
+  Petname: "ProjectAbbreviation_3"
+  ProjectKind: [
+    "Other"
+  ]
+  ProjectKindOther: "FDPG Nutzungsprojekt"
+  Status: "Draft"
+}
+
+## Sparse 1
+ProjectImportPayload {
+  CentrumOther: null
+  DateCreatedUtc: 2026-03-02T19:04:00.0000000+00:00
+  Description: null
+  EthicsCommitteeLater: false
+  Financiation: [
+    "Other"
+  ]
+  FinanciationOther: null
+  Name: null
+  Petname: null
+  ProjectKind: [
+    "Other"
+  ]
+  ProjectKindOther: "FDPG Nutzungsprojekt"
+  Status: "Draft"
+}
+

@@ -1,0 +1,304 @@
+## seed 1, user Email_1
+[
+  IndexCommitteeViewModel {
+    Actions: [
+    ]
+    Approved: null
+    CommitteeComment: "InternalComment_1"
+    CurrentUserComittee: false
+    CurrentUserCoordinator: true
+    CurrentUserVoted: false
+    DateApproved: null
+    DateInCommittee: null
+    ID: 40
+    IsAccessable: true
+    Name: "Name_1"
+    OpenAnswers: 0
+    PetName: "PetName_1"
+    PublicID: "PublicID_1"
+    Status: ProjectStatus.InCommittee
+    Tenant: "Tenant_1"
+    VotesAnswered: 2
+    VotesTotal: 2
+  }
+  IndexCommitteeViewModel {
+    Actions: [
+    ]
+    Approved: true
+    CommitteeComment: "InternalComment_5"
+    CurrentUserComittee: false
+    CurrentUserCoordinator: false
+    CurrentUserVoted: false
+    DateApproved: null
+    DateInCommittee: null
+    ID: 44
+    IsAccessable: false
+    Name: "Name_5"
+    OpenAnswers: 0
+    PetName: "PetName_5"
+    PublicID: "PublicID_5"
+    Status: ProjectStatus.Closed
+    Tenant: "Tenant_5"
+    VotesAnswered: 2
+    VotesTotal: 2
+  }
+]
+
+## seed 1, user Email_11
+[
+  IndexCommitteeViewModel {
+    Actions: [
+    ]
+    Approved: null
+    CommitteeComment: "InternalComment_1"
+    CurrentUserComittee: false
+    CurrentUserCoordinator: false
+    CurrentUserVoted: false
+    DateApproved: null
+    DateInCommittee: null
+    ID: 40
+    IsAccessable: false
+    Name: "Name_1"
+    OpenAnswers: 0
+    PetName: "PetName_1"
+    PublicID: "PublicID_1"
+    Status: ProjectStatus.InCommittee
+    Tenant: "Tenant_1"
+    VotesAnswered: 2
+    VotesTotal: 2
+  }
+  IndexCommitteeViewModel {
+    Actions: [
+    ]
+    Approved: true
+    CommitteeComment: "InternalComment_5"
+    CurrentUserComittee: false
+    CurrentUserCoordinator: false
+    CurrentUserVoted: false
+    DateApproved: null
+    DateInCommittee: null
+    ID: 44
+    IsAccessable: false
+    Name: "Name_5"
+    OpenAnswers: 0
+    PetName: "PetName_5"
+    PublicID: "PublicID_5"
+    Status: ProjectStatus.Closed
+    Tenant: "Tenant_5"
+    VotesAnswered: 2
+    VotesTotal: 2
+  }
+]
+
+## seed 1, user other@example.test
+[
+  IndexCommitteeViewModel {
+    Actions: [
+    ]
+    Approved: null
+    CommitteeComment: "InternalComment_1"
+    CurrentUserComittee: false
+    CurrentUserCoordinator: false
+    CurrentUserVoted: false
+    DateApproved: null
+    DateInCommittee: null
+    ID: 40
+    IsAccessable: false
+    Name: "Name_1"
+    OpenAnswers: 0
+    PetName: "PetName_1"
+    PublicID: "PublicID_1"
+    Status: ProjectStatus.InCommittee
+    Tenant: "Tenant_1"
+    VotesAnswered: 2
+    VotesTotal: 2
+  }
+  IndexCommitteeViewModel {
+    Actions: [
+    ]
+    Approved: true
+    CommitteeComment: "InternalComment_5"
+    CurrentUserComittee: false
+    CurrentUserCoordinator: false
+    CurrentUserVoted: false
+    DateApproved: null
+    DateInCommittee: null
+    ID: 44
+    IsAccessable: false
+    Name: "Name_5"
+    OpenAnswers: 0
+    PetName: "PetName_5"
+    PublicID: "PublicID_5"
+    Status: ProjectStatus.Closed
+    Tenant: "Tenant_5"
+    VotesAnswered: 2
+    VotesTotal: 2
+  }
+]
+
+## seed 2, user Email_2
+[
+  IndexCommitteeViewModel {
+    Actions: [
+    ]
+    Approved: false
+    CommitteeComment: "InternalComment_2"
+    CurrentUserComittee: false
+    CurrentUserCoordinator: true
+    CurrentUserVoted: false
+    DateApproved: null
+    DateInCommittee: null
+    ID: 41
+    IsAccessable: false
+    Name: "Name_2"
+    OpenAnswers: 1
+    PetName: "PetName_2"
+    PublicID: "PublicID_2"
+    Status: ProjectStatus.Rejected
+    Tenant: "Tenant_2"
+    VotesAnswered: 1
+    VotesTotal: 2
+  }
+  IndexCommitteeViewModel {
+    Actions: [
+    ]
+    Approved: true
+    CommitteeComment: "InternalComment_6"
+    CurrentUserComittee: false
+    CurrentUserCoordinator: false
+    CurrentUserVoted: false
+    DateApproved: null
+    DateInCommittee: null
+    ID: 45
+    IsAccessable: false
+    Name: "Name_6"
+    OpenAnswers: 1
+    PetName: "PetName_6"
+    PublicID: "PublicID_6"
+    Status: ProjectStatus.Surveyed
+    Tenant: "Tenant_6"
+    VotesAnswered: 1
+    VotesTotal: 2
+  }
+]
+
+## seed 2, user Email_21
+[
+  IndexCommitteeViewModel {
+    Actions: [
+    ]
+    Approved: false
+    CommitteeComment: "InternalComment_2"
+    CurrentUserComittee: true
+    CurrentUserCoordinator: false
+    CurrentUserVoted: false
+    DateApproved: null
+    DateInCommittee: null
+    ID: 41
+    IsAccessable: false
+    Name: "Name_2"
+    OpenAnswers: 1
+    PetName: "PetName_2"
+    PublicID: "PublicID_2"
+    Status: ProjectStatus.Rejected
+    Tenant: "Tenant_2"
+    VotesAnswered: 1
+    VotesTotal: 2
+  }
+  IndexCommitteeViewModel {
+    Actions: [
+    ]
+    Approved: true
+    CommitteeComment: "InternalComment_6"
+    CurrentUserComittee: false
+    CurrentUserCoordinator: false
+    CurrentUserVoted: false
+    DateApproved: null
+    DateInCommittee: null
+    ID: 45
+    IsAccessable: false
+    Name: "Name_6"
+    OpenAnswers: 1
+    PetName: "PetName_6"
+    PublicID: "PublicID_6"
+    Status: ProjectStatus.Surveyed
+    Tenant: "Tenant_6"
+    VotesAnswered: 1
+    VotesTotal: 2
+  }
+]
+
+## seed 2, user other@example.test
+[
+  IndexCommitteeViewModel {
+    Actions: [
+    ]
+    Approved: false
+    CommitteeComment: "InternalComment_2"
+    CurrentUserComittee: false
+    CurrentUserCoordinator: false
+    CurrentUserVoted: false
+    DateApproved: null
+    DateInCommittee: null
+    ID: 41
+    IsAccessable: false
+    Name: "Name_2"
+    OpenAnswers: 1
+    PetName: "PetName_2"
+    PublicID: "PublicID_2"
+    Status: ProjectStatus.Rejected
+    Tenant: "Tenant_2"
+    VotesAnswered: 1
+    VotesTotal: 2
+  }
+  IndexCommitteeViewModel {
+    Actions: [
+    ]
+    Approved: true
+    CommitteeComment: "InternalComment_6"
+    CurrentUserComittee: false
+    CurrentUserCoordinator: false
+    CurrentUserVoted: false
+    DateApproved: null
+    DateInCommittee: null
+    ID: 45
+    IsAccessable: false
+    Name: "Name_6"
+    OpenAnswers: 1
+    PetName: "PetName_6"
+    PublicID: "PublicID_6"
+    Status: ProjectStatus.Surveyed
+    Tenant: "Tenant_6"
+    VotesAnswered: 1
+    VotesTotal: 2
+  }
+]
+
+## sparse project
+<throws NullReferenceException>
+
+## current committee member
+[
+  IndexCommitteeViewModel {
+    Actions: [
+    ]
+    Approved: null
+    CommitteeComment: "InternalComment_3"
+    CurrentUserComittee: true
+    CurrentUserCoordinator: false
+    CurrentUserVoted: true
+    DateApproved: null
+    DateInCommittee: null
+    ID: 42
+    IsAccessable: true
+    Name: "Name_3"
+    OpenAnswers: 0
+    PetName: "PetName_3"
+    PublicID: "PublicID_3"
+    Status: ProjectStatus.InCommittee
+    Tenant: "Tenant_3"
+    VotesAnswered: 2
+    VotesTotal: 2
+  }
+]
+

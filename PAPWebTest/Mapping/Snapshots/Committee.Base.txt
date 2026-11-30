@@ -1,0 +1,64 @@
+## Full 1
+BaseCommitteeViewModel {
+  Actions: [
+  ]
+  Approved: null
+  CommitteeComment: "InternalComment_1"
+  DateInCommittee: null
+  ID: 40
+  Name: "Name_1"
+  OpenAnswers: 0
+  PetName: "PetName_1"
+  PublicID: "PublicID_1"
+  Status: ProjectStatus.InCommittee
+  Tenant: "Tenant_1"
+}
+
+## Full 2
+BaseCommitteeViewModel {
+  Actions: [
+  ]
+  Approved: false
+  CommitteeComment: "InternalComment_2"
+  DateInCommittee: null
+  ID: 41
+  Name: "Name_2"
+  OpenAnswers: 1
+  PetName: "PetName_2"
+  PublicID: "PublicID_2"
+  Status: ProjectStatus.Rejected
+  Tenant: "Tenant_2"
+}
+
+## Full 3
+BaseCommitteeViewModel {
+  Actions: [
+  ]
+  Approved: true
+  CommitteeComment: "InternalComment_3"
+  DateInCommittee: null
+  ID: 42
+  Name: "Name_3"
+  OpenAnswers: 0
+  PetName: "PetName_3"
+  PublicID: "PublicID_3"
+  Status: ProjectStatus.Approved
+  Tenant: "Tenant_3"
+}
+
+## Sparse 1
+BaseCommitteeViewModel {
+  Actions: [
+  ]
+  Approved: null
+  CommitteeComment: null
+  DateInCommittee: null
+  ID: 40
+  Name: null
+  OpenAnswers: 0
+  PetName: null
+  PublicID: null
+  Status: ProjectStatus.InCommittee
+  Tenant: null
+}
+

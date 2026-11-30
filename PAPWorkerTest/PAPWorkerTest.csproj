@@ -26,6 +26,13 @@
   </ItemGroup>
 
   <ItemGroup>
+    <!-- mapping snapshot helpers shared with PAPWebTest -->
+    <Compile Include="..\PAPWebTest\Mapping\ObjectFiller.cs" Link="Mapping\ObjectFiller.cs" />
+    <Compile Include="..\PAPWebTest\Mapping\SnapshotWriter.cs" Link="Mapping\SnapshotWriter.cs" />
+    <Compile Include="..\PAPWebTest\Mapping\SnapshotAssert.cs" Link="Mapping\SnapshotAssert.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
     <Using Include="Xunit" />
   </ItemGroup>
 

@@ -1,0 +1,56 @@
+## HealthCare
+ProjectLegalBasis {
+  MetaDate: LegalBasis.HealthCare
+  Project: null
+  ProjectId: 7
+}
+
+## InfectionProtectionAct
+ProjectLegalBasis {
+  MetaDate: LegalBasis.InfectionProtectionAct
+  Project: null
+  ProjectId: 7
+}
+
+## QualityAssurance
+ProjectLegalBasis {
+  MetaDate: LegalBasis.QualityAssurance
+  Project: null
+  ProjectId: 7
+}
+
+## ResearchSpecificConsent
+ProjectLegalBasis {
+  MetaDate: LegalBasis.ResearchSpecificConsent
+  Project: null
+  ProjectId: 7
+}
+
+## ResearchBroadConsent
+ProjectLegalBasis {
+  MetaDate: LegalBasis.ResearchBroadConsent
+  Project: null
+  ProjectId: 7
+}
+
+## StateHospitalLaw
+ProjectLegalBasis {
+  MetaDate: LegalBasis.StateHospitalLaw
+  Project: null
+  ProjectId: 7
+}
+
+## HealthDataUtilizationLaw
+ProjectLegalBasis {
+  MetaDate: LegalBasis.HealthDataUtilizationLaw
+  Project: null
+  ProjectId: 7
+}
+
+## Other
+ProjectLegalBasis {
+  MetaDate: LegalBasis.Other
+  Project: null
+  ProjectId: 7
+}
+

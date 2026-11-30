@@ -11,7 +11,7 @@
 // limitations under the License.
 
 using Microsoft.AspNetCore.Authorization;
-using AutoMapper;
+using PAP.Web.Models.Mappers;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Localization;
@@ -28,7 +28,6 @@ namespace PAP.Web.Controllers
 {
     public class RolesController(
         RoleManager roleManager, 
-        IMapper mapper, 
         UserManager userManager, 
         IStringLocalizer<Resource> localizer,
         ILogger<RolesController> logger) : BaseController<RolesController>(logger)
@@ -57,7 +56,7 @@ namespace PAP.Web.Controllers
                 return NotFound();
             }
 
-            var model = mapper.Map<ApplicationRole, RoleViewModel>(applicationRole);
+            var model = UserMapper.ToRole(applicationRole);
             model.StandardRoleMatch = StandardRolePermissions.FindClosest(model.RolePermissions ?? []);
             return View(model);
         }
@@ -107,7 +106,7 @@ namespace PAP.Web.Controllers
                 return NotFound();
             }
 
-            return View(mapper.Map<ApplicationRole, EditRoleViewModel>(applicationRole));
+            return View(UserMapper.ToEditRole(applicationRole));
         }
 
         // POST: Roles/Edit/5
@@ -132,7 +131,8 @@ namespace PAP.Web.Controllers
             {
                 try
                 {
-                    await roleManager.UpdateAsync(mapper.Map(editRoleViewModel, applicationRole));
+                    UserMapper.UpdateRole(editRoleViewModel, applicationRole);
+                    await roleManager.UpdateAsync(applicationRole);
                 }
                 catch (DbUpdateConcurrencyException)
                 {

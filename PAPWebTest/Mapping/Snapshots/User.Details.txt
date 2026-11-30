@@ -1,0 +1,104 @@
+## Full 1
+UserDetailsViewModel {
+  ADUserName: "ADUserName_1"
+  AcademicTitle: AcademicTitle.None
+  AccessFailedCount: 69
+  DateCreated: 2026-03-02T11:55:00.0000000+00:00
+  Email: "UserName_1"
+  EmailConfirmed: false
+  FirstName: null
+  Id: "Id_1"
+  IsActive: false
+  IsApproved: false
+  Language: "Language_1"
+  LastActivityDate: 2026-03-02T10:06:00.0000000+00:00
+  LastLoginDate: 2026-03-02T15:06:00.0000000+00:00
+  LastName: null
+  LockoutEnabled: true
+  LockoutEnd: 2026-03-02T14:57:00.0000000+00:00
+  LockoutPermanent: false
+  Tenants: [
+  ]
+  TwoFactorEnabled: true
+  UpdatedAt: 2026-03-02T12:55:00.0000000+00:00
+  UserName: "UserName_1"
+}
+
+## Full 2
+UserDetailsViewModel {
+  ADUserName: "ADUserName_2"
+  AcademicTitle: AcademicTitle.None
+  AccessFailedCount: 70
+  DateCreated: 2026-03-03T11:55:00.0000000+00:00
+  Email: "UserName_2"
+  EmailConfirmed: true
+  FirstName: null
+  Id: "Id_2"
+  IsActive: false
+  IsApproved: true
+  Language: "Language_2"
+  LastActivityDate: 2026-03-03T10:06:00.0000000+00:00
+  LastLoginDate: 2026-03-03T15:06:00.0000000+00:00
+  LastName: null
+  LockoutEnabled: false
+  LockoutEnd: 2026-03-03T14:57:00.0000000+00:00
+  LockoutPermanent: false
+  Tenants: [
+  ]
+  TwoFactorEnabled: false
+  UpdatedAt: 2026-03-03T12:55:00.0000000+00:00
+  UserName: "UserName_2"
+}
+
+## Full 3
+UserDetailsViewModel {
+  ADUserName: "ADUserName_3"
+  AcademicTitle: AcademicTitle.None
+  AccessFailedCount: 71
+  DateCreated: 2026-03-04T11:55:00.0000000+00:00
+  Email: "UserName_3"
+  EmailConfirmed: false
+  FirstName: null
+  Id: "Id_3"
+  IsActive: false
+  IsApproved: false
+  Language: "Language_3"
+  LastActivityDate: 2026-03-04T10:06:00.0000000+00:00
+  LastLoginDate: 2026-03-04T15:06:00.0000000+00:00
+  LastName: null
+  LockoutEnabled: true
+  LockoutEnd: 2026-03-04T14:57:00.0000000+00:00
+  LockoutPermanent: false
+  Tenants: [
+  ]
+  TwoFactorEnabled: true
+  UpdatedAt: 2026-03-04T12:55:00.0000000+00:00
+  UserName: "UserName_3"
+}
+
+## Sparse 1
+UserDetailsViewModel {
+  ADUserName: null
+  AcademicTitle: AcademicTitle.None
+  AccessFailedCount: 69
+  DateCreated: 2026-03-02T11:55:00.0000000+00:00
+  Email: null
+  EmailConfirmed: false
+  FirstName: null
+  Id: null
+  IsActive: false
+  IsApproved: false
+  Language: null
+  LastActivityDate: 2026-03-02T10:06:00.0000000+00:00
+  LastLoginDate: 2026-03-02T15:06:00.0000000+00:00
+  LastName: null
+  LockoutEnabled: true
+  LockoutEnd: 2026-03-02T14:57:00.0000000+00:00
+  LockoutPermanent: false
+  Tenants: [
+  ]
+  TwoFactorEnabled: true
+  UpdatedAt: 2026-03-02T12:55:00.0000000+00:00
+  UserName: null
+}
+

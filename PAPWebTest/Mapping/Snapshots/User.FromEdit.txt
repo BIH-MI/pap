@@ -1,0 +1,180 @@
+## Full 1
+ApplicationUser {
+  ADUserName: "ADUserName_5"
+  AccessFailedCount: 69
+  Claims: [
+  ]
+  ConcurrencyStamp: "ConcurrencyStamp_5"
+  DateCreated: 2026-03-06T11:55:00.0000000+00:00
+  Email: "Email_1"
+  EmailConfirmed: false
+  Id: "Id_1"
+  IsActive: false
+  IsApproved: false
+  IsLockedOutPermanent: false
+  IsSystemAdmin: true
+  Language: "Language_1"
+  LastActivityDate: 2026-03-06T10:06:00.0000000+00:00
+  LastLoginDate: 2026-03-06T15:06:00.0000000+00:00
+  LastPasswordChangedDate: 2026-03-06T17:06:00.0000000+00:00
+  LockoutEnabled: true
+  LockoutEnd: null
+  Logins: [
+  ]
+  NormalizedEmail: "NormalizedEmail_5"
+  NormalizedUserName: "NormalizedUserName_5"
+  PasswordAnswer: "PasswordAnswer_5"
+  PasswordHash: "PasswordHash_5"
+  PasswordQuestion: "PasswordQuestion_5"
+  PhoneNumber: "PhoneNumber_5"
+  PhoneNumberConfirmed: true
+  PreviousUserPasswords: [
+  ]
+  SecurityStamp: "SecurityStamp_5"
+  Tokens: [
+  ]
+  TwoFactorEnabled: true
+  TwoFactorMethod: "TwoFactorMethod_5"
+  UpdatedAt: 2026-03-06T12:55:00.0000000+00:00
+  UpdatedBy: null
+  UpdatedById: "UpdatedById_5"
+  UserName: "Email_1"
+  UserRoleTenants: [
+  ]
+}
+
+## Full 2
+ApplicationUser {
+  ADUserName: "ADUserName_5"
+  AccessFailedCount: 70
+  Claims: [
+  ]
+  ConcurrencyStamp: "ConcurrencyStamp_5"
+  DateCreated: 2026-03-06T11:55:00.0000000+00:00
+  Email: "Email_2"
+  EmailConfirmed: true
+  Id: "Id_2"
+  IsActive: false
+  IsApproved: true
+  IsLockedOutPermanent: true
+  IsSystemAdmin: true
+  Language: "Language_2"
+  LastActivityDate: 2026-03-06T10:06:00.0000000+00:00
+  LastLoginDate: 2026-03-06T15:06:00.0000000+00:00
+  LastPasswordChangedDate: 2026-03-06T17:06:00.0000000+00:00
+  LockoutEnabled: false
+  LockoutEnd: 9999-12-31T23:59:59.9999999+00:00
+  Logins: [
+  ]
+  NormalizedEmail: "NormalizedEmail_5"
+  NormalizedUserName: "NormalizedUserName_5"
+  PasswordAnswer: "PasswordAnswer_5"
+  PasswordHash: "PasswordHash_5"
+  PasswordQuestion: "PasswordQuestion_5"
+  PhoneNumber: "PhoneNumber_5"
+  PhoneNumberConfirmed: true
+  PreviousUserPasswords: [
+  ]
+  SecurityStamp: "SecurityStamp_5"
+  Tokens: [
+  ]
+  TwoFactorEnabled: false
+  TwoFactorMethod: "TwoFactorMethod_5"
+  UpdatedAt: 2026-03-06T12:55:00.0000000+00:00
+  UpdatedBy: null
+  UpdatedById: "UpdatedById_5"
+  UserName: "Email_2"
+  UserRoleTenants: [
+  ]
+}
+
+## Full 3
+ApplicationUser {
+  ADUserName: "ADUserName_5"
+  AccessFailedCount: 71
+  Claims: [
+  ]
+  ConcurrencyStamp: "ConcurrencyStamp_5"
+  DateCreated: 2026-03-06T11:55:00.0000000+00:00
+  Email: "Email_3"
+  EmailConfirmed: false
+  Id: "Id_3"
+  IsActive: false
+  IsApproved: false
+  IsLockedOutPermanent: false
+  IsSystemAdmin: true
+  Language: "Language_3"
+  LastActivityDate: 2026-03-06T10:06:00.0000000+00:00
+  LastLoginDate: 2026-03-06T15:06:00.0000000+00:00
+  LastPasswordChangedDate: 2026-03-06T17:06:00.0000000+00:00
+  LockoutEnabled: true
+  LockoutEnd: null
+  Logins: [
+  ]
+  NormalizedEmail: "NormalizedEmail_5"
+  NormalizedUserName: "NormalizedUserName_5"
+  PasswordAnswer: "PasswordAnswer_5"
+  PasswordHash: "PasswordHash_5"
+  PasswordQuestion: "PasswordQuestion_5"
+  PhoneNumber: "PhoneNumber_5"
+  PhoneNumberConfirmed: true
+  PreviousUserPasswords: [
+  ]
+  SecurityStamp: "SecurityStamp_5"
+  Tokens: [
+  ]
+  TwoFactorEnabled: true
+  TwoFactorMethod: "TwoFactorMethod_5"
+  UpdatedAt: 2026-03-06T12:55:00.0000000+00:00
+  UpdatedBy: null
+  UpdatedById: "UpdatedById_5"
+  UserName: "Email_3"
+  UserRoleTenants: [
+  ]
+}
+
+## Sparse 1
+ApplicationUser {
+  ADUserName: "ADUserName_5"
+  AccessFailedCount: 69
+  Claims: [
+  ]
+  ConcurrencyStamp: "ConcurrencyStamp_5"
+  DateCreated: 2026-03-06T11:55:00.0000000+00:00
+  Email: null
+  EmailConfirmed: false
+  Id: null
+  IsActive: false
+  IsApproved: false
+  IsLockedOutPermanent: false
+  IsSystemAdmin: true
+  Language: null
+  LastActivityDate: 2026-03-06T10:06:00.0000000+00:00
+  LastLoginDate: 2026-03-06T15:06:00.0000000+00:00
+  LastPasswordChangedDate: 2026-03-06T17:06:00.0000000+00:00
+  LockoutEnabled: true
+  LockoutEnd: null
+  Logins: [
+  ]
+  NormalizedEmail: "NormalizedEmail_5"
+  NormalizedUserName: "NormalizedUserName_5"
+  PasswordAnswer: "PasswordAnswer_5"
+  PasswordHash: "PasswordHash_5"
+  PasswordQuestion: "PasswordQuestion_5"
+  PhoneNumber: "PhoneNumber_5"
+  PhoneNumberConfirmed: true
+  PreviousUserPasswords: [
+  ]
+  SecurityStamp: "SecurityStamp_5"
+  Tokens: [
+  ]
+  TwoFactorEnabled: true
+  TwoFactorMethod: "TwoFactorMethod_5"
+  UpdatedAt: 2026-03-06T12:55:00.0000000+00:00
+  UpdatedBy: null
+  UpdatedById: "UpdatedById_5"
+  UserName: null
+  UserRoleTenants: [
+  ]
+}
+

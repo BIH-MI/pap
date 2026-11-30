@@ -36,7 +36,6 @@ Runtime dependencies of `PAPWeb`, `PAPWorker`, `PAPDomain`, `PAPIntegration` and
 
 | Package | Version | Licence |
 |---|---|---|
-| AutoMapper | 16.3.0 | RPL-1.5 or commercial licence (Lucky Penny Software), see note below |
 | EFCore.BulkExtensions.PostgreSql | 8.1.3 | Dual licence (CODIS LLC); free community licence for use in software under a free open-source licence |
 | FluentEmail.Razor | 3.0.2 | MIT |
 | FluentValidation.AspNetCore | 11.3.1 | Apache-2.0 |
@@ -55,11 +54,10 @@ Runtime dependencies of `PAPWeb`, `PAPWorker`, `PAPDomain`, `PAPIntegration` and
 | Stateless | 5.16.0 | Apache-2.0 |
 | System.DirectoryServices.Protocols, System.Formats.Asn1, System.Security.Cryptography.Pkcs, System.Text.Json | 9.0.x / 10.0.x | MIT |
 
-Build, development and test-only packages (not part of the deployed application): AngleSharp (MIT), coverlet.collector (MIT), JunitXml.TestLogger (MIT), Microsoft.AspNetCore.Mvc.Testing (MIT), Microsoft.Build (MIT), Microsoft.NET.Test.Sdk (MIT), Microsoft.VisualStudio.Azure.Containers.Tools.Targets (Microsoft EULA), Microsoft.VisualStudio.Web.CodeGeneration.Design (MIT), Moq (BSD-3-Clause), SQLitePCLRaw.bundle_e_sqlite3 (Apache-2.0), SSH.NET (MIT), Testcontainers.PostgreSql (MIT), xunit and xunit.runner.visualstudio (Apache-2.0).
+Build, development and test-only packages (not part of the deployed application): AngleSharp (MIT), coverlet.collector (MIT), JunitXml.TestLogger (MIT), Microsoft.AspNetCore.Mvc.Testing (MIT), Microsoft.Build (MIT), Microsoft.NET.Test.Sdk (MIT), Microsoft.VisualStudio.Azure.Containers.Tools.Targets (Microsoft EULA), Microsoft.VisualStudio.Web.CodeGeneration.Design (MIT), Moq (BSD-3-Clause), Riok.Mapperly (Apache-2.0; source generator that writes the mapping code at compile time, nothing is deployed), SQLitePCLRaw.bundle_e_sqlite3 (Apache-2.0), SSH.NET (MIT), Testcontainers.PostgreSql (MIT), xunit and xunit.runner.visualstudio (Apache-2.0).
 
 ## Notes
 
-- **AutoMapper:** versions 15.0.0 and later are licensed under the Reciprocal Public License 1.5 or, alternatively, under a commercial licence from Lucky Penny Software. Operators should check which licence applies to their use; see <https://automapper.io>.
 - **DataTables:** the bundled `jquery.dataTables.js` reports version 1.10.13 in its header, while `libman.json` lists 2.1.1; both versions are MIT-licensed.
 
 ## Trademarks

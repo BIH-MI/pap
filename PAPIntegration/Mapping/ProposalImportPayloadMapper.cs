@@ -10,7 +10,6 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-using AutoMapper;
 using PAPIntegration.Contracts;
 using PAPIntegration.Dtos;
 
@@ -18,13 +17,6 @@ namespace PAPIntegration.Mapping
 {
     public sealed class ProposalImportPayloadMapper : IProposalImportPayloadMapper
     {
-        private readonly IMapper _mapper;
-
-        public ProposalImportPayloadMapper(IMapper mapper)
-        {
-            _mapper = mapper;
-        }
-
         public ProposalImportPayload Map(
             ProposalDetailsDto proposalDetailsDto,
             Guid tenantId,
@@ -32,7 +24,7 @@ namespace PAPIntegration.Mapping
         {
             ArgumentNullException.ThrowIfNull(proposalDetailsDto);
 
-            var payload = _mapper.Map<ProposalImportPayload>(proposalDetailsDto);
+            var payload = FdpgImportMapper.ToPayload(proposalDetailsDto);
             payload.TenantId = tenantId;
             payload.ImportedAtUtc = DateTime.UtcNow;
             payload.Files = [.. files];

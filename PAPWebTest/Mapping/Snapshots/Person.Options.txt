@@ -1,0 +1,12 @@
+## full
+dictionary {
+  40: "Dr. FirstName_1 LastName_1"
+  41: "FirstName_2 LastName_2"
+  42: "Prof. FirstName_3 LastName_3"
+}
+
+## duplicate ids
+dictionary {
+  4: "Dr. FirstName_1 LastName_1"
+}
+

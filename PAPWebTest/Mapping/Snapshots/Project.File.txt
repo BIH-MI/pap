@@ -1,0 +1,48 @@
+## Full 1
+FileViewModel {
+  FileType: FileType.FeasibilityQuery
+  Hint: null
+  Id: "40"
+  LabelColor: null
+  Name: "FileName_1"
+  ReadOnly: false
+  SizeBytes: 0
+  SizeMbString: "0,0 MB"
+}
+
+## Full 2
+FileViewModel {
+  FileType: FileType.DataRequestDescription
+  Hint: null
+  Id: "41"
+  LabelColor: null
+  Name: "FileName_2"
+  ReadOnly: false
+  SizeBytes: 0
+  SizeMbString: "0,0 MB"
+}
+
+## Full 3
+FileViewModel {
+  FileType: FileType.ProjectDescription
+  Hint: null
+  Id: "42"
+  LabelColor: null
+  Name: "FileName_3"
+  ReadOnly: false
+  SizeBytes: 0
+  SizeMbString: "0,0 MB"
+}
+
+## Sparse 1
+FileViewModel {
+  FileType: FileType.FeasibilityQuery
+  Hint: null
+  Id: "40"
+  LabelColor: null
+  Name: null
+  ReadOnly: false
+  SizeBytes: 0
+  SizeMbString: "0,0 MB"
+}
+

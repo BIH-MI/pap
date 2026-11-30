@@ -1,0 +1,52 @@
+## Full 1
+IndexMaterialListRequestViewModel {
+  Comment: "Comment_1"
+  DateCreated: 2026-03-02T11:55:00.0000000+00:00
+  FileId: 2
+  ProjectID: 40
+  ProjectName: "Name_1"
+  RequestId: 40
+  SampleFile: null
+  SampleFileName: "FileName_1"
+  Status: "erstellt"
+}
+
+## Full 2
+IndexMaterialListRequestViewModel {
+  Comment: "Comment_2"
+  DateCreated: 2026-03-03T11:55:00.0000000+00:00
+  FileId: 3
+  ProjectID: 41
+  ProjectName: "Name_2"
+  RequestId: 41
+  SampleFile: null
+  SampleFileName: "FileName_2"
+  Status: "angefragt"
+}
+
+## Full 3
+IndexMaterialListRequestViewModel {
+  Comment: "Comment_3"
+  DateCreated: 2026-03-04T11:55:00.0000000+00:00
+  FileId: 4
+  ProjectID: 42
+  ProjectName: "Name_3"
+  RequestId: 42
+  SampleFile: null
+  SampleFileName: "FileName_3"
+  Status: "ncht verfügbar"
+}
+
+## Sparse 1
+IndexMaterialListRequestViewModel {
+  Comment: null
+  DateCreated: 2026-03-02T11:55:00.0000000+00:00
+  FileId: 2
+  ProjectID: 0
+  ProjectName: null
+  RequestId: 40
+  SampleFile: null
+  SampleFileName: null
+  Status: "erstellt"
+}
+

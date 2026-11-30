@@ -1,0 +1,168 @@
+## Full 1
+[
+  CreateMateriaListViewModel {
+    Added: false
+    AliquotAmount: 20.5
+    AliquotUnitName: "Name_1"
+    Comment: "Comment_1"
+    DateCreated: 2026-03-02T11:55:00.0000000+00:00
+    DiseaseDescription: "Description_1"
+    DiseaseName: "Name_1"
+    MaterialDescription: "Description_1"
+    MaterialName: "Name_1"
+    MaterialOther: "MaterialOther_1"
+    NumCases: 88
+    NumSamples: 6
+    RequestId: 40
+    SelectedAliquotUnitID: 72
+    SelectedDiseaseID: 40
+    SelectedMaterialID: 40
+    Status: "erstellt"
+  }
+  CreateMateriaListViewModel {
+    Added: false
+    AliquotAmount: 24.5
+    AliquotUnitName: "Name_5"
+    Comment: "Comment_5"
+    DateCreated: 2026-03-06T11:55:00.0000000+00:00
+    DiseaseDescription: "Description_5"
+    DiseaseName: "Name_5"
+    MaterialDescription: "Description_5"
+    MaterialName: "Name_5"
+    MaterialOther: "MaterialOther_5"
+    NumCases: 2
+    NumSamples: 10
+    RequestId: 44
+    SelectedAliquotUnitID: 76
+    SelectedDiseaseID: 44
+    SelectedMaterialID: 44
+    Status: "abgegeben"
+  }
+]
+
+## Full 2
+[
+  CreateMateriaListViewModel {
+    Added: false
+    AliquotAmount: 21.5
+    AliquotUnitName: "Name_2"
+    Comment: "Comment_2"
+    DateCreated: 2026-03-03T11:55:00.0000000+00:00
+    DiseaseDescription: "Description_2"
+    DiseaseName: "Name_2"
+    MaterialDescription: "Description_2"
+    MaterialName: "Name_2"
+    MaterialOther: "MaterialOther_2"
+    NumCases: 89
+    NumSamples: 7
+    RequestId: 41
+    SelectedAliquotUnitID: 73
+    SelectedDiseaseID: 41
+    SelectedMaterialID: 41
+    Status: "angefragt"
+  }
+  CreateMateriaListViewModel {
+    Added: false
+    AliquotAmount: 25.5
+    AliquotUnitName: "Name_6"
+    Comment: "Comment_6"
+    DateCreated: 2026-03-07T11:55:00.0000000+00:00
+    DiseaseDescription: "Description_6"
+    DiseaseName: "Name_6"
+    MaterialDescription: "Description_6"
+    MaterialName: "Name_6"
+    MaterialOther: "MaterialOther_6"
+    NumCases: 3
+    NumSamples: 11
+    RequestId: 45
+    SelectedAliquotUnitID: 77
+    SelectedDiseaseID: 45
+    SelectedMaterialID: 45
+    Status: "vollständig"
+  }
+]
+
+## Full 3
+[
+  CreateMateriaListViewModel {
+    Added: false
+    AliquotAmount: 22.5
+    AliquotUnitName: "Name_3"
+    Comment: "Comment_3"
+    DateCreated: 2026-03-04T11:55:00.0000000+00:00
+    DiseaseDescription: "Description_3"
+    DiseaseName: "Name_3"
+    MaterialDescription: "Description_3"
+    MaterialName: "Name_3"
+    MaterialOther: "MaterialOther_3"
+    NumCases: 90
+    NumSamples: 8
+    RequestId: 42
+    SelectedAliquotUnitID: 74
+    SelectedDiseaseID: 42
+    SelectedMaterialID: 42
+    Status: "ncht verfügbar"
+  }
+  CreateMateriaListViewModel {
+    Added: false
+    AliquotAmount: 26.5
+    AliquotUnitName: "Name_7"
+    Comment: "Comment_7"
+    DateCreated: 2026-03-08T11:55:00.0000000+00:00
+    DiseaseDescription: "Description_7"
+    DiseaseName: "Name_7"
+    MaterialDescription: "Description_7"
+    MaterialName: "Name_7"
+    MaterialOther: "MaterialOther_7"
+    NumCases: 4
+    NumSamples: 12
+    RequestId: 46
+    SelectedAliquotUnitID: 78
+    SelectedDiseaseID: 46
+    SelectedMaterialID: 46
+    Status: "erstellt"
+  }
+]
+
+## Sparse 1
+[
+  CreateMateriaListViewModel {
+    Added: false
+    AliquotAmount: 20.5
+    AliquotUnitName: ""
+    Comment: null
+    DateCreated: 2026-03-02T11:55:00.0000000+00:00
+    DiseaseDescription: null
+    DiseaseName: null
+    MaterialDescription: null
+    MaterialName: null
+    MaterialOther: null
+    NumCases: 88
+    NumSamples: 6
+    RequestId: 40
+    SelectedAliquotUnitID: null
+    SelectedDiseaseID: null
+    SelectedMaterialID: 0
+    Status: "erstellt"
+  }
+  CreateMateriaListViewModel {
+    Added: false
+    AliquotAmount: 24.5
+    AliquotUnitName: ""
+    Comment: null
+    DateCreated: 2026-03-06T11:55:00.0000000+00:00
+    DiseaseDescription: null
+    DiseaseName: null
+    MaterialDescription: null
+    MaterialName: null
+    MaterialOther: null
+    NumCases: 2
+    NumSamples: 10
+    RequestId: 44
+    SelectedAliquotUnitID: null
+    SelectedDiseaseID: null
+    SelectedMaterialID: 0
+    Status: "abgegeben"
+  }
+]
+

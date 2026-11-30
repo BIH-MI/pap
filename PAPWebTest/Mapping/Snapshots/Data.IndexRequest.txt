@@ -1,0 +1,78 @@
+## Full 1
+IndexDataRequestViewModel {
+  CTONo: "CTONo_1"
+  Comment: "Comment_1"
+  DataCategory: [
+    Category.Procedures
+    Category.StructuralData
+  ]
+  DataDescription: "DataDescription_1"
+  DataProtection: DataProtection.PositiveVote
+  DateCreated: 2026-03-02T11:55:00.0000000+00:00
+  HpcRequired: true
+  ProjectID: 40
+  ProjectId: 40
+  ProjectName: "Name_1"
+  Pseudonymization: Pseudonymization.PseudonymsDefined
+  RequestId: 40
+  Status: "erstellt"
+}
+
+## Full 2
+IndexDataRequestViewModel {
+  CTONo: "CTONo_2"
+  Comment: "Comment_2"
+  DataCategory: [
+    Category.Diagnostics
+    Category.ConsentStatus
+  ]
+  DataDescription: "DataDescription_2"
+  DataProtection: DataProtection.NotApplicable
+  DateCreated: 2026-03-03T11:55:00.0000000+00:00
+  HpcRequired: false
+  ProjectID: 41
+  ProjectId: 41
+  ProjectName: "Name_2"
+  Pseudonymization: Pseudonymization.PSeudonymsCreate
+  RequestId: 41
+  Status: "angefragt"
+}
+
+## Full 3
+IndexDataRequestViewModel {
+  CTONo: "CTONo_3"
+  Comment: "Comment_3"
+  DataCategory: [
+    Category.StructuralData
+    Category.StudyData
+  ]
+  DataDescription: "DataDescription_3"
+  DataProtection: DataProtection.InVote
+  DateCreated: 2026-03-04T11:55:00.0000000+00:00
+  HpcRequired: true
+  ProjectID: 42
+  ProjectId: 42
+  ProjectName: "Name_3"
+  Pseudonymization: Pseudonymization.AnonymousData
+  RequestId: 42
+  Status: "ncht verfügbar"
+}
+
+## Sparse 1
+IndexDataRequestViewModel {
+  CTONo: null
+  Comment: null
+  DataCategory: [
+  ]
+  DataDescription: null
+  DataProtection: DataProtection.PositiveVote
+  DateCreated: 2026-03-02T11:55:00.0000000+00:00
+  HpcRequired: true
+  ProjectID: 0
+  ProjectId: 0
+  ProjectName: null
+  Pseudonymization: Pseudonymization.PseudonymsDefined
+  RequestId: 40
+  Status: "erstellt"
+}
+

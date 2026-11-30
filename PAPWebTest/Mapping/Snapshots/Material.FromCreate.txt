@@ -1,0 +1,84 @@
+## Full 1
+CreateMateriaListViewModel {
+  Added: false
+  AliquotAmount: null
+  AliquotUnitName: null
+  Comment: null
+  DateCreated: 0001-01-01T00:00:00.0000000+00:00
+  DiseaseDescription: null
+  DiseaseName: null
+  MaterialDescription: null
+  MaterialName: null
+  MaterialOther: null
+  NumCases: null
+  NumSamples: null
+  RequestId: 40
+  SelectedAliquotUnitID: null
+  SelectedDiseaseID: null
+  SelectedMaterialID: 0
+  Status: null
+}
+
+## Full 2
+CreateMateriaListViewModel {
+  Added: false
+  AliquotAmount: null
+  AliquotUnitName: null
+  Comment: null
+  DateCreated: 0001-01-01T00:00:00.0000000+00:00
+  DiseaseDescription: null
+  DiseaseName: null
+  MaterialDescription: null
+  MaterialName: null
+  MaterialOther: null
+  NumCases: null
+  NumSamples: null
+  RequestId: 41
+  SelectedAliquotUnitID: null
+  SelectedDiseaseID: null
+  SelectedMaterialID: 0
+  Status: null
+}
+
+## Full 3
+CreateMateriaListViewModel {
+  Added: false
+  AliquotAmount: null
+  AliquotUnitName: null
+  Comment: null
+  DateCreated: 0001-01-01T00:00:00.0000000+00:00
+  DiseaseDescription: null
+  DiseaseName: null
+  MaterialDescription: null
+  MaterialName: null
+  MaterialOther: null
+  NumCases: null
+  NumSamples: null
+  RequestId: 42
+  SelectedAliquotUnitID: null
+  SelectedDiseaseID: null
+  SelectedMaterialID: 0
+  Status: null
+}
+
+## Sparse 1
+CreateMateriaListViewModel {
+  Added: false
+  AliquotAmount: null
+  AliquotUnitName: null
+  Comment: null
+  DateCreated: 0001-01-01T00:00:00.0000000+00:00
+  DiseaseDescription: null
+  DiseaseName: null
+  MaterialDescription: null
+  MaterialName: null
+  MaterialOther: null
+  NumCases: null
+  NumSamples: null
+  RequestId: 40
+  SelectedAliquotUnitID: null
+  SelectedDiseaseID: null
+  SelectedMaterialID: 0
+  Status: null
+}
+

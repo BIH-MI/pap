@@ -11,7 +11,6 @@
 // limitations under the License.
 
 using AspNetCoreGeneratedDocument;
-using AutoMapper;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -19,7 +18,7 @@ using Microsoft.Extensions.Localization;
 using PAP.Domain.Models.PAP.Request;
 using PAP.Resources;
 using PAP.Web.Extensions;
-using PAP.Web.Models.Profiles;
+using PAP.Web.Models.Mappers;
 using PAP.Web.Models.ViewModels.Project;
 using PAP.Web.Services.Common;
 using PAP.Web.Services.EmailService;
@@ -37,7 +36,7 @@ namespace PAP.Web.Controllers
 {
     public partial class ProjectController(IStringLocalizer<Resource> localizer,
         ProjectManager projectManager,
-        IMapper mapper,
+        ProjectFormMapper projectFormMapper,
         UserManager userManager,
         PersonManager personManager,
         IAuthorizationService authService,
@@ -75,7 +74,7 @@ namespace PAP.Web.Controllers
                 return View("Initiate");
             }
 
-            var model = mapper.Map<CreateProjectViewModel>(new Project());
+            var model = projectFormMapper.ToCreateProject(new Project());
             model.CentrumsList.InsertRange(0, await projectManager.GetCentrumsAsync());
             model.Tenant = (await tenantManager.GetByNameAsync(module))!.Id;
 
@@ -88,8 +87,8 @@ namespace PAP.Web.Controllers
         {
             if (!ModelState.IsValid)
             {
-                var temp = mapper.Map<Project>(model, options => options.SetProjectId());
-                model = mapper.Map<CreateProjectViewModel>(temp);
+                var temp = ProjectMapper.FromCreateProject(model);
+                model = projectFormMapper.ToCreateProject(temp);
                 model.CentrumsList.InsertRange(0, await projectManager.GetCentrumsAsync());
 
                 return View(model);
@@ -111,7 +110,7 @@ namespace PAP.Web.Controllers
                 return View(nameof(Initiate));
             }
 
-            var project = mapper.Map<Project>(model, options => options.SetProjectId());
+            var project = ProjectMapper.FromCreateProject(model);
 
             project.PublicID = await projectManager.CreateDraftIdAsync(userId!, model.Tenant);
             await projectManager.Create(project, person.ID);
@@ -142,7 +141,7 @@ namespace PAP.Web.Controllers
             ViewData["returnUrl"] = returnUrl;
 
             var project = await projectManager.GetAsync(id);
-            var model = mapper.Map<EditProjectViewModel>(project);
+            var model = await projectFormMapper.ToEditProjectAsync(project!);
             model.CentrumsList.InsertRange(0, await projectManager.GetCentrumsAsync());
 
             ViewData["id"] = id;
@@ -181,7 +180,7 @@ namespace PAP.Web.Controllers
                 return View(model);
             }
 
-            var newValues = mapper.Map<Project>(model, options => options.SetProjectId(id));
+            var newValues = ProjectMapper.FromEditProject(model, id);
             var project = await projectManager.EditAsync(id, newValues);
 
             // add all in file objects, if there is already an equal named file, ignore it
@@ -267,7 +266,7 @@ namespace PAP.Web.Controllers
             }
 
             /** Mapping **/
-            var models = mapper.Map<List<IndexProjectViewModel>>(rawProjects.ToList(), opt => opt.Items[ProjectProfile.CURRENTUSEREMAIL] = User!.Identity!.Name);
+            var models = ProjectMapper.ToIndexProjects(rawProjects, User!.Identity!.Name!);
 
             return View(await Task.FromResult(models));
         }
@@ -328,7 +327,7 @@ namespace PAP.Web.Controllers
                 return RedirectToLocal(returnUrl);
             }
 
-            var model = mapper.Map<DetailsProjectViewModel>(project);
+            var model = ProjectMapper.ToProjectDetails(project!);
             ViewData["StatusTimelineId"] = project!.Timeline
                 .OrderByDescending(x => x.CreationDate).ThenByDescending(x => x.ID)
                 .Select(x => x.ID).FirstOrDefault();
@@ -345,8 +344,8 @@ namespace PAP.Web.Controllers
             if (!await authService.AuthorizePermissionInTenantAsync(User, project!.Tenant, PAPPermissions.Projects.AssignCoordinators))
                 return Forbid();
 
-            var model = mapper.Map<AssignCoordinatorsProjectViewModel>(project);
-            model.Coordinator = mapper.Map<Dictionary<int, string>>(await eligibility.GetEligibleAsync(project.Tenant));
+            var model = ProjectMapper.ToAssignCoordinators(project);
+            model.Coordinator = PersonMapper.ToOptions(await eligibility.GetEligibleAsync(project.Tenant));
 
             return View(model);
         }
@@ -374,7 +373,7 @@ namespace PAP.Web.Controllers
 
             if (!ModelState.IsValid)
             {
-                model.Coordinator = mapper.Map<Dictionary<int, string>>(eligible);
+                model.Coordinator = PersonMapper.ToOptions(eligible);
                 model.Tenant = project.Tenant;
                 model.PublicID = project.PublicID;
                 model.Name = project.Name;
@@ -500,7 +499,7 @@ namespace PAP.Web.Controllers
             if (!await ProjectAttachmentAccess.CanManageAsync(project, User, authService))
                 return Forbid();
 
-            var model = mapper.Map<DetailsProjectAttachmentViewModel>(project);
+            var model = ProjectMapper.ToProjectAttachments(project);
             return View(model);
         }
 

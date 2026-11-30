@@ -6,9 +6,9 @@ The **Models** folder of the application is divided into various subfolders that
 
 The **ViewModels** folder contains all ViewModels that are used for the various views of the application. ViewModels are special data structures that are prepared for display in the user interface and transport the data between the controllers and views.
 
-## Profiles
+## Mappers
 
-The **Profiles** folder contains configurations for **AutoMapper**, a framework that automates the mapping between different objects. **AutoMapper** facilitates the conversion of **DomainModels** (e.g. database objects) into **ViewModels** and vice versa without the need to manually write mapping code. This avoids *overposting*, simplifies the code for data transfer and increases maintainability as fewer manual mappings are required. This folder contains all the profiles that define the rules for mapping the objects between the domain models and the ViewModels or between them.
+The **Mappers** folder contains the mappings between **DomainModels** (e.g. database objects) and **ViewModels** and back. They are written with **Mapperly** (`[Mapper]` partial classes), which generates the mapping code at compile time; a target member without a source fails the build. Mapping only the members of the ViewModel avoids *overposting*. Values that are derived or need services (tenant names, localised texts, hashed ids) are set in small helper methods next to the generated ones. `MapperDefaults.cs` holds the project-wide settings, and `AddPapMappers()` registers the mappers that need services.
 
 ## ModelBinder
 

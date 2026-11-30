@@ -10,7 +10,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-using AutoMapper;
+using PAP.Web.Models.Mappers;
 using FluentValidation;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Localization;
@@ -30,7 +30,6 @@ namespace PAP.Web.Controllers
 {
     // module biobank
     public class BiobankController(
-        IMapper mapper, 
         RequestManager requestManager, 
         ProjectManager projectManager,
         ILogger<BiobankController> logger) : BaseController<BiobankController>(logger)
@@ -38,7 +37,7 @@ namespace PAP.Web.Controllers
         // GET: BiobankController/GetMaterialRow/3
         public async Task<PartialViewResult> GetMaterialRow(CreateMaterialFormViewModel model)
         {
-            var m = mapper.Map<CreateMateriaListViewModel>(model);
+            var m = MaterialMapper.FromCreateMaterialForm(model);
             m.MaterialName = (await requestManager.GetMaterialAsync(model.SelectedMaterialID))?.Name ?? string.Empty;
             m.MaterialDescription = (await requestManager.GetMaterialAsync(model.SelectedMaterialID))?.Description ?? string.Empty;
             if (model.SelectedDiseaseID.HasValue && model.SelectedDiseaseID.Value > 0)
@@ -77,10 +76,10 @@ namespace PAP.Web.Controllers
                 SampleFileName = firstFileName,
                 CreateMaterialForm = new CreateMaterialFormViewModel()
                 {
-                    Materials = mapper.Map<Dictionary<string, int>>(await requestManager.GetMaterialsAsync()),
-                    AliquotUnits = mapper.Map<Dictionary<string, int>>(await requestManager.GetAliquotUnitsAsync()),
+                    Materials = MaterialMapper.MaterialOptions(await requestManager.GetMaterialsAsync()),
+                    AliquotUnits = MaterialMapper.QuantityOptions(await requestManager.GetAliquotUnitsAsync()),
                 },
-                AddedMaterials = mapper.Map<List<CreateMateriaListViewModel>>(await requestManager.GetMaterialRequestsForProjectAsync(project.ID))
+                AddedMaterials = MaterialMapper.ToCreateMaterialList(await requestManager.GetMaterialRequestsForProjectAsync(project.ID))
             };
             return View(m);
         }
@@ -172,7 +171,7 @@ namespace PAP.Web.Controllers
             foreach (var item in addedMaterials.Where(r => r.Status == RequestStatus.Created.GetDisplayName()))
             {
                 if (!item.Added) continue;
-                var materialRequest = mapper.Map<MaterialRequest>(item);
+                var materialRequest = MaterialMapper.FromCreateMaterialList(item);
 
                 if (item.SelectedDiseaseID.HasValue && item.SelectedDiseaseID.Value > 0)
                 {
@@ -210,7 +209,7 @@ namespace PAP.Web.Controllers
             if (!string.IsNullOrEmpty(search))
             {
                 var data = diseases.Where(a => a.Name.Contains(search, StringComparison.OrdinalIgnoreCase) || a.Description.Contains(search, StringComparison.OrdinalIgnoreCase));
-                var result = mapper.Map<Dictionary<string, int>>(data.Take(13).ToList().AsReadOnly());
+                var result = MaterialMapper.DiseaseOptions(data.Take(13));
 
                 return Json(result.Select(r => new { id = r.Value, value = r.Key }));
             }
@@ -220,7 +219,7 @@ namespace PAP.Web.Controllers
                 var firstD = diseases.First(d => d.Name.Equals("R69"));
                 diesesToTake.Insert(0, firstD);
 
-                var result = mapper.Map<Dictionary<string, int>>(diesesToTake.AsReadOnly());
+                var result = MaterialMapper.DiseaseOptions(diesesToTake);
 
                 return Json(result.Select(r => new { id = r.Value, value = r.Key }));
             }

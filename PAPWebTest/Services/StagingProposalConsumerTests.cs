@@ -10,7 +10,6 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-using AutoMapper;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
@@ -25,7 +24,6 @@ using PAP.Domain.Models.PAP.Files;
 using PAP.Domain.Models.PAP.Request;
 using PAP.Domain.Models.PAP.User;
 using PAP.Domain.Models.Staging;
-using PAP.Web.Models.Profiles;
 using PAP.Web.Services.BackgroundServices;
 using PAP.Web.Shared.Claims;
 using PAP.Web.Shared.Person;
@@ -80,7 +78,7 @@ namespace PAP.Web.Test.Services
             await using var pap = new PAPContext(papOptions, null!);
             pap.DisableTenantFilter = true; // logic test without tenant context
             var consumer = new StagingProposalConsumer(
-                staging, pap, null!, null!, scopes.Object, null!, null!,
+                staging, pap, null!, null!, scopes.Object, null!,
                 Options.Create(new StagingConsumerOptions()),
                 NullLogger<StagingProposalConsumer>.Instance, null!, Authorization(true));
 
@@ -158,7 +156,7 @@ namespace PAP.Web.Test.Services
             accessor.Setup(x => x.BeginScope(It.IsAny<ClaimsPrincipal>(), It.IsAny<string>()))
                 .Returns(new Mock<IDisposable>().Object);
             var consumer = new StagingProposalConsumer(
-                staging, pap, null!, null!, scopes.Object, null!, null!,
+                staging, pap, null!, null!, scopes.Object, null!,
                 Options.Create(new StagingConsumerOptions()),
                 NullLogger<StagingProposalConsumer>.Instance, accessor.Object, Authorization(true));
 
@@ -263,12 +261,9 @@ namespace PAP.Web.Test.Services
             var personResolver = new Mock<IPersonResolver>();
             personResolver.Setup(x => x.GetCurrentPersonAsync(It.IsAny<CancellationToken>()))
                 .ReturnsAsync(person);
-            var mapper = new MapperConfiguration(
-                cfg => cfg.AddProfile<StagingImportProfile>(),
-                NullLoggerFactory.Instance).CreateMapper();
             var consumer = new StagingProposalConsumer(
                 staging, pap, null!, new ProjectManager(new ProjectStore(pap)), scopes.Object,
-                personResolver.Object, mapper, Options.Create(new StagingConsumerOptions()),
+                personResolver.Object, Options.Create(new StagingConsumerOptions()),
                 NullLogger<StagingProposalConsumer>.Instance, accessor.Object, Authorization(interfacePermissions));
 
             Assert.Equal(1, await consumer.ProcessBatchAsync(CancellationToken.None));

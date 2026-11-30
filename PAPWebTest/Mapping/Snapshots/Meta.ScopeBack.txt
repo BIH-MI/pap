@@ -1,0 +1,18 @@
+## Local
+Scope.Local
+
+## Regional
+Scope.Regional
+
+## National
+Scope.National
+
+## EU
+Scope.EU
+
+## International
+Scope.International
+
+## Other
+Scope.Other
+

@@ -1,0 +1,24 @@
+## HealthCare
+LegalBasis.HealthCare
+
+## InfectionProtectionAct
+LegalBasis.InfectionProtectionAct
+
+## QualityAssurance
+LegalBasis.QualityAssurance
+
+## ResearchSpecificConsent
+LegalBasis.ResearchSpecificConsent
+
+## ResearchBroadConsent
+LegalBasis.ResearchBroadConsent
+
+## StateHospitalLaw
+LegalBasis.StateHospitalLaw
+
+## HealthDataUtilizationLaw
+LegalBasis.HealthDataUtilizationLaw
+
+## Other
+LegalBasis.Other
+

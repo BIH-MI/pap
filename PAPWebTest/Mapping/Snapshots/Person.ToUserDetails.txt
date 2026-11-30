@@ -1,0 +1,192 @@
+## Full 1
+UserDetailsViewModel {
+  ADUserName: "ADUserName_5"
+  AcademicTitle: AcademicTitle.Dr
+  AccessFailedCount: 73
+  DateCreated: 2026-03-06T11:55:00.0000000+00:00
+  Email: "Email_1"
+  EmailConfirmed: false
+  FirstName: "FirstName_1"
+  Id: "Id_5"
+  IsActive: true
+  IsApproved: false
+  Language: "Language_5"
+  LastActivityDate: 2026-03-06T10:06:00.0000000+00:00
+  LastLoginDate: 2026-03-06T15:06:00.0000000+00:00
+  LastName: "LastName_1"
+  LockoutEnabled: true
+  LockoutEnd: 2026-03-06T14:57:00.0000000+00:00
+  LockoutPermanent: false
+  Tenants: [
+    TenantRolesViewModel {
+      AvailableRoles: [
+      ]
+      IsSelected: false
+      SelectedRoleIds: [
+        "SelectedRoleIds1_511"
+        "SelectedRoleIds2_512"
+      ]
+      TenantId: "TenantId_51"
+      TenantName: "TenantName_51"
+    }
+    TenantRolesViewModel {
+      AvailableRoles: [
+      ]
+      IsSelected: true
+      SelectedRoleIds: [
+        "SelectedRoleIds1_521"
+        "SelectedRoleIds2_522"
+      ]
+      TenantId: "TenantId_52"
+      TenantName: "TenantName_52"
+    }
+  ]
+  TwoFactorEnabled: true
+  UpdatedAt: 2026-03-06T12:55:00.0000000+00:00
+  UserName: "UserName_5"
+}
+
+## Full 2
+UserDetailsViewModel {
+  ADUserName: "ADUserName_5"
+  AcademicTitle: AcademicTitle.None
+  AccessFailedCount: 73
+  DateCreated: 2026-03-06T11:55:00.0000000+00:00
+  Email: "Email_2"
+  EmailConfirmed: false
+  FirstName: "FirstName_2"
+  Id: "Id_5"
+  IsActive: true
+  IsApproved: false
+  Language: "Language_5"
+  LastActivityDate: 2026-03-06T10:06:00.0000000+00:00
+  LastLoginDate: 2026-03-06T15:06:00.0000000+00:00
+  LastName: "LastName_2"
+  LockoutEnabled: true
+  LockoutEnd: 2026-03-06T14:57:00.0000000+00:00
+  LockoutPermanent: false
+  Tenants: [
+    TenantRolesViewModel {
+      AvailableRoles: [
+      ]
+      IsSelected: false
+      SelectedRoleIds: [
+        "SelectedRoleIds1_511"
+        "SelectedRoleIds2_512"
+      ]
+      TenantId: "TenantId_51"
+      TenantName: "TenantName_51"
+    }
+    TenantRolesViewModel {
+      AvailableRoles: [
+      ]
+      IsSelected: true
+      SelectedRoleIds: [
+        "SelectedRoleIds1_521"
+        "SelectedRoleIds2_522"
+      ]
+      TenantId: "TenantId_52"
+      TenantName: "TenantName_52"
+    }
+  ]
+  TwoFactorEnabled: true
+  UpdatedAt: 2026-03-06T12:55:00.0000000+00:00
+  UserName: "UserName_5"
+}
+
+## Full 3
+UserDetailsViewModel {
+  ADUserName: "ADUserName_5"
+  AcademicTitle: AcademicTitle.Prof
+  AccessFailedCount: 73
+  DateCreated: 2026-03-06T11:55:00.0000000+00:00
+  Email: "Email_3"
+  EmailConfirmed: false
+  FirstName: "FirstName_3"
+  Id: "Id_5"
+  IsActive: true
+  IsApproved: false
+  Language: "Language_5"
+  LastActivityDate: 2026-03-06T10:06:00.0000000+00:00
+  LastLoginDate: 2026-03-06T15:06:00.0000000+00:00
+  LastName: "LastName_3"
+  LockoutEnabled: true
+  LockoutEnd: 2026-03-06T14:57:00.0000000+00:00
+  LockoutPermanent: false
+  Tenants: [
+    TenantRolesViewModel {
+      AvailableRoles: [
+      ]
+      IsSelected: false
+      SelectedRoleIds: [
+        "SelectedRoleIds1_511"
+        "SelectedRoleIds2_512"
+      ]
+      TenantId: "TenantId_51"
+      TenantName: "TenantName_51"
+    }
+    TenantRolesViewModel {
+      AvailableRoles: [
+      ]
+      IsSelected: true
+      SelectedRoleIds: [
+        "SelectedRoleIds1_521"
+        "SelectedRoleIds2_522"
+      ]
+      TenantId: "TenantId_52"
+      TenantName: "TenantName_52"
+    }
+  ]
+  TwoFactorEnabled: true
+  UpdatedAt: 2026-03-06T12:55:00.0000000+00:00
+  UserName: "UserName_5"
+}
+
+## Sparse 1
+UserDetailsViewModel {
+  ADUserName: "ADUserName_5"
+  AcademicTitle: AcademicTitle.Dr
+  AccessFailedCount: 73
+  DateCreated: 2026-03-06T11:55:00.0000000+00:00
+  Email: null
+  EmailConfirmed: false
+  FirstName: null
+  Id: "Id_5"
+  IsActive: true
+  IsApproved: false
+  Language: "Language_5"
+  LastActivityDate: 2026-03-06T10:06:00.0000000+00:00
+  LastLoginDate: 2026-03-06T15:06:00.0000000+00:00
+  LastName: null
+  LockoutEnabled: true
+  LockoutEnd: 2026-03-06T14:57:00.0000000+00:00
+  LockoutPermanent: false
+  Tenants: [
+    TenantRolesViewModel {
+      AvailableRoles: [
+      ]
+      IsSelected: false
+      SelectedRoleIds: [
+        "SelectedRoleIds1_511"
+        "SelectedRoleIds2_512"
+      ]
+      TenantId: "TenantId_51"
+      TenantName: "TenantName_51"
+    }
+    TenantRolesViewModel {
+      AvailableRoles: [
+      ]
+      IsSelected: true
+      SelectedRoleIds: [
+        "SelectedRoleIds1_521"
+        "SelectedRoleIds2_522"
+      ]
+      TenantId: "TenantId_52"
+      TenantName: "TenantName_52"
+    }
+  ]
+  TwoFactorEnabled: true
+  UpdatedAt: 2026-03-06T12:55:00.0000000+00:00
+  UserName: "UserName_5"
+}
+

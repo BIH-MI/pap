@@ -1,0 +1,32 @@
+## Full 1
+EditRoleViewModel {
+  AssignmentLevel: RoleAssignmentLevel.Process
+  Description: "Description_1"
+  Id: "Id_1"
+  Name: "Name_1"
+}
+
+## Full 2
+EditRoleViewModel {
+  AssignmentLevel: RoleAssignmentLevel.TenantAdmin
+  Description: "Description_2"
+  Id: "Id_2"
+  Name: "Name_2"
+}
+
+## Full 3
+EditRoleViewModel {
+  AssignmentLevel: RoleAssignmentLevel.SystemOnly
+  Description: "Description_3"
+  Id: "Id_3"
+  Name: "Name_3"
+}
+
+## Sparse 1
+EditRoleViewModel {
+  AssignmentLevel: RoleAssignmentLevel.Process
+  Description: null
+  Id: null
+  Name: null
+}
+

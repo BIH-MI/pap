@@ -1,0 +1,83 @@
+## Full 1
+CreateVoteViewModel {
+  Actions: [
+  ]
+  Comment: ""
+  CommitteeLabel: ""
+  CommitteeMember: "Dr. FirstName_1 LastName_1"
+  CommitteePersonId: 73
+  DateCreated: 2026-03-02T11:55:00.0000000+00:00
+  ID: 40
+  MemberPersonId: 73
+  Name: "Name_1"
+  PetName: ""
+  PublicID: "PublicID_1"
+  Status: "Open"
+  Tenant: "Tenant_1"
+  VoteDate: null
+  VoteOptions: null
+}
+
+## Full 2
+CreateVoteViewModel {
+  Actions: [
+  ]
+  Comment: ""
+  CommitteeLabel: ""
+  CommitteeMember: "FirstName_2 LastName_2"
+  CommitteePersonId: 74
+  DateCreated: 2026-03-03T11:55:00.0000000+00:00
+  ID: 41
+  MemberPersonId: 74
+  Name: "Name_2"
+  PetName: ""
+  PublicID: "PublicID_2"
+  Status: "Approved"
+  Tenant: "Tenant_2"
+  VoteDate: null
+  VoteOptions: null
+}
+
+## Full 3
+CreateVoteViewModel {
+  Actions: [
+  ]
+  Comment: ""
+  CommitteeLabel: ""
+  CommitteeMember: "Prof. FirstName_3 LastName_3"
+  CommitteePersonId: 75
+  DateCreated: 2026-03-04T11:55:00.0000000+00:00
+  ID: 42
+  MemberPersonId: 75
+  Name: "Name_3"
+  PetName: ""
+  PublicID: "PublicID_3"
+  Status: "Rejected"
+  Tenant: "Tenant_3"
+  VoteDate: null
+  VoteOptions: null
+}
+
+## Sparse 1
+CreateVoteViewModel {
+  Actions: [
+  ]
+  Comment: ""
+  CommitteeLabel: null
+  CommitteeMember: null
+  CommitteePersonId: 73
+  DateCreated: 2026-03-02T11:55:00.0000000+00:00
+  ID: 0
+  MemberPersonId: 73
+  Name: null
+  PetName: ""
+  PublicID: null
+  Status: "Open"
+  Tenant: null
+  VoteDate: null
+  VoteOptions: null
+}
+
+## no vote
+null
+

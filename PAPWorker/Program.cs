@@ -10,7 +10,6 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-using AutoMapper;
 using Microsoft.AspNetCore.Hosting.Server;
 using Microsoft.AspNetCore.Hosting.Server.Features;
 using Microsoft.EntityFrameworkCore;
@@ -118,10 +117,6 @@ app.UseSerilogRequestLogging();
 //    app.UseHsts();
 //}
 //app.UseHttpsRedirection();
-
-// Check mapping profiles
-var mapper = app.Services.GetRequiredService<IMapper>();
-mapper.ConfigurationProvider.AssertConfigurationIsValid();
 
 // Get worker instance to control endpoints
 var fdpgWorker = app.Services.GetRequiredService<FdpgWorker>();

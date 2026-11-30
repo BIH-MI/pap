@@ -1,0 +1,88 @@
+## Full 1
+ReminderVoteViewModel {
+  Actions: [
+  ]
+  Comment: "Comment_1"
+  CommitteeLabel: ""
+  CommitteeMember: "Dr. FirstName_1 LastName_1"
+  DateCreated: 2026-03-02T11:55:00.0000000+00:00
+  Email: "Email_1"
+  ID: 40
+  LastReminder: 0001-01-01T00:00:00.0000000+00:00
+  MemberPersonId: 73
+  Name: "Name_1"
+  PetName: ""
+  PublicID: "PublicID_1"
+  Selected: false
+  Status: "Offen"
+  Tenant: "Tenant_1"
+  VoteDate: 2026-03-02T12:23:00.0000000+00:00
+  VoterId: 40
+}
+
+## Full 2
+ReminderVoteViewModel {
+  Actions: [
+  ]
+  Comment: "Comment_2"
+  CommitteeLabel: ""
+  CommitteeMember: "FirstName_2 LastName_2"
+  DateCreated: 2026-03-03T11:55:00.0000000+00:00
+  Email: "Email_2"
+  ID: 41
+  LastReminder: 0001-01-01T00:00:00.0000000+00:00
+  MemberPersonId: 74
+  Name: "Name_2"
+  PetName: ""
+  PublicID: "PublicID_2"
+  Selected: false
+  Status: "Zustimmung"
+  Tenant: "Tenant_2"
+  VoteDate: 2026-03-03T12:23:00.0000000+00:00
+  VoterId: 41
+}
+
+## Full 3
+ReminderVoteViewModel {
+  Actions: [
+  ]
+  Comment: "Comment_3"
+  CommitteeLabel: ""
+  CommitteeMember: "Prof. FirstName_3 LastName_3"
+  DateCreated: 2026-03-04T11:55:00.0000000+00:00
+  Email: "Email_3"
+  ID: 42
+  LastReminder: 0001-01-01T00:00:00.0000000+00:00
+  MemberPersonId: 75
+  Name: "Name_3"
+  PetName: ""
+  PublicID: "PublicID_3"
+  Selected: false
+  Status: "Ablehnung"
+  Tenant: "Tenant_3"
+  VoteDate: 2026-03-04T12:23:00.0000000+00:00
+  VoterId: 42
+}
+
+## Sparse 1
+ReminderVoteViewModel {
+  Actions: [
+  ]
+  Comment: null
+  CommitteeLabel: null
+  CommitteeMember: null
+  DateCreated: 2026-03-02T11:55:00.0000000+00:00
+  Email: null
+  ID: 0
+  LastReminder: null
+  MemberPersonId: 73
+  Name: null
+  PetName: ""
+  PublicID: null
+  Selected: false
+  Status: "Offen"
+  Tenant: null
+  VoteDate: 2026-03-02T12:23:00.0000000+00:00
+  VoterId: 0
+}
+

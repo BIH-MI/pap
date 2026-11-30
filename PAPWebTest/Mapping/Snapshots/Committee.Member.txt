@@ -1,0 +1,28 @@
+## Full 1
+CommitteeMemberViewModel {
+  CommitteeCount: 2
+  FullName: "Dr. FirstName_1 LastName_1"
+  ID: 40
+}
+
+## Full 2
+CommitteeMemberViewModel {
+  CommitteeCount: 2
+  FullName: "FirstName_2 LastName_2"
+  ID: 41
+}
+
+## Full 3
+CommitteeMemberViewModel {
+  CommitteeCount: 2
+  FullName: "Prof. FirstName_3 LastName_3"
+  ID: 42
+}
+
+## Sparse 1
+CommitteeMemberViewModel {
+  CommitteeCount: 0
+  FullName: "Dr.  "
+  ID: 40
+}
+

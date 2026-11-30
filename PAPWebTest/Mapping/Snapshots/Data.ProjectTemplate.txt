@@ -1,0 +1,105 @@
+## Full 1
+ProjectTemplate {
+  Akronym: "PetName_1"
+  BeginDate: null
+  Contact1: ContactInfo {
+    AD: ""
+    Email: "SuperiorEmail_1"
+    Name: "Superior_1"
+  }
+  Contact2: ContactInfo {
+    AD: ""
+    Email: "Email_1"
+    Name: "Dr. FirstName_1 LastName_1"
+  }
+  Contact3: null
+  Contact4: null
+  Contact5: null
+  DataCategories: "Prozeduren, Strukturdaten"
+  EndDate: null
+  EthicsClearance: "False"
+  HdpInvolvement: "Audit, Qualitätsmanagement"
+  HpcNeeded: "True"
+  LegalBasis: "Andere Rechtsgrundlage, Versorgung"
+  PrivacyClearance: "Positive Abstimmung mit Datenschutzbeauftragtem/Datenschutzvotum/DSFA"
+  PrivacyClearanceCtoCode: "CTONo_1"
+  PseudoType: "Pseudonyme sind bereits Projekt-seitig definiert"
+  RcUrl: null
+  RecordId: "b43ebe203616"
+  ShortDesc: "Description_1"
+  Tbc: "DataDescription_1"
+  Title: "Name_1"
+  WikiUrl: null
+}
+
+## Full 2
+ProjectTemplate {
+  Akronym: "PetName_2"
+  BeginDate: null
+  Contact1: ContactInfo {
+    AD: ""
+    Email: "SuperiorEmail_2"
+    Name: "Superior_2"
+  }
+  Contact2: ContactInfo {
+    AD: ""
+    Email: "Email_2"
+    Name: "FirstName_2 LastName_2"
+  }
+  Contact3: null
+  Contact4: null
+  Contact5: null
+  DataCategories: "Diagnostik, Einwilligungsstatus"
+  EndDate: null
+  EthicsClearance: "True"
+  HdpInvolvement: "Andere Projektart, Audit"
+  HpcNeeded: "False"
+  LegalBasis: "Infektionsschutzgesetz, Qualitätssicherung"
+  PrivacyClearance: "Nicht zutreffend"
+  PrivacyClearanceCtoCode: "CTONo_2"
+  PseudoType: "PSeudonymsCreate"
+  RcUrl: null
+  RecordId: "396af1ce5bcb"
+  ShortDesc: "Description_2"
+  Tbc: "DataDescription_2"
+  Title: "Name_2"
+  WikiUrl: null
+}
+
+## Full 3
+ProjectTemplate {
+  Akronym: "PetName_3"
+  BeginDate: null
+  Contact1: ContactInfo {
+    AD: ""
+    Email: "SuperiorEmail_3"
+    Name: "Superior_3"
+  }
+  Contact2: ContactInfo {
+    AD: ""
+    Email: "Email_3"
+    Name: "Prof. FirstName_3 LastName_3"
+  }
+  Contact3: null
+  Contact4: null
+  Contact5: null
+  DataCategories: "Strukturdaten, Studiendaten"
+  EndDate: null
+  EthicsClearance: "False"
+  HdpInvolvement: "Auftragsforschung (Industrie), Andere Projektart"
+  HpcNeeded: "True"
+  LegalBasis: "Spezifische Einwilligung, Breite Einwilligung"
+  PrivacyClearance: "Abstimmung bei positivem UAC-Entscheid"
+  PrivacyClearanceCtoCode: "CTONo_3"
+  PseudoType: "Ausleitung von anonymisierten Daten"
+  RcUrl: null
+  RecordId: "ec9cfc00e61c"
+  ShortDesc: "Description_3"
+  Tbc: "DataDescription_3"
+  Title: "Name_3"
+  WikiUrl: null
+}
+
+## Sparse 1
+<throws NullReferenceException>
+

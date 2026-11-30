@@ -1,0 +1,133 @@
+## Billing
+DataCategory {
+  DataRequest: null
+  DataRequestId: 9
+  MetaDate: Category.Billing
+}
+
+## ImageData
+DataCategory {
+  DataRequest: null
+  DataRequestId: 9
+  MetaDate: Category.ImageData
+}
+
+## Biobank
+DataCategory {
+  DataRequest: null
+  DataRequestId: 9
+  MetaDate: Category.Biobank
+}
+
+## Demographics
+DataCategory {
+  DataRequest: null
+  DataRequestId: 9
+  MetaDate: Category.Demographics
+}
+
+## Diagnoses
+DataCategory {
+  DataRequest: null
+  DataRequestId: 9
+  MetaDate: Category.Diagnoses
+}
+
+## Diagnostics
+DataCategory {
+  DataRequest: null
+  DataRequestId: 9
+  MetaDate: Category.Diagnostics
+}
+
+## ConsentStatus
+DataCategory {
+  DataRequest: null
+  DataRequestId: 9
+  MetaDate: Category.ConsentStatus
+}
+
+## CaseData
+DataCategory {
+  DataRequest: null
+  DataRequestId: 9
+  MetaDate: Category.CaseData
+}
+
+## IntensiveCare
+DataCategory {
+  DataRequest: null
+  DataRequestId: 9
+  MetaDate: Category.IntensiveCare
+}
+
+## ClinicalDocumentation
+DataCategory {
+  DataRequest: null
+  DataRequestId: 9
+  MetaDate: Category.ClinicalDocumentation
+}
+
+## LaboratoryFindings
+DataCategory {
+  DataRequest: null
+  DataRequestId: 9
+  MetaDate: Category.LaboratoryFindings
+}
+
+## Medication
+DataCategory {
+  DataRequest: null
+  DataRequestId: 9
+  MetaDate: Category.Medication
+}
+
+## Omics
+DataCategory {
+  DataRequest: null
+  DataRequestId: 9
+  MetaDate: Category.Omics
+}
+
+## Oncology
+DataCategory {
+  DataRequest: null
+  DataRequestId: 9
+  MetaDate: Category.Oncology
+}
+
+## Procedures
+DataCategory {
+  DataRequest: null
+  DataRequestId: 9
+  MetaDate: Category.Procedures
+}
+
+## StructuralData
+DataCategory {
+  DataRequest: null
+  DataRequestId: 9
+  MetaDate: Category.StructuralData
+}
+
+## StudyData
+DataCategory {
+  DataRequest: null
+  DataRequestId: 9
+  MetaDate: Category.StudyData
+}
+
+## SyntheticData
+DataCategory {
+  DataRequest: null
+  DataRequestId: 9
+  MetaDate: Category.SyntheticData
+}
+
+## Microbiology
+DataCategory {
+  DataRequest: null
+  DataRequestId: 9
+  MetaDate: Category.Microbiology
+}
+

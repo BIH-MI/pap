@@ -1,0 +1,12 @@
+## full
+dictionary {
+  "Name_1": 72
+  "Name_2": 73
+  "Name_3": 74
+}
+
+## duplicate names
+dictionary {
+  "Same": 72
+}
+

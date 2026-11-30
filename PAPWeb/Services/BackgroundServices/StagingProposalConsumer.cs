@@ -11,7 +11,7 @@
 // limitations under the License.
 
 using System.Security.Claims;
-using AutoMapper;
+using PAP.Web.Models.Mappers;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
@@ -38,7 +38,6 @@ namespace PAP.Web.Services.BackgroundServices
         private readonly ProjectManager _projectManager;
         private readonly IServicePrincipalExecutionScopeFactory _executionScopeFactory;
         private readonly IPersonResolver _personResolver;
-        private readonly IMapper _mapper;
         private readonly IOptions<StagingConsumerOptions> _options;
         private readonly ILogger<StagingProposalConsumer> _logger;
         private readonly IBackgroundExecutionContextAccessor _backgroundExecutionContextAccessor;
@@ -51,7 +50,6 @@ namespace PAP.Web.Services.BackgroundServices
             ProjectManager projectManager,
             IServicePrincipalExecutionScopeFactory executionScopeFactory,
             IPersonResolver personResolver,
-            IMapper mapper,
             IOptions<StagingConsumerOptions> options,
             ILogger<StagingProposalConsumer> logger,
             IBackgroundExecutionContextAccessor backgroundExecutionContextAccessor,
@@ -64,7 +62,6 @@ namespace PAP.Web.Services.BackgroundServices
             _projectManager = projectManager;
             _executionScopeFactory = executionScopeFactory;
             _personResolver = personResolver;
-            _mapper = mapper;
             _options = options;
             _logger = logger;
             _backgroundExecutionContextAccessor = backgroundExecutionContextAccessor;
@@ -181,7 +178,7 @@ namespace PAP.Web.Services.BackgroundServices
             var currentPerson = await _personResolver.GetCurrentPersonAsync(cancellationToken) 
                 ?? throw new InvalidOperationException("Current service principal could not be resolved to a Person.");
             
-            var project = _mapper.Map<Project>(payload.Project);
+            var project = StagingImportMapper.ToProject(payload.Project);
             project.Tenant = tenantId;
             project.Requester = currentPerson;
             project.PublicID = await _projectManager.CreateDraftIdAsync(
@@ -189,7 +186,7 @@ namespace PAP.Web.Services.BackgroundServices
             project.PetName = await _projectManager.GetAvailablePetNameAsync(project.PetName,
                 cancellationToken: cancellationToken);
 
-            var dataRequest = _mapper.Map<DataRequest>(payload.DataRequest);
+            var dataRequest = StagingImportMapper.ToDataRequest(payload.DataRequest);
 
             // proposal PDF, feasibility query and data set description get their own file type
             foreach (var (file, fileType) in ImportedFileClassifier.Classify(stagingProposal.Files))

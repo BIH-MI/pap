@@ -1,0 +1,33 @@
+## Audit
+ProjectKind.Audit
+
+## QualityManagement
+ProjectKind.QualityManagement
+
+## Cdss
+ProjectKind.Cdss
+
+## Infrastructure
+ProjectKind.Infrastructure
+
+## FeasableStudy
+ProjectKind.FeasableStudy
+
+## Service
+ProjectKind.Service
+
+## ResearchInternal
+ProjectKind.ResearchInternal
+
+## ResearchExternal
+ProjectKind.ResearchExternal
+
+## ResearchJointResearch
+ProjectKind.ResearchJointResearch
+
+## ContractResearch
+ProjectKind.ContractResearch
+
+## Other
+ProjectKind.Other
+

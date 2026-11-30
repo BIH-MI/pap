@@ -1,0 +1,706 @@
+## Full 1
+Project {
+  Approved: null
+  Assigned: false
+  Centrum: null
+  CentrumId: 41
+  CentrumOther: null
+  CommitteeApproved: true
+  CommitteeComments: [
+  ]
+  CommitteeMembers: [
+  ]
+  ConsentDetails: "ConsentDetails_1"
+  ContributingInstitution: true
+  Coordinators: [
+    null
+    null
+  ]
+  DataRequestDescriptionFile: null
+  DataRequests: [
+  ]
+  DateCreated: 0001-01-01T00:00:00.0000000+00:00
+  DateInCommittee: null
+  Description: "Description_1"
+  DescriptionFiles: [
+  ]
+  EthicsCommitteeLater: false
+  EthicsFiles: [
+  ]
+  FeasibilityQueryFile: null
+  Files: [
+  ]
+  Financiation: [
+    ProjectFinanciation {
+      MetaDate: Financiation.Departmental
+      ProjectId: 7
+    }
+    ProjectFinanciation {
+      MetaDate: Financiation.Other
+      ProjectId: 7
+    }
+  ]
+  FinanciationOther: "FinanciationOther_1"
+  ID: 0
+  ImportedFiles: [
+  ]
+  InternalComment: null
+  LastReminder: [
+  ]
+  LastVotes: [
+  ]
+  LatestTimelineEntry: null
+  LegalBasis: [
+    ProjectLegalBasis {
+      MetaDate: LegalBasis.HealthCare
+      ProjectId: 7
+    }
+    ProjectLegalBasis {
+      MetaDate: LegalBasis.HealthCare
+      ProjectId: 7
+    }
+  ]
+  LegalBasisOther: null
+  MaterialListRequests: [
+  ]
+  MaterialRequests: [
+  ]
+  Messages: [
+  ]
+  Name: "Name_1"
+  OpenAnswers: 0
+  OpenDataRequests: [
+  ]
+  OpenMaterialRequests: [
+  ]
+  OpenVotes: [
+  ]
+  PersonLabels: [
+  ]
+  PetName: "petname_1"
+  Position: "Position_1"
+  PrimaryCoordinator: null
+  ProjectKind: [
+    PProjectKind {
+      MetaDate: ProjectKind.FeasableStudy
+      ProjectId: 7
+    }
+    PProjectKind {
+      MetaDate: ProjectKind.ResearchInternal
+      ProjectId: 7
+    }
+  ]
+  ProjectKindOther: null
+  ProposalPdfFile: null
+  PublicID: null
+  Requester: null
+  RequesterIsPI: false
+  ResearchPartner: "ResearchPartner_1"
+  Scope: [
+    ProjectScope {
+      MetaDate: Scope.Other
+      ProjectId: 7
+    }
+    ProjectScope {
+      MetaDate: Scope.Regional
+      ProjectId: 7
+    }
+  ]
+  ScopeOther: "ScopeOther_1"
+  SecondaryCoordinator: null
+  Status: ProjectStatus.Unknown
+  StudyCode: "StudyCode_1"
+  Superior: "Superior_1"
+  SuperiorEmail: "SuperiorEmail_1"
+  Tenant: null
+  Timeline: [
+  ]
+  VoteDeadline: null
+  Votes: [
+  ]
+  WasSubmitted: true
+}
+
+## Full 2
+Project {
+  Approved: null
+  Assigned: false
+  Centrum: null
+  CentrumId: 42
+  CentrumOther: null
+  CommitteeApproved: true
+  CommitteeComments: [
+  ]
+  CommitteeMembers: [
+  ]
+  ConsentDetails: "ConsentDetails_2"
+  ContributingInstitution: false
+  Coordinators: [
+    null
+    null
+  ]
+  DataRequestDescriptionFile: null
+  DataRequests: [
+  ]
+  DateCreated: 0001-01-01T00:00:00.0000000+00:00
+  DateInCommittee: null
+  Description: "Description_2"
+  DescriptionFiles: [
+  ]
+  EthicsCommitteeLater: true
+  EthicsFiles: [
+  ]
+  FeasibilityQueryFile: null
+  Files: [
+  ]
+  Financiation: [
+    ProjectFinanciation {
+      MetaDate: Financiation.Departmental
+      ProjectId: 7
+    }
+    ProjectFinanciation {
+      MetaDate: Financiation.Other
+      ProjectId: 7
+    }
+  ]
+  FinanciationOther: "FinanciationOther_2"
+  ID: 0
+  ImportedFiles: [
+  ]
+  InternalComment: null
+  LastReminder: [
+  ]
+  LastVotes: [
+  ]
+  LatestTimelineEntry: null
+  LegalBasis: [
+    ProjectLegalBasis {
+      MetaDate: LegalBasis.QualityAssurance
+      ProjectId: 7
+    }
+    ProjectLegalBasis {
+      MetaDate: LegalBasis.QualityAssurance
+      ProjectId: 7
+    }
+  ]
+  LegalBasisOther: null
+  MaterialListRequests: [
+  ]
+  MaterialRequests: [
+  ]
+  Messages: [
+  ]
+  Name: "Name_2"
+  OpenAnswers: 0
+  OpenDataRequests: [
+  ]
+  OpenMaterialRequests: [
+  ]
+  OpenVotes: [
+  ]
+  PersonLabels: [
+  ]
+  PetName: "petname_2"
+  Position: "Position_2"
+  PrimaryCoordinator: null
+  ProjectKind: [
+    PProjectKind {
+      MetaDate: ProjectKind.Infrastructure
+      ProjectId: 7
+    }
+    PProjectKind {
+      MetaDate: ProjectKind.Service
+      ProjectId: 7
+    }
+  ]
+  ProjectKindOther: null
+  ProposalPdfFile: null
+  PublicID: null
+  Requester: null
+  RequesterIsPI: true
+  ResearchPartner: "ResearchPartner_2"
+  Scope: [
+    ProjectScope {
+      MetaDate: Scope.EU
+      ProjectId: 7
+    }
+    ProjectScope {
+      MetaDate: Scope.Other
+      ProjectId: 7
+    }
+  ]
+  ScopeOther: "ScopeOther_2"
+  SecondaryCoordinator: null
+  Status: ProjectStatus.Unknown
+  StudyCode: "StudyCode_2"
+  Superior: "Superior_2"
+  SuperiorEmail: "SuperiorEmail_2"
+  Tenant: null
+  Timeline: [
+  ]
+  VoteDeadline: null
+  Votes: [
+  ]
+  WasSubmitted: true
+}
+
+## Full 3
+Project {
+  Approved: null
+  Assigned: false
+  Centrum: null
+  CentrumId: 43
+  CentrumOther: null
+  CommitteeApproved: true
+  CommitteeComments: [
+  ]
+  CommitteeMembers: [
+  ]
+  ConsentDetails: "ConsentDetails_3"
+  ContributingInstitution: true
+  Coordinators: [
+    null
+    null
+  ]
+  DataRequestDescriptionFile: null
+  DataRequests: [
+  ]
+  DateCreated: 0001-01-01T00:00:00.0000000+00:00
+  DateInCommittee: null
+  Description: "Description_3"
+  DescriptionFiles: [
+  ]
+  EthicsCommitteeLater: false
+  EthicsFiles: [
+  ]
+  FeasibilityQueryFile: null
+  Files: [
+  ]
+  Financiation: [
+    ProjectFinanciation {
+      MetaDate: Financiation.Departmental
+      ProjectId: 7
+    }
+    ProjectFinanciation {
+      MetaDate: Financiation.Other
+      ProjectId: 7
+    }
+  ]
+  FinanciationOther: "FinanciationOther_3"
+  ID: 0
+  ImportedFiles: [
+  ]
+  InternalComment: null
+  LastReminder: [
+  ]
+  LastVotes: [
+  ]
+  LatestTimelineEntry: null
+  LegalBasis: [
+    ProjectLegalBasis {
+      MetaDate: LegalBasis.ResearchBroadConsent
+      ProjectId: 7
+    }
+    ProjectLegalBasis {
+      MetaDate: LegalBasis.ResearchBroadConsent
+      ProjectId: 7
+    }
+  ]
+  LegalBasisOther: null
+  MaterialListRequests: [
+  ]
+  MaterialRequests: [
+  ]
+  Messages: [
+  ]
+  Name: "Name_3"
+  OpenAnswers: 0
+  OpenDataRequests: [
+  ]
+  OpenMaterialRequests: [
+  ]
+  OpenVotes: [
+  ]
+  PersonLabels: [
+  ]
+  PetName: "petname_3"
+  Position: "Position_3"
+  PrimaryCoordinator: null
+  ProjectKind: [
+    PProjectKind {
+      MetaDate: ProjectKind.Cdss
+      ProjectId: 7
+    }
+    PProjectKind {
+      MetaDate: ProjectKind.FeasableStudy
+      ProjectId: 7
+    }
+  ]
+  ProjectKindOther: null
+  ProposalPdfFile: null
+  PublicID: null
+  Requester: null
+  RequesterIsPI: false
+  ResearchPartner: "ResearchPartner_3"
+  Scope: [
+    ProjectScope {
+      MetaDate: Scope.Regional
+      ProjectId: 7
+    }
+    ProjectScope {
+      MetaDate: Scope.EU
+      ProjectId: 7
+    }
+  ]
+  ScopeOther: null
+  SecondaryCoordinator: null
+  Status: ProjectStatus.Unknown
+  StudyCode: "StudyCode_3"
+  Superior: "Superior_3"
+  SuperiorEmail: "SuperiorEmail_3"
+  Tenant: null
+  Timeline: [
+  ]
+  VoteDeadline: null
+  Votes: [
+  ]
+  WasSubmitted: true
+}
+
+## Sparse 1
+Project {
+  Approved: null
+  Assigned: false
+  Centrum: null
+  CentrumId: 41
+  CentrumOther: null
+  CommitteeApproved: true
+  CommitteeComments: [
+  ]
+  CommitteeMembers: [
+  ]
+  ConsentDetails: null
+  ContributingInstitution: true
+  Coordinators: [
+    null
+    null
+  ]
+  DataRequestDescriptionFile: null
+  DataRequests: [
+  ]
+  DateCreated: 0001-01-01T00:00:00.0000000+00:00
+  DateInCommittee: null
+  Description: null
+  DescriptionFiles: [
+  ]
+  EthicsCommitteeLater: false
+  EthicsFiles: [
+  ]
+  FeasibilityQueryFile: null
+  Files: [
+  ]
+  Financiation: [
+  ]
+  FinanciationOther: null
+  ID: 0
+  ImportedFiles: [
+  ]
+  InternalComment: null
+  LastReminder: [
+  ]
+  LastVotes: [
+  ]
+  LatestTimelineEntry: null
+  LegalBasis: [
+  ]
+  LegalBasisOther: null
+  MaterialListRequests: [
+  ]
+  MaterialRequests: [
+  ]
+  Messages: [
+  ]
+  Name: null
+  OpenAnswers: 0
+  OpenDataRequests: [
+  ]
+  OpenMaterialRequests: [
+  ]
+  OpenVotes: [
+  ]
+  PersonLabels: [
+  ]
+  PetName: null
+  Position: null
+  PrimaryCoordinator: null
+  ProjectKind: [
+  ]
+  ProjectKindOther: null
+  ProposalPdfFile: null
+  PublicID: null
+  Requester: null
+  RequesterIsPI: false
+  ResearchPartner: null
+  Scope: [
+  ]
+  ScopeOther: null
+  SecondaryCoordinator: null
+  Status: ProjectStatus.Unknown
+  StudyCode: null
+  Superior: null
+  SuperiorEmail: null
+  Tenant: null
+  Timeline: [
+  ]
+  VoteDeadline: null
+  Votes: [
+  ]
+  WasSubmitted: true
+}
+
+## project id 0
+Project {
+  Approved: null
+  Assigned: false
+  Centrum: null
+  CentrumId: 41
+  CentrumOther: null
+  CommitteeApproved: true
+  CommitteeComments: [
+  ]
+  CommitteeMembers: [
+  ]
+  ConsentDetails: "ConsentDetails_1"
+  ContributingInstitution: true
+  Coordinators: [
+    null
+    null
+  ]
+  DataRequestDescriptionFile: null
+  DataRequests: [
+  ]
+  DateCreated: 0001-01-01T00:00:00.0000000+00:00
+  DateInCommittee: null
+  Description: "Description_1"
+  DescriptionFiles: [
+  ]
+  EthicsCommitteeLater: false
+  EthicsFiles: [
+  ]
+  FeasibilityQueryFile: null
+  Files: [
+  ]
+  Financiation: [
+    ProjectFinanciation {
+      MetaDate: Financiation.Departmental
+      ProjectId: 0
+    }
+    ProjectFinanciation {
+      MetaDate: Financiation.Other
+      ProjectId: 0
+    }
+  ]
+  FinanciationOther: "FinanciationOther_1"
+  ID: 0
+  ImportedFiles: [
+  ]
+  InternalComment: null
+  LastReminder: [
+  ]
+  LastVotes: [
+  ]
+  LatestTimelineEntry: null
+  LegalBasis: [
+    ProjectLegalBasis {
+      MetaDate: LegalBasis.HealthCare
+      ProjectId: 0
+    }
+    ProjectLegalBasis {
+      MetaDate: LegalBasis.HealthCare
+      ProjectId: 0
+    }
+  ]
+  LegalBasisOther: null
+  MaterialListRequests: [
+  ]
+  MaterialRequests: [
+  ]
+  Messages: [
+  ]
+  Name: "Name_1"
+  OpenAnswers: 0
+  OpenDataRequests: [
+  ]
+  OpenMaterialRequests: [
+  ]
+  OpenVotes: [
+  ]
+  PersonLabels: [
+  ]
+  PetName: "petname_1"
+  Position: "Position_1"
+  PrimaryCoordinator: null
+  ProjectKind: [
+    PProjectKind {
+      MetaDate: ProjectKind.FeasableStudy
+      ProjectId: 0
+    }
+    PProjectKind {
+      MetaDate: ProjectKind.ResearchInternal
+      ProjectId: 0
+    }
+  ]
+  ProjectKindOther: null
+  ProposalPdfFile: null
+  PublicID: null
+  Requester: null
+  RequesterIsPI: false
+  ResearchPartner: "ResearchPartner_1"
+  Scope: [
+    ProjectScope {
+      MetaDate: Scope.Other
+      ProjectId: 0
+    }
+    ProjectScope {
+      MetaDate: Scope.Regional
+      ProjectId: 0
+    }
+  ]
+  ScopeOther: "ScopeOther_1"
+  SecondaryCoordinator: null
+  Status: ProjectStatus.Unknown
+  StudyCode: "StudyCode_1"
+  Superior: "Superior_1"
+  SuperiorEmail: "SuperiorEmail_1"
+  Tenant: null
+  Timeline: [
+  ]
+  VoteDeadline: null
+  Votes: [
+  ]
+  WasSubmitted: true
+}
+
+## other centre
+Project {
+  Approved: null
+  Assigned: false
+  Centrum: null
+  CentrumId: null
+  CentrumOther: "CentrumOther_2"
+  CommitteeApproved: true
+  CommitteeComments: [
+  ]
+  CommitteeMembers: [
+  ]
+  ConsentDetails: "ConsentDetails_2"
+  ContributingInstitution: false
+  Coordinators: [
+    null
+    null
+  ]
+  DataRequestDescriptionFile: null
+  DataRequests: [
+  ]
+  DateCreated: 0001-01-01T00:00:00.0000000+00:00
+  DateInCommittee: null
+  Description: "Description_2"
+  DescriptionFiles: [
+  ]
+  EthicsCommitteeLater: true
+  EthicsFiles: [
+  ]
+  FeasibilityQueryFile: null
+  Files: [
+  ]
+  Financiation: [
+    ProjectFinanciation {
+      MetaDate: Financiation.Departmental
+      ProjectId: 7
+    }
+    ProjectFinanciation {
+      MetaDate: Financiation.Other
+      ProjectId: 7
+    }
+  ]
+  FinanciationOther: "FinanciationOther_2"
+  ID: 0
+  ImportedFiles: [
+  ]
+  InternalComment: null
+  LastReminder: [
+  ]
+  LastVotes: [
+  ]
+  LatestTimelineEntry: null
+  LegalBasis: [
+    ProjectLegalBasis {
+      MetaDate: LegalBasis.QualityAssurance
+      ProjectId: 7
+    }
+    ProjectLegalBasis {
+      MetaDate: LegalBasis.QualityAssurance
+      ProjectId: 7
+    }
+  ]
+  LegalBasisOther: null
+  MaterialListRequests: [
+  ]
+  MaterialRequests: [
+  ]
+  Messages: [
+  ]
+  Name: "Name_2"
+  OpenAnswers: 0
+  OpenDataRequests: [
+  ]
+  OpenMaterialRequests: [
+  ]
+  OpenVotes: [
+  ]
+  PersonLabels: [
+  ]
+  PetName: "petname_2"
+  Position: "Position_2"
+  PrimaryCoordinator: null
+  ProjectKind: [
+    PProjectKind {
+      MetaDate: ProjectKind.Infrastructure
+      ProjectId: 7
+    }
+    PProjectKind {
+      MetaDate: ProjectKind.Service
+      ProjectId: 7
+    }
+  ]
+  ProjectKindOther: null
+  ProposalPdfFile: null
+  PublicID: null
+  Requester: null
+  RequesterIsPI: true
+  ResearchPartner: "ResearchPartner_2"
+  Scope: [
+    ProjectScope {
+      MetaDate: Scope.EU
+      ProjectId: 7
+    }
+    ProjectScope {
+      MetaDate: Scope.Other
+      ProjectId: 7
+    }
+  ]
+  ScopeOther: "ScopeOther_2"
+  SecondaryCoordinator: null
+  Status: ProjectStatus.Unknown
+  StudyCode: "StudyCode_2"
+  Superior: "Superior_2"
+  SuperiorEmail: "SuperiorEmail_2"
+  Tenant: null
+  Timeline: [
+  ]
+  VoteDeadline: null
+  Votes: [
+  ]
+  WasSubmitted: true
+}
+

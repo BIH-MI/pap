@@ -1,0 +1,327 @@
+## RoleAssignmentLevel.Process
+"Process"
+
+## RoleAssignmentLevel.TenantAdmin
+"TenantAdmin"
+
+## RoleAssignmentLevel.SystemOnly
+"SystemOnly"
+
+## VoteStatus.Open
+"Offen"
+
+## VoteStatus.Approved
+"Zustimmung"
+
+## VoteStatus.Rejected
+"Ablehnung"
+
+## VoteStatus.WithReservations
+"Zustimmung unter Vorbehalt"
+
+## FileType.ProjectDescription
+"ProjectDescription"
+
+## FileType.ProjectAttachment
+"ProjectAttachment"
+
+## FileType.EthicsCommittee
+"EthicsCommittee"
+
+## FileType.MaterialList
+"MaterialList"
+
+## FileType.ProposalPdf
+"ProposalPdf"
+
+## FileType.FeasibilityQuery
+"FeasibilityQuery"
+
+## FileType.DataRequestDescription
+"DataRequestDescription"
+
+## Category.Billing
+"Billing"
+
+## Category.ImageData
+"ImageData"
+
+## Category.Biobank
+"Biobank"
+
+## Category.Demographics
+"Demographics"
+
+## Category.Diagnoses
+"Diagnoses"
+
+## Category.Diagnostics
+"Diagnostics"
+
+## Category.ConsentStatus
+"ConsentStatus"
+
+## Category.CaseData
+"CaseData"
+
+## Category.IntensiveCare
+"IntensiveCare"
+
+## Category.ClinicalDocumentation
+"ClinicalDocumentation"
+
+## Category.LaboratoryFindings
+"LaboratoryFindings"
+
+## Category.Medication
+"Medication"
+
+## Category.Omics
+"Omics"
+
+## Category.Oncology
+"Oncology"
+
+## Category.Procedures
+"Procedures"
+
+## Category.StructuralData
+"StructuralData"
+
+## Category.StudyData
+"StudyData"
+
+## Category.SyntheticData
+"SyntheticData"
+
+## Category.Microbiology
+"Microbiology"
+
+## DataProtection.NotApplicable
+"Nicht zutreffend"
+
+## DataProtection.InVote
+"Abstimmung bei positivem UAC-Entscheid"
+
+## DataProtection.PositiveVote
+"Positive Abstimmung mit Datenschutzbeauftragtem/Datenschutzvotum/DSFA"
+
+## EthicsApplication.Approved
+"genehmigt"
+
+## EthicsApplication.InReview
+"in Prüfung"
+
+## EthicsApplication.NotRequired
+"nicht benötigt"
+
+## Financiation.NotApplicable
+"NotApplicable"
+
+## Financiation.Thirdparty
+"Thirdparty"
+
+## Financiation.Departmental
+"Departmental"
+
+## Financiation.ServiceAgreement
+"ServiceAgreement"
+
+## Financiation.Other
+"Other"
+
+## LegalBasis.HealthCare
+"HealthCare"
+
+## LegalBasis.InfectionProtectionAct
+"Infektionsschutzgesetz"
+
+## LegalBasis.QualityAssurance
+"Qualitätssicherung"
+
+## LegalBasis.ResearchSpecificConsent
+"ResearchSpecificConsent"
+
+## LegalBasis.ResearchBroadConsent
+"ResearchBroadConsent"
+
+## LegalBasis.StateHospitalLaw
+"Landeskrankenhausgesetz"
+
+## LegalBasis.HealthDataUtilizationLaw
+"Gesundheitsdatennutzungsgesetz"
+
+## LegalBasis.Other
+"Andere Rechtsgrundlage"
+
+## ProjectKind.Audit
+"Audit"
+
+## ProjectKind.QualityManagement
+"QualityManagement"
+
+## ProjectKind.Cdss
+"Cdss"
+
+## ProjectKind.Infrastructure
+"Infrastructure"
+
+## ProjectKind.FeasableStudy
+"FeasableStudy"
+
+## ProjectKind.Service
+"Service"
+
+## ProjectKind.ResearchInternal
+"ResearchInternal"
+
+## ProjectKind.ResearchExternal
+"ResearchExternal"
+
+## ProjectKind.ResearchJointResearch
+"ResearchJointResearch"
+
+## ProjectKind.ContractResearch
+"ContractResearch"
+
+## ProjectKind.Other
+"Other"
+
+## ProjectStatus.Unknown
+"Unknown"
+
+## ProjectStatus.Draft
+"Entwurf"
+
+## ProjectStatus.Review
+"Prüfung"
+
+## ProjectStatus.InCommittee
+"Abstimmung"
+
+## ProjectStatus.Rejected
+"Abgelehnt"
+
+## ProjectStatus.Approved
+"Genehmigt"
+
+## ProjectStatus.Completed
+"Fertiggestellt"
+
+## ProjectStatus.Closed
+"Geschlossen"
+
+## ProjectStatus.Surveyed
+"Befragt"
+
+## Pseudonymization.NoPseudonyms
+"Keine Pseudonymisierung. Ausleitung als Klardaten"
+
+## Pseudonymization.PseudonymsDefined
+"Pseudonyme sind bereits Projekt-seitig definiert"
+
+## Pseudonymization.PSeudonymsCreate
+"PSeudonymsCreate"
+
+## Pseudonymization.AnonymousData
+"Ausleitung von anonymisierten Daten"
+
+## Pseudonymization.SyntheticData
+"Erstellung synthetischer Testdaten"
+
+## RequestStatus.Created
+"Created"
+
+## RequestStatus.Requested
+"Requested"
+
+## RequestStatus.NotAvailable
+"NotAvailable"
+
+## RequestStatus.PartiallyDelivered
+"PartiallyDelivered"
+
+## RequestStatus.Delivered
+"Delivered"
+
+## RequestStatus.Completed
+"Completed"
+
+## Scope.Local
+"Local"
+
+## Scope.Regional
+"Regional"
+
+## Scope.National
+"National"
+
+## Scope.EU
+"EU"
+
+## Scope.International
+"International"
+
+## Scope.Other
+"Other"
+
+## AcademicTitle.None
+"Keiner"
+
+## AcademicTitle.Prof
+"Prof."
+
+## AcademicTitle.ProfDr
+"Prof. Dr."
+
+## AcademicTitle.PhD
+"Ph.D."
+
+## AcademicTitle.Dr
+"Dr."
+
+## LabelType.Common
+"Common"
+
+## LabelType.VoteSubstituteLabel
+"VoteSubstituteLabel"
+
+## PrincipalType.User
+"User"
+
+## PrincipalType.ServicePrincipal
+"ServicePrincipal"
+
+## IntegrationInboxStatus.New
+"New"
+
+## IntegrationInboxStatus.Processing
+"Processing"
+
+## IntegrationInboxStatus.Processed
+"Processed"
+
+## IntegrationInboxStatus.Failed
+"Failed"
+
+## StagingFileCategory.Unknown
+"Unknown"
+
+## StagingFileCategory.ProposalPdf
+"ProposalPdf"
+
+## StagingFileCategory.FeasibilityQuery
+"FeasibilityQuery"
+
+## StagingFileCategory.EthicsVote
+"EthicsVote"
+
+## StagingFileCategory.GeneralAppendix
+"GeneralAppendix"
+
+## StagingFileCategory.ContractCondition
+"ContractCondition"
+
+## StagingFileCategory.ContractDraft
+"ContractDraft"
+

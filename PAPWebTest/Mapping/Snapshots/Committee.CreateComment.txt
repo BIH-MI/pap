@@ -1,0 +1,52 @@
+## Full 1
+CreateCommitteeCommentViewModel {
+  Actions: [
+  ]
+  ID: 40
+  MentionedUserIds: null
+  Name: "Name_1"
+  PetName: "PetName_1"
+  PublicID: "PublicID_1"
+  Tenant: "Tenant_1"
+  Text: null
+}
+
+## Full 2
+CreateCommitteeCommentViewModel {
+  Actions: [
+  ]
+  ID: 41
+  MentionedUserIds: null
+  Name: "Name_2"
+  PetName: "PetName_2"
+  PublicID: "PublicID_2"
+  Tenant: "Tenant_2"
+  Text: null
+}
+
+## Full 3
+CreateCommitteeCommentViewModel {
+  Actions: [
+  ]
+  ID: 42
+  MentionedUserIds: null
+  Name: "Name_3"
+  PetName: "PetName_3"
+  PublicID: "PublicID_3"
+  Tenant: "Tenant_3"
+  Text: null
+}
+
+## Sparse 1
+CreateCommitteeCommentViewModel {
+  Actions: [
+  ]
+  ID: 40
+  MentionedUserIds: null
+  Name: null
+  PetName: null
+  PublicID: null
+  Tenant: null
+  Text: null
+}
+

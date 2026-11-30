@@ -1,0 +1,57 @@
+## Billing
+Category.Billing
+
+## ImageData
+Category.ImageData
+
+## Biobank
+Category.Biobank
+
+## Demographics
+Category.Demographics
+
+## Diagnoses
+Category.Diagnoses
+
+## Diagnostics
+Category.Diagnostics
+
+## ConsentStatus
+Category.ConsentStatus
+
+## CaseData
+Category.CaseData
+
+## IntensiveCare
+Category.IntensiveCare
+
+## ClinicalDocumentation
+Category.ClinicalDocumentation
+
+## LaboratoryFindings
+Category.LaboratoryFindings
+
+## Medication
+Category.Medication
+
+## Omics
+Category.Omics
+
+## Oncology
+Category.Oncology
+
+## Procedures
+Category.Procedures
+
+## StructuralData
+Category.StructuralData
+
+## StudyData
+Category.StudyData
+
+## SyntheticData
+Category.SyntheticData
+
+## Microbiology
+Category.Microbiology
+

@@ -1,0 +1,110 @@
+## Full 1
+MaterialRequest {
+  AliquotAmount: 20.5
+  Comment: "Comment_1"
+  DateCreated: 2026-03-02T11:55:00.0000000+00:00
+  Disease: null
+  ID: 23
+  Material: Material {
+    Description: "MaterialDescription_1"
+    ID: 34
+    MaterialRequests: [
+    ]
+    Name: "MaterialName_1"
+  }
+  MaterialOther: "MaterialOther_1"
+  NumCases: 88
+  NumSamples: 6
+  Project: null
+  Quantity: null
+  Status: RequestStatus.Created
+}
+
+## Full 2
+MaterialRequest {
+  AliquotAmount: 21.5
+  Comment: "Comment_2"
+  DateCreated: 2026-03-03T11:55:00.0000000+00:00
+  Disease: null
+  ID: 24
+  Material: Material {
+    Description: "MaterialDescription_2"
+    ID: 35
+    MaterialRequests: [
+    ]
+    Name: "MaterialName_2"
+  }
+  MaterialOther: "MaterialOther_2"
+  NumCases: 89
+  NumSamples: 7
+  Project: null
+  Quantity: null
+  Status: RequestStatus.Created
+}
+
+## Full 3
+MaterialRequest {
+  AliquotAmount: 22.5
+  Comment: "Comment_3"
+  DateCreated: 2026-03-04T11:55:00.0000000+00:00
+  Disease: null
+  ID: 25
+  Material: Material {
+    Description: "MaterialDescription_3"
+    ID: 36
+    MaterialRequests: [
+    ]
+    Name: "MaterialName_3"
+  }
+  MaterialOther: "MaterialOther_3"
+  NumCases: 90
+  NumSamples: 8
+  Project: null
+  Quantity: null
+  Status: RequestStatus.Created
+}
+
+## Sparse 1
+MaterialRequest {
+  AliquotAmount: 20.5
+  Comment: null
+  DateCreated: 2026-03-02T11:55:00.0000000+00:00
+  Disease: null
+  ID: 23
+  Material: Material {
+    Description: null
+    ID: 34
+    MaterialRequests: [
+    ]
+    Name: null
+  }
+  MaterialOther: null
+  NumCases: 88
+  NumSamples: 6
+  Project: null
+  Quantity: null
+  Status: RequestStatus.Created
+}
+
+## status as display name
+MaterialRequest {
+  AliquotAmount: 22.5
+  Comment: "Comment_3"
+  DateCreated: 2026-03-04T11:55:00.0000000+00:00
+  Disease: null
+  ID: 25
+  Material: Material {
+    Description: "MaterialDescription_3"
+    ID: 36
+    MaterialRequests: [
+    ]
+    Name: "MaterialName_3"
+  }
+  MaterialOther: "MaterialOther_3"
+  NumCases: 90
+  NumSamples: 8
+  Project: null
+  Quantity: null
+  Status: RequestStatus.Created
+}
+

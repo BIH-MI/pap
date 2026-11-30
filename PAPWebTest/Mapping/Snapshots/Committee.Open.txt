@@ -1,0 +1,90 @@
+## Full 1
+OpenCommitteeViewModel {
+  Actions: [
+  ]
+  Comment: "InternalComment_1"
+  CommitteeMembers: [
+    83
+    84
+  ]
+  EligibleMemberIds: [
+  ]
+  GremiumList: [
+  ]
+  ID: 40
+  Members: [
+  ]
+  Name: "Name_1"
+  PetName: "PetName_1"
+  PublicID: "PublicID_1"
+  Tenant: "Tenant_1"
+  VoteDeadline: 2026-03-02T17:49:00.0000000+00:00
+}
+
+## Full 2
+OpenCommitteeViewModel {
+  Actions: [
+  ]
+  Comment: "InternalComment_2"
+  CommitteeMembers: [
+    3
+    4
+  ]
+  EligibleMemberIds: [
+  ]
+  GremiumList: [
+  ]
+  ID: 41
+  Members: [
+  ]
+  Name: "Name_2"
+  PetName: "PetName_2"
+  PublicID: "PublicID_2"
+  Tenant: "Tenant_2"
+  VoteDeadline: 2026-03-03T17:49:00.0000000+00:00
+}
+
+## Full 3
+OpenCommitteeViewModel {
+  Actions: [
+  ]
+  Comment: "InternalComment_3"
+  CommitteeMembers: [
+    13
+    14
+  ]
+  EligibleMemberIds: [
+  ]
+  GremiumList: [
+  ]
+  ID: 42
+  Members: [
+  ]
+  Name: "Name_3"
+  PetName: "PetName_3"
+  PublicID: "PublicID_3"
+  Tenant: "Tenant_3"
+  VoteDeadline: 2026-03-04T17:49:00.0000000+00:00
+}
+
+## Sparse 1
+OpenCommitteeViewModel {
+  Actions: [
+  ]
+  Comment: null
+  CommitteeMembers: [
+  ]
+  EligibleMemberIds: [
+  ]
+  GremiumList: [
+  ]
+  ID: 40
+  Members: [
+  ]
+  Name: null
+  PetName: null
+  PublicID: null
+  Tenant: null
+  VoteDeadline: 2026-03-02T17:49:00.0000000+00:00
+}
+

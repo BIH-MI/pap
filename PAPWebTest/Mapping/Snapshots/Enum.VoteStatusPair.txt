@@ -1,0 +1,12 @@
+## Open
+["Open" => "Offen"]
+
+## Approved
+["Approved" => "Zustimmung"]
+
+## Rejected
+["Rejected" => "Ablehnung"]
+
+## WithReservations
+["WithReservations" => "Zustimmung unter Vorbehalt"]
+
