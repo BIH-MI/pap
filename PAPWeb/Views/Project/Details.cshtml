@@ -36,6 +36,7 @@
         : (await _projectManager.GetAsync(Model.ID))!.Coordinators.Select(c => c.Email).Append(Model.Requester.PersonEmail);
     var canEditProject = await _authService.AuthorizePermissionInTenantAsync(User, Model.Tenant, PAPPermissions.Projects.Edit);
     var canAssignCoordinators = await _authService.AuthorizePermissionInTenantAsync(User, Model.Tenant, PAPPermissions.Projects.AssignCoordinators);
+    var canAssignCommittee = await _authService.AuthorizePermissionInTenantAsync(User, Model.Tenant, PAPPermissions.Committee.AssignMembers);
 
     var isRequester = User.Identity?.Name?.Equals(
         Model.Requester.PersonEmail,
@@ -115,16 +116,20 @@
                         </div>
                     }
 
-                    @if (canAssignCoordinators && projectmachine.InReview())
+                    @if (projectmachine.InReview())
                     {
                         if (string.IsNullOrEmpty(Model.PrimaryCoordinatorFullname) && string.IsNullOrEmpty(Model.SecondaryCoordinatorFullName))
                         {
-                            <a asp-action="AssignCoordinators" asp-route-id=@Model.ID class="btn btn-primary"
-                               data-pap-event="pap_project_action_click"
-                               data-pap-payload-project-id-hash="@AnalyticsHasher.HashInt(Model.ID)"
-                               data-pap-payload-action-type="AssignCoordinators">@Localizer["AssignCoordinators"]</a>
+                            if (canAssignCoordinators)
+                            {
+                                <a asp-action="AssignCoordinators" asp-route-id=@Model.ID class="btn btn-primary"
+                                   data-pap-event="pap_project_action_click"
+                                   data-pap-payload-project-id-hash="@AnalyticsHasher.HashInt(Model.ID)"
+                                   data-pap-payload-action-type="AssignCoordinators">@Localizer["AssignCoordinators"]</a>
+                            }
                         }
-                        else if ((!projectmachine.CommitteeAssigned() || projectmachine.Reopened()) &&  ((ViewData["UserIsProjectCoordinator"] as bool?) ?? false))
+                        // until the vote starts, the coordinators can change the committee (also after it was assigned)
+                        else if (canAssignCommittee && ((ViewData["UserIsProjectCoordinator"] as bool?) ?? false))
                         {
                             <a asp-action="Assign" asp-controller="Committee" asp-route-id=@Model.ID class="btn btn-primary"
                                data-pap-event="pap_project_action_click"

@@ -180,6 +180,16 @@
     <script src="~/lib/bootstrap-datepicker/locales/bootstrap-datepicker.en-gb.min.js"></script>
 
     <script type="text/javascript">
+        // A person can have several options (one per list and one as single member). Selecting a value marks all of
+        // them, so each person would appear several times; keep only one selected option per person.
+        function normalizeSelection($select) {
+            const seen = new Set();
+            $select.find('option:selected').each(function () {
+                if (seen.has(this.value)) this.selected = false;
+                else seen.add(this.value);
+            });
+        }
+
         // Falls bereits ein Datum vorhanden ist, korrekt formatieren
         let inputField = $('#VoteDeadline');
         let inputVal = inputField.val();
@@ -196,7 +206,9 @@
                 closeOnSelect: false,
                 allowClear: true,
                 theme: 'bootstrap-5',
-                placeholder: 'Mitglieder auswählen'
+                placeholder: 'Mitglieder auswählen',
+                // inside the modal, otherwise the list of members opens behind it
+                dropdownParent: $('#editGroupModal')
             });
 
             // Speichern der Änderungen
@@ -249,20 +261,17 @@
                             $($groupHeader).addClass('group-header'); // falls dein Template nach dieser Klasse sucht
                             $mainSelect.prepend($groupHeader);
 
-                            // 3. Neue Mitglieder hinzufügen
+                            // 3. Neue Mitglieder hinzufügen (in der Reihenfolge der Liste)
+                            let $last = $($groupHeader);
                             res.members.forEach(m => {
-                                const $opt = new Option(m.text, m.id, false, false);
-                                $($opt).attr('data-parent', groupIdSelector);
-                                $groupHeader.after($opt); // direkt nach dem Gruppenheader einfügen
+                                const $opt = $(new Option(m.text, m.id, false, false)).attr('data-parent', groupIdSelector);
+                                $last.after($opt);
+                                $last = $opt;
                             });
 
-                            // 4. Select2 neu rendern
-                                    //$mainSelect.trigger('change.select2');
-
-                            // Optional: ausgewählte IDs wieder setzen
-                            const selectedIdsNow = $mainSelect.find('option:selected').map(function () { return $(this).val(); }).get();
-
-                            $mainSelect.val(selectedIdsNow).trigger('change.select2');
+                            // 4. Auswahl ohne doppelte Personen neu darstellen
+                            normalizeSelection($mainSelect);
+                            $mainSelect.trigger('change.select2');
 
                         } else {
                             $.fn.Inform('Fehler', '@Localizer["WarningListSave"]', 'warning');
@@ -300,6 +309,8 @@
         $.when($.ready).then(function () {
 
             const $select = $('#committeeSelect');
+            // the preselected members of the form are marked in every option of the person
+            normalizeSelection($select);
             $select.select2({
                 closeOnSelect: false,
                 allowClear: true,
@@ -379,9 +390,9 @@
             $('#editGroupId').val(groupId);
             $('#editListName').val(groupName);
 
-            // Vorbelegen im Select2
+            // Vorbelegen im Select2 (members who are no longer eligible have no option and are left out)
             const $editSelect = $('#editMemberSelect');
-                    $editSelect.val(members.map(String)).trigger('change.select2');
+            $editSelect.val([...new Set(members.map(String))]).trigger('change.select2');
 
             $('#editGroupModal').modal('show');
         });
@@ -443,6 +454,7 @@
                 }
             });
 
+            normalizeSelection($select);
             $select.trigger('change.select2');
     });
 
@@ -494,15 +506,6 @@
                     // Prüfen, ob die Option bereits existiert
                     if ($select.find("option[value='" + groupId + "']").length === 0) {
 
-                        // Mitglieder-Optionen hinzufügen
-                        response.members.forEach(m => {
-                            const $memberOption = $('<option></option>')
-                                .val(m.id)
-                                .text('  ' + m.fullName) // Einrückung für Mitglieder
-                                .attr('data-group-id', groupId);
-                                    $select.prepend($memberOption);
-                        });
-
                         // Option als "Gruppenüberschrift" hinzufügen
                         const $groupOption = $('<option></option>')
                             .addClass('group-header')
@@ -511,8 +514,20 @@
                             .prop('disabled', true); // Überschrift selbst nicht wählbar
                         $select.prepend($groupOption);
 
+                        // Mitglieder-Optionen nach der Überschrift, wie bei den gespeicherten Listen
+                        let $last = $groupOption;
+                        response.members.forEach(m => {
+                            const $memberOption = $('<option></option>')
+                                .val(m.id)
+                                .text(m.fullName)
+                                .attr('data-parent', groupId);
+                            $last.after($memberOption);
+                            $last = $memberOption;
+                        });
+
                         // Select2 aktualisieren
-                                $select.trigger('change.select2');
+                        normalizeSelection($select);
+                        $select.trigger('change.select2');
                         $('#newListName').val(''); // Eingabefeld zurücksetzen
 
                     } else  {
@@ -565,7 +580,8 @@
 
                             // Select2 aktualisieren
                             $select.val(remainingSelectedIds);
-                                    $select.trigger('change.select2');
+                            normalizeSelection($select);
+                            $select.trigger('change.select2');
 
                         } else {
                             $("#deleteGroupModal").modal('hide');
