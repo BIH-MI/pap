@@ -282,16 +282,17 @@ namespace PAP.Domain.DAL
             });
         }
 
-        public override int SaveChanges()
+        // SaveChanges() and SaveChangesAsync(CancellationToken) call these overloads, so the triggers run once on every save.
+        public override int SaveChanges(bool acceptAllChangesOnSuccess)
         {
             RunTriggers();
-            return SaveChanges();
+            return base.SaveChanges(acceptAllChangesOnSuccess);
         }
 
-        public override Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)
+        public override Task<int> SaveChangesAsync(bool acceptAllChangesOnSuccess, CancellationToken cancellationToken = default)
         {
             RunTriggers();
-            return base.SaveChangesAsync(cancellationToken);
+            return base.SaveChangesAsync(acceptAllChangesOnSuccess, cancellationToken);
         }
 
         private void RunTriggers()

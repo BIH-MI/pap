@@ -55,8 +55,7 @@ namespace PAP.Web.Test.Mapping
             var context = scope.ServiceProvider.GetRequiredService<IdentityContext>();
             for (var i = 1; i < 100; i++)
                 context.Set<ApplicationTenant>().Add(new ApplicationTenant { Id = $"Tenant_{i}", Name = $"TenantName_{i}" });
-            // IdentityContext.SaveChanges() currently calls itself; the async variant is correct
-            context.SaveChangesAsync().GetAwaiter().GetResult();
+            context.SaveChanges();
             return provider;
         }
     }
