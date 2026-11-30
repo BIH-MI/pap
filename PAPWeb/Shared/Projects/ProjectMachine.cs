@@ -266,6 +266,14 @@ namespace PAP.Web.Shared.Projects
             // check here if there was any member assigned, if not choose the previous members
             var project = await projectManager.GetAsync(_projectId) ?? throw new Exception("The project given doesn't exists.");
 
+            // a later round without a new assignment: the committee of the previous round votes again, so its members
+            // have open votes (shown as open, reminders possible)
+            if (project.CurrentRoundWithoutVotes)
+            {
+                await projectManager.AddInitialVoteRangeAsync(project.ID, [.. project.LastVotes.Select(v => v.Person.ID).Distinct()]);
+                project = await projectManager.GetAsync(_projectId) ?? throw new Exception("The project given doesn't exists.");
+            }
+
             // send emails to committee members -> last votes can be all open votes or mixed in case of new assignments and old ones
             foreach (var person in project!.LastVotes)
             {

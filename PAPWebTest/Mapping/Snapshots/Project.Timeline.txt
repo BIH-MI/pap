@@ -26,6 +26,7 @@ ProjectTimelineViewModel {
         CommitteeApproved: true
         ConsentDetails: "ConsentDetails_11"
         ContributingInstitution: true
+        CurrentRoundWithoutVotes: false
         DateCreated: 2026-03-12T11:55:00.0000000+00:00
         DateInCommittee: null
         Description: "Description_11"
@@ -60,6 +61,7 @@ ProjectTimelineViewModel {
         CommitteeApproved: true
         ConsentDetails: "ConsentDetails_12"
         ContributingInstitution: false
+        CurrentRoundWithoutVotes: false
         DateCreated: 2026-03-13T11:55:00.0000000+00:00
         DateInCommittee: null
         Description: "Description_12"
@@ -96,6 +98,7 @@ ProjectTimelineViewModel {
         CommitteeApproved: true
         ConsentDetails: "ConsentDetails_11"
         ContributingInstitution: true
+        CurrentRoundWithoutVotes: false
         DateCreated: 2026-03-12T11:55:00.0000000+00:00
         DateInCommittee: null
         Description: "Description_11"
@@ -130,6 +133,7 @@ ProjectTimelineViewModel {
         CommitteeApproved: true
         ConsentDetails: "ConsentDetails_12"
         ContributingInstitution: false
+        CurrentRoundWithoutVotes: false
         DateCreated: 2026-03-13T11:55:00.0000000+00:00
         DateInCommittee: null
         Description: "Description_12"
@@ -164,6 +168,7 @@ ProjectTimelineViewModel {
         CommitteeApproved: true
         ConsentDetails: "ConsentDetails_11"
         ContributingInstitution: true
+        CurrentRoundWithoutVotes: false
         DateCreated: 2026-03-12T11:55:00.0000000+00:00
         DateInCommittee: null
         Description: "Description_11"
@@ -198,6 +203,7 @@ ProjectTimelineViewModel {
         CommitteeApproved: true
         ConsentDetails: "ConsentDetails_12"
         ContributingInstitution: false
+        CurrentRoundWithoutVotes: false
         DateCreated: 2026-03-13T11:55:00.0000000+00:00
         DateInCommittee: null
         Description: "Description_12"
@@ -285,6 +291,7 @@ ProjectTimelineViewModel {
         CommitteeApproved: true
         ConsentDetails: "ConsentDetails_11"
         ContributingInstitution: true
+        CurrentRoundWithoutVotes: false
         DateCreated: 2026-03-12T11:55:00.0000000+00:00
         DateInCommittee: null
         Description: "Description_11"
@@ -319,6 +326,7 @@ ProjectTimelineViewModel {
         CommitteeApproved: true
         ConsentDetails: "ConsentDetails_12"
         ContributingInstitution: false
+        CurrentRoundWithoutVotes: false
         DateCreated: 2026-03-13T11:55:00.0000000+00:00
         DateInCommittee: null
         Description: "Description_12"
@@ -371,6 +379,7 @@ ProjectTimelineViewModel {
         CommitteeApproved: true
         ConsentDetails: "ConsentDetails_11"
         ContributingInstitution: true
+        CurrentRoundWithoutVotes: false
         DateCreated: 2026-03-12T11:55:00.0000000+00:00
         DateInCommittee: null
         Description: "Description_11"
@@ -405,6 +414,7 @@ ProjectTimelineViewModel {
         CommitteeApproved: true
         ConsentDetails: "ConsentDetails_12"
         ContributingInstitution: false
+        CurrentRoundWithoutVotes: false
         DateCreated: 2026-03-13T11:55:00.0000000+00:00
         DateInCommittee: null
         Description: "Description_12"
@@ -441,6 +451,7 @@ ProjectTimelineViewModel {
         CommitteeApproved: true
         ConsentDetails: "ConsentDetails_11"
         ContributingInstitution: true
+        CurrentRoundWithoutVotes: false
         DateCreated: 2026-03-12T11:55:00.0000000+00:00
         DateInCommittee: null
         Description: "Description_11"
@@ -475,6 +486,7 @@ ProjectTimelineViewModel {
         CommitteeApproved: true
         ConsentDetails: "ConsentDetails_12"
         ContributingInstitution: false
+        CurrentRoundWithoutVotes: false
         DateCreated: 2026-03-13T11:55:00.0000000+00:00
         DateInCommittee: null
         Description: "Description_12"
@@ -511,6 +523,7 @@ ProjectTimelineViewModel {
         CommitteeApproved: true
         ConsentDetails: "ConsentDetails_11"
         ContributingInstitution: true
+        CurrentRoundWithoutVotes: false
         DateCreated: 2026-03-12T11:55:00.0000000+00:00
         DateInCommittee: null
         Description: "Description_11"
@@ -545,6 +558,7 @@ ProjectTimelineViewModel {
         CommitteeApproved: true
         ConsentDetails: "ConsentDetails_12"
         ContributingInstitution: false
+        CurrentRoundWithoutVotes: false
         DateCreated: 2026-03-13T11:55:00.0000000+00:00
         DateInCommittee: null
         Description: "Description_12"
@@ -642,6 +656,7 @@ ProjectTimelineViewModel {
         CommitteeApproved: true
         ConsentDetails: "ConsentDetails_21"
         ContributingInstitution: true
+        CurrentRoundWithoutVotes: false
         DateCreated: 2026-03-22T11:55:00.0000000+00:00
         DateInCommittee: null
         Description: "Description_21"
@@ -676,6 +691,7 @@ ProjectTimelineViewModel {
         CommitteeApproved: true
         ConsentDetails: "ConsentDetails_22"
         ContributingInstitution: false
+        CurrentRoundWithoutVotes: false
         DateCreated: 2026-03-23T11:55:00.0000000+00:00
         DateInCommittee: null
         Description: "Description_22"
@@ -712,6 +728,7 @@ ProjectTimelineViewModel {
         CommitteeApproved: true
         ConsentDetails: "ConsentDetails_21"
         ContributingInstitution: true
+        CurrentRoundWithoutVotes: false
         DateCreated: 2026-03-22T11:55:00.0000000+00:00
         DateInCommittee: null
         Description: "Description_21"
@@ -746,6 +763,7 @@ ProjectTimelineViewModel {
         CommitteeApproved: true
         ConsentDetails: "ConsentDetails_22"
         ContributingInstitution: false
+        CurrentRoundWithoutVotes: false
         DateCreated: 2026-03-23T11:55:00.0000000+00:00
         DateInCommittee: null
         Description: "Description_22"
@@ -780,6 +798,7 @@ ProjectTimelineViewModel {
         CommitteeApproved: true
         ConsentDetails: "ConsentDetails_21"
         ContributingInstitution: true
+        CurrentRoundWithoutVotes: false
         DateCreated: 2026-03-22T11:55:00.0000000+00:00
         DateInCommittee: null
         Description: "Description_21"
@@ -814,6 +833,7 @@ ProjectTimelineViewModel {
         CommitteeApproved: true
         ConsentDetails: "ConsentDetails_22"
         ContributingInstitution: false
+        CurrentRoundWithoutVotes: false
         DateCreated: 2026-03-23T11:55:00.0000000+00:00
         DateInCommittee: null
         Description: "Description_22"
@@ -871,6 +891,7 @@ ProjectTimelineViewModel {
         CommitteeApproved: true
         ConsentDetails: "ConsentDetails_21"
         ContributingInstitution: true
+        CurrentRoundWithoutVotes: false
         DateCreated: 2026-03-22T11:55:00.0000000+00:00
         DateInCommittee: null
         Description: "Description_21"
@@ -935,6 +956,7 @@ ProjectTimelineViewModel {
         CommitteeApproved: true
         ConsentDetails: "ConsentDetails_21"
         ContributingInstitution: true
+        CurrentRoundWithoutVotes: false
         DateCreated: 2026-03-22T11:55:00.0000000+00:00
         DateInCommittee: null
         Description: "Description_21"
@@ -969,6 +991,7 @@ ProjectTimelineViewModel {
         CommitteeApproved: true
         ConsentDetails: "ConsentDetails_22"
         ContributingInstitution: false
+        CurrentRoundWithoutVotes: false
         DateCreated: 2026-03-23T11:55:00.0000000+00:00
         DateInCommittee: null
         Description: "Description_22"
@@ -1021,6 +1044,7 @@ ProjectTimelineViewModel {
         CommitteeApproved: true
         ConsentDetails: "ConsentDetails_21"
         ContributingInstitution: true
+        CurrentRoundWithoutVotes: false
         DateCreated: 2026-03-22T11:55:00.0000000+00:00
         DateInCommittee: null
         Description: "Description_21"
@@ -1055,6 +1079,7 @@ ProjectTimelineViewModel {
         CommitteeApproved: true
         ConsentDetails: "ConsentDetails_22"
         ContributingInstitution: false
+        CurrentRoundWithoutVotes: false
         DateCreated: 2026-03-23T11:55:00.0000000+00:00
         DateInCommittee: null
         Description: "Description_22"
@@ -1091,6 +1116,7 @@ ProjectTimelineViewModel {
         CommitteeApproved: true
         ConsentDetails: "ConsentDetails_21"
         ContributingInstitution: true
+        CurrentRoundWithoutVotes: false
         DateCreated: 2026-03-22T11:55:00.0000000+00:00
         DateInCommittee: null
         Description: "Description_21"
@@ -1125,6 +1151,7 @@ ProjectTimelineViewModel {
         CommitteeApproved: true
         ConsentDetails: "ConsentDetails_22"
         ContributingInstitution: false
+        CurrentRoundWithoutVotes: false
         DateCreated: 2026-03-23T11:55:00.0000000+00:00
         DateInCommittee: null
         Description: "Description_22"
@@ -1161,6 +1188,7 @@ ProjectTimelineViewModel {
         CommitteeApproved: true
         ConsentDetails: "ConsentDetails_21"
         ContributingInstitution: true
+        CurrentRoundWithoutVotes: false
         DateCreated: 2026-03-22T11:55:00.0000000+00:00
         DateInCommittee: null
         Description: "Description_21"
@@ -1195,6 +1223,7 @@ ProjectTimelineViewModel {
         CommitteeApproved: true
         ConsentDetails: "ConsentDetails_22"
         ContributingInstitution: false
+        CurrentRoundWithoutVotes: false
         DateCreated: 2026-03-23T11:55:00.0000000+00:00
         DateInCommittee: null
         Description: "Description_22"
@@ -1292,6 +1321,7 @@ ProjectTimelineViewModel {
         CommitteeApproved: true
         ConsentDetails: "ConsentDetails_31"
         ContributingInstitution: true
+        CurrentRoundWithoutVotes: false
         DateCreated: 2026-04-01T11:55:00.0000000+00:00
         DateInCommittee: null
         Description: "Description_31"
@@ -1326,6 +1356,7 @@ ProjectTimelineViewModel {
         CommitteeApproved: true
         ConsentDetails: "ConsentDetails_32"
         ContributingInstitution: false
+        CurrentRoundWithoutVotes: false
         DateCreated: 2026-04-02T11:55:00.0000000+00:00
         DateInCommittee: null
         Description: "Description_32"
@@ -1362,6 +1393,7 @@ ProjectTimelineViewModel {
         CommitteeApproved: true
         ConsentDetails: "ConsentDetails_31"
         ContributingInstitution: true
+        CurrentRoundWithoutVotes: false
         DateCreated: 2026-04-01T11:55:00.0000000+00:00
         DateInCommittee: null
         Description: "Description_31"
@@ -1396,6 +1428,7 @@ ProjectTimelineViewModel {
         CommitteeApproved: true
         ConsentDetails: "ConsentDetails_32"
         ContributingInstitution: false
+        CurrentRoundWithoutVotes: false
         DateCreated: 2026-04-02T11:55:00.0000000+00:00
         DateInCommittee: null
         Description: "Description_32"
@@ -1430,6 +1463,7 @@ ProjectTimelineViewModel {
         CommitteeApproved: true
         ConsentDetails: "ConsentDetails_31"
         ContributingInstitution: true
+        CurrentRoundWithoutVotes: false
         DateCreated: 2026-04-01T11:55:00.0000000+00:00
         DateInCommittee: null
         Description: "Description_31"
@@ -1464,6 +1498,7 @@ ProjectTimelineViewModel {
         CommitteeApproved: true
         ConsentDetails: "ConsentDetails_32"
         ContributingInstitution: false
+        CurrentRoundWithoutVotes: false
         DateCreated: 2026-04-02T11:55:00.0000000+00:00
         DateInCommittee: null
         Description: "Description_32"
@@ -1551,6 +1586,7 @@ ProjectTimelineViewModel {
         CommitteeApproved: true
         ConsentDetails: "ConsentDetails_31"
         ContributingInstitution: true
+        CurrentRoundWithoutVotes: false
         DateCreated: 2026-04-01T11:55:00.0000000+00:00
         DateInCommittee: null
         Description: "Description_31"
@@ -1585,6 +1621,7 @@ ProjectTimelineViewModel {
         CommitteeApproved: true
         ConsentDetails: "ConsentDetails_32"
         ContributingInstitution: false
+        CurrentRoundWithoutVotes: false
         DateCreated: 2026-04-02T11:55:00.0000000+00:00
         DateInCommittee: null
         Description: "Description_32"
@@ -1637,6 +1674,7 @@ ProjectTimelineViewModel {
         CommitteeApproved: true
         ConsentDetails: "ConsentDetails_31"
         ContributingInstitution: true
+        CurrentRoundWithoutVotes: false
         DateCreated: 2026-04-01T11:55:00.0000000+00:00
         DateInCommittee: null
         Description: "Description_31"
@@ -1671,6 +1709,7 @@ ProjectTimelineViewModel {
         CommitteeApproved: true
         ConsentDetails: "ConsentDetails_32"
         ContributingInstitution: false
+        CurrentRoundWithoutVotes: false
         DateCreated: 2026-04-02T11:55:00.0000000+00:00
         DateInCommittee: null
         Description: "Description_32"
@@ -1707,6 +1746,7 @@ ProjectTimelineViewModel {
         CommitteeApproved: true
         ConsentDetails: "ConsentDetails_31"
         ContributingInstitution: true
+        CurrentRoundWithoutVotes: false
         DateCreated: 2026-04-01T11:55:00.0000000+00:00
         DateInCommittee: null
         Description: "Description_31"
@@ -1741,6 +1781,7 @@ ProjectTimelineViewModel {
         CommitteeApproved: true
         ConsentDetails: "ConsentDetails_32"
         ContributingInstitution: false
+        CurrentRoundWithoutVotes: false
         DateCreated: 2026-04-02T11:55:00.0000000+00:00
         DateInCommittee: null
         Description: "Description_32"
@@ -1777,6 +1818,7 @@ ProjectTimelineViewModel {
         CommitteeApproved: true
         ConsentDetails: "ConsentDetails_31"
         ContributingInstitution: true
+        CurrentRoundWithoutVotes: false
         DateCreated: 2026-04-01T11:55:00.0000000+00:00
         DateInCommittee: null
         Description: "Description_31"
@@ -1811,6 +1853,7 @@ ProjectTimelineViewModel {
         CommitteeApproved: true
         ConsentDetails: "ConsentDetails_32"
         ContributingInstitution: false
+        CurrentRoundWithoutVotes: false
         DateCreated: 2026-04-02T11:55:00.0000000+00:00
         DateInCommittee: null
         Description: "Description_32"

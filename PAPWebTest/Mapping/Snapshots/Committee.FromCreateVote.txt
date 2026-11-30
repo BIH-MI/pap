@@ -63,6 +63,7 @@ Vote {
     ContributingInstitution: false
     Coordinators: [
     ]
+    CurrentRoundWithoutVotes: false
     DataRequestDescriptionFile: null
     DataRequests: [
     ]
@@ -205,6 +206,7 @@ Vote {
     ContributingInstitution: false
     Coordinators: [
     ]
+    CurrentRoundWithoutVotes: false
     DataRequestDescriptionFile: null
     DataRequests: [
     ]
@@ -347,6 +349,7 @@ Vote {
     ContributingInstitution: false
     Coordinators: [
     ]
+    CurrentRoundWithoutVotes: false
     DataRequestDescriptionFile: null
     DataRequests: [
     ]
@@ -489,6 +492,7 @@ Vote {
     ContributingInstitution: false
     Coordinators: [
     ]
+    CurrentRoundWithoutVotes: false
     DataRequestDescriptionFile: null
     DataRequests: [
     ]

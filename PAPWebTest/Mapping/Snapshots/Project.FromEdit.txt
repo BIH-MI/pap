@@ -14,6 +14,7 @@ Project {
   ContributingInstitution: true
   Coordinators: [
   ]
+  CurrentRoundWithoutVotes: false
   DataRequestDescriptionFile: null
   DataRequests: [
   ]
@@ -136,6 +137,7 @@ Project {
   ContributingInstitution: false
   Coordinators: [
   ]
+  CurrentRoundWithoutVotes: false
   DataRequestDescriptionFile: null
   DataRequests: [
   ]
@@ -258,6 +260,7 @@ Project {
   ContributingInstitution: true
   Coordinators: [
   ]
+  CurrentRoundWithoutVotes: false
   DataRequestDescriptionFile: null
   DataRequests: [
   ]
@@ -380,6 +383,7 @@ Project {
   ContributingInstitution: true
   Coordinators: [
   ]
+  CurrentRoundWithoutVotes: false
   DataRequestDescriptionFile: null
   DataRequests: [
   ]
@@ -470,6 +474,7 @@ Project {
   ContributingInstitution: true
   Coordinators: [
   ]
+  CurrentRoundWithoutVotes: false
   DataRequestDescriptionFile: null
   DataRequests: [
   ]
@@ -592,6 +597,7 @@ Project {
   ContributingInstitution: false
   Coordinators: [
   ]
+  CurrentRoundWithoutVotes: false
   DataRequestDescriptionFile: null
   DataRequests: [
   ]
