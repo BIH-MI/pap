@@ -62,8 +62,6 @@ Vote {
     ConsentDetails: null
     ContributingInstitution: false
     Coordinators: [
-      null
-      null
     ]
     DataRequestDescriptionFile: null
     DataRequests: [
@@ -82,6 +80,7 @@ Vote {
     Financiation: [
     ]
     FinanciationOther: null
+    HasCoordinator: false
     ID: 40
     ImportedFiles: [
     ]
@@ -205,8 +204,6 @@ Vote {
     ConsentDetails: null
     ContributingInstitution: false
     Coordinators: [
-      null
-      null
     ]
     DataRequestDescriptionFile: null
     DataRequests: [
@@ -225,6 +222,7 @@ Vote {
     Financiation: [
     ]
     FinanciationOther: null
+    HasCoordinator: false
     ID: 41
     ImportedFiles: [
     ]
@@ -348,8 +346,6 @@ Vote {
     ConsentDetails: null
     ContributingInstitution: false
     Coordinators: [
-      null
-      null
     ]
     DataRequestDescriptionFile: null
     DataRequests: [
@@ -368,6 +364,7 @@ Vote {
     Financiation: [
     ]
     FinanciationOther: null
+    HasCoordinator: false
     ID: 42
     ImportedFiles: [
     ]
@@ -491,8 +488,6 @@ Vote {
     ConsentDetails: null
     ContributingInstitution: false
     Coordinators: [
-      null
-      null
     ]
     DataRequestDescriptionFile: null
     DataRequests: [
@@ -511,6 +506,7 @@ Vote {
     Financiation: [
     ]
     FinanciationOther: null
+    HasCoordinator: false
     ID: 40
     ImportedFiles: [
     ]

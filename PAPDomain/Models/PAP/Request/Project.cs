@@ -81,8 +81,12 @@ namespace PAP.Domain.Models.PAP.Request
         [NotMapped]
         public bool WasSubmitted => Status != ProjectStatus.Draft || Timeline.Any(t => t.Status == ProjectStatus.Review);
 
+        /// <summary>The assigned coordinators; empty while none is assigned.</summary>
         [NotMapped]
-        public IEnumerable<Person> Coordinators => [PrimaryCoordinator!, SecondaryCoordinator!];
+        public IEnumerable<Person> Coordinators => new[] { PrimaryCoordinator, SecondaryCoordinator }.OfType<Person>();
+
+        [NotMapped]
+        public bool HasCoordinator => PrimaryCoordinator is not null || SecondaryCoordinator is not null;
 
         [NotMapped]
         public IEnumerable<MaterialRequest> OpenMaterialRequests => MaterialRequests.Where(x => x.Status == RequestStatus.Requested);

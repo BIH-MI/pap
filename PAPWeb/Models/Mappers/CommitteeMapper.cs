@@ -48,7 +48,8 @@ namespace PAP.Web.Models.Mappers
             model.CurrentUserComittee = project.CommitteeMembers.Any(m => m.Email.Equals(currentUserEmail));
             model.CurrentUserVoted = project.CommitteeMembers.Any(m => m.Email.Equals(currentUserEmail))
                 && !project.OpenVotes.Any(v => v.Person.Email.Equals(currentUserEmail));
-            model.IsAccessable = project.Status == ProjectStatus.InCommittee
+            // the committee of a project without coordination cannot be opened
+            model.IsAccessable = project.Status == ProjectStatus.InCommittee && project.HasCoordinator
                 && project.CommitteeMembers.Union(project.Coordinators).Any(m => m.Email.Equals(currentUserEmail));
             return model;
         }

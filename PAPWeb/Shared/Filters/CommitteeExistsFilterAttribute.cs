@@ -43,6 +43,18 @@ namespace PAP.Web.Shared.Filters
                     return; // interrupt pipeline if projet wasn't found
                 }
 
+                // the committee of a project without coordination is not available
+                if (!project.HasCoordinator)
+                {
+                    controller.AddNotification(Resource.MessageNoCoordinatorAssigned, NotificationType.Warning);
+
+                    context.Result = new RedirectToRouteResult(
+                        new RouteValueDictionary(new { controller = "Committee", action = "Index" })
+                    );
+
+                    return;
+                }
+
                 // members of an active committee round
                 var members = await GetCommitteeMembers(project);
 

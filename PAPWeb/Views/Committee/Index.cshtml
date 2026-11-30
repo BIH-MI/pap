@@ -43,14 +43,16 @@
         <tr class="@(item.IsAccessable ? "clickable-row" : "clickable-row pale")" data-href="@Url.Action("Details", new { id = item.ID })">
         
             <td>
-                @if (item.CurrentUserVoted)
-                {
-                    @Localizer["Yes"]
-                } 
-                else if (item.CurrentUserCoordinator && !item.CurrentUserComittee)
+                @* only members of the committee vote; for everybody else the column does not apply *@
+                @if (!item.CurrentUserComittee)
                 {
                     @Localizer["NotApplicable"]
-                } else
+                }
+                else if (item.CurrentUserVoted)
+                {
+                    @Localizer["Yes"]
+                }
+                else
                 {
                     @Localizer["No"]
                 }

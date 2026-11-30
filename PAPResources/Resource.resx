@@ -1209,6 +1209,9 @@
   <data name="MessageNoVoteExists" xml:space="preserve">
     <value>Es existiert keine Abstimmung zu diesem Projekt.</value>
   </data>
+  <data name="MessageNoCoordinatorAssigned" xml:space="preserve">
+    <value>Diesem Projekt ist noch keine Koordination zugewiesen.</value>
+  </data>
   <data name="MessageEqualUsersChoosen" xml:space="preserve">
     <value>Sie haben für beide Auswahlen denselben Benutzer gewählt. Sollten Sie dies nicht beabsichtigt haben, korrigieren Sie bitte Ihre Auswahl.</value>
   </data>

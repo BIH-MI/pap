@@ -31,6 +31,7 @@ ProjectTimelineViewModel {
         Description: "Description_11"
         EthicsCommitteeLater: false
         FinanciationOther: "FinanciationOther_11"
+        HasCoordinator: false
         ID: 50
         InternalComment: "InternalComment_11"
         LegalBasisOther: "LegalBasisOther_11"
@@ -64,6 +65,7 @@ ProjectTimelineViewModel {
         Description: "Description_12"
         EthicsCommitteeLater: true
         FinanciationOther: "FinanciationOther_12"
+        HasCoordinator: false
         ID: 51
         InternalComment: "InternalComment_12"
         LegalBasisOther: "LegalBasisOther_12"
@@ -99,6 +101,7 @@ ProjectTimelineViewModel {
         Description: "Description_11"
         EthicsCommitteeLater: false
         FinanciationOther: "FinanciationOther_11"
+        HasCoordinator: true
         ID: 50
         InternalComment: "InternalComment_11"
         LegalBasisOther: "LegalBasisOther_11"
@@ -132,6 +135,7 @@ ProjectTimelineViewModel {
         Description: "Description_12"
         EthicsCommitteeLater: true
         FinanciationOther: "FinanciationOther_12"
+        HasCoordinator: true
         ID: 51
         InternalComment: "InternalComment_12"
         LegalBasisOther: "LegalBasisOther_12"
@@ -165,6 +169,7 @@ ProjectTimelineViewModel {
         Description: "Description_11"
         EthicsCommitteeLater: false
         FinanciationOther: "FinanciationOther_11"
+        HasCoordinator: true
         ID: 50
         InternalComment: "InternalComment_11"
         LegalBasisOther: "LegalBasisOther_11"
@@ -198,6 +203,7 @@ ProjectTimelineViewModel {
         Description: "Description_12"
         EthicsCommitteeLater: true
         FinanciationOther: "FinanciationOther_12"
+        HasCoordinator: true
         ID: 51
         InternalComment: "InternalComment_12"
         LegalBasisOther: "LegalBasisOther_12"
@@ -284,6 +290,7 @@ ProjectTimelineViewModel {
         Description: "Description_11"
         EthicsCommitteeLater: false
         FinanciationOther: "FinanciationOther_11"
+        HasCoordinator: true
         ID: 50
         InternalComment: "InternalComment_11"
         LegalBasisOther: "LegalBasisOther_11"
@@ -317,6 +324,7 @@ ProjectTimelineViewModel {
         Description: "Description_12"
         EthicsCommitteeLater: true
         FinanciationOther: "FinanciationOther_12"
+        HasCoordinator: true
         ID: 51
         InternalComment: "InternalComment_12"
         LegalBasisOther: "LegalBasisOther_12"
@@ -368,6 +376,7 @@ ProjectTimelineViewModel {
         Description: "Description_11"
         EthicsCommitteeLater: false
         FinanciationOther: "FinanciationOther_11"
+        HasCoordinator: true
         ID: 50
         InternalComment: "InternalComment_11"
         LegalBasisOther: "LegalBasisOther_11"
@@ -401,6 +410,7 @@ ProjectTimelineViewModel {
         Description: "Description_12"
         EthicsCommitteeLater: true
         FinanciationOther: "FinanciationOther_12"
+        HasCoordinator: true
         ID: 51
         InternalComment: "InternalComment_12"
         LegalBasisOther: "LegalBasisOther_12"
@@ -436,6 +446,7 @@ ProjectTimelineViewModel {
         Description: "Description_11"
         EthicsCommitteeLater: false
         FinanciationOther: "FinanciationOther_11"
+        HasCoordinator: true
         ID: 50
         InternalComment: "InternalComment_11"
         LegalBasisOther: "LegalBasisOther_11"
@@ -469,6 +480,7 @@ ProjectTimelineViewModel {
         Description: "Description_12"
         EthicsCommitteeLater: true
         FinanciationOther: "FinanciationOther_12"
+        HasCoordinator: true
         ID: 51
         InternalComment: "InternalComment_12"
         LegalBasisOther: "LegalBasisOther_12"
@@ -504,6 +516,7 @@ ProjectTimelineViewModel {
         Description: "Description_11"
         EthicsCommitteeLater: false
         FinanciationOther: "FinanciationOther_11"
+        HasCoordinator: true
         ID: 50
         InternalComment: "InternalComment_11"
         LegalBasisOther: "LegalBasisOther_11"
@@ -537,6 +550,7 @@ ProjectTimelineViewModel {
         Description: "Description_12"
         EthicsCommitteeLater: true
         FinanciationOther: "FinanciationOther_12"
+        HasCoordinator: true
         ID: 51
         InternalComment: "InternalComment_12"
         LegalBasisOther: "LegalBasisOther_12"
@@ -633,6 +647,7 @@ ProjectTimelineViewModel {
         Description: "Description_21"
         EthicsCommitteeLater: false
         FinanciationOther: "FinanciationOther_21"
+        HasCoordinator: false
         ID: 60
         InternalComment: "InternalComment_21"
         LegalBasisOther: "LegalBasisOther_21"
@@ -666,6 +681,7 @@ ProjectTimelineViewModel {
         Description: "Description_22"
         EthicsCommitteeLater: true
         FinanciationOther: "FinanciationOther_22"
+        HasCoordinator: false
         ID: 61
         InternalComment: "InternalComment_22"
         LegalBasisOther: "LegalBasisOther_22"
@@ -701,6 +717,7 @@ ProjectTimelineViewModel {
         Description: "Description_21"
         EthicsCommitteeLater: false
         FinanciationOther: "FinanciationOther_21"
+        HasCoordinator: true
         ID: 60
         InternalComment: "InternalComment_21"
         LegalBasisOther: "LegalBasisOther_21"
@@ -734,6 +751,7 @@ ProjectTimelineViewModel {
         Description: "Description_22"
         EthicsCommitteeLater: true
         FinanciationOther: "FinanciationOther_22"
+        HasCoordinator: true
         ID: 61
         InternalComment: "InternalComment_22"
         LegalBasisOther: "LegalBasisOther_22"
@@ -767,6 +785,7 @@ ProjectTimelineViewModel {
         Description: "Description_21"
         EthicsCommitteeLater: false
         FinanciationOther: "FinanciationOther_21"
+        HasCoordinator: true
         ID: 60
         InternalComment: "InternalComment_21"
         LegalBasisOther: "LegalBasisOther_21"
@@ -800,6 +819,7 @@ ProjectTimelineViewModel {
         Description: "Description_22"
         EthicsCommitteeLater: true
         FinanciationOther: "FinanciationOther_22"
+        HasCoordinator: true
         ID: 61
         InternalComment: "InternalComment_22"
         LegalBasisOther: "LegalBasisOther_22"
@@ -856,6 +876,7 @@ ProjectTimelineViewModel {
         Description: "Description_21"
         EthicsCommitteeLater: false
         FinanciationOther: "FinanciationOther_21"
+        HasCoordinator: false
         ID: 60
         InternalComment: "InternalComment_21"
         LegalBasisOther: "LegalBasisOther_21"
@@ -919,6 +940,7 @@ ProjectTimelineViewModel {
         Description: "Description_21"
         EthicsCommitteeLater: false
         FinanciationOther: "FinanciationOther_21"
+        HasCoordinator: true
         ID: 60
         InternalComment: "InternalComment_21"
         LegalBasisOther: "LegalBasisOther_21"
@@ -952,6 +974,7 @@ ProjectTimelineViewModel {
         Description: "Description_22"
         EthicsCommitteeLater: true
         FinanciationOther: "FinanciationOther_22"
+        HasCoordinator: true
         ID: 61
         InternalComment: "InternalComment_22"
         LegalBasisOther: "LegalBasisOther_22"
@@ -1003,6 +1026,7 @@ ProjectTimelineViewModel {
         Description: "Description_21"
         EthicsCommitteeLater: false
         FinanciationOther: "FinanciationOther_21"
+        HasCoordinator: true
         ID: 60
         InternalComment: "InternalComment_21"
         LegalBasisOther: "LegalBasisOther_21"
@@ -1036,6 +1060,7 @@ ProjectTimelineViewModel {
         Description: "Description_22"
         EthicsCommitteeLater: true
         FinanciationOther: "FinanciationOther_22"
+        HasCoordinator: true
         ID: 61
         InternalComment: "InternalComment_22"
         LegalBasisOther: "LegalBasisOther_22"
@@ -1071,6 +1096,7 @@ ProjectTimelineViewModel {
         Description: "Description_21"
         EthicsCommitteeLater: false
         FinanciationOther: "FinanciationOther_21"
+        HasCoordinator: true
         ID: 60
         InternalComment: "InternalComment_21"
         LegalBasisOther: "LegalBasisOther_21"
@@ -1104,6 +1130,7 @@ ProjectTimelineViewModel {
         Description: "Description_22"
         EthicsCommitteeLater: true
         FinanciationOther: "FinanciationOther_22"
+        HasCoordinator: true
         ID: 61
         InternalComment: "InternalComment_22"
         LegalBasisOther: "LegalBasisOther_22"
@@ -1139,6 +1166,7 @@ ProjectTimelineViewModel {
         Description: "Description_21"
         EthicsCommitteeLater: false
         FinanciationOther: "FinanciationOther_21"
+        HasCoordinator: true
         ID: 60
         InternalComment: "InternalComment_21"
         LegalBasisOther: "LegalBasisOther_21"
@@ -1172,6 +1200,7 @@ ProjectTimelineViewModel {
         Description: "Description_22"
         EthicsCommitteeLater: true
         FinanciationOther: "FinanciationOther_22"
+        HasCoordinator: true
         ID: 61
         InternalComment: "InternalComment_22"
         LegalBasisOther: "LegalBasisOther_22"
@@ -1268,6 +1297,7 @@ ProjectTimelineViewModel {
         Description: "Description_31"
         EthicsCommitteeLater: false
         FinanciationOther: "FinanciationOther_31"
+        HasCoordinator: false
         ID: 70
         InternalComment: "InternalComment_31"
         LegalBasisOther: "LegalBasisOther_31"
@@ -1301,6 +1331,7 @@ ProjectTimelineViewModel {
         Description: "Description_32"
         EthicsCommitteeLater: true
         FinanciationOther: "FinanciationOther_32"
+        HasCoordinator: false
         ID: 71
         InternalComment: "InternalComment_32"
         LegalBasisOther: "LegalBasisOther_32"
@@ -1336,6 +1367,7 @@ ProjectTimelineViewModel {
         Description: "Description_31"
         EthicsCommitteeLater: false
         FinanciationOther: "FinanciationOther_31"
+        HasCoordinator: true
         ID: 70
         InternalComment: "InternalComment_31"
         LegalBasisOther: "LegalBasisOther_31"
@@ -1369,6 +1401,7 @@ ProjectTimelineViewModel {
         Description: "Description_32"
         EthicsCommitteeLater: true
         FinanciationOther: "FinanciationOther_32"
+        HasCoordinator: true
         ID: 71
         InternalComment: "InternalComment_32"
         LegalBasisOther: "LegalBasisOther_32"
@@ -1402,6 +1435,7 @@ ProjectTimelineViewModel {
         Description: "Description_31"
         EthicsCommitteeLater: false
         FinanciationOther: "FinanciationOther_31"
+        HasCoordinator: true
         ID: 70
         InternalComment: "InternalComment_31"
         LegalBasisOther: "LegalBasisOther_31"
@@ -1435,6 +1469,7 @@ ProjectTimelineViewModel {
         Description: "Description_32"
         EthicsCommitteeLater: true
         FinanciationOther: "FinanciationOther_32"
+        HasCoordinator: true
         ID: 71
         InternalComment: "InternalComment_32"
         LegalBasisOther: "LegalBasisOther_32"
@@ -1521,6 +1556,7 @@ ProjectTimelineViewModel {
         Description: "Description_31"
         EthicsCommitteeLater: false
         FinanciationOther: "FinanciationOther_31"
+        HasCoordinator: true
         ID: 70
         InternalComment: "InternalComment_31"
         LegalBasisOther: "LegalBasisOther_31"
@@ -1554,6 +1590,7 @@ ProjectTimelineViewModel {
         Description: "Description_32"
         EthicsCommitteeLater: true
         FinanciationOther: "FinanciationOther_32"
+        HasCoordinator: true
         ID: 71
         InternalComment: "InternalComment_32"
         LegalBasisOther: "LegalBasisOther_32"
@@ -1605,6 +1642,7 @@ ProjectTimelineViewModel {
         Description: "Description_31"
         EthicsCommitteeLater: false
         FinanciationOther: "FinanciationOther_31"
+        HasCoordinator: true
         ID: 70
         InternalComment: "InternalComment_31"
         LegalBasisOther: "LegalBasisOther_31"
@@ -1638,6 +1676,7 @@ ProjectTimelineViewModel {
         Description: "Description_32"
         EthicsCommitteeLater: true
         FinanciationOther: "FinanciationOther_32"
+        HasCoordinator: true
         ID: 71
         InternalComment: "InternalComment_32"
         LegalBasisOther: "LegalBasisOther_32"
@@ -1673,6 +1712,7 @@ ProjectTimelineViewModel {
         Description: "Description_31"
         EthicsCommitteeLater: false
         FinanciationOther: "FinanciationOther_31"
+        HasCoordinator: true
         ID: 70
         InternalComment: "InternalComment_31"
         LegalBasisOther: "LegalBasisOther_31"
@@ -1706,6 +1746,7 @@ ProjectTimelineViewModel {
         Description: "Description_32"
         EthicsCommitteeLater: true
         FinanciationOther: "FinanciationOther_32"
+        HasCoordinator: true
         ID: 71
         InternalComment: "InternalComment_32"
         LegalBasisOther: "LegalBasisOther_32"
@@ -1741,6 +1782,7 @@ ProjectTimelineViewModel {
         Description: "Description_31"
         EthicsCommitteeLater: false
         FinanciationOther: "FinanciationOther_31"
+        HasCoordinator: true
         ID: 70
         InternalComment: "InternalComment_31"
         LegalBasisOther: "LegalBasisOther_31"
@@ -1774,6 +1816,7 @@ ProjectTimelineViewModel {
         Description: "Description_32"
         EthicsCommitteeLater: true
         FinanciationOther: "FinanciationOther_32"
+        HasCoordinator: true
         ID: 71
         InternalComment: "InternalComment_32"
         LegalBasisOther: "LegalBasisOther_32"
