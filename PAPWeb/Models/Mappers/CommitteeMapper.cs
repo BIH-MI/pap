@@ -199,7 +199,8 @@ namespace PAP.Web.Models.Mappers
         {
             PersonID = model.MemberPersonId,
             DateCreated = model.DateCreated ?? default,
-            Status = Enum.Parse<VoteStatus>(model.Status),
+            // nothing selected: the default value (Open), as AutoMapper did; the controller reports it
+            Status = string.IsNullOrEmpty(model.Status) ? default : Enum.Parse<VoteStatus>(model.Status),
             Comment = model.Comment,
             Project = new Project { ID = model.ID, PublicID = model.PublicID, Name = model.Name, Tenant = model.Tenant },
             Person = new Person(),
