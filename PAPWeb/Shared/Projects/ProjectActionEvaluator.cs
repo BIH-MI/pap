@@ -75,6 +75,22 @@ namespace PAP.Web.Shared.Projects
                 }
             }
 
+            // a draft without the required requests can not be submitted yet; the action is still offered, and
+            // submitting names the missing requests (ProjectController.SetStatus) instead of a permanent hint
+            if (project.Status == ProjectStatus.Draft
+                && !actions.Any(a => a.Trigger == ProjectMachine.ProjectTriggers.BeginReview)
+                && (isRequester || (isCoordinator && requesterIsServicePrincipal))
+                && projectMachine.MissingRequestsMessageKey() is not null
+                && await Can(TransitionPermission(ProjectMachine.ProjectTriggers.BeginReview)))
+            {
+                actions.Add(new ProjectActionViewModel
+                {
+                    ProjectId = projectId,
+                    Type = ProjectActionType.StatusTransition,
+                    Trigger = ProjectMachine.ProjectTriggers.BeginReview
+                });
+            }
+
             var canOpenCurrentVote = project.Status == ProjectStatus.InCommittee
                 && ((isCommitteeMember && await Can(PAPPermissions.Votes.CastOwn, PAPPermissions.Votes.ViewOwn))
                     || (isCoordinator && await Can(PAPPermissions.Votes.ViewResults)));
@@ -118,7 +134,9 @@ namespace PAP.Web.Shared.Projects
             CancellationToken cancellationToken = default)
         {
             var actions = await EvaluateAsync(projectId, user, cancellationToken);
-            return actions.Any(a => a.Type == ProjectActionType.StatusTransition && a.Trigger == trigger);
+            // a submission is offered without the required requests, but only executed with them
+            return actions.Any(a => a.Type == ProjectActionType.StatusTransition && a.Trigger == trigger)
+                && projectMachine.IstriggerAllowed(trigger);
         }
 
         public static string TransitionPermission(ProjectMachine.ProjectTriggers trigger) => trigger switch

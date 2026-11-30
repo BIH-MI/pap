@@ -292,22 +292,39 @@ namespace PAP.Web.Shared.Projects
         /// <summary>
         /// Requests needed for the submission: at least one request; a mixed request of a person (tenant BiobankDIZ)
         /// needs a data request and a material or material list request. Imports of service principals contain only
-        /// a data request. A follow-up request (reopened project) needs at least one new request: the requests of the
-        /// earlier rounds were completed and do not count.
+        /// a data request. A follow-up request (reopened project) needs new requests of the same kinds as the initial
+        /// request; the requests of the earlier rounds were completed and do not count.
         /// </summary>
-        public bool HasRequiredRequests()
+        public bool HasRequiredRequests() => MissingRequestsMessageKey() is null;
+
+        /// <summary>
+        /// The resource key of the message that names the missing requests, or null when the project can be submitted.
+        /// </summary>
+        public string? MissingRequestsMessageKey()
         {
             var project = projectManager.Get(_projectId)!;
             if (Reopened())
             {
-                return project.DataRequests.Any(r => IsOpen(r.Status))
-                    || project.MaterialRequests.Any(r => IsOpen(r.Status))
+                var neededData = project.DataRequests.Any(r => !IsOpen(r.Status));
+                var neededMaterial = project.MaterialRequests.Any(r => !IsOpen(r.Status))
+                    || project.MaterialListRequests.Any(r => !IsOpen(r.Status));
+                var newData = project.DataRequests.Any(r => IsOpen(r.Status));
+                var newMaterial = project.MaterialRequests.Any(r => IsOpen(r.Status))
                     || project.MaterialListRequests.Any(r => IsOpen(r.Status));
+
+                var missingData = neededData && !newData;
+                var missingMaterial = neededMaterial && !newMaterial;
+                if (missingData && missingMaterial) return "SubmitFollowUpRequiresDataAndMaterialRequest";
+                if (missingData) return "SubmitFollowUpRequiresDataRequest";
+                if (missingMaterial) return "SubmitFollowUpRequiresMaterialRequest";
+                return newData || newMaterial ? null : "SubmitRequiresRequest";
             }
 
             var hasData = project.DataRequests.Any();
             var hasMaterial = project.MaterialRequests.Any() || project.MaterialListRequests.Any();
-            return IsMixedRequest() ? hasData && hasMaterial : hasData || hasMaterial;
+            if (IsMixedRequest())
+                return hasData && hasMaterial ? null : "SubmitRequiresDataAndMaterialRequest";
+            return hasData || hasMaterial ? null : "SubmitRequiresRequest";
         }
 
         private static bool IsOpen(RequestStatus status) => status is RequestStatus.Created or RequestStatus.Requested;

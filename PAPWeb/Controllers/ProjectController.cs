@@ -413,6 +413,14 @@ namespace PAP.Web.Controllers
             if (model.ExpectedStatus is null || model.ExpectedTimelineId is null)
                 return BadRequest();
 
+            // submitting without the required requests: name what is missing (the action is offered nevertheless)
+            if (model.Trigger == ProjectMachine.ProjectTriggers.BeginReview
+                && projectMachine.InitializeMachine(id) && projectMachine.InDraft()
+                && projectMachine.MissingRequestsMessageKey() is { } missing
+                && (await projectActionEvaluator.EvaluateAsync(id, User, HttpContext.RequestAborted))
+                    .Any(a => a.Trigger == ProjectMachine.ProjectTriggers.BeginReview))
+                return StatusChangeResponse(false, localizer[missing], id);
+
             var result = await projectManager.TryChangeStatusAsync(id, model, User,
                 projectMachine, projectActionEvaluator, HttpContext.RequestAborted);
             return result.Outcome switch

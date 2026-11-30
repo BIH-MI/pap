@@ -108,13 +108,7 @@
 
                     <partial name="Shared/_projectActions" model="Model.Actions" view-data="ViewData"></partial>
 
-                    @if (projectmachine.InDraft() && !projectmachine.HasRequiredRequests()
-                        && canEditProject && (isRequester || Model.Requester.IsServicePrincipal))
-                    {
-                        <div class="bd-callout bd-callout-warning mt-3 mb-3">
-                            @(projectmachine.IsMixedRequest() ? Localizer["SubmitRequiresDataAndMaterialRequest"] : Localizer["SubmitRequiresRequest"])
-                        </div>
-                    }
+                    @* missing requests are named when "submit" is pressed (ProjectController.SetStatus) *@
 
                     @if (projectmachine.InReview())
                     {

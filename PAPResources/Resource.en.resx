@@ -528,6 +528,15 @@
   <data name="SubmitRequiresDataAndMaterialRequest" xml:space="preserve">
     <value>To submit a mixed request, add at least one data request and at least one material or material list request.</value>
   </data>
+  <data name="SubmitFollowUpRequiresDataRequest" xml:space="preserve">
+    <value>To submit the follow-up request, add a new data request.</value>
+  </data>
+  <data name="SubmitFollowUpRequiresMaterialRequest" xml:space="preserve">
+    <value>To submit the follow-up request, add a new material or material list request.</value>
+  </data>
+  <data name="SubmitFollowUpRequiresDataAndMaterialRequest" xml:space="preserve">
+    <value>To submit the follow-up request, add a new data request and a new material or material list request.</value>
+  </data>
   <data name="ChangedNeeded" xml:space="preserve">
     <value>Request correction</value>
   </data>
