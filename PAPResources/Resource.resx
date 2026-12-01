@@ -540,6 +540,15 @@
   <data name="SubmitRequiresDataAndMaterialRequest" xml:space="preserve">
     <value>Zum Einreichen einer Mischanfrage müssen mindestens eine Datenanfrage und mindestens eine Material- oder Materiallistenanfrage angelegt sein.</value>
   </data>
+  <data name="SubmitFollowUpRequiresDataRequest" xml:space="preserve">
+    <value>Zum Einreichen der Nachforderung muss eine neue Datenanfrage angelegt sein.</value>
+  </data>
+  <data name="SubmitFollowUpRequiresMaterialRequest" xml:space="preserve">
+    <value>Zum Einreichen der Nachforderung muss eine neue Material- oder Materiallistenanfrage angelegt sein.</value>
+  </data>
+  <data name="SubmitFollowUpRequiresDataAndMaterialRequest" xml:space="preserve">
+    <value>Zum Einreichen der Nachforderung müssen eine neue Datenanfrage und eine neue Material- oder Materiallistenanfrage angelegt sein.</value>
+  </data>
   <data name="ChangedNeeded" xml:space="preserve">
     <value>Korrektur anfordern</value>
   </data>
@@ -1208,6 +1217,9 @@
   </data>
   <data name="MessageNoVoteExists" xml:space="preserve">
     <value>Es existiert keine Abstimmung zu diesem Projekt.</value>
+  </data>
+  <data name="MessageNoCoordinatorAssigned" xml:space="preserve">
+    <value>Diesem Projekt ist noch keine Koordination zugewiesen.</value>
   </data>
   <data name="MessageEqualUsersChoosen" xml:space="preserve">
     <value>Sie haben für beide Auswahlen denselben Benutzer gewählt. Sollten Sie dies nicht beabsichtigt haben, korrigieren Sie bitte Ihre Auswahl.</value>

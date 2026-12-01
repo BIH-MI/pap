@@ -13,9 +13,8 @@ Project {
   ConsentDetails: "ConsentDetails_1"
   ContributingInstitution: true
   Coordinators: [
-    null
-    null
   ]
+  CurrentRoundWithoutVotes: false
   DataRequestDescriptionFile: null
   DataRequests: [
   ]
@@ -41,6 +40,7 @@ Project {
     }
   ]
   FinanciationOther: "FinanciationOther_1"
+  HasCoordinator: false
   ID: 0
   ImportedFiles: [
   ]
@@ -136,9 +136,8 @@ Project {
   ConsentDetails: "ConsentDetails_2"
   ContributingInstitution: false
   Coordinators: [
-    null
-    null
   ]
+  CurrentRoundWithoutVotes: false
   DataRequestDescriptionFile: null
   DataRequests: [
   ]
@@ -164,6 +163,7 @@ Project {
     }
   ]
   FinanciationOther: "FinanciationOther_2"
+  HasCoordinator: false
   ID: 0
   ImportedFiles: [
   ]
@@ -259,9 +259,8 @@ Project {
   ConsentDetails: "ConsentDetails_3"
   ContributingInstitution: true
   Coordinators: [
-    null
-    null
   ]
+  CurrentRoundWithoutVotes: false
   DataRequestDescriptionFile: null
   DataRequests: [
   ]
@@ -287,6 +286,7 @@ Project {
     }
   ]
   FinanciationOther: "FinanciationOther_3"
+  HasCoordinator: false
   ID: 0
   ImportedFiles: [
   ]
@@ -382,9 +382,8 @@ Project {
   ConsentDetails: null
   ContributingInstitution: true
   Coordinators: [
-    null
-    null
   ]
+  CurrentRoundWithoutVotes: false
   DataRequestDescriptionFile: null
   DataRequests: [
   ]
@@ -402,6 +401,7 @@ Project {
   Financiation: [
   ]
   FinanciationOther: null
+  HasCoordinator: false
   ID: 0
   ImportedFiles: [
   ]
@@ -473,9 +473,8 @@ Project {
   ConsentDetails: "ConsentDetails_1"
   ContributingInstitution: true
   Coordinators: [
-    null
-    null
   ]
+  CurrentRoundWithoutVotes: false
   DataRequestDescriptionFile: null
   DataRequests: [
   ]
@@ -501,6 +500,7 @@ Project {
     }
   ]
   FinanciationOther: "FinanciationOther_1"
+  HasCoordinator: false
   ID: 0
   ImportedFiles: [
   ]
@@ -596,9 +596,8 @@ Project {
   ConsentDetails: "ConsentDetails_2"
   ContributingInstitution: false
   Coordinators: [
-    null
-    null
   ]
+  CurrentRoundWithoutVotes: false
   DataRequestDescriptionFile: null
   DataRequests: [
   ]
@@ -624,6 +623,7 @@ Project {
     }
   ]
   FinanciationOther: "FinanciationOther_2"
+  HasCoordinator: false
   ID: 0
   ImportedFiles: [
   ]

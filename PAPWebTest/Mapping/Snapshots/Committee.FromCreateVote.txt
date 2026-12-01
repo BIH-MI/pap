@@ -62,9 +62,8 @@ Vote {
     ConsentDetails: null
     ContributingInstitution: false
     Coordinators: [
-      null
-      null
     ]
+    CurrentRoundWithoutVotes: false
     DataRequestDescriptionFile: null
     DataRequests: [
     ]
@@ -82,6 +81,7 @@ Vote {
     Financiation: [
     ]
     FinanciationOther: null
+    HasCoordinator: false
     ID: 40
     ImportedFiles: [
     ]
@@ -205,9 +205,8 @@ Vote {
     ConsentDetails: null
     ContributingInstitution: false
     Coordinators: [
-      null
-      null
     ]
+    CurrentRoundWithoutVotes: false
     DataRequestDescriptionFile: null
     DataRequests: [
     ]
@@ -225,6 +224,7 @@ Vote {
     Financiation: [
     ]
     FinanciationOther: null
+    HasCoordinator: false
     ID: 41
     ImportedFiles: [
     ]
@@ -348,9 +348,8 @@ Vote {
     ConsentDetails: null
     ContributingInstitution: false
     Coordinators: [
-      null
-      null
     ]
+    CurrentRoundWithoutVotes: false
     DataRequestDescriptionFile: null
     DataRequests: [
     ]
@@ -368,6 +367,7 @@ Vote {
     Financiation: [
     ]
     FinanciationOther: null
+    HasCoordinator: false
     ID: 42
     ImportedFiles: [
     ]
@@ -491,9 +491,8 @@ Vote {
     ConsentDetails: null
     ContributingInstitution: false
     Coordinators: [
-      null
-      null
     ]
+    CurrentRoundWithoutVotes: false
     DataRequestDescriptionFile: null
     DataRequests: [
     ]
@@ -511,6 +510,7 @@ Vote {
     Financiation: [
     ]
     FinanciationOther: null
+    HasCoordinator: false
     ID: 40
     ImportedFiles: [
     ]
@@ -568,5 +568,148 @@ Vote {
   }
   ProjectID: 0
   Status: VoteStatus.Approved
+}
+
+## nothing selected
+Vote {
+  Comment: "Comment_1"
+  DateCreated: 2026-03-02T11:55:00.0000000+00:00
+  DateVoted: null
+  Person: Person {
+    AcademicTitle: AcademicTitle.None
+    CommitteeComments: [
+    ]
+    CommitteeCount: 0
+    Committees: [
+    ]
+    CoordinatedProjects: [
+    ]
+    Email: null
+    FirstName: null
+    FullName: " "
+    ID: 0
+    LastName: null
+    LastReminder: [
+    ]
+    LastUpdated: 0001-01-01T00:00:00.0000000+00:00
+    OpenCommitteeAnswers: 0
+    OpenCommittees: [
+    ]
+    PersonLabels: [
+    ]
+    PersonList: null
+    PrimaryCoordinatedProjects: [
+    ]
+    PrincipalId: null
+    PrincipalType: PrincipalType.User
+    ProjectTimeline: [
+    ]
+    Projects: [
+    ]
+    RequestedProjects: [
+    ]
+    SecondaryCoordinatedProjects: [
+    ]
+    TelephoneNumber: null
+    UploadedFiles: [
+    ]
+    VotedCommitteeAnswers: 0
+    VotedCommittees: [
+    ]
+    Votes: [
+    ]
+  }
+  PersonID: 19
+  Project: Project {
+    Approved: null
+    Assigned: false
+    Centrum: null
+    CentrumId: null
+    CentrumOther: null
+    CommitteeApproved: true
+    CommitteeComments: [
+    ]
+    CommitteeMembers: [
+    ]
+    ConsentDetails: null
+    ContributingInstitution: false
+    Coordinators: [
+    ]
+    CurrentRoundWithoutVotes: false
+    DataRequestDescriptionFile: null
+    DataRequests: [
+    ]
+    DateCreated: 0001-01-01T00:00:00.0000000+00:00
+    DateInCommittee: null
+    Description: null
+    DescriptionFiles: [
+    ]
+    EthicsCommitteeLater: false
+    EthicsFiles: [
+    ]
+    FeasibilityQueryFile: null
+    Files: [
+    ]
+    Financiation: [
+    ]
+    FinanciationOther: null
+    HasCoordinator: false
+    ID: 40
+    ImportedFiles: [
+    ]
+    InternalComment: null
+    LastReminder: [
+    ]
+    LastVotes: [
+    ]
+    LatestTimelineEntry: null
+    LegalBasis: [
+    ]
+    LegalBasisOther: null
+    MaterialListRequests: [
+    ]
+    MaterialRequests: [
+    ]
+    Messages: [
+    ]
+    Name: "Name_1"
+    OpenAnswers: 0
+    OpenDataRequests: [
+    ]
+    OpenMaterialRequests: [
+    ]
+    OpenVotes: [
+    ]
+    PersonLabels: [
+    ]
+    PetName: null
+    Position: null
+    PrimaryCoordinator: null
+    ProjectKind: [
+    ]
+    ProjectKindOther: null
+    ProposalPdfFile: null
+    PublicID: "PublicID_1"
+    Requester: null
+    RequesterIsPI: false
+    ResearchPartner: null
+    Scope: [
+    ]
+    ScopeOther: null
+    SecondaryCoordinator: null
+    Status: ProjectStatus.Unknown
+    StudyCode: null
+    Superior: null
+    SuperiorEmail: null
+    Tenant: "Tenant_1"
+    Timeline: [
+    ]
+    VoteDeadline: null
+    Votes: [
+    ]
+    WasSubmitted: true
+  }
+  ProjectID: 0
+  Status: VoteStatus.Open
 }
 

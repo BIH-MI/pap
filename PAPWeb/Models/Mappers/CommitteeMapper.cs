@@ -48,7 +48,8 @@ namespace PAP.Web.Models.Mappers
             model.CurrentUserComittee = project.CommitteeMembers.Any(m => m.Email.Equals(currentUserEmail));
             model.CurrentUserVoted = project.CommitteeMembers.Any(m => m.Email.Equals(currentUserEmail))
                 && !project.OpenVotes.Any(v => v.Person.Email.Equals(currentUserEmail));
-            model.IsAccessable = project.Status == ProjectStatus.InCommittee
+            // the committee of a project without coordination cannot be opened
+            model.IsAccessable = project.Status == ProjectStatus.InCommittee && project.HasCoordinator
                 && project.CommitteeMembers.Union(project.Coordinators).Any(m => m.Email.Equals(currentUserEmail));
             return model;
         }
@@ -198,7 +199,8 @@ namespace PAP.Web.Models.Mappers
         {
             PersonID = model.MemberPersonId,
             DateCreated = model.DateCreated ?? default,
-            Status = Enum.Parse<VoteStatus>(model.Status),
+            // nothing selected: the default value (Open), as AutoMapper did; the controller reports it
+            Status = string.IsNullOrEmpty(model.Status) ? default : Enum.Parse<VoteStatus>(model.Status),
             Comment = model.Comment,
             Project = new Project { ID = model.ID, PublicID = model.PublicID, Name = model.Name, Tenant = model.Tenant },
             Person = new Person(),

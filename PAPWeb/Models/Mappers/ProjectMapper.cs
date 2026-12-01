@@ -255,8 +255,12 @@ namespace PAP.Web.Models.Mappers
             return model;
         }
 
-        [IncludeMappingConfiguration(nameof(MapInDepthProject))]
+        // only the values of the list: no metadata, files or requests are read (each would be loaded per project)
+        [MapperIgnoreTarget(nameof(IndexProjectViewModel.IsAccessable))]
         [MapperIgnoreTarget(nameof(IndexProjectViewModel.Isdeletable))]
+        [MapProperty(nameof(Project.CentrumOther), nameof(IndexProjectViewModel.CentrumOther), Use = nameof(Text))]
+        [MapPropertyFromSource(nameof(IndexProjectViewModel.Centrum), Use = nameof(CentrumName))]
+        [MapPropertyFromSource(nameof(IndexProjectViewModel.LastStatusChangeDate), Use = nameof(LastStatusChangeDate))]
         [MapPropertyFromSource(nameof(IndexProjectViewModel.RequesterPersonFullName), Use = nameof(RequesterName))]
         private static partial IndexProjectViewModel MapIndexProject(Project project);
 

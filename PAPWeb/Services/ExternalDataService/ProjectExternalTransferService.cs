@@ -51,9 +51,16 @@ namespace PAP.Web.Services.ExternalDataService
         public async Task TransferSubmittedAsync(int projectId)
         {
             var project = await projectManager.GetAsync(projectId);
-            if (project?.Status == ProjectStatus.Review
-                && project.Requester.PrincipalType != PrincipalType.ServicePrincipal)
-                await TransferAsync(projectId, ProjectTransferTarget.RedCap);
+            if (project?.Status != ProjectStatus.Review
+                || project.Requester.PrincipalType == PrincipalType.ServicePrincipal)
+                return;
+
+            // a follow-up data request (reopened project) goes to GitLab on approval; the REDCap record exists already
+            var reopened = project.Timeline.Any(t => t.Status == ProjectStatus.Completed);
+            if (reopened && project.DataRequests.Count > 1)
+                return;
+
+            await TransferAsync(projectId, ProjectTransferTarget.RedCap);
         }
 
         public static bool IsTransferStatusAllowed(ProjectStatus status, ProjectTransferTarget target) => target switch
@@ -206,7 +213,9 @@ namespace PAP.Web.Services.ExternalDataService
             if (gitlab is not IExternalMasterIssueLookup lookup)
                 throw new InvalidOperationException("GitLab master issue lookup is unavailable.");
             var issue = await lookup.FindMasterIssueAsync(template.RecordId)
-                ?? throw new InvalidOperationException("GitLab master issue was not found.");
+                ?? throw new InvalidOperationException(
+                    $"GitLab master issue was not found (record ID {template.RecordId}, data request {request.ID}): " +
+                    $"no issue description contains the row \"| Record ID | `{template.RecordId}` |\".");
             if (gitlab is not IExternalCommentService comments)
                 throw new InvalidOperationException("GitLab comments are unavailable.");
 

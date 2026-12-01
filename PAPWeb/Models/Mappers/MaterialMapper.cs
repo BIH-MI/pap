@@ -153,6 +153,7 @@ namespace PAP.Web.Models.Mappers
         }
 
         [MapProperty(nameof(DataRequestViewModel.RequestId), nameof(DataRequest.ID))]
+        [MapProperty(nameof(DataRequestViewModel.Status), nameof(DataRequest.Status), Use = nameof(StatusFromName))]
         [MapperIgnoreSource(nameof(DataRequestViewModel.ProjectId))]
         [MapperIgnoreSource(nameof(DataRequestViewModel.DataCategory))]
         [MapperIgnoreTarget(nameof(DataRequest.Project))]
@@ -168,6 +169,14 @@ namespace PAP.Web.Models.Mappers
 
         private static RequestStatus StatusFromText(string? text)
             => Enum.GetValues<RequestStatus>().FirstOrDefault(e => e.GetDisplayName().Equals(text));
+
+        /// <summary>
+        /// The status by its name. A new request has no status yet; an empty name gives the default value, as AutoMapper
+        /// did (the controller sets the status afterwards).
+        /// </summary>
+        [UserMapping(Default = false)]
+        private static RequestStatus StatusFromName(string? name)
+            => string.IsNullOrEmpty(name) ? default : Enum.Parse<RequestStatus>(name);
 
         private static string CreatedStatusText() => RequestStatus.Created.GetDisplayName();
 

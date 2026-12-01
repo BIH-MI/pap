@@ -25,14 +25,17 @@
 
     var addSubstituteAllowed = await authorizationService.AuthorizePermissionInTenantAsync(User, Model.Tenant, PAPPermissions.Committee.ManageSubstitutes)
         && (await _projectManager.GetAsync(Model.ID))!.Coordinators.Select(c => c.ID).Any(c => c == currentUser.ID);
+
+    // the other members of the committee who can substitute this member
+    var substitutes = members.Where(m => m.Id != memberId).ToList();
 }
 
 <tr class="@(!Model.VoteDate.HasValue ? "table-light" : "" )">
     <td>
         <span class="committee-member" data-personid="@memberId">@Model.CommitteeMember</span>
-        @if (members.Count > 0 && addSubstituteAllowed)
+        @if (addSubstituteAllowed)
         {
-            <button type="button" title="@Localizer["AddSubstitution"]"
+            <button type="button" title="@Localizer["AddSubstitution"]" disabled="@(substitutes.Count == 0)"
                     class="btn btn-outline-primary btn-sm p-0 hover-plus-btn"
                     style="line-height:1;@(!string.IsNullOrEmpty(Model.CommitteeLabel) ? "display: none !important;" : "")"
                     data-action="add-group"
@@ -46,7 +49,7 @@
             <!-- Hidden select für Select2 -->
             <select class="select2-member d-none">
                 <option></option>
-                @foreach (var member in members.Where(m => m.Id != memberId))
+                @foreach (var member in substitutes)
                 {
                     <option value="@member.Id">@member.Name</option>
                 }

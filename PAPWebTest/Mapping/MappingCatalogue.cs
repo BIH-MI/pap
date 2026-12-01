@@ -131,6 +131,13 @@ namespace PAP.Web.Test.Mapping
                     var model = F<DataRequestViewModel>(FillMode.Full, 1);
                     model.Status = Pick<RequestStatus>(1).GetDisplayName();
                     return m.FromDataRequest(model, 9);
+                }),
+                // a new request: the form has no status yet
+                ("no status", () =>
+                {
+                    var model = F<DataRequestViewModel>(FillMode.Full, 1);
+                    model.Status = null!;
+                    return m.FromDataRequest(model, 9);
                 })]),
             ["Data.IndexRequest"] = m => Each<DataRequest>(m.ToIndexDataRequest),
             ["Data.ProjectTemplate"] = m => Each<DataRequest>(m.ToProjectTemplate),
@@ -162,7 +169,13 @@ namespace PAP.Web.Test.Mapping
             ["Committee.Vote"] = m => Each<Vote>(m.ToVote),
             ["Committee.ToCreateVote"] = m => Each<Vote>(v => m.ToCreateVote(v), ("no vote", () => m.ToCreateVote(null))),
             ["Committee.FromCreateVote"] = m => Each<VoteViewModels.CreateVoteViewModel>(m.FromCreateVote,
-                prepare: (model, seed) => model.Status = Pick<VoteStatus>(seed).ToString()),
+                prepare: (model, seed) => model.Status = Pick<VoteStatus>(seed).ToString(),
+                extras: [("nothing selected", () =>
+                {
+                    var model = F<VoteViewModels.CreateVoteViewModel>(FillMode.Full, 1);
+                    model.Status = null!;
+                    return m.FromCreateVote(model);
+                })]),
             ["Committee.ReminderVote"] = m => Each<Vote>(m.ToReminderVote),
 
             // Users, roles, tenants, persons

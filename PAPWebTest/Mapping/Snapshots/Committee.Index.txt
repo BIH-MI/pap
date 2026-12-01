@@ -275,7 +275,29 @@
 ]
 
 ## sparse project
-<throws NullReferenceException>
+[
+  IndexCommitteeViewModel {
+    Actions: [
+    ]
+    Approved: null
+    CommitteeComment: null
+    CurrentUserComittee: false
+    CurrentUserCoordinator: false
+    CurrentUserVoted: false
+    DateApproved: null
+    DateInCommittee: null
+    ID: 40
+    IsAccessable: false
+    Name: null
+    OpenAnswers: 0
+    PetName: null
+    PublicID: null
+    Status: ProjectStatus.InCommittee
+    Tenant: null
+    VotesAnswered: 0
+    VotesTotal: 0
+  }
+]
 
 ## current committee member
 [

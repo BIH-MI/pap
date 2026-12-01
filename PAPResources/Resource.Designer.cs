@@ -2192,7 +2192,16 @@ namespace PAP.Resources {
                 return ResourceManager.GetString("MessageNoVoteExists", resourceCulture);
             }
         }
-        
+
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Diesem Projekt ist noch keine Koordination zugewiesen. ähnelt.
+        /// </summary>
+        public static string MessageNoCoordinatorAssigned {
+            get {
+                return ResourceManager.GetString("MessageNoCoordinatorAssigned", resourceCulture);
+            }
+        }
+
         /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Keine Meinung zum Abstimmen ausgewählt! ähnelt.
         /// </summary>

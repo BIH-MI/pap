@@ -26,11 +26,13 @@ ProjectTimelineViewModel {
         CommitteeApproved: true
         ConsentDetails: "ConsentDetails_11"
         ContributingInstitution: true
+        CurrentRoundWithoutVotes: false
         DateCreated: 2026-03-12T11:55:00.0000000+00:00
         DateInCommittee: null
         Description: "Description_11"
         EthicsCommitteeLater: false
         FinanciationOther: "FinanciationOther_11"
+        HasCoordinator: false
         ID: 50
         InternalComment: "InternalComment_11"
         LegalBasisOther: "LegalBasisOther_11"
@@ -59,11 +61,13 @@ ProjectTimelineViewModel {
         CommitteeApproved: true
         ConsentDetails: "ConsentDetails_12"
         ContributingInstitution: false
+        CurrentRoundWithoutVotes: false
         DateCreated: 2026-03-13T11:55:00.0000000+00:00
         DateInCommittee: null
         Description: "Description_12"
         EthicsCommitteeLater: true
         FinanciationOther: "FinanciationOther_12"
+        HasCoordinator: false
         ID: 51
         InternalComment: "InternalComment_12"
         LegalBasisOther: "LegalBasisOther_12"
@@ -94,11 +98,13 @@ ProjectTimelineViewModel {
         CommitteeApproved: true
         ConsentDetails: "ConsentDetails_11"
         ContributingInstitution: true
+        CurrentRoundWithoutVotes: false
         DateCreated: 2026-03-12T11:55:00.0000000+00:00
         DateInCommittee: null
         Description: "Description_11"
         EthicsCommitteeLater: false
         FinanciationOther: "FinanciationOther_11"
+        HasCoordinator: true
         ID: 50
         InternalComment: "InternalComment_11"
         LegalBasisOther: "LegalBasisOther_11"
@@ -127,11 +133,13 @@ ProjectTimelineViewModel {
         CommitteeApproved: true
         ConsentDetails: "ConsentDetails_12"
         ContributingInstitution: false
+        CurrentRoundWithoutVotes: false
         DateCreated: 2026-03-13T11:55:00.0000000+00:00
         DateInCommittee: null
         Description: "Description_12"
         EthicsCommitteeLater: true
         FinanciationOther: "FinanciationOther_12"
+        HasCoordinator: true
         ID: 51
         InternalComment: "InternalComment_12"
         LegalBasisOther: "LegalBasisOther_12"
@@ -160,11 +168,13 @@ ProjectTimelineViewModel {
         CommitteeApproved: true
         ConsentDetails: "ConsentDetails_11"
         ContributingInstitution: true
+        CurrentRoundWithoutVotes: false
         DateCreated: 2026-03-12T11:55:00.0000000+00:00
         DateInCommittee: null
         Description: "Description_11"
         EthicsCommitteeLater: false
         FinanciationOther: "FinanciationOther_11"
+        HasCoordinator: true
         ID: 50
         InternalComment: "InternalComment_11"
         LegalBasisOther: "LegalBasisOther_11"
@@ -193,11 +203,13 @@ ProjectTimelineViewModel {
         CommitteeApproved: true
         ConsentDetails: "ConsentDetails_12"
         ContributingInstitution: false
+        CurrentRoundWithoutVotes: false
         DateCreated: 2026-03-13T11:55:00.0000000+00:00
         DateInCommittee: null
         Description: "Description_12"
         EthicsCommitteeLater: true
         FinanciationOther: "FinanciationOther_12"
+        HasCoordinator: true
         ID: 51
         InternalComment: "InternalComment_12"
         LegalBasisOther: "LegalBasisOther_12"
@@ -279,11 +291,13 @@ ProjectTimelineViewModel {
         CommitteeApproved: true
         ConsentDetails: "ConsentDetails_11"
         ContributingInstitution: true
+        CurrentRoundWithoutVotes: false
         DateCreated: 2026-03-12T11:55:00.0000000+00:00
         DateInCommittee: null
         Description: "Description_11"
         EthicsCommitteeLater: false
         FinanciationOther: "FinanciationOther_11"
+        HasCoordinator: true
         ID: 50
         InternalComment: "InternalComment_11"
         LegalBasisOther: "LegalBasisOther_11"
@@ -312,11 +326,13 @@ ProjectTimelineViewModel {
         CommitteeApproved: true
         ConsentDetails: "ConsentDetails_12"
         ContributingInstitution: false
+        CurrentRoundWithoutVotes: false
         DateCreated: 2026-03-13T11:55:00.0000000+00:00
         DateInCommittee: null
         Description: "Description_12"
         EthicsCommitteeLater: true
         FinanciationOther: "FinanciationOther_12"
+        HasCoordinator: true
         ID: 51
         InternalComment: "InternalComment_12"
         LegalBasisOther: "LegalBasisOther_12"
@@ -363,11 +379,13 @@ ProjectTimelineViewModel {
         CommitteeApproved: true
         ConsentDetails: "ConsentDetails_11"
         ContributingInstitution: true
+        CurrentRoundWithoutVotes: false
         DateCreated: 2026-03-12T11:55:00.0000000+00:00
         DateInCommittee: null
         Description: "Description_11"
         EthicsCommitteeLater: false
         FinanciationOther: "FinanciationOther_11"
+        HasCoordinator: true
         ID: 50
         InternalComment: "InternalComment_11"
         LegalBasisOther: "LegalBasisOther_11"
@@ -396,11 +414,13 @@ ProjectTimelineViewModel {
         CommitteeApproved: true
         ConsentDetails: "ConsentDetails_12"
         ContributingInstitution: false
+        CurrentRoundWithoutVotes: false
         DateCreated: 2026-03-13T11:55:00.0000000+00:00
         DateInCommittee: null
         Description: "Description_12"
         EthicsCommitteeLater: true
         FinanciationOther: "FinanciationOther_12"
+        HasCoordinator: true
         ID: 51
         InternalComment: "InternalComment_12"
         LegalBasisOther: "LegalBasisOther_12"
@@ -431,11 +451,13 @@ ProjectTimelineViewModel {
         CommitteeApproved: true
         ConsentDetails: "ConsentDetails_11"
         ContributingInstitution: true
+        CurrentRoundWithoutVotes: false
         DateCreated: 2026-03-12T11:55:00.0000000+00:00
         DateInCommittee: null
         Description: "Description_11"
         EthicsCommitteeLater: false
         FinanciationOther: "FinanciationOther_11"
+        HasCoordinator: true
         ID: 50
         InternalComment: "InternalComment_11"
         LegalBasisOther: "LegalBasisOther_11"
@@ -464,11 +486,13 @@ ProjectTimelineViewModel {
         CommitteeApproved: true
         ConsentDetails: "ConsentDetails_12"
         ContributingInstitution: false
+        CurrentRoundWithoutVotes: false
         DateCreated: 2026-03-13T11:55:00.0000000+00:00
         DateInCommittee: null
         Description: "Description_12"
         EthicsCommitteeLater: true
         FinanciationOther: "FinanciationOther_12"
+        HasCoordinator: true
         ID: 51
         InternalComment: "InternalComment_12"
         LegalBasisOther: "LegalBasisOther_12"
@@ -499,11 +523,13 @@ ProjectTimelineViewModel {
         CommitteeApproved: true
         ConsentDetails: "ConsentDetails_11"
         ContributingInstitution: true
+        CurrentRoundWithoutVotes: false
         DateCreated: 2026-03-12T11:55:00.0000000+00:00
         DateInCommittee: null
         Description: "Description_11"
         EthicsCommitteeLater: false
         FinanciationOther: "FinanciationOther_11"
+        HasCoordinator: true
         ID: 50
         InternalComment: "InternalComment_11"
         LegalBasisOther: "LegalBasisOther_11"
@@ -532,11 +558,13 @@ ProjectTimelineViewModel {
         CommitteeApproved: true
         ConsentDetails: "ConsentDetails_12"
         ContributingInstitution: false
+        CurrentRoundWithoutVotes: false
         DateCreated: 2026-03-13T11:55:00.0000000+00:00
         DateInCommittee: null
         Description: "Description_12"
         EthicsCommitteeLater: true
         FinanciationOther: "FinanciationOther_12"
+        HasCoordinator: true
         ID: 51
         InternalComment: "InternalComment_12"
         LegalBasisOther: "LegalBasisOther_12"
@@ -628,11 +656,13 @@ ProjectTimelineViewModel {
         CommitteeApproved: true
         ConsentDetails: "ConsentDetails_21"
         ContributingInstitution: true
+        CurrentRoundWithoutVotes: false
         DateCreated: 2026-03-22T11:55:00.0000000+00:00
         DateInCommittee: null
         Description: "Description_21"
         EthicsCommitteeLater: false
         FinanciationOther: "FinanciationOther_21"
+        HasCoordinator: false
         ID: 60
         InternalComment: "InternalComment_21"
         LegalBasisOther: "LegalBasisOther_21"
@@ -661,11 +691,13 @@ ProjectTimelineViewModel {
         CommitteeApproved: true
         ConsentDetails: "ConsentDetails_22"
         ContributingInstitution: false
+        CurrentRoundWithoutVotes: false
         DateCreated: 2026-03-23T11:55:00.0000000+00:00
         DateInCommittee: null
         Description: "Description_22"
         EthicsCommitteeLater: true
         FinanciationOther: "FinanciationOther_22"
+        HasCoordinator: false
         ID: 61
         InternalComment: "InternalComment_22"
         LegalBasisOther: "LegalBasisOther_22"
@@ -696,11 +728,13 @@ ProjectTimelineViewModel {
         CommitteeApproved: true
         ConsentDetails: "ConsentDetails_21"
         ContributingInstitution: true
+        CurrentRoundWithoutVotes: false
         DateCreated: 2026-03-22T11:55:00.0000000+00:00
         DateInCommittee: null
         Description: "Description_21"
         EthicsCommitteeLater: false
         FinanciationOther: "FinanciationOther_21"
+        HasCoordinator: true
         ID: 60
         InternalComment: "InternalComment_21"
         LegalBasisOther: "LegalBasisOther_21"
@@ -729,11 +763,13 @@ ProjectTimelineViewModel {
         CommitteeApproved: true
         ConsentDetails: "ConsentDetails_22"
         ContributingInstitution: false
+        CurrentRoundWithoutVotes: false
         DateCreated: 2026-03-23T11:55:00.0000000+00:00
         DateInCommittee: null
         Description: "Description_22"
         EthicsCommitteeLater: true
         FinanciationOther: "FinanciationOther_22"
+        HasCoordinator: true
         ID: 61
         InternalComment: "InternalComment_22"
         LegalBasisOther: "LegalBasisOther_22"
@@ -762,11 +798,13 @@ ProjectTimelineViewModel {
         CommitteeApproved: true
         ConsentDetails: "ConsentDetails_21"
         ContributingInstitution: true
+        CurrentRoundWithoutVotes: false
         DateCreated: 2026-03-22T11:55:00.0000000+00:00
         DateInCommittee: null
         Description: "Description_21"
         EthicsCommitteeLater: false
         FinanciationOther: "FinanciationOther_21"
+        HasCoordinator: true
         ID: 60
         InternalComment: "InternalComment_21"
         LegalBasisOther: "LegalBasisOther_21"
@@ -795,11 +833,13 @@ ProjectTimelineViewModel {
         CommitteeApproved: true
         ConsentDetails: "ConsentDetails_22"
         ContributingInstitution: false
+        CurrentRoundWithoutVotes: false
         DateCreated: 2026-03-23T11:55:00.0000000+00:00
         DateInCommittee: null
         Description: "Description_22"
         EthicsCommitteeLater: true
         FinanciationOther: "FinanciationOther_22"
+        HasCoordinator: true
         ID: 61
         InternalComment: "InternalComment_22"
         LegalBasisOther: "LegalBasisOther_22"
@@ -851,11 +891,13 @@ ProjectTimelineViewModel {
         CommitteeApproved: true
         ConsentDetails: "ConsentDetails_21"
         ContributingInstitution: true
+        CurrentRoundWithoutVotes: false
         DateCreated: 2026-03-22T11:55:00.0000000+00:00
         DateInCommittee: null
         Description: "Description_21"
         EthicsCommitteeLater: false
         FinanciationOther: "FinanciationOther_21"
+        HasCoordinator: false
         ID: 60
         InternalComment: "InternalComment_21"
         LegalBasisOther: "LegalBasisOther_21"
@@ -914,11 +956,13 @@ ProjectTimelineViewModel {
         CommitteeApproved: true
         ConsentDetails: "ConsentDetails_21"
         ContributingInstitution: true
+        CurrentRoundWithoutVotes: false
         DateCreated: 2026-03-22T11:55:00.0000000+00:00
         DateInCommittee: null
         Description: "Description_21"
         EthicsCommitteeLater: false
         FinanciationOther: "FinanciationOther_21"
+        HasCoordinator: true
         ID: 60
         InternalComment: "InternalComment_21"
         LegalBasisOther: "LegalBasisOther_21"
@@ -947,11 +991,13 @@ ProjectTimelineViewModel {
         CommitteeApproved: true
         ConsentDetails: "ConsentDetails_22"
         ContributingInstitution: false
+        CurrentRoundWithoutVotes: false
         DateCreated: 2026-03-23T11:55:00.0000000+00:00
         DateInCommittee: null
         Description: "Description_22"
         EthicsCommitteeLater: true
         FinanciationOther: "FinanciationOther_22"
+        HasCoordinator: true
         ID: 61
         InternalComment: "InternalComment_22"
         LegalBasisOther: "LegalBasisOther_22"
@@ -998,11 +1044,13 @@ ProjectTimelineViewModel {
         CommitteeApproved: true
         ConsentDetails: "ConsentDetails_21"
         ContributingInstitution: true
+        CurrentRoundWithoutVotes: false
         DateCreated: 2026-03-22T11:55:00.0000000+00:00
         DateInCommittee: null
         Description: "Description_21"
         EthicsCommitteeLater: false
         FinanciationOther: "FinanciationOther_21"
+        HasCoordinator: true
         ID: 60
         InternalComment: "InternalComment_21"
         LegalBasisOther: "LegalBasisOther_21"
@@ -1031,11 +1079,13 @@ ProjectTimelineViewModel {
         CommitteeApproved: true
         ConsentDetails: "ConsentDetails_22"
         ContributingInstitution: false
+        CurrentRoundWithoutVotes: false
         DateCreated: 2026-03-23T11:55:00.0000000+00:00
         DateInCommittee: null
         Description: "Description_22"
         EthicsCommitteeLater: true
         FinanciationOther: "FinanciationOther_22"
+        HasCoordinator: true
         ID: 61
         InternalComment: "InternalComment_22"
         LegalBasisOther: "LegalBasisOther_22"
@@ -1066,11 +1116,13 @@ ProjectTimelineViewModel {
         CommitteeApproved: true
         ConsentDetails: "ConsentDetails_21"
         ContributingInstitution: true
+        CurrentRoundWithoutVotes: false
         DateCreated: 2026-03-22T11:55:00.0000000+00:00
         DateInCommittee: null
         Description: "Description_21"
         EthicsCommitteeLater: false
         FinanciationOther: "FinanciationOther_21"
+        HasCoordinator: true
         ID: 60
         InternalComment: "InternalComment_21"
         LegalBasisOther: "LegalBasisOther_21"
@@ -1099,11 +1151,13 @@ ProjectTimelineViewModel {
         CommitteeApproved: true
         ConsentDetails: "ConsentDetails_22"
         ContributingInstitution: false
+        CurrentRoundWithoutVotes: false
         DateCreated: 2026-03-23T11:55:00.0000000+00:00
         DateInCommittee: null
         Description: "Description_22"
         EthicsCommitteeLater: true
         FinanciationOther: "FinanciationOther_22"
+        HasCoordinator: true
         ID: 61
         InternalComment: "InternalComment_22"
         LegalBasisOther: "LegalBasisOther_22"
@@ -1134,11 +1188,13 @@ ProjectTimelineViewModel {
         CommitteeApproved: true
         ConsentDetails: "ConsentDetails_21"
         ContributingInstitution: true
+        CurrentRoundWithoutVotes: false
         DateCreated: 2026-03-22T11:55:00.0000000+00:00
         DateInCommittee: null
         Description: "Description_21"
         EthicsCommitteeLater: false
         FinanciationOther: "FinanciationOther_21"
+        HasCoordinator: true
         ID: 60
         InternalComment: "InternalComment_21"
         LegalBasisOther: "LegalBasisOther_21"
@@ -1167,11 +1223,13 @@ ProjectTimelineViewModel {
         CommitteeApproved: true
         ConsentDetails: "ConsentDetails_22"
         ContributingInstitution: false
+        CurrentRoundWithoutVotes: false
         DateCreated: 2026-03-23T11:55:00.0000000+00:00
         DateInCommittee: null
         Description: "Description_22"
         EthicsCommitteeLater: true
         FinanciationOther: "FinanciationOther_22"
+        HasCoordinator: true
         ID: 61
         InternalComment: "InternalComment_22"
         LegalBasisOther: "LegalBasisOther_22"
@@ -1263,11 +1321,13 @@ ProjectTimelineViewModel {
         CommitteeApproved: true
         ConsentDetails: "ConsentDetails_31"
         ContributingInstitution: true
+        CurrentRoundWithoutVotes: false
         DateCreated: 2026-04-01T11:55:00.0000000+00:00
         DateInCommittee: null
         Description: "Description_31"
         EthicsCommitteeLater: false
         FinanciationOther: "FinanciationOther_31"
+        HasCoordinator: false
         ID: 70
         InternalComment: "InternalComment_31"
         LegalBasisOther: "LegalBasisOther_31"
@@ -1296,11 +1356,13 @@ ProjectTimelineViewModel {
         CommitteeApproved: true
         ConsentDetails: "ConsentDetails_32"
         ContributingInstitution: false
+        CurrentRoundWithoutVotes: false
         DateCreated: 2026-04-02T11:55:00.0000000+00:00
         DateInCommittee: null
         Description: "Description_32"
         EthicsCommitteeLater: true
         FinanciationOther: "FinanciationOther_32"
+        HasCoordinator: false
         ID: 71
         InternalComment: "InternalComment_32"
         LegalBasisOther: "LegalBasisOther_32"
@@ -1331,11 +1393,13 @@ ProjectTimelineViewModel {
         CommitteeApproved: true
         ConsentDetails: "ConsentDetails_31"
         ContributingInstitution: true
+        CurrentRoundWithoutVotes: false
         DateCreated: 2026-04-01T11:55:00.0000000+00:00
         DateInCommittee: null
         Description: "Description_31"
         EthicsCommitteeLater: false
         FinanciationOther: "FinanciationOther_31"
+        HasCoordinator: true
         ID: 70
         InternalComment: "InternalComment_31"
         LegalBasisOther: "LegalBasisOther_31"
@@ -1364,11 +1428,13 @@ ProjectTimelineViewModel {
         CommitteeApproved: true
         ConsentDetails: "ConsentDetails_32"
         ContributingInstitution: false
+        CurrentRoundWithoutVotes: false
         DateCreated: 2026-04-02T11:55:00.0000000+00:00
         DateInCommittee: null
         Description: "Description_32"
         EthicsCommitteeLater: true
         FinanciationOther: "FinanciationOther_32"
+        HasCoordinator: true
         ID: 71
         InternalComment: "InternalComment_32"
         LegalBasisOther: "LegalBasisOther_32"
@@ -1397,11 +1463,13 @@ ProjectTimelineViewModel {
         CommitteeApproved: true
         ConsentDetails: "ConsentDetails_31"
         ContributingInstitution: true
+        CurrentRoundWithoutVotes: false
         DateCreated: 2026-04-01T11:55:00.0000000+00:00
         DateInCommittee: null
         Description: "Description_31"
         EthicsCommitteeLater: false
         FinanciationOther: "FinanciationOther_31"
+        HasCoordinator: true
         ID: 70
         InternalComment: "InternalComment_31"
         LegalBasisOther: "LegalBasisOther_31"
@@ -1430,11 +1498,13 @@ ProjectTimelineViewModel {
         CommitteeApproved: true
         ConsentDetails: "ConsentDetails_32"
         ContributingInstitution: false
+        CurrentRoundWithoutVotes: false
         DateCreated: 2026-04-02T11:55:00.0000000+00:00
         DateInCommittee: null
         Description: "Description_32"
         EthicsCommitteeLater: true
         FinanciationOther: "FinanciationOther_32"
+        HasCoordinator: true
         ID: 71
         InternalComment: "InternalComment_32"
         LegalBasisOther: "LegalBasisOther_32"
@@ -1516,11 +1586,13 @@ ProjectTimelineViewModel {
         CommitteeApproved: true
         ConsentDetails: "ConsentDetails_31"
         ContributingInstitution: true
+        CurrentRoundWithoutVotes: false
         DateCreated: 2026-04-01T11:55:00.0000000+00:00
         DateInCommittee: null
         Description: "Description_31"
         EthicsCommitteeLater: false
         FinanciationOther: "FinanciationOther_31"
+        HasCoordinator: true
         ID: 70
         InternalComment: "InternalComment_31"
         LegalBasisOther: "LegalBasisOther_31"
@@ -1549,11 +1621,13 @@ ProjectTimelineViewModel {
         CommitteeApproved: true
         ConsentDetails: "ConsentDetails_32"
         ContributingInstitution: false
+        CurrentRoundWithoutVotes: false
         DateCreated: 2026-04-02T11:55:00.0000000+00:00
         DateInCommittee: null
         Description: "Description_32"
         EthicsCommitteeLater: true
         FinanciationOther: "FinanciationOther_32"
+        HasCoordinator: true
         ID: 71
         InternalComment: "InternalComment_32"
         LegalBasisOther: "LegalBasisOther_32"
@@ -1600,11 +1674,13 @@ ProjectTimelineViewModel {
         CommitteeApproved: true
         ConsentDetails: "ConsentDetails_31"
         ContributingInstitution: true
+        CurrentRoundWithoutVotes: false
         DateCreated: 2026-04-01T11:55:00.0000000+00:00
         DateInCommittee: null
         Description: "Description_31"
         EthicsCommitteeLater: false
         FinanciationOther: "FinanciationOther_31"
+        HasCoordinator: true
         ID: 70
         InternalComment: "InternalComment_31"
         LegalBasisOther: "LegalBasisOther_31"
@@ -1633,11 +1709,13 @@ ProjectTimelineViewModel {
         CommitteeApproved: true
         ConsentDetails: "ConsentDetails_32"
         ContributingInstitution: false
+        CurrentRoundWithoutVotes: false
         DateCreated: 2026-04-02T11:55:00.0000000+00:00
         DateInCommittee: null
         Description: "Description_32"
         EthicsCommitteeLater: true
         FinanciationOther: "FinanciationOther_32"
+        HasCoordinator: true
         ID: 71
         InternalComment: "InternalComment_32"
         LegalBasisOther: "LegalBasisOther_32"
@@ -1668,11 +1746,13 @@ ProjectTimelineViewModel {
         CommitteeApproved: true
         ConsentDetails: "ConsentDetails_31"
         ContributingInstitution: true
+        CurrentRoundWithoutVotes: false
         DateCreated: 2026-04-01T11:55:00.0000000+00:00
         DateInCommittee: null
         Description: "Description_31"
         EthicsCommitteeLater: false
         FinanciationOther: "FinanciationOther_31"
+        HasCoordinator: true
         ID: 70
         InternalComment: "InternalComment_31"
         LegalBasisOther: "LegalBasisOther_31"
@@ -1701,11 +1781,13 @@ ProjectTimelineViewModel {
         CommitteeApproved: true
         ConsentDetails: "ConsentDetails_32"
         ContributingInstitution: false
+        CurrentRoundWithoutVotes: false
         DateCreated: 2026-04-02T11:55:00.0000000+00:00
         DateInCommittee: null
         Description: "Description_32"
         EthicsCommitteeLater: true
         FinanciationOther: "FinanciationOther_32"
+        HasCoordinator: true
         ID: 71
         InternalComment: "InternalComment_32"
         LegalBasisOther: "LegalBasisOther_32"
@@ -1736,11 +1818,13 @@ ProjectTimelineViewModel {
         CommitteeApproved: true
         ConsentDetails: "ConsentDetails_31"
         ContributingInstitution: true
+        CurrentRoundWithoutVotes: false
         DateCreated: 2026-04-01T11:55:00.0000000+00:00
         DateInCommittee: null
         Description: "Description_31"
         EthicsCommitteeLater: false
         FinanciationOther: "FinanciationOther_31"
+        HasCoordinator: true
         ID: 70
         InternalComment: "InternalComment_31"
         LegalBasisOther: "LegalBasisOther_31"
@@ -1769,11 +1853,13 @@ ProjectTimelineViewModel {
         CommitteeApproved: true
         ConsentDetails: "ConsentDetails_32"
         ContributingInstitution: false
+        CurrentRoundWithoutVotes: false
         DateCreated: 2026-04-02T11:55:00.0000000+00:00
         DateInCommittee: null
         Description: "Description_32"
         EthicsCommitteeLater: true
         FinanciationOther: "FinanciationOther_32"
+        HasCoordinator: true
         ID: 71
         InternalComment: "InternalComment_32"
         LegalBasisOther: "LegalBasisOther_32"

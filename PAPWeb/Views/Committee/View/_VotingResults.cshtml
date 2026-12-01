@@ -18,7 +18,9 @@
         ? usersLastVote.Status != PAP.Domain.Models.PAP.Committee.VoteStatus.Open.GetDisplayName()
         : (Model.UserVote != null && Model.UserVote.Status != PAP.Domain.Models.PAP.Committee.VoteStatus.Open.ToString());
 
-    ViewData["MembersDropdown"] = Model.LastVotes.Select(m => new MemberDropdownItem()
+    // only members who are still active and eligible can substitute
+    var substituteCandidateIds = ViewData["SubstituteCandidateIds"] as ISet<int> ?? new HashSet<int>();
+    ViewData["MembersDropdown"] = Model.LastVotes.Where(m => substituteCandidateIds.Contains(m.MemberPersonId)).Select(m => new MemberDropdownItem()
     {
         Id = m.MemberPersonId,
         Name = m.CommitteeMember,

@@ -231,6 +231,9 @@ namespace PAP.Web.Controllers
                     .Select(p => new MentionViewModel(p.ID, $"{p.FirstName} {p.LastName}"))
                     .ToList();
 
+            // substitutes: members of this committee who are still active and eligible in the tenant
+            ViewData["SubstituteCandidateIds"] = await GetEligibleCommitteeMemberIdsAsync(project, permissionManager);
+
             return View(model);
         }
 
@@ -542,7 +545,8 @@ namespace PAP.Web.Controllers
 
         [HttpPost]
         [Permission(PAPPermissions.Committee.ManageSubstitutes)]
-        public async Task<IActionResult> CreateSubstituteLabel(int personId, int substituteId, int projectId)
+        public async Task<IActionResult> CreateSubstituteLabel(int personId, int substituteId, int projectId,
+            [FromServices] PermissionManager permissionManager)
         {
             var project = await _projectManager.GetAsync(projectId);
             var person = await _personManager.GetByPersonIdAsync(personId);
@@ -556,6 +560,11 @@ namespace PAP.Web.Controllers
             // labels are tags of the committee members of this project and are maintained by its assigned coordinators
             if (!await IsLabelManagerAsync(project) || !project.CommitteeMembers.Any(m => m.ID == substituteId))
                 return Forbid();
+
+            // deactivated members or members who lost the committee permissions cannot substitute
+            if (substituteId == personId
+                || !(await GetEligibleCommitteeMemberIdsAsync(project, permissionManager)).Contains(substituteId))
+                return BadRequest(_localizer["ErrorCreatingPersonLabel"]);
 
             var labelText = $"{_localizer["Substitutes"]} {person.FullName}";
 
@@ -632,6 +641,17 @@ namespace PAP.Web.Controllers
             && await _authService.AuthorizePermissionInTenantAsync(User, project.Tenant, PAPPermissions.Committee.Comment);
 
         /// <summary>Committee members must be eligible (<see cref="EligibilityProfiles.CommitteeMember"/>) in the tenant of the list or project.</summary>
+        /// <summary>The committee members of the project who are active and still eligible committee members in its tenant.</summary>
+        private async Task<HashSet<int>> GetEligibleCommitteeMemberIdsAsync(Project project, PermissionManager permissionManager)
+        {
+            var eligible = (await permissionManager.GetUsersWithAllPermissionsAsync(EligibilityProfiles.CommitteeMember, project.Tenant))
+                .Select(u => u.Id).ToHashSet();
+            return project.CommitteeMembers
+                .Where(m => !string.IsNullOrEmpty(m.PrincipalId) && eligible.Contains(m.PrincipalId))
+                .Select(m => m.ID)
+                .ToHashSet();
+        }
+
         private async Task<bool> AreEligibleCommitteeMembersAsync(IEnumerable<int>? personIds, string tenantId, PermissionManager permissionManager) =>
             (await GetIneligibleCommitteeMembersAsync(personIds, tenantId, permissionManager)).Count == 0;
 

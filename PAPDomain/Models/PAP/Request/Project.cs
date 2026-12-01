@@ -81,8 +81,12 @@ namespace PAP.Domain.Models.PAP.Request
         [NotMapped]
         public bool WasSubmitted => Status != ProjectStatus.Draft || Timeline.Any(t => t.Status == ProjectStatus.Review);
 
+        /// <summary>The assigned coordinators; empty while none is assigned.</summary>
         [NotMapped]
-        public IEnumerable<Person> Coordinators => [PrimaryCoordinator!, SecondaryCoordinator!];
+        public IEnumerable<Person> Coordinators => new[] { PrimaryCoordinator, SecondaryCoordinator }.OfType<Person>();
+
+        [NotMapped]
+        public bool HasCoordinator => PrimaryCoordinator is not null || SecondaryCoordinator is not null;
 
         [NotMapped]
         public IEnumerable<MaterialRequest> OpenMaterialRequests => MaterialRequests.Where(x => x.Status == RequestStatus.Requested);
@@ -196,22 +200,47 @@ namespace PAP.Domain.Models.PAP.Request
             return LastVotes.Where(v => v.Status == VoteStatus.Open);
         }
 
+        /// <summary>
+        /// A later voting round (after a correction or a follow-up request) that has no votes of its own yet: nobody was
+        /// assigned for it, so the committee of the previous round has to vote again.
+        /// </summary>
+        [NotMapped]
+        public bool CurrentRoundWithoutVotes
+        {
+            get
+            {
+                var starts = VotingRoundStarts();
+                return starts.Count > 1 && !Votes.Any(v => v.DateCreated >= starts[0]);
+            }
+        }
+
+        /// <summary>
+        /// Start of every voting round, the latest first: the review that was directly followed by the committee.
+        /// </summary>
+        private List<DateTimeOffset> VotingRoundStarts()
+        {
+            var ordered = Timeline.OrderBy(t => t.CreationDate).ThenBy(t => t.ID).ToList();
+            return ordered
+                .Zip(ordered.Skip(1), (current, next) => new { current, next })
+                .Where(x => x.current.Status == ProjectStatus.Review && x.next.Status == ProjectStatus.InCommittee)
+                .Select(x => x.current.CreationDate)
+                .Reverse()
+                .ToList();
+        }
+
         private IEnumerable<Vote> GetLastVotes()
         {
-            var timelineStart = Timeline
-                .OrderByDescending(t => t.CreationDate)
-                .Zip(Timeline.OrderBy(t => t.CreationDate).Skip(1), (current, next) => new { current, next })
-                .Where(x => x.current.Status == ProjectStatus.Review && x.next.Status == ProjectStatus.InCommittee)
-                .Select(x => x.current.CreationDate);
+            var starts = VotingRoundStarts();
+            var start = starts.FirstOrDefault();
 
             // if there are no voters for the next voting round in case of correction requested before
-            if (!Votes.Any(v => v.DateCreated >= timelineStart.FirstOrDefault() && !v.DateVoted.HasValue) && timelineStart.Count() > 1)
+            if (starts.Count > 1 && !Votes.Any(v => v.DateCreated >= start && !v.DateVoted.HasValue))
             {
-                timelineStart = timelineStart.Skip(1);
+                start = starts[1];
             }
 
             var lastVotes = Votes
-                .Where(v => v.DateCreated >= timelineStart.FirstOrDefault())     // only votes from the start
+                .Where(v => v.DateCreated >= start)     // only votes from the start
                 .OrderBy(v => v.DateCreated)            // ensure that they are sorted chronologically
                 .GroupBy(v => v.Person.ID)              // group by person
                 .Select(g => g.Last())                  // take the last vote per person

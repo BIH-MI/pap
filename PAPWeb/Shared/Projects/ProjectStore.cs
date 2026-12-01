@@ -84,6 +84,27 @@ namespace PAP.Web.Shared.Projects
             return await SaveChangesAsync(cancellationToken);
         }
 
+        /// <summary>
+        /// The projects with the related data of the project overview (requester, coordinators, centre, timeline), in
+        /// one query; in the order of the given ids. Other navigations are not loaded and must not be used.
+        /// </summary>
+        public async Task<List<Project>> GetForListAsync(IReadOnlyList<int> projectIds, CancellationToken cancellationToken = default)
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+            if (projectIds.Count == 0)
+                return [];
+
+            var projects = await Projects
+                .Where(p => projectIds.Contains(p.ID))
+                .Include(p => p.Requester)
+                .Include(p => p.PrimaryCoordinator)
+                .Include(p => p.SecondaryCoordinator)
+                .Include(p => p.Centrum)
+                .Include(p => p.Timeline)
+                .ToDictionaryAsync(p => p.ID, cancellationToken);
+            return [.. projectIds.Where(projects.ContainsKey).Select(id => projects[id])];
+        }
+
         private async Task<Project?> GetInternalAsync(
             int projectId,
             CancellationToken cancellationToken = default)
