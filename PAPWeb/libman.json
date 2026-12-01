@@ -83,7 +83,7 @@
       ]
     },
     {
-      "library": "datatables.net-bs5@1.13.4",
+      "library": "datatables.net-bs5@1.13.11",
       "destination": "wwwroot/lib/datatables.net-bs5/"
     },
     {
@@ -116,8 +116,12 @@
       "destination": "wwwroot/lib/datatables.net-scroller/"
     },
     {
-      "library": "datatables.net@2.1.1",
-      "destination": "wwwroot/lib/datatables.net/"
+      "library": "datatables.net@1.13.11",
+      "destination": "wwwroot/lib/datatables.net/",
+      "files": [
+        "jquery.dataTables.js",
+        "jquery.dataTables.min.js"
+      ]
     },
     {
       "library": "jszip@3.10.1",

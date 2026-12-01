@@ -13,7 +13,7 @@ Managed via [`PAPWeb/libman.json`](PAPWeb/libman.json).
 | bootstrap-datepicker | 1.10.0 | Apache-2.0 | <https://github.com/uxsolutions/bootstrap-datepicker> |
 | bootstrap-suggest | – | Apache-2.0 | <https://github.com/lodev09/bootstrap-suggest> |
 | bootstrap-toaster | 5.1.0 | MIT | <https://github.com/PeytonRG/Bootstrap-Toaster> |
-| DataTables (core, Bootstrap 5 styling) | 2.1.1 / 1.13.4 | MIT | <https://datatables.net> |
+| DataTables (core, Bootstrap 5 styling) | 1.13.11 | MIT | <https://datatables.net> |
 | DataTables Buttons | 2.3.6 | MIT | <https://datatables.net/extensions/buttons/> |
 | DataTables DateTime | 1.4.1 | MIT | <https://datatables.net/extensions/datetime/> |
 | DataTables FixedHeader | 3.3.2 | MIT | <https://datatables.net/extensions/fixedheader/> |
@@ -55,10 +55,6 @@ Runtime dependencies of `PAPWeb`, `PAPWorker`, `PAPDomain`, `PAPIntegration` and
 | System.DirectoryServices.Protocols, System.Formats.Asn1, System.Security.Cryptography.Pkcs, System.Text.Json | 9.0.x / 10.0.x | MIT |
 
 Build, development and test-only packages (not part of the deployed application): AngleSharp (MIT), coverlet.collector (MIT), JunitXml.TestLogger (MIT), Microsoft.AspNetCore.Mvc.Testing (MIT), Microsoft.Build (MIT), Microsoft.NET.Test.Sdk (MIT), Microsoft.VisualStudio.Azure.Containers.Tools.Targets (Microsoft EULA), Microsoft.VisualStudio.Web.CodeGeneration.Design (MIT), Moq (BSD-3-Clause), Riok.Mapperly (Apache-2.0; source generator that writes the mapping code at compile time, nothing is deployed), SQLitePCLRaw.bundle_e_sqlite3 (Apache-2.0), SSH.NET (MIT), Testcontainers.PostgreSql (MIT), xunit and xunit.runner.visualstudio (Apache-2.0).
-
-## Notes
-
-- **DataTables:** the bundled `jquery.dataTables.js` reports version 1.10.13 in its header, while `libman.json` lists 2.1.1; both versions are MIT-licensed.
 
 ## Trademarks
 
