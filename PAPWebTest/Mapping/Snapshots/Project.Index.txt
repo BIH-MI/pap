@@ -1,906 +1,228 @@
 ## seed 1, user Email_1
 [
   IndexProjectViewModel {
-    Actions: [
-    ]
     Centrum: "Name_1"
     CentrumOther: "CentrumOther_1"
-    ConsentDetails: "ConsentDetails_1"
-    ContributingInstitution: true
-    DataRequestDescriptionFiles: [
-    ]
     DateCreated: 2026-03-02T11:55:00.0000000+00:00
-    Description: "Description_1"
-    DescriptionFiles: [
-    ]
-    EthicsCommitteeFiles: [
-    ]
-    EthicsCommitteeLater: false
-    FeasibilityQueryFiles: [
-    ]
-    Financiation: [
-      Financiation.Departmental
-      Financiation.ServiceAgreement
-    ]
-    FinanciationOther: "FinanciationOther_1"
     ID: 40
-    InternalComment: "InternalComment_1"
     IsAccessable: true
-    IsAssigned: true
     Isdeletable: false
     LastStatusChangeDate: 2026-03-13T15:28:00.0000000+00:00
-    LegalBasis: [
-      LegalBasis.Other
-      LegalBasis.HealthCare
-    ]
-    LegalBasisOther: "LegalBasisOther_1"
-    MessagesCount: 1
     Name: "Name_1"
-    PetName: "PetName_1"
-    Position: "Position_1"
-    PrimaryCoordinatorFullname: "Dr. FirstName_1 LastName_1"
-    ProjectKind: [
-      ProjectKind.Audit
-      ProjectKind.QualityManagement
-    ]
-    ProjectKindOther: "ProjectKindOther_1"
-    ProposalPdfFiles: [
-    ]
     PublicID: "PublicID_1"
-    RequesterIsPI: false
     RequesterPersonFullName: "Dr. FirstName_1 LastName_1"
-    ResearchPartner: "ResearchPartner_1"
-    Scope: [
-      Scope.Regional
-      Scope.National
-    ]
-    ScopeOther: "ScopeOther_1"
-    SecondaryCoordinatorFullName: "Dr. FirstName_1 LastName_1"
     Status: ProjectStatus.InCommittee
-    StudyCode: "StudyCode_1"
-    Superior: "Superior_1"
-    SuperiorEmail: "SuperiorEmail_1"
     Tenant: "Tenant_1"
-    VoteDeadline: 2026-03-02T17:49:00.0000000+00:00
   }
   IndexProjectViewModel {
-    Actions: [
-    ]
     Centrum: "Name_5"
     CentrumOther: "CentrumOther_5"
-    ConsentDetails: "ConsentDetails_5"
-    ContributingInstitution: true
-    DataRequestDescriptionFiles: [
-    ]
     DateCreated: 2026-03-06T11:55:00.0000000+00:00
-    Description: "Description_5"
-    DescriptionFiles: [
-    ]
-    EthicsCommitteeFiles: [
-    ]
-    EthicsCommitteeLater: false
-    FeasibilityQueryFiles: [
-    ]
-    Financiation: [
-      Financiation.Departmental
-      Financiation.ServiceAgreement
-    ]
-    FinanciationOther: "FinanciationOther_5"
     ID: 44
-    InternalComment: "InternalComment_5"
     IsAccessable: false
-    IsAssigned: true
     Isdeletable: false
     LastStatusChangeDate: 2026-04-22T15:28:00.0000000+00:00
-    LegalBasis: [
-      LegalBasis.Other
-      LegalBasis.HealthCare
-    ]
-    LegalBasisOther: "LegalBasisOther_5"
-    MessagesCount: 0
     Name: "Name_5"
-    PetName: "PetName_5"
-    Position: "Position_5"
-    PrimaryCoordinatorFullname: "Ph.D. FirstName_5 LastName_5"
-    ProjectKind: [
-      ProjectKind.ResearchExternal
-      ProjectKind.ResearchJointResearch
-    ]
-    ProjectKindOther: "ProjectKindOther_5"
-    ProposalPdfFiles: [
-    ]
     PublicID: "PublicID_5"
-    RequesterIsPI: false
     RequesterPersonFullName: "Ph.D. FirstName_5 LastName_5"
-    ResearchPartner: "ResearchPartner_5"
-    Scope: [
-      Scope.Other
-      Scope.Local
-    ]
-    ScopeOther: "ScopeOther_5"
-    SecondaryCoordinatorFullName: "Ph.D. FirstName_5 LastName_5"
     Status: ProjectStatus.Closed
-    StudyCode: "StudyCode_5"
-    Superior: "Superior_5"
-    SuperiorEmail: "SuperiorEmail_5"
     Tenant: "Tenant_5"
-    VoteDeadline: 2026-03-06T17:49:00.0000000+00:00
   }
 ]
 
 ## seed 1, user Email_11
 [
   IndexProjectViewModel {
-    Actions: [
-    ]
     Centrum: "Name_1"
     CentrumOther: "CentrumOther_1"
-    ConsentDetails: "ConsentDetails_1"
-    ContributingInstitution: true
-    DataRequestDescriptionFiles: [
-    ]
     DateCreated: 2026-03-02T11:55:00.0000000+00:00
-    Description: "Description_1"
-    DescriptionFiles: [
-    ]
-    EthicsCommitteeFiles: [
-    ]
-    EthicsCommitteeLater: false
-    FeasibilityQueryFiles: [
-    ]
-    Financiation: [
-      Financiation.Departmental
-      Financiation.ServiceAgreement
-    ]
-    FinanciationOther: "FinanciationOther_1"
     ID: 40
-    InternalComment: "InternalComment_1"
     IsAccessable: false
-    IsAssigned: true
     Isdeletable: false
     LastStatusChangeDate: 2026-03-13T15:28:00.0000000+00:00
-    LegalBasis: [
-      LegalBasis.Other
-      LegalBasis.HealthCare
-    ]
-    LegalBasisOther: "LegalBasisOther_1"
-    MessagesCount: 1
     Name: "Name_1"
-    PetName: "PetName_1"
-    Position: "Position_1"
-    PrimaryCoordinatorFullname: "Dr. FirstName_1 LastName_1"
-    ProjectKind: [
-      ProjectKind.Audit
-      ProjectKind.QualityManagement
-    ]
-    ProjectKindOther: "ProjectKindOther_1"
-    ProposalPdfFiles: [
-    ]
     PublicID: "PublicID_1"
-    RequesterIsPI: false
     RequesterPersonFullName: "Dr. FirstName_1 LastName_1"
-    ResearchPartner: "ResearchPartner_1"
-    Scope: [
-      Scope.Regional
-      Scope.National
-    ]
-    ScopeOther: "ScopeOther_1"
-    SecondaryCoordinatorFullName: "Dr. FirstName_1 LastName_1"
     Status: ProjectStatus.InCommittee
-    StudyCode: "StudyCode_1"
-    Superior: "Superior_1"
-    SuperiorEmail: "SuperiorEmail_1"
     Tenant: "Tenant_1"
-    VoteDeadline: 2026-03-02T17:49:00.0000000+00:00
   }
   IndexProjectViewModel {
-    Actions: [
-    ]
     Centrum: "Name_5"
     CentrumOther: "CentrumOther_5"
-    ConsentDetails: "ConsentDetails_5"
-    ContributingInstitution: true
-    DataRequestDescriptionFiles: [
-    ]
     DateCreated: 2026-03-06T11:55:00.0000000+00:00
-    Description: "Description_5"
-    DescriptionFiles: [
-    ]
-    EthicsCommitteeFiles: [
-    ]
-    EthicsCommitteeLater: false
-    FeasibilityQueryFiles: [
-    ]
-    Financiation: [
-      Financiation.Departmental
-      Financiation.ServiceAgreement
-    ]
-    FinanciationOther: "FinanciationOther_5"
     ID: 44
-    InternalComment: "InternalComment_5"
     IsAccessable: false
-    IsAssigned: true
     Isdeletable: false
     LastStatusChangeDate: 2026-04-22T15:28:00.0000000+00:00
-    LegalBasis: [
-      LegalBasis.Other
-      LegalBasis.HealthCare
-    ]
-    LegalBasisOther: "LegalBasisOther_5"
-    MessagesCount: 0
     Name: "Name_5"
-    PetName: "PetName_5"
-    Position: "Position_5"
-    PrimaryCoordinatorFullname: "Ph.D. FirstName_5 LastName_5"
-    ProjectKind: [
-      ProjectKind.ResearchExternal
-      ProjectKind.ResearchJointResearch
-    ]
-    ProjectKindOther: "ProjectKindOther_5"
-    ProposalPdfFiles: [
-    ]
     PublicID: "PublicID_5"
-    RequesterIsPI: false
     RequesterPersonFullName: "Ph.D. FirstName_5 LastName_5"
-    ResearchPartner: "ResearchPartner_5"
-    Scope: [
-      Scope.Other
-      Scope.Local
-    ]
-    ScopeOther: "ScopeOther_5"
-    SecondaryCoordinatorFullName: "Ph.D. FirstName_5 LastName_5"
     Status: ProjectStatus.Closed
-    StudyCode: "StudyCode_5"
-    Superior: "Superior_5"
-    SuperiorEmail: "SuperiorEmail_5"
     Tenant: "Tenant_5"
-    VoteDeadline: 2026-03-06T17:49:00.0000000+00:00
   }
 ]
 
 ## seed 1, user other@example.test
 [
   IndexProjectViewModel {
-    Actions: [
-    ]
     Centrum: "Name_1"
     CentrumOther: "CentrumOther_1"
-    ConsentDetails: "ConsentDetails_1"
-    ContributingInstitution: true
-    DataRequestDescriptionFiles: [
-    ]
     DateCreated: 2026-03-02T11:55:00.0000000+00:00
-    Description: "Description_1"
-    DescriptionFiles: [
-    ]
-    EthicsCommitteeFiles: [
-    ]
-    EthicsCommitteeLater: false
-    FeasibilityQueryFiles: [
-    ]
-    Financiation: [
-      Financiation.Departmental
-      Financiation.ServiceAgreement
-    ]
-    FinanciationOther: "FinanciationOther_1"
     ID: 40
-    InternalComment: "InternalComment_1"
     IsAccessable: false
-    IsAssigned: true
     Isdeletable: false
     LastStatusChangeDate: 2026-03-13T15:28:00.0000000+00:00
-    LegalBasis: [
-      LegalBasis.Other
-      LegalBasis.HealthCare
-    ]
-    LegalBasisOther: "LegalBasisOther_1"
-    MessagesCount: 1
     Name: "Name_1"
-    PetName: "PetName_1"
-    Position: "Position_1"
-    PrimaryCoordinatorFullname: "Dr. FirstName_1 LastName_1"
-    ProjectKind: [
-      ProjectKind.Audit
-      ProjectKind.QualityManagement
-    ]
-    ProjectKindOther: "ProjectKindOther_1"
-    ProposalPdfFiles: [
-    ]
     PublicID: "PublicID_1"
-    RequesterIsPI: false
     RequesterPersonFullName: "Dr. FirstName_1 LastName_1"
-    ResearchPartner: "ResearchPartner_1"
-    Scope: [
-      Scope.Regional
-      Scope.National
-    ]
-    ScopeOther: "ScopeOther_1"
-    SecondaryCoordinatorFullName: "Dr. FirstName_1 LastName_1"
     Status: ProjectStatus.InCommittee
-    StudyCode: "StudyCode_1"
-    Superior: "Superior_1"
-    SuperiorEmail: "SuperiorEmail_1"
     Tenant: "Tenant_1"
-    VoteDeadline: 2026-03-02T17:49:00.0000000+00:00
   }
   IndexProjectViewModel {
-    Actions: [
-    ]
     Centrum: "Name_5"
     CentrumOther: "CentrumOther_5"
-    ConsentDetails: "ConsentDetails_5"
-    ContributingInstitution: true
-    DataRequestDescriptionFiles: [
-    ]
     DateCreated: 2026-03-06T11:55:00.0000000+00:00
-    Description: "Description_5"
-    DescriptionFiles: [
-    ]
-    EthicsCommitteeFiles: [
-    ]
-    EthicsCommitteeLater: false
-    FeasibilityQueryFiles: [
-    ]
-    Financiation: [
-      Financiation.Departmental
-      Financiation.ServiceAgreement
-    ]
-    FinanciationOther: "FinanciationOther_5"
     ID: 44
-    InternalComment: "InternalComment_5"
     IsAccessable: false
-    IsAssigned: true
     Isdeletable: false
     LastStatusChangeDate: 2026-04-22T15:28:00.0000000+00:00
-    LegalBasis: [
-      LegalBasis.Other
-      LegalBasis.HealthCare
-    ]
-    LegalBasisOther: "LegalBasisOther_5"
-    MessagesCount: 0
     Name: "Name_5"
-    PetName: "PetName_5"
-    Position: "Position_5"
-    PrimaryCoordinatorFullname: "Ph.D. FirstName_5 LastName_5"
-    ProjectKind: [
-      ProjectKind.ResearchExternal
-      ProjectKind.ResearchJointResearch
-    ]
-    ProjectKindOther: "ProjectKindOther_5"
-    ProposalPdfFiles: [
-    ]
     PublicID: "PublicID_5"
-    RequesterIsPI: false
     RequesterPersonFullName: "Ph.D. FirstName_5 LastName_5"
-    ResearchPartner: "ResearchPartner_5"
-    Scope: [
-      Scope.Other
-      Scope.Local
-    ]
-    ScopeOther: "ScopeOther_5"
-    SecondaryCoordinatorFullName: "Ph.D. FirstName_5 LastName_5"
     Status: ProjectStatus.Closed
-    StudyCode: "StudyCode_5"
-    Superior: "Superior_5"
-    SuperiorEmail: "SuperiorEmail_5"
     Tenant: "Tenant_5"
-    VoteDeadline: 2026-03-06T17:49:00.0000000+00:00
   }
 ]
 
 ## seed 2, user Email_2
 [
   IndexProjectViewModel {
-    Actions: [
-    ]
     Centrum: "Name_2"
     CentrumOther: "CentrumOther_2"
-    ConsentDetails: "ConsentDetails_2"
-    ContributingInstitution: false
-    DataRequestDescriptionFiles: [
-    ]
     DateCreated: 2026-03-03T11:55:00.0000000+00:00
-    Description: "Description_2"
-    DescriptionFiles: [
-    ]
-    EthicsCommitteeFiles: [
-    ]
-    EthicsCommitteeLater: true
-    FeasibilityQueryFiles: [
-    ]
-    Financiation: [
-      Financiation.Departmental
-      Financiation.ServiceAgreement
-    ]
-    FinanciationOther: "FinanciationOther_2"
     ID: 41
-    InternalComment: "InternalComment_2"
     IsAccessable: true
-    IsAssigned: true
     Isdeletable: false
     LastStatusChangeDate: 2026-03-23T15:28:00.0000000+00:00
-    LegalBasis: [
-      LegalBasis.InfectionProtectionAct
-      LegalBasis.QualityAssurance
-    ]
-    LegalBasisOther: "LegalBasisOther_2"
-    MessagesCount: 0
     Name: "Name_2"
-    PetName: "PetName_2"
-    Position: "Position_2"
-    PrimaryCoordinatorFullname: "FirstName_2 LastName_2"
-    ProjectKind: [
-      ProjectKind.Other
-      ProjectKind.Audit
-    ]
-    ProjectKindOther: "ProjectKindOther_2"
-    ProposalPdfFiles: [
-    ]
     PublicID: "PublicID_2"
-    RequesterIsPI: true
     RequesterPersonFullName: "FirstName_2 LastName_2"
-    ResearchPartner: "ResearchPartner_2"
-    Scope: [
-      Scope.Other
-      Scope.Local
-    ]
-    ScopeOther: "ScopeOther_2"
-    SecondaryCoordinatorFullName: "FirstName_2 LastName_2"
     Status: ProjectStatus.Rejected
-    StudyCode: "StudyCode_2"
-    Superior: "Superior_2"
-    SuperiorEmail: "SuperiorEmail_2"
     Tenant: "Tenant_2"
-    VoteDeadline: 2026-03-03T17:49:00.0000000+00:00
   }
   IndexProjectViewModel {
-    Actions: [
-    ]
     Centrum: "Name_6"
     CentrumOther: "CentrumOther_6"
-    ConsentDetails: "ConsentDetails_6"
-    ContributingInstitution: false
-    DataRequestDescriptionFiles: [
-    ]
     DateCreated: 2026-03-07T11:55:00.0000000+00:00
-    Description: "Description_6"
-    DescriptionFiles: [
-    ]
-    EthicsCommitteeFiles: [
-    ]
-    EthicsCommitteeLater: true
-    FeasibilityQueryFiles: [
-    ]
-    Financiation: [
-      Financiation.Departmental
-      Financiation.ServiceAgreement
-    ]
-    FinanciationOther: "FinanciationOther_6"
     ID: 45
-    InternalComment: "InternalComment_6"
     IsAccessable: false
-    IsAssigned: true
     Isdeletable: false
     LastStatusChangeDate: 2026-05-02T15:28:00.0000000+00:00
-    LegalBasis: [
-      LegalBasis.InfectionProtectionAct
-      LegalBasis.QualityAssurance
-    ]
-    LegalBasisOther: "LegalBasisOther_6"
-    MessagesCount: 0
     Name: "Name_6"
-    PetName: "PetName_6"
-    Position: "Position_6"
-    PrimaryCoordinatorFullname: "Dr. FirstName_6 LastName_6"
-    ProjectKind: [
-      ProjectKind.ResearchInternal
-      ProjectKind.ResearchExternal
-    ]
-    ProjectKindOther: "ProjectKindOther_6"
-    ProposalPdfFiles: [
-    ]
     PublicID: "PublicID_6"
-    RequesterIsPI: true
     RequesterPersonFullName: "Dr. FirstName_6 LastName_6"
-    ResearchPartner: "ResearchPartner_6"
-    Scope: [
-      Scope.EU
-      Scope.International
-    ]
-    ScopeOther: "ScopeOther_6"
-    SecondaryCoordinatorFullName: "Dr. FirstName_6 LastName_6"
     Status: ProjectStatus.Surveyed
-    StudyCode: "StudyCode_6"
-    Superior: "Superior_6"
-    SuperiorEmail: "SuperiorEmail_6"
     Tenant: "Tenant_6"
-    VoteDeadline: 2026-03-07T17:49:00.0000000+00:00
   }
 ]
 
 ## seed 2, user Email_21
 [
   IndexProjectViewModel {
-    Actions: [
-    ]
     Centrum: "Name_2"
     CentrumOther: "CentrumOther_2"
-    ConsentDetails: "ConsentDetails_2"
-    ContributingInstitution: false
-    DataRequestDescriptionFiles: [
-    ]
     DateCreated: 2026-03-03T11:55:00.0000000+00:00
-    Description: "Description_2"
-    DescriptionFiles: [
-    ]
-    EthicsCommitteeFiles: [
-    ]
-    EthicsCommitteeLater: true
-    FeasibilityQueryFiles: [
-    ]
-    Financiation: [
-      Financiation.Departmental
-      Financiation.ServiceAgreement
-    ]
-    FinanciationOther: "FinanciationOther_2"
     ID: 41
-    InternalComment: "InternalComment_2"
     IsAccessable: false
-    IsAssigned: true
     Isdeletable: false
     LastStatusChangeDate: 2026-03-23T15:28:00.0000000+00:00
-    LegalBasis: [
-      LegalBasis.InfectionProtectionAct
-      LegalBasis.QualityAssurance
-    ]
-    LegalBasisOther: "LegalBasisOther_2"
-    MessagesCount: 0
     Name: "Name_2"
-    PetName: "PetName_2"
-    Position: "Position_2"
-    PrimaryCoordinatorFullname: "FirstName_2 LastName_2"
-    ProjectKind: [
-      ProjectKind.Other
-      ProjectKind.Audit
-    ]
-    ProjectKindOther: "ProjectKindOther_2"
-    ProposalPdfFiles: [
-    ]
     PublicID: "PublicID_2"
-    RequesterIsPI: true
     RequesterPersonFullName: "FirstName_2 LastName_2"
-    ResearchPartner: "ResearchPartner_2"
-    Scope: [
-      Scope.Other
-      Scope.Local
-    ]
-    ScopeOther: "ScopeOther_2"
-    SecondaryCoordinatorFullName: "FirstName_2 LastName_2"
     Status: ProjectStatus.Rejected
-    StudyCode: "StudyCode_2"
-    Superior: "Superior_2"
-    SuperiorEmail: "SuperiorEmail_2"
     Tenant: "Tenant_2"
-    VoteDeadline: 2026-03-03T17:49:00.0000000+00:00
   }
   IndexProjectViewModel {
-    Actions: [
-    ]
     Centrum: "Name_6"
     CentrumOther: "CentrumOther_6"
-    ConsentDetails: "ConsentDetails_6"
-    ContributingInstitution: false
-    DataRequestDescriptionFiles: [
-    ]
     DateCreated: 2026-03-07T11:55:00.0000000+00:00
-    Description: "Description_6"
-    DescriptionFiles: [
-    ]
-    EthicsCommitteeFiles: [
-    ]
-    EthicsCommitteeLater: true
-    FeasibilityQueryFiles: [
-    ]
-    Financiation: [
-      Financiation.Departmental
-      Financiation.ServiceAgreement
-    ]
-    FinanciationOther: "FinanciationOther_6"
     ID: 45
-    InternalComment: "InternalComment_6"
     IsAccessable: false
-    IsAssigned: true
     Isdeletable: false
     LastStatusChangeDate: 2026-05-02T15:28:00.0000000+00:00
-    LegalBasis: [
-      LegalBasis.InfectionProtectionAct
-      LegalBasis.QualityAssurance
-    ]
-    LegalBasisOther: "LegalBasisOther_6"
-    MessagesCount: 0
     Name: "Name_6"
-    PetName: "PetName_6"
-    Position: "Position_6"
-    PrimaryCoordinatorFullname: "Dr. FirstName_6 LastName_6"
-    ProjectKind: [
-      ProjectKind.ResearchInternal
-      ProjectKind.ResearchExternal
-    ]
-    ProjectKindOther: "ProjectKindOther_6"
-    ProposalPdfFiles: [
-    ]
     PublicID: "PublicID_6"
-    RequesterIsPI: true
     RequesterPersonFullName: "Dr. FirstName_6 LastName_6"
-    ResearchPartner: "ResearchPartner_6"
-    Scope: [
-      Scope.EU
-      Scope.International
-    ]
-    ScopeOther: "ScopeOther_6"
-    SecondaryCoordinatorFullName: "Dr. FirstName_6 LastName_6"
     Status: ProjectStatus.Surveyed
-    StudyCode: "StudyCode_6"
-    Superior: "Superior_6"
-    SuperiorEmail: "SuperiorEmail_6"
     Tenant: "Tenant_6"
-    VoteDeadline: 2026-03-07T17:49:00.0000000+00:00
   }
 ]
 
 ## seed 2, user other@example.test
 [
   IndexProjectViewModel {
-    Actions: [
-    ]
     Centrum: "Name_2"
     CentrumOther: "CentrumOther_2"
-    ConsentDetails: "ConsentDetails_2"
-    ContributingInstitution: false
-    DataRequestDescriptionFiles: [
-    ]
     DateCreated: 2026-03-03T11:55:00.0000000+00:00
-    Description: "Description_2"
-    DescriptionFiles: [
-    ]
-    EthicsCommitteeFiles: [
-    ]
-    EthicsCommitteeLater: true
-    FeasibilityQueryFiles: [
-    ]
-    Financiation: [
-      Financiation.Departmental
-      Financiation.ServiceAgreement
-    ]
-    FinanciationOther: "FinanciationOther_2"
     ID: 41
-    InternalComment: "InternalComment_2"
     IsAccessable: false
-    IsAssigned: true
     Isdeletable: false
     LastStatusChangeDate: 2026-03-23T15:28:00.0000000+00:00
-    LegalBasis: [
-      LegalBasis.InfectionProtectionAct
-      LegalBasis.QualityAssurance
-    ]
-    LegalBasisOther: "LegalBasisOther_2"
-    MessagesCount: 0
     Name: "Name_2"
-    PetName: "PetName_2"
-    Position: "Position_2"
-    PrimaryCoordinatorFullname: "FirstName_2 LastName_2"
-    ProjectKind: [
-      ProjectKind.Other
-      ProjectKind.Audit
-    ]
-    ProjectKindOther: "ProjectKindOther_2"
-    ProposalPdfFiles: [
-    ]
     PublicID: "PublicID_2"
-    RequesterIsPI: true
     RequesterPersonFullName: "FirstName_2 LastName_2"
-    ResearchPartner: "ResearchPartner_2"
-    Scope: [
-      Scope.Other
-      Scope.Local
-    ]
-    ScopeOther: "ScopeOther_2"
-    SecondaryCoordinatorFullName: "FirstName_2 LastName_2"
     Status: ProjectStatus.Rejected
-    StudyCode: "StudyCode_2"
-    Superior: "Superior_2"
-    SuperiorEmail: "SuperiorEmail_2"
     Tenant: "Tenant_2"
-    VoteDeadline: 2026-03-03T17:49:00.0000000+00:00
   }
   IndexProjectViewModel {
-    Actions: [
-    ]
     Centrum: "Name_6"
     CentrumOther: "CentrumOther_6"
-    ConsentDetails: "ConsentDetails_6"
-    ContributingInstitution: false
-    DataRequestDescriptionFiles: [
-    ]
     DateCreated: 2026-03-07T11:55:00.0000000+00:00
-    Description: "Description_6"
-    DescriptionFiles: [
-    ]
-    EthicsCommitteeFiles: [
-    ]
-    EthicsCommitteeLater: true
-    FeasibilityQueryFiles: [
-    ]
-    Financiation: [
-      Financiation.Departmental
-      Financiation.ServiceAgreement
-    ]
-    FinanciationOther: "FinanciationOther_6"
     ID: 45
-    InternalComment: "InternalComment_6"
     IsAccessable: false
-    IsAssigned: true
     Isdeletable: false
     LastStatusChangeDate: 2026-05-02T15:28:00.0000000+00:00
-    LegalBasis: [
-      LegalBasis.InfectionProtectionAct
-      LegalBasis.QualityAssurance
-    ]
-    LegalBasisOther: "LegalBasisOther_6"
-    MessagesCount: 0
     Name: "Name_6"
-    PetName: "PetName_6"
-    Position: "Position_6"
-    PrimaryCoordinatorFullname: "Dr. FirstName_6 LastName_6"
-    ProjectKind: [
-      ProjectKind.ResearchInternal
-      ProjectKind.ResearchExternal
-    ]
-    ProjectKindOther: "ProjectKindOther_6"
-    ProposalPdfFiles: [
-    ]
     PublicID: "PublicID_6"
-    RequesterIsPI: true
     RequesterPersonFullName: "Dr. FirstName_6 LastName_6"
-    ResearchPartner: "ResearchPartner_6"
-    Scope: [
-      Scope.EU
-      Scope.International
-    ]
-    ScopeOther: "ScopeOther_6"
-    SecondaryCoordinatorFullName: "Dr. FirstName_6 LastName_6"
     Status: ProjectStatus.Surveyed
-    StudyCode: "StudyCode_6"
-    Superior: "Superior_6"
-    SuperiorEmail: "SuperiorEmail_6"
     Tenant: "Tenant_6"
-    VoteDeadline: 2026-03-07T17:49:00.0000000+00:00
   }
 ]
 
 ## sparse project
 [
   IndexProjectViewModel {
-    Actions: [
-    ]
     Centrum: null
     CentrumOther: null
-    ConsentDetails: null
-    ContributingInstitution: true
-    DataRequestDescriptionFiles: [
-    ]
     DateCreated: 2026-03-02T11:55:00.0000000+00:00
-    Description: null
-    DescriptionFiles: [
-    ]
-    EthicsCommitteeFiles: [
-    ]
-    EthicsCommitteeLater: false
-    FeasibilityQueryFiles: [
-    ]
-    Financiation: [
-    ]
-    FinanciationOther: null
     ID: 40
-    InternalComment: null
     IsAccessable: true
-    IsAssigned: false
     Isdeletable: false
     LastStatusChangeDate: 2026-03-02T11:55:00.0000000+00:00
-    LegalBasis: [
-    ]
-    LegalBasisOther: null
-    MessagesCount: 0
     Name: null
-    PetName: null
-    Position: null
-    PrimaryCoordinatorFullname: null
-    ProjectKind: [
-    ]
-    ProjectKindOther: null
-    ProposalPdfFiles: [
-    ]
     PublicID: null
-    RequesterIsPI: false
     RequesterPersonFullName: null
-    ResearchPartner: null
-    Scope: [
-    ]
-    ScopeOther: null
-    SecondaryCoordinatorFullName: null
     Status: ProjectStatus.InCommittee
-    StudyCode: null
-    Superior: null
-    SuperiorEmail: null
     Tenant: null
-    VoteDeadline: 2026-03-02T17:49:00.0000000+00:00
   }
 ]
 
 ## draft of the current requester
 [
   IndexProjectViewModel {
-    Actions: [
-    ]
     Centrum: "Name_3"
     CentrumOther: "CentrumOther_3"
-    ConsentDetails: "ConsentDetails_3"
-    ContributingInstitution: true
-    DataRequestDescriptionFiles: [
-    ]
     DateCreated: 2026-03-04T11:55:00.0000000+00:00
-    Description: "Description_3"
-    DescriptionFiles: [
-    ]
-    EthicsCommitteeFiles: [
-    ]
-    EthicsCommitteeLater: false
-    FeasibilityQueryFiles: [
-    ]
-    Financiation: [
-      Financiation.Departmental
-      Financiation.ServiceAgreement
-    ]
-    FinanciationOther: "FinanciationOther_3"
     ID: 42
-    InternalComment: "InternalComment_3"
     IsAccessable: true
-    IsAssigned: true
     Isdeletable: true
     LastStatusChangeDate: 2026-04-01T15:28:00.0000000+00:00
-    LegalBasis: [
-      LegalBasis.ResearchSpecificConsent
-      LegalBasis.ResearchBroadConsent
-    ]
-    LegalBasisOther: "LegalBasisOther_3"
-    MessagesCount: 1
     Name: "Name_3"
-    PetName: "PetName_3"
-    Position: "Position_3"
-    PrimaryCoordinatorFullname: "Prof. FirstName_3 LastName_3"
-    ProjectKind: [
-      ProjectKind.ContractResearch
-      ProjectKind.Other
-    ]
-    ProjectKindOther: "ProjectKindOther_3"
-    ProposalPdfFiles: [
-    ]
     PublicID: "PublicID_3"
-    RequesterIsPI: false
     RequesterPersonFullName: "Prof. FirstName_3 LastName_3"
-    ResearchPartner: "ResearchPartner_3"
-    Scope: [
-      Scope.EU
-      Scope.International
-    ]
-    ScopeOther: "ScopeOther_3"
-    SecondaryCoordinatorFullName: "Prof. FirstName_3 LastName_3"
     Status: ProjectStatus.Draft
-    StudyCode: "StudyCode_3"
-    Superior: "Superior_3"
-    SuperiorEmail: "SuperiorEmail_3"
     Tenant: "Tenant_3"
-    VoteDeadline: 2026-03-04T17:49:00.0000000+00:00
   }
 ]
 

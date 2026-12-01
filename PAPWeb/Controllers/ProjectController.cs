@@ -266,7 +266,9 @@ namespace PAP.Web.Controllers
             }
 
             /** Mapping **/
-            var models = ProjectMapper.ToIndexProjects(rawProjects, User!.Identity!.Name!);
+            // the related data of all rows in one query instead of loading it per project
+            var rows = await projectManager.GetForListAsync(rawProjects);
+            var models = ProjectMapper.ToIndexProjects(rows, User!.Identity!.Name!);
 
             return View(await Task.FromResult(models));
         }

@@ -45,6 +45,10 @@ namespace PAP.Web.Shared.Projects
             return await Store.GetAsync(projectId);
         }
 
+        /// <summary>The projects with the data of the project overview, loaded together (see ProjectStore).</summary>
+        public Task<List<Project>> GetForListAsync(IEnumerable<Project> projects) =>
+            Store.GetForListAsync([.. projects.Select(p => p.ID)]);
+
         public IQueryable<Project> GetOwn(ApplicationUser user)
         {
             return Store.GetOwn(user);
