@@ -213,7 +213,9 @@ namespace PAP.Web.Services.ExternalDataService
             if (gitlab is not IExternalMasterIssueLookup lookup)
                 throw new InvalidOperationException("GitLab master issue lookup is unavailable.");
             var issue = await lookup.FindMasterIssueAsync(template.RecordId)
-                ?? throw new InvalidOperationException("GitLab master issue was not found.");
+                ?? throw new InvalidOperationException(
+                    $"GitLab master issue was not found (record ID {template.RecordId}, data request {request.ID}): " +
+                    $"no issue description contains the row \"| Record ID | `{template.RecordId}` |\".");
             if (gitlab is not IExternalCommentService comments)
                 throw new InvalidOperationException("GitLab comments are unavailable.");
 
