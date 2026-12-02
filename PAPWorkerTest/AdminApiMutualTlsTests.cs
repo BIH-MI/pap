@@ -27,7 +27,7 @@ namespace PAPWorker.Test
     /// <summary>
     /// Real TLS handshake between the PAPWeb worker client and the worker's admin listener (same code as in production).
     /// </summary>
-    public sealed class AdminApiMutualTlsTests : IAsyncLifetime, IDisposable
+    public sealed class AdminApiMutualTlsTests : IAsyncLifetime
     {
         private readonly string _dir = Directory.CreateTempSubdirectory("pap-mtls-").FullName;
         private readonly X509Certificate2 _ca = TestCertificates.CreateCa("PAP test CA");
@@ -49,7 +49,7 @@ namespace PAPWorker.Test
             return ((IPEndPoint)listener.LocalEndpoint).Port;
         }
 
-        public async Task InitializeAsync()
+        public async ValueTask InitializeAsync()
         {
             var server = TestCertificates.CreateServer(_ca, "localhost");
             var allowedClient = TestCertificates.CreateClient(_ca);
@@ -118,12 +118,13 @@ namespace PAPWorker.Test
             await Assert.ThrowsAnyAsync<HttpRequestException>(() => http.GetAsync($"https://localhost:{_port}/status"));
         }
 
-        public async Task DisposeAsync()
+        public async ValueTask DisposeAsync()
         {
             if (_worker is not null)
                 await _worker.DisposeAsync();
-        }
 
-        public void Dispose() => Directory.Delete(_dir, true);
+            // here instead of Dispose: xunit v3 calls only DisposeAsync when a class has both
+            Directory.Delete(_dir, true);
+        }
     }
 }

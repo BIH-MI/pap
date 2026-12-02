@@ -40,7 +40,7 @@ namespace PAP.Web.Test.Integration
         // legacy permissions of a custom role that copies the coordinator and of one that may only read files
         private static readonly string[] ReadOnlyFiles = [LegacyPermissions.ViewProjects, LegacyPermissions.ViewFiles];
 
-        public async Task InitializeAsync()
+        public async ValueTask InitializeAsync()
         {
             using var scope = fixture.Factory.Services.CreateScope();
             var builder = new NpgsqlConnectionStringBuilder(scope.ServiceProvider.GetRequiredService<IdentityContext>().Database.GetConnectionString())
@@ -76,7 +76,7 @@ namespace PAP.Web.Test.Integration
                 """);
         }
 
-        public async Task DisposeAsync()
+        public async ValueTask DisposeAsync()
         {
             NpgsqlConnection.ClearAllPools();
             var database = new NpgsqlConnectionStringBuilder(connectionString).Database;
