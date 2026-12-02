@@ -38,8 +38,7 @@ Runtime dependencies of `PAPWeb`, `PAPWorker`, `PAPDomain`, `PAPIntegration` and
 |---|---|---|
 | EFCore.BulkExtensions.PostgreSql | 8.1.3 | Dual licence (CODIS LLC); free community licence for use in software under a free open-source licence |
 | FluentEmail.Razor | 3.0.2 | MIT |
-| FluentValidation.AspNetCore | 11.3.1 | Apache-2.0 |
-| FluentValidation.DependencyInjectionExtensions | 12.2.0 | Apache-2.0 |
+| FluentValidation and FluentValidation.DependencyInjectionExtensions | 12.2.0 | Apache-2.0 |
 | HtmlSanitizer | 9.2.1039 | MIT |
 | Humanizer | 2.14.1 | MIT |
 | MailKit / MimeKit | 4.18.1 | MIT |
