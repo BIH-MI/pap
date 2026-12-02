@@ -110,6 +110,26 @@ namespace PAP.Web.Test.Integration
             Assert.Contains(await FullNameAsync(ineligible.PersonId), html);
         }
 
+        /// <summary>
+        /// "At least one member" is a FluentValidation rule (OpenCommitteeValidator); [Required] does not reject an
+        /// empty array. It reaches the model state through FluentValidationFilter.
+        /// </summary>
+        [Fact]
+        public async Task AssignmentWithoutMembers_IsRejected()
+        {
+            var projectId = await ReviewProjectAsync();
+            using var client = fixture.Factory.CreateClientFor(P.CoordinatorA1.UserId);
+
+            var response = await client.PostFormAsync($"/Committee/Assign/{projectId}", $"/Committee/Assign/{projectId}",
+            [
+                new("ID", projectId.ToString()),
+                new("Comment", "no members")
+            ]);
+
+            Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+            Assert.Equal(0, await VotesAsync(projectId));
+        }
+
         [Fact]
         public async Task EligibleMembers_AreAssigned()
         {

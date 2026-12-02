@@ -99,6 +99,9 @@ namespace PAP.Web.Test.Integration
             Assert.Equal(HttpStatusCode.OK, response.StatusCode);
             Assert.Equal((null, null), await CoordinatorsAsync(projectId));
             Assert.Equal(invitations, Invitations());
+            // the message of the FluentValidation rule (ProjectCoordiatorValidator), added by FluentValidationFilter
+            var text = new AngleSharp.Html.Parser.HtmlParser().ParseDocument(await response.Content.ReadAsStringAsync()).Body!.TextContent;
+            Assert.True(text.Contains("Wählen Sie unterschiedliche Koordinatoren.") || text.Contains("Select different coordinators."));
         }
 
         [Fact]

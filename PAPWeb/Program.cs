@@ -11,7 +11,6 @@
 // limitations under the License.
 
 using FluentValidation;
-using FluentValidation.AspNetCore;
 using MailKit.Security;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Authorization;
@@ -315,9 +314,6 @@ builder.Services.AddScoped<FluentEmail.Core.Interfaces.ISender>(sp =>
 builder.Services.AddScoped<IEmailService, EmailService>();
 
 // Validation
-builder.Services.AddFluentValidationAutoValidation()
-    .AddFluentValidationClientsideAdapters();
-
 builder.Services.AddValidatorsFromAssembly(Assembly.GetExecutingAssembly());
 
 // Multipart/Form-Limit
@@ -332,6 +328,8 @@ builder.Services.AddControllersWithViews(options =>
 {
     options.Filters.Add<AutoValidateAntiforgeryTokenAttribute>();
     options.Filters.Add<LastActivityFilterAttribute>();
+    // FluentValidation validators of the action arguments (replaces FluentValidation.AspNetCore)
+    options.Filters.Add<FluentValidationFilter>();
 })
 .AddSessionStateTempDataProvider();
 
