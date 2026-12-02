@@ -32,7 +32,7 @@ namespace PAP.Web.Test.Integration.Infrastructure
         public PapWebFactory Factory { get; private set; } = default!;
         public Personas Personas { get; private set; } = default!;
 
-        public async Task InitializeAsync()
+        public async ValueTask InitializeAsync()
         {
             await container.StartAsync();
 
@@ -44,7 +44,7 @@ namespace PAP.Web.Test.Integration.Infrastructure
             Personas = await PersonaSeeder.SeedAsync(Factory.Services);
         }
 
-        public async Task DisposeAsync()
+        public async ValueTask DisposeAsync()
         {
             if (Factory is not null)
                 await Factory.DisposeAsync();

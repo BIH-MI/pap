@@ -32,9 +32,9 @@ namespace PAP.Web.Test.Integration
             .WithPassword("pap-test")
             .Build();
 
-        public Task InitializeAsync() => container.StartAsync();
+        public async ValueTask InitializeAsync() => await container.StartAsync();
 
-        public Task DisposeAsync() => container.DisposeAsync().AsTask();
+        public ValueTask DisposeAsync() => container.DisposeAsync();
 
         [Fact]
         public async Task Development_StartsOnAnEmptyDatabase_AndSeedsTheDemoData()
