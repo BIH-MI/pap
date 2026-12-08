@@ -157,6 +157,8 @@ is logged with the user id.
 ## Branding System (Optional)
 
 The application can be **branded** using a dedicated NuGet package that overrides default `.resx` files.
+A sample package with the neutral texts of PAP, instructions and a publishing workflow is available at
+<https://github.com/BIH-MI/pap-branding>.
 
 Branding allows:
 
@@ -196,7 +198,7 @@ This design ensures deterministic builds and prevents accidental runtime configu
 During build:
 
 1. The branding NuGet feed is registered.
-2. The `PAP.Resources.Branding` package is restored.
+2. The `pap-branding` package is restored, in the version referenced in `PAPResources/PAPResources.csproj`.
 3. All `.resx` files inside the package **replace** the OSS resources.
 4. Satellite assemblies are generated automatically.
 

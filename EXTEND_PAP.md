@@ -44,18 +44,19 @@ You can override these texts without modifying the open-source project by using 
 
 ### How Label Customisation Works
 
-Instead of editing the built-in resource files in the repository, all custom texts are provided through a dedicated **branding NuGet package** (`PAP.Resources.Branding`).  
+Instead of editing the built-in resource files in the repository, all custom texts are provided through a dedicated **branding NuGet package** (package ID `pap-branding`).  
 This package contains your customised `.resx` files and overlays the default resources during the build process.
+
+A sample package with the neutral texts of PAP is available at <https://github.com/BIH-MI/pap-branding>. Copy it, change the texts and publish it to your own NuGet feed; its README describes the steps, the versioning and a GitHub Actions workflow that publishes to GitHub Packages.
 
 ### Relevant Files
 
 The following default resource files exist in the OSS project:
 
-- `PAPResources/Resource.resx` (default language: German)
-- `PAPPResources/Resource.en.resx` (English)
--  `EmailResource.resx`,  
--  `EnumResource.resx`,  
-- `ValidationErrorMessageResource.resx`, etc.
+- `PAPResources/Resource.resx` (default language: German) and `PAPResources/Resource.en.resx` (English)
+- `PAPResources/EmailResource.resx` and `.en.resx`
+- `PAPResources/EnumResource.resx` and `.en.resx`
+- `PAPResources/ValidationErrorMessageResource.resx` and `.en.resx`
 
 To customise texts, **create modified copies** of these files inside your branding package.
 
@@ -94,6 +95,8 @@ dotnet build /p:PrivateBranding=true
 variables:
   PRIVATE_BRANDING: "true"
 ```
+
+The version of the branding package is set in the `PackageReference` of `PAPResources/PAPResources.csproj` (`pap-branding`); it must match the version you published.
 
 If `PrivateBranding=false` or unset, the application uses the **default OSS resources**.
 
