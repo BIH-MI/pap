@@ -1902,4 +1902,10 @@
   <data name="AnswersHint" xml:space="preserve">
     <value>Beantwortete / alle Stimmen der aktuellen Abstimmungsrunde</value>
   </data>
+  <data name="IndividualCommitteeMembers" xml:space="preserve">
+    <value>Mitglieder</value>
+  </data>
+  <data name="CreateList" xml:space="preserve">
+    <value>Erstelle Liste</value>
+  </data>
 </root>
