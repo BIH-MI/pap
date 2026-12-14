@@ -162,6 +162,10 @@ Main Components
         width: 49px;
         z-index: 2;
         text-align: center;
+        /* status names longer than the box (e.g. "In committee") stay on one line, centred over their spot */
+        display: flex;
+        justify-content: center;
+        white-space: nowrap;
         font-size: 1rem;
         padding-bottom: 15px;
         color: #383838;

@@ -61,7 +61,7 @@
         }
         var local = v.ToLocalTime();
         return new Microsoft.AspNetCore.Html.HtmlString(
-            $"<span class=\"pap-value d-block\">{local:dd.MM.yyyy}</span><small class=\"text-muted\">{local:HH:mm:ss}</small>");
+            $"<span class=\"pap-value d-block\">{local.ToDisplayDate()}</span><small class=\"text-muted\">{local:HH:mm:ss}</small>");
     }
 }
 
@@ -209,7 +209,7 @@
                                 {
                                     <bi-icon name="lock" class="me-1" />
                                 }
-                                @lockoutEnd.ToLocalTime().ToString("dd.MM.yyyy HH:mm:ss")
+                                @lockoutEnd.ToLocalTime().ToDisplayDateTime()
                             </span>
                         }
                         else
@@ -237,8 +237,8 @@
                         <table class="table table-bordered">
                             <thead>
                                 <tr>
-                                    <th>Mandant</th>
-                                    <th>Rollen</th>
+                                    <th>@Localizer["Tenant"]</th>
+                                    <th>@Localizer["Roles"]</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -307,7 +307,7 @@
                         width: '100%',
                         theme: 'bootstrap-5',
                         dropdownParent: $('#approveuser'),
-                        placeholder: 'Rollen auswählen',
+                        placeholder: '@Localizer["SelectRoles"]',
                         allowClear: true
                     });
 

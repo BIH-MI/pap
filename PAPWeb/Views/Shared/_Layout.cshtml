@@ -36,7 +36,7 @@
 }
 
 <!DOCTYPE html>
-<html lang="de">
+<html lang="@lang">
 <head>
     <meta charset="utf-8" />
     <meta http-equiv="Pragma" content="no-cache" />
@@ -184,6 +184,13 @@
         globalThis.i18n = {
           warnTitle: '@Localizer["Warning"]',
           uploadTotalMsg: '@Localizer["UploadTotalMsg", "{0}", "{1}", "{2}"]',
+          files: @Html.Raw(Json.Serialize(new
+          {
+              chooseOne = Localizer["ChooseFile"].Value,
+              chooseMany = Localizer["ChooseFiles"].Value,
+              none = Localizer["NoFileSelected"].Value,
+              many = Localizer["FilesSelected", "{0}"].Value
+          })),
           ajaxErrors: @Html.Raw(Json.Serialize(new
           {
               title = Localizer["Warning"].Value,

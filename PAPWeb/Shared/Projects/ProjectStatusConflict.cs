@@ -34,7 +34,7 @@ namespace PAP.Web.Shared.Projects
             if (lastChange is null || lastChange.Status != current || string.IsNullOrWhiteSpace(name))
                 return localizer["StatusChangeConflictUnknownActor", current.GetDisplayName()];
 
-            var time = lastChange.CreationDate.ToLocalTime().ToString("g", CultureInfo.CurrentCulture);
+            var time = lastChange.CreationDate.ToLocalTime().ToDisplayDateTime(seconds: false);
             return localizer["StatusChangeConflict", name, time, current.GetDisplayName()];
         }
 

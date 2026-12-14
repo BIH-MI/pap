@@ -50,7 +50,7 @@
                                 else
                                 {
                                     <option value="@member.ID" data-parent="group-@list.Id" class="ineligible-member" disabled
-                                            title="Keine Berechtigung als Gremiumsmitglied in diesem Mandanten">@member.FullName (nicht berechtigt)</option>
+                                            title="@Localizer["NotEligibleCommitteeMemberHint"]">@member.FullName (@Localizer["NotEligible"])</option>
                                 }
                             }
                         }
@@ -98,36 +98,36 @@
             <div class="modal-dialog modal-dialog-centered">
                 <div class="modal-content">
                     <div class="modal-header">
-                        <h5 class="modal-title">Neue Mitgliederliste speichern</h5>
+                        <h5 class="modal-title">@Localizer["SaveCommitteeList"]</h5>
                         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
 
                     </div>
                     <div class="modal-body">
-                        <input type="text" id="listName" class="form-control" placeholder="Listenname" />
+                        <input type="text" id="listName" class="form-control" placeholder="@Localizer["ListName"]" />
                     </div>
                     <div class="modal-footer">
-                        <button id="confirmSaveList" data-bs-dismiss="modal" type="button" class="btn btn-primary">Speichern</button>
-                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Abbrechen</button>
+                        <button id="confirmSaveList" data-bs-dismiss="modal" type="button" class="btn btn-primary">@Localizer["Save"]</button>
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">@Localizer["Cancel"]</button>
                     </div>
                 </div>
             </div>
         </div>
 
-        <!-- Modal: Gruppe löschen -->
+        <!-- Modal: delete group -->
         <div class="modal fade" style="z-index: 100000 !important;" id="deleteGroupModal" tabindex="-1" aria-labelledby="deleteGroupLabel" aria-hidden="true">
             <div class="modal-dialog">
                 <div class="modal-content">
                     <div class="modal-header">
-                        <h5 class="modal-title" id="deleteGroupLabel">Gruppe löschen</h5>
+                        <h5 class="modal-title" id="deleteGroupLabel">@Localizer["DeleteGroup"]</h5>
                         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Schließen"></button>
                     </div>
                     <div class="modal-body">
                         <input type="hidden" id="deleteGroupId">
-                        <p>Soll diese Gruppe wirklich gelöscht werden?</p>
+                        <p>@Localizer["DeleteGroupConfirm"]</p>
                     </div>
                     <div class="modal-footer">
-                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Abbrechen</button>
-                        <button type="button" class="btn btn-danger" id="confirmDeleteGroupBtn">Löschen</button>
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">@Localizer["Cancel"]</button>
+                        <button type="button" class="btn btn-danger" id="confirmDeleteGroupBtn">@Localizer["Delete"]</button>
                     </div>
                 </div>
             </div>
@@ -138,19 +138,19 @@
             <div class="modal-dialog modal-lg">
                 <div class="modal-content">
                     <div class="modal-header">
-                        <h5 class="modal-title" id="editGroupModalLabel">Mitgliederliste bearbeiten</h5>
+                        <h5 class="modal-title" id="editGroupModalLabel">@Localizer["EditCommitteeList"]</h5>
                         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Schließen"></button>
                     </div>
                     <div class="modal-body">
                         <input type="hidden" id="editGroupId" />
 
                         <div class="mb-3">
-                            <label for="editListName" class="form-label">Listenname</label>
+                            <label for="editListName" class="form-label">@Localizer["ListName"]</label>
                             <input type="text" id="editListName" class="form-control" />
                         </div>
 
                         <div class="mb-3">
-                            <label for="editMemberSelect" class="form-label">Mitglieder auswählen</label>
+                            <label for="editMemberSelect" class="form-label">@Localizer["SelectMembers"]</label>
                             <select id="editMemberSelect" multiple="multiple" style="width:100%">
                                 @foreach (var member in Model.Members)
                                 {
@@ -160,8 +160,8 @@
                         </div>
                     </div>
                     <div class="modal-footer">
-                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Abbrechen</button>
-                        <button type="button" class="btn btn-primary" id="confirmEditGroupBtn">Speichern</button>
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">@Localizer["Cancel"]</button>
+                        <button type="button" class="btn btn-primary" id="confirmEditGroupBtn">@Localizer["Save"]</button>
                     </div>
                 </div>
             </div>
@@ -206,7 +206,7 @@
                 closeOnSelect: false,
                 allowClear: true,
                 theme: 'bootstrap-5',
-                placeholder: 'Mitglieder auswählen',
+                placeholder: '@Localizer["SelectMembers"]',
                 // inside the modal, otherwise the list of members opens behind it
                 dropdownParent: $('#editGroupModal')
             });
@@ -274,12 +274,12 @@
                             $mainSelect.trigger('change.select2');
 
                         } else {
-                            $.fn.Inform('Fehler', '@Localizer["WarningListSave"]', 'warning');
+                            $.fn.Inform('@Localizer["Error"]', '@Localizer["WarningListSave"]', 'warning');
                         }
                     },
                     error: function (xhr) {
                         if ($.fn.papIsHandledAjaxError(xhr)) return; // message by the central handler (site.js)
-                        $.fn.Inform('Fehler', '@Localizer["WarningListSave"]', 'warning');
+                        $.fn.Inform('@Localizer["Error"]', '@Localizer["WarningListSave"]', 'warning');
                     }
                 });
             });

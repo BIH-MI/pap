@@ -19,7 +19,7 @@
     }
     else if (Model.LockoutEnd is { } end && end > DateTimeOffset.UtcNow)
     {
-        (css, icon, text) = ("pap-badge-soft-warning", "lock", Localizer["UserStatusLockedUntil", end.ToLocalTime().ToString("dd.MM.yyyy HH:mm")]);
+        (css, icon, text) = ("pap-badge-soft-warning", "lock", Localizer["UserStatusLockedUntil", end.ToLocalTime().ToDisplayDateTime(seconds: false)]);
     }
     else if (!Model.IsApproved)
     {

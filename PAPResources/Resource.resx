@@ -331,7 +331,7 @@
     <value>Ihre Abstimmung wurde ignoriert, da keine Änderungen vorliegen.</value>
   </data>
   <data name="Cancel" xml:space="preserve">
-    <value>abbrechen</value>
+    <value>Abbrechen</value>
   </data>
   <data name="AcademicTitle" xml:space="preserve">
     <value>Akademischer Titel</value>
@@ -1246,7 +1246,7 @@
     <value>Für Benutzer abstimmen</value>
   </data>
   <data name="PageInfoCommitteeAssign" xml:space="preserve">
-    <value>Bitte wählen Sie aus der untenstehenden Liste der „Gremiumsmitglieder“ diejenigen aus, die an der Abstimmung über diese Anfrage teilnehmen sollen. Zudem können Sie eine Frist für die Umfrage festlegen, die jedoch aktuell nur zur Orientierung dient. Darüber hinaus besteht die Möglichkeit, einen internen Kommentar einzutragen, der ausschließlich für die Gremiumsmitglieder dieser Abstimmung sichtbar ist. Die Liste der Gremiumsmitglieder ist solange editierbar, bis in der Projektansicht der Status mit dem Button "Abstimmung starten" auf "In Abstimmung" gesetzt wird.</value>
+    <value>Bitte wählen Sie aus der untenstehenden Liste der „Gremiumsmitglieder“ diejenigen aus, die an der Abstimmung über diese Anfrage teilnehmen sollen. Zudem können Sie eine Frist für die Abstimmung festlegen, die jedoch aktuell nur zur Orientierung dient. Darüber hinaus besteht die Möglichkeit, einen internen Kommentar einzutragen, der ausschließlich für die Gremiumsmitglieder dieser Abstimmung sichtbar ist. Die Liste der Gremiumsmitglieder ist solange editierbar, bis in der Projektansicht der Status mit dem Button „Abstimmung starten“ auf „Abstimmung“ gesetzt wird.</value>
   </data>
   <data name="CoordinatorsView" xml:space="preserve">
     <value>Koordinationsansicht</value>
@@ -1907,5 +1907,62 @@
   </data>
   <data name="CreateList" xml:space="preserve">
     <value>Erstelle Liste</value>
+  </data>
+  <data name="SaveCommitteeList" xml:space="preserve">
+    <value>Neue Mitgliederliste speichern</value>
+  </data>
+  <data name="EditCommitteeList" xml:space="preserve">
+    <value>Mitgliederliste bearbeiten</value>
+  </data>
+  <data name="ListName" xml:space="preserve">
+    <value>Listenname</value>
+  </data>
+  <data name="SelectMembers" xml:space="preserve">
+    <value>Mitglieder auswählen</value>
+  </data>
+  <data name="DeleteGroupConfirm" xml:space="preserve">
+    <value>Soll diese Gruppe wirklich gelöscht werden?</value>
+  </data>
+  <data name="NotEligible" xml:space="preserve">
+    <value>nicht berechtigt</value>
+  </data>
+  <data name="NotEligibleCommitteeMemberHint" xml:space="preserve">
+    <value>Keine Berechtigung als Gremiumsmitglied in diesem Mandanten</value>
+  </data>
+  <data name="SelectRoles" xml:space="preserve">
+    <value>Rollen auswählen</value>
+  </data>
+  <data name="Profile" xml:space="preserve">
+    <value>Profil</value>
+  </data>
+  <data name="Previous" xml:space="preserve">
+    <value>Zurück</value>
+  </data>
+  <data name="Next" xml:space="preserve">
+    <value>Weiter</value>
+  </data>
+  <data name="RoleInUse" xml:space="preserve">
+    <value>Die Rolle kann nicht gelöscht werden, da sie noch verwendet wird.</value>
+  </data>
+  <data name="ErrorProcessingRequest" xml:space="preserve">
+    <value>Bei der Verarbeitung Ihrer Anfrage ist ein Fehler aufgetreten.</value>
+  </data>
+  <data name="ErrorCode" xml:space="preserve">
+    <value>Fehlercode</value>
+  </data>
+  <data name="ErrorContactAdmin" xml:space="preserve">
+    <value>Wenn der Fehler häufiger auftritt, wenden Sie sich bitte unter Angabe des Fehlercodes an die Administration.</value>
+  </data>
+  <data name="ChooseFile" xml:space="preserve">
+    <value>Datei auswählen</value>
+  </data>
+  <data name="ChooseFiles" xml:space="preserve">
+    <value>Dateien auswählen</value>
+  </data>
+  <data name="NoFileSelected" xml:space="preserve">
+    <value>Keine Datei ausgewählt</value>
+  </data>
+  <data name="FilesSelected" xml:space="preserve">
+    <value>{0} Dateien ausgewählt</value>
   </data>
 </root>

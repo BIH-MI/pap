@@ -28,6 +28,7 @@ using PAP.Domain.Models.PAP.Request;
 using PAP.Domain.Models.PAP.User;
 using PAP.Web.Controllers;
 using PAP.Web.Models.ViewModels.Project;
+using PAP.Web.Extensions;
 using PAP.Web.Shared.Projects;
 
 namespace PAP.Web.Test.Shared.Projects
@@ -243,7 +244,7 @@ namespace PAP.Web.Test.Shared.Projects
                 var message = ProjectStatusConflict.Describe(ProjectStatus.Draft, change, localizer);
                 Assert.Contains(expected, message);
                 Assert.Contains("Maria Muster", message);
-                Assert.Contains(change.CreationDate.ToLocalTime().ToString("g"), message);
+                Assert.Contains(change.CreationDate.ToLocalTime().ToDisplayDateTime(seconds: false), message);
                 Assert.Contains(permissionText, ProjectStatusConflict.NotAllowed(ProjectStatus.Draft, localizer));
             }
             finally

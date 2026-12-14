@@ -521,6 +521,7 @@ globalThis.UploadUX = (function () {
 
             // Reflect FileList in the input
             input.files = createFileList(entry.bucket);
+            $(input).trigger('pap:filesupdated');
 
             // After Server-Label insertion: adjust Count + validate + notify
             $.when.apply($, inserts).always(() => {
@@ -572,6 +573,7 @@ globalThis.UploadUX = (function () {
             // 1) Falls NEU gewählte Datei: auch aus Bucket herausnehmen und FileList spiegeln
             if (removeByName(entry.bucket, name)) {
                 input.files = createFileList(entry.bucket);
+                $(input).trigger('pap:filesupdated');
             }
 
             // 2) UI-Label entfernen
@@ -614,3 +616,48 @@ globalThis.UploadUX = (function () {
         bucketLen: key => (groups.get(key)?.bucket.length || 0)
     };
 })();
+
+// File picker with texts of PAP: the browser labels an <input type="file"> in its own language ("Durchsuchen...",
+// "Keine Dateien ausgewählt."), whatever language PAP shows. Inputs with the class pap-file-input get a button and a
+// status text from globalThis.i18n instead. The input stays in the form (visually hidden, not display:none), so
+// UploadUX and the validation keep working; UploadUX triggers 'pap:filesupdated' when it changes the selection.
+globalThis.PapFilePicker = (function () {
+    const t = () => globalThis.i18n?.files || {};
+
+    function status(input) {
+        const n = input.files ? input.files.length : 0;
+        if (n === 0) return t().none || 'No file selected';
+        if (n === 1) return input.files[0].name;
+        return (t().many || '{0} files selected').replace('{0}', n);
+    }
+
+    function enhance(input) {
+        if (input.dataset.papFilePicker) return;
+        input.dataset.papFilePicker = '1';
+        const multiple = input.hasAttribute('multiple');
+        const $group = $('<div class="input-group pap-file-picker"></div>');
+        const $button = $('<button type="button" class="btn btn-outline-secondary"></button>')
+            .text(multiple ? (t().chooseMany || 'Choose files') : (t().chooseOne || 'Choose file'));
+        const $status = $('<span class="form-control text-truncate text-muted" aria-live="polite"></span>');
+        if (input.id) {
+            $status.attr('id', input.id + '_status');
+            $button.attr('aria-describedby', input.id + '_status');
+        }
+        $group.append($button, $status);
+        $(input).addClass('visually-hidden').attr('tabindex', '-1').after($group);
+
+        const update = () => $status.text(status(input));
+        $button.on('click', () => input.click());
+        // after the change handlers, e.g. UploadUX, have set the final selection
+        $(input).on('change', () => setTimeout(update, 0)).on('pap:filesupdated', update);
+        update();
+    }
+
+    return {
+        init(root = document) {
+            $(root).find('input[type=file].pap-file-input').each(function () { enhance(this); });
+        }
+    };
+})();
+
+$(function () { PapFilePicker.init(); });

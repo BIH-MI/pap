@@ -68,7 +68,7 @@
         @if (Model.VoteDeadline.HasValue) 
         {
             <i class="bi bi-calendar3"></i>
-            <strong>@Localizer["VoteDeadline"]</strong> @Model.VoteDeadline.Value.ToString("dd.MM.yyyy")
+            <strong>@Localizer["VoteDeadline"]</strong> @Model.VoteDeadline.Value.ToDisplayDate()
         }
         </div>
     </div>

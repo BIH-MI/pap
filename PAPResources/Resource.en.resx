@@ -154,7 +154,7 @@
     <value>Name</value>
   </data>
   <data name="NewPassword" xml:space="preserve">
-    <value>New Password</value>
+    <value>New password</value>
   </data>
   <data name="OldPassword" xml:space="preserve">
     <value>Current password</value>
@@ -181,7 +181,7 @@
     <value>Username</value>
   </data>
   <data name="AnswersOpen" xml:space="preserve">
-    <value>answers open</value>
+    <value>votes pending</value>
   </data>
   <data name="Approval" xml:space="preserve">
     <value>Vote</value>
@@ -193,7 +193,7 @@
     <value>Committee voting</value>
   </data>
   <data name="CreationDate" xml:space="preserve">
-    <value>Creation Date</value>
+    <value>Creation date</value>
   </data>
   <data name="ProjectName" xml:space="preserve">
     <value>Project title</value>
@@ -223,7 +223,7 @@
     <value>Phone number</value>
   </data>
   <data name="RequestData" xml:space="preserve">
-    <value>Request Data</value>
+    <value>Request data</value>
   </data>
   <data name="Create" xml:space="preserve">
     <value>Create</value>
@@ -277,7 +277,7 @@
     <value>Opened</value>
   </data>
   <data name="AnswerOpen" xml:space="preserve">
-    <value>answer open</value>
+    <value>vote pending</value>
   </data>
   <data name="Vote" xml:space="preserve">
     <value>Vote</value>
@@ -319,13 +319,13 @@
     <value>Ethics committee file</value>
   </data>
   <data name="MessageNoMaterials" xml:space="preserve">
-    <value>No Materials Added.</value>
+    <value>No materials added.</value>
   </data>
   <data name="VoteDate" xml:space="preserve">
     <value>Date</value>
   </data>
   <data name="VoteHistory" xml:space="preserve">
-    <value>Voting History</value>
+    <value>Voting history</value>
   </data>
   <data name="MessageNoChangeOfVote" xml:space="preserve">
     <value>Your vote was discarded as no changes were found.</value>
@@ -406,7 +406,7 @@
     <value>First name</value>
   </data>
   <data name="Lastname" xml:space="preserve">
-    <value>Last Name</value>
+    <value>Last name</value>
   </data>
   <data name="Edit" xml:space="preserve">
     <value>Edit</value>
@@ -427,19 +427,19 @@
     <value>Users</value>
   </data>
   <data name="Superior" xml:space="preserve">
-    <value>Principal Investigator</value>
+    <value>Principal investigator</value>
   </data>
   <data name="CommitteeMembershipCount" xml:space="preserve">
     <value>Committee count</value>
   </data>
   <data name="EthicsCommitteeLater" xml:space="preserve">
-    <value>Hand in ethics committee file later or not neeed</value>
+    <value>Hand in ethics committee file later or not needed</value>
   </data>
   <data name="MyAssignedProjects" xml:space="preserve">
     <value>Projects assigned to me</value>
   </data>
   <data name="UnassignedProjects" xml:space="preserve">
-    <value>Unassigned Projects</value>
+    <value>Unassigned projects</value>
   </data>
   <data name="Reset" xml:space="preserve">
     <value>Reset</value>
@@ -454,7 +454,7 @@
     <value>Send reminder emails</value>
   </data>
   <data name="LastReminder" xml:space="preserve">
-    <value>Last Email Reminder</value>
+    <value>Last email reminder</value>
   </data>
   <data name="Role" xml:space="preserve">
     <value>Role</value>
@@ -472,7 +472,7 @@
     <value>Draft</value>
   </data>
   <data name="ProjectStatus_InCommittee" xml:space="preserve">
-    <value>In Committee</value>
+    <value>In committee</value>
   </data>
   <data name="ProjectStatus_Rejected" xml:space="preserve">
     <value>Rejected</value>
@@ -502,7 +502,7 @@
     <value>Tenants</value>
   </data>
   <data name="InternalComment" xml:space="preserve">
-    <value>Internal Comment</value>
+    <value>Internal comment</value>
   </data>
   <data name="DataDescription" xml:space="preserve">
     <value>Description of the required data</value>
@@ -511,7 +511,7 @@
     <value>Tenant</value>
   </data>
   <data name="DataRequest" xml:space="preserve">
-    <value>Data Request</value>
+    <value>Data request</value>
   </data>
   <data name="RequestCreate" xml:space="preserve">
     <value>Create request</value>
@@ -664,7 +664,7 @@
     <value>Additional demand</value>
   </data>
   <data name="AssignGremium" xml:space="preserve">
-    <value>Assign gremium members</value>
+    <value>Assign committee members</value>
   </data>
   <data name="Gotologinpage" xml:space="preserve">
     <value>Go to login page</value>
@@ -760,7 +760,7 @@
     <value>Academic title</value>
   </data>
   <data name="Cancel" xml:space="preserve">
-    <value>cancel</value>
+    <value>Cancel</value>
   </data>
   <data name="RightsManagement" xml:space="preserve">
     <value>Rights management</value>
@@ -898,7 +898,7 @@
     <value>You have an organisational-account. The password cannot be changed at this point.</value>
   </data>
   <data name="YourPI" xml:space="preserve">
-    <value>Your principle investigator</value>
+    <value>Your principal investigator</value>
   </data>
   <data name="YourPosition" xml:space="preserve">
     <value>Your position</value>
@@ -1003,7 +1003,7 @@
     <value>Permissions</value>
   </data>
   <data name="InfoDevelopment" xml:space="preserve">
-    <value>This is the Development System</value>
+    <value>This is the development system</value>
   </data>
   <data name="ToMyAssignedVotes" xml:space="preserve">
     <value>Projects assigned to me in committee vote</value>
@@ -1021,7 +1021,7 @@
     <value>A user must be assigned to at least one tenant!</value>
   </data>
   <data name="GeneralInformation" xml:space="preserve">
-    <value>General Information</value>
+    <value>General information</value>
   </data>
   <data name="MyRequests" xml:space="preserve">
     <value>My requests</value>
@@ -1042,10 +1042,10 @@
     <value>Other institution</value>
   </data>
   <data name="ContributingInstitution" xml:space="preserve">
-    <value>Contributing institution (principle investigator is from the institution that submitted the data or samples)</value>
+    <value>Contributing institution (principal investigator is from the institution that submitted the data or samples)</value>
   </data>
   <data name="RequesterIsPI" xml:space="preserve">
-    <value>I'm the principle investigator</value>
+    <value>I'm the principal investigator</value>
   </data>
   <data name="ResearchPartner" xml:space="preserve">
     <value>Research partner</value>
@@ -1057,10 +1057,10 @@
     <value>Institution</value>
   </data>
   <data name="EmailPI" xml:space="preserve">
-    <value>Email of principle investigator</value>
+    <value>Email of principal investigator</value>
   </data>
   <data name="EmailPIConfirm" xml:space="preserve">
-    <value>Email of principle investigator confirmation</value>
+    <value>Email of principal investigator confirmation</value>
   </data>
   <data name="Other" xml:space="preserve">
     <value>other</value>
@@ -1144,7 +1144,7 @@
     <value>Here you can go directly to the votes of the projects in which you have been assigned as coordinator.</value>
   </data>
   <data name="AuthenticatorApp" xml:space="preserve">
-    <value>Authenticator App</value>
+    <value>Authenticator app</value>
   </data>
   <data name="UseRecoveryCode" xml:space="preserve">
     <value>Use recovery code</value>
@@ -1186,7 +1186,7 @@
     <value>for</value>
   </data>
   <data name="AddAuthenticatorAppError" xml:space="preserve">
-    <value>Error when activating the Authenticator app</value>
+    <value>Error when activating the authenticator app</value>
   </data>
   <data name="AddAuthenticatorAppSuccessful" xml:space="preserve">
     <value>Authenticator app successfully activated</value>
@@ -1246,7 +1246,7 @@
     <value>Vote for user</value>
   </data>
   <data name="PageInfoCommitteeAssign" xml:space="preserve">
-    <value>Please select from the list of “committee members” below those who should take part in the vote on this request. You can also set a deadline for the survey, but this is currently only for guidance. You also have the option of entering an internal comment, which will only be visible to the committee members of this vote. The list of committee members can be edited until the status is set to “In vote” in the project view using the “Start vote” button.</value>
+    <value>Please select from the list of “committee members” below those who should take part in the vote on this request. You can also set a deadline for the vote, but this is currently only for guidance. You also have the option of entering an internal comment, which will only be visible to the committee members of this vote. The list of committee members can be edited until the status is set to “In committee” in the project view using the “Begin vote” button.</value>
   </data>
   <data name="CoordinatorsView" xml:space="preserve">
     <value>Coordination view</value>
@@ -1309,7 +1309,7 @@
     <value>View GitLab project details</value>
   </data>
   <data name="AliquotAmount" xml:space="preserve">
-    <value>Aliquotamount</value>
+    <value>Aliquot amount</value>
   </data>
   <data name="PageInfoBiobankCreate" xml:space="preserve">
     <value>&lt;p&gt;On this page, you can compile the biological samples required for your request. Use the &lt;i&gt;‘Add samples’&lt;/i&gt; function to expand your personal sample list step by step. In a dialogue box, you can specify the number of cases or samples and specify the desired material and the associated disease entity based on the ICD-10 catalogue. Once your table is complete, click on &lt;i&gt;‘Save’&lt;/i&gt; to confirm your selection. This clearly specifies the desired material for the request. It is also possible to upload a sample list as a file that already contains all the relevant information about the biomaterial. This allows even more extensive requests to be recorded efficiently.&lt;/p&gt;</value>
@@ -1426,10 +1426,10 @@
     <value>Other material</value>
   </data>
   <data name="SampleFile" xml:space="preserve">
-    <value>Samplelist</value>
+    <value>Sample list</value>
   </data>
   <data name="UploadSampleFile" xml:space="preserve">
-    <value>Upload samplelist</value>
+    <value>Upload sample list</value>
   </data>
   <data name="SampleFiles" xml:space="preserve">
     <value>Sample lists</value>
@@ -1907,5 +1907,62 @@
   </data>
   <data name="CreateList" xml:space="preserve">
     <value>Create list</value>
+  </data>
+  <data name="SaveCommitteeList" xml:space="preserve">
+    <value>Save new member list</value>
+  </data>
+  <data name="EditCommitteeList" xml:space="preserve">
+    <value>Edit member list</value>
+  </data>
+  <data name="ListName" xml:space="preserve">
+    <value>List name</value>
+  </data>
+  <data name="SelectMembers" xml:space="preserve">
+    <value>Select members</value>
+  </data>
+  <data name="DeleteGroupConfirm" xml:space="preserve">
+    <value>Do you really want to delete this group?</value>
+  </data>
+  <data name="NotEligible" xml:space="preserve">
+    <value>not eligible</value>
+  </data>
+  <data name="NotEligibleCommitteeMemberHint" xml:space="preserve">
+    <value>Not eligible as committee member in this tenant</value>
+  </data>
+  <data name="SelectRoles" xml:space="preserve">
+    <value>Select roles</value>
+  </data>
+  <data name="Profile" xml:space="preserve">
+    <value>Profile</value>
+  </data>
+  <data name="Previous" xml:space="preserve">
+    <value>Previous</value>
+  </data>
+  <data name="Next" xml:space="preserve">
+    <value>Next</value>
+  </data>
+  <data name="RoleInUse" xml:space="preserve">
+    <value>The role cannot be deleted because it is still in use.</value>
+  </data>
+  <data name="ErrorProcessingRequest" xml:space="preserve">
+    <value>An error occurred while processing your request.</value>
+  </data>
+  <data name="ErrorCode" xml:space="preserve">
+    <value>Error code</value>
+  </data>
+  <data name="ErrorContactAdmin" xml:space="preserve">
+    <value>If the error occurs frequently, please contact the administrator stating the error code.</value>
+  </data>
+  <data name="ChooseFile" xml:space="preserve">
+    <value>Choose file</value>
+  </data>
+  <data name="ChooseFiles" xml:space="preserve">
+    <value>Choose files</value>
+  </data>
+  <data name="NoFileSelected" xml:space="preserve">
+    <value>No file selected</value>
+  </data>
+  <data name="FilesSelected" xml:space="preserve">
+    <value>{0} files selected</value>
   </data>
 </root>
