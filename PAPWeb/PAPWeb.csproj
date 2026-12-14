@@ -68,9 +68,9 @@
     <PackageReference Include="Slugify.Core" Version="5.1.1" />
     <PackageReference Include="Stateless" Version="5.16.0" />
     <PackageReference Include="System.DirectoryServices.Protocols" Version="9.0.4" />
-    <PackageReference Include="System.Formats.Asn1" Version="10.0.13" />
+    <PackageReference Include="System.Formats.Asn1" Version="10.0.16" />
     <PackageReference Include="System.Security.Cryptography.Pkcs" Version="10.0.13" />
-    <PackageReference Include="System.Text.Json" Version="10.0.3" />
+    <PackageReference Include="System.Text.Json" Version="10.0.16" />
   </ItemGroup>
 	
   <ItemGroup>
