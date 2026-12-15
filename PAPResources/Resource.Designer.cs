@@ -115,6 +115,15 @@ namespace PAP.Resources {
         }
         
         /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Kontostatus &amp; Sicherheit ähnelt.
+        /// </summary>
+        public static string AccountStatusAndSecurity {
+            get {
+                return ResourceManager.GetString("AccountStatusAndSecurity", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Aktion ähnelt.
         /// </summary>
         public static string Action {
@@ -147,6 +156,33 @@ namespace PAP.Resources {
         public static string Active {
             get {
                 return ResourceManager.GetString("Active", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die {0} aktiv ähnelt.
+        /// </summary>
+        public static string ActiveCount {
+            get {
+                return ResourceManager.GetString("ActiveCount", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Aktive ähnelt.
+        /// </summary>
+        public static string Actives {
+            get {
+                return ResourceManager.GetString("Actives", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Aktivität &amp; Kontoverlauf ähnelt.
+        /// </summary>
+        public static string ActivityAndAccountHistory {
+            get {
+                return ResourceManager.GetString("ActivityAndAccountHistory", resourceCulture);
             }
         }
         
@@ -367,6 +403,24 @@ namespace PAP.Resources {
         }
         
         /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Antworten ähnelt.
+        /// </summary>
+        public static string Answers {
+            get {
+                return ResourceManager.GetString("Answers", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Beantwortete / alle Stimmen der aktuellen Abstimmungsrunde ähnelt.
+        /// </summary>
+        public static string AnswersHint {
+            get {
+                return ResourceManager.GetString("AnswersHint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Antworten offen ähnelt.
         /// </summary>
         public static string AnswersOpen {
@@ -412,6 +466,15 @@ namespace PAP.Resources {
         }
         
         /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Zugang wurde genehmigt ähnelt.
+        /// </summary>
+        public static string ApprovedHint {
+            get {
+                return ResourceManager.GetString("ApprovedHint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Benutzer freigeben ähnelt.
         /// </summary>
         public static string ApproveUser {
@@ -435,6 +498,15 @@ namespace PAP.Resources {
         public static string AssignCoordinators {
             get {
                 return ResourceManager.GetString("AssignCoordinators", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Zugewiesene Berechtigungen ähnelt.
+        /// </summary>
+        public static string AssignedPermissions {
+            get {
+                return ResourceManager.GetString("AssignedPermissions", resourceCulture);
             }
         }
         
@@ -615,6 +687,15 @@ namespace PAP.Resources {
         public static string Cancel {
             get {
                 return ResourceManager.GetString("Cancel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die {0} Bereiche ähnelt.
+        /// </summary>
+        public static string CategoriesCount {
+            get {
+                return ResourceManager.GetString("CategoriesCount", resourceCulture);
             }
         }
         
@@ -822,6 +903,24 @@ namespace PAP.Resources {
         public static string CloseProject {
             get {
                 return ResourceManager.GetString("CloseProject", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Erstellt ähnelt.
+        /// </summary>
+        public static string ColumnCreated {
+            get {
+                return ResourceManager.GetString("ColumnCreated", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Aktualisiert ähnelt.
+        /// </summary>
+        public static string ColumnUpdated {
+            get {
+                return ResourceManager.GetString("ColumnUpdated", resourceCulture);
             }
         }
         
@@ -1051,6 +1150,15 @@ namespace PAP.Resources {
         }
         
         /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Erstelle Liste ähnelt.
+        /// </summary>
+        public static string CreateList {
+            get {
+                return ResourceManager.GetString("CreateList", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Neuen Benutzer anlegen ähnelt.
         /// </summary>
         public static string CreateNewUser {
@@ -1168,6 +1276,24 @@ namespace PAP.Resources {
         }
         
         /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Datensatzbeschreibung ähnelt.
+        /// </summary>
+        public static string DataRequestDescriptionFiles {
+            get {
+                return ResourceManager.GetString("DataRequestDescriptionFiles", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Deaktivieren ähnelt.
+        /// </summary>
+        public static string Deactivate {
+            get {
+                return ResourceManager.GetString("Deactivate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Löschen ähnelt.
         /// </summary>
         public static string Delete {
@@ -1222,42 +1348,6 @@ namespace PAP.Resources {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Antrag (FDPG, PDF) ähnelt.
-        /// </summary>
-        public static string ProposalPdfFiles {
-            get {
-                return ResourceManager.GetString("ProposalPdfFiles", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Machbarkeitsabfrage ähnelt.
-        /// </summary>
-        public static string FeasibilityQueryFiles {
-            get {
-                return ResourceManager.GetString("FeasibilityQueryFiles", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Datensatzbeschreibung ähnelt.
-        /// </summary>
-        public static string DataRequestDescriptionFiles {
-            get {
-                return ResourceManager.GetString("DataRequestDescriptionFiles", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Aus dem FDPG-Import, nicht löschbar ähnelt.
-        /// </summary>
-        public static string ImportedFileNotDeletable {
-            get {
-                return ResourceManager.GetString("ImportedFileNotDeletable", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Begleitdokumente ähnelt.
         /// </summary>
         public static string DescriptionFiles {
@@ -1290,6 +1380,24 @@ namespace PAP.Resources {
         public static string DialogInfoCreateMaterial {
             get {
                 return ResourceManager.GetString("DialogInfoCreateMaterial", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Alle Berechtigungen der Gruppe „{0}“ werden entzogen. Die Änderung wird erst beim Speichern übernommen. ähnelt.
+        /// </summary>
+        public static string DisableGroupText {
+            get {
+                return ResourceManager.GetString("DisableGroupText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Gruppe deaktivieren ähnelt.
+        /// </summary>
+        public static string DisableGroupTitle {
+            get {
+                return ResourceManager.GetString("DisableGroupTitle", resourceCulture);
             }
         }
         
@@ -1335,6 +1443,15 @@ namespace PAP.Resources {
         public static string EditGroup {
             get {
                 return ResourceManager.GetString("EditGroup", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Benutzer bearbeiten ähnelt.
+        /// </summary>
+        public static string EditUser {
+            get {
+                return ResourceManager.GetString("EditUser", resourceCulture);
             }
         }
         
@@ -1389,6 +1506,15 @@ namespace PAP.Resources {
         public static string EmailConfirmed {
             get {
                 return ResourceManager.GetString("EmailConfirmed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die E-Mail-Adresse ist verifiziert ähnelt.
+        /// </summary>
+        public static string EmailConfirmedHint {
+            get {
+                return ResourceManager.GetString("EmailConfirmedHint", resourceCulture);
             }
         }
         
@@ -1600,6 +1726,15 @@ namespace PAP.Resources {
         }
         
         /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Machbarkeitsabfrage ähnelt.
+        /// </summary>
+        public static string FeasibilityQueryFiles {
+            get {
+                return ResourceManager.GetString("FeasibilityQueryFiles", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Dateiname ähnelt.
         /// </summary>
         public static string FileName {
@@ -1807,11 +1942,47 @@ namespace PAP.Resources {
         }
         
         /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Aus dem FDPG-Import, nicht löschbar ähnelt.
+        /// </summary>
+        public static string ImportedFileNotDeletable {
+            get {
+                return ResourceManager.GetString("ImportedFileNotDeletable", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Inaktiv ähnelt.
+        /// </summary>
+        public static string Inactive {
+            get {
+                return ResourceManager.GetString("Inactive", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Inaktive ähnelt.
+        /// </summary>
+        public static string Inactives {
+            get {
+                return ResourceManager.GetString("Inactives", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Startseite ähnelt.
         /// </summary>
         public static string Index {
             get {
                 return ResourceManager.GetString("Index", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Mitglieder ähnelt.
+        /// </summary>
+        public static string IndividualCommitteeMembers {
+            get {
+                return ResourceManager.GetString("IndividualCommitteeMembers", resourceCulture);
             }
         }
         
@@ -1884,6 +2055,24 @@ namespace PAP.Resources {
         public static string Language {
             get {
                 return ResourceManager.GetString("Language", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Englisch ähnelt.
+        /// </summary>
+        public static string LanguageEnglish {
+            get {
+                return ResourceManager.GetString("LanguageEnglish", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Deutsch ähnelt.
+        /// </summary>
+        public static string LanguageGerman {
+            get {
+                return ResourceManager.GetString("LanguageGerman", resourceCulture);
             }
         }
         
@@ -1978,6 +2167,15 @@ namespace PAP.Resources {
         }
         
         /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Konto kann nach fehlgeschlagenen Anmeldungen gesperrt werden ähnelt.
+        /// </summary>
+        public static string LockoutEnabledHint {
+            get {
+                return ResourceManager.GetString("LockoutEnabledHint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Ende der Sperre ähnelt.
         /// </summary>
         public static string LockoutEnd {
@@ -1992,6 +2190,15 @@ namespace PAP.Resources {
         public static string LockoutPermanent {
             get {
                 return ResourceManager.GetString("LockoutPermanent", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Administrative Deaktivierung des Kontos – der Benutzer kann sich nicht mehr anmelden ähnelt.
+        /// </summary>
+        public static string LockoutPermanentHint {
+            get {
+                return ResourceManager.GetString("LockoutPermanentHint", resourceCulture);
             }
         }
         
@@ -2176,6 +2383,15 @@ namespace PAP.Resources {
         }
         
         /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Diesem Projekt ist noch keine Koordination zugewiesen. ähnelt.
+        /// </summary>
+        public static string MessageNoCoordinatorAssigned {
+            get {
+                return ResourceManager.GetString("MessageNoCoordinatorAssigned", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Keine Materialien hinzugefügt. ähnelt.
         /// </summary>
         public static string MessageNoMaterials {
@@ -2192,16 +2408,7 @@ namespace PAP.Resources {
                 return ResourceManager.GetString("MessageNoVoteExists", resourceCulture);
             }
         }
-
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Diesem Projekt ist noch keine Koordination zugewiesen. ähnelt.
-        /// </summary>
-        public static string MessageNoCoordinatorAssigned {
-            get {
-                return ResourceManager.GetString("MessageNoCoordinatorAssigned", resourceCulture);
-            }
-        }
-
+        
         /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Keine Meinung zum Abstimmen ausgewählt! ähnelt.
         /// </summary>
@@ -2518,6 +2725,33 @@ namespace PAP.Resources {
         }
         
         /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Keine Änderungen ähnelt.
+        /// </summary>
+        public static string NoPendingChanges {
+            get {
+                return ResourceManager.GetString("NoPendingChanges", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Dieser Rolle sind keine Berechtigungen zugewiesen. ähnelt.
+        /// </summary>
+        public static string NoPermissionsAssigned {
+            get {
+                return ResourceManager.GetString("NoPermissionsAssigned", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Keine Berechtigungen gefunden. ähnelt.
+        /// </summary>
+        public static string NoPermissionsFound {
+            get {
+                return ResourceManager.GetString("NoPermissionsFound", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Aktuell sind keine Aktionen möglich. ähnelt.
         /// </summary>
         public static string NoPossibleActions {
@@ -2536,11 +2770,29 @@ namespace PAP.Resources {
         }
         
         /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Der Benutzer ist keinem Mandanten zugeordnet, den Sie verwalten dürfen. ähnelt.
+        /// </summary>
+        public static string NoTenantsForUser {
+            get {
+                return ResourceManager.GetString("NoTenantsForUser", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Schlüssel ist invalid. ähnelt.
         /// </summary>
         public static string NotificationExtension_GetNotificationKeyByType_Key_is_invalid {
             get {
                 return ResourceManager.GetString("NotificationExtension_GetNotificationKeyByType_Key_is_invalid", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Nicht hinterlegt ähnelt.
+        /// </summary>
+        public static string NotSet {
+            get {
+                return ResourceManager.GetString("NotSet", resourceCulture);
             }
         }
         
@@ -3229,11 +3481,74 @@ namespace PAP.Resources {
         }
         
         /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Gremien &amp; Abstimmungen ähnelt.
+        /// </summary>
+        public static string PermissionGroup_Committee {
+            get {
+                return ResourceManager.GetString("PermissionGroup_Committee", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Schnittstelle ähnelt.
+        /// </summary>
+        public static string PermissionGroup_Integration {
+            get {
+                return ResourceManager.GetString("PermissionGroup_Integration", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Weitere Berechtigungen ähnelt.
+        /// </summary>
+        public static string PermissionGroup_Other {
+            get {
+                return ResourceManager.GetString("PermissionGroup_Other", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Benutzer &amp; Mandanten ähnelt.
+        /// </summary>
+        public static string PermissionGroup_Users {
+            get {
+                return ResourceManager.GetString("PermissionGroup_Users", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Berechtigungen ähnelt.
         /// </summary>
         public static string Permissions {
             get {
                 return ResourceManager.GetString("Permissions", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Berechtigungen nach Kategorie ähnelt.
+        /// </summary>
+        public static string PermissionsByCategory {
+            get {
+                return ResourceManager.GetString("PermissionsByCategory", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Berechtigung suchen … ähnelt.
+        /// </summary>
+        public static string PermissionSearch {
+            get {
+                return ResourceManager.GetString("PermissionSearch", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Persönliche Angaben ähnelt.
+        /// </summary>
+        public static string PersonalDetails {
+            get {
+                return ResourceManager.GetString("PersonalDetails", resourceCulture);
             }
         }
         
@@ -3391,6 +3706,15 @@ namespace PAP.Resources {
         }
         
         /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Nr. ähnelt.
+        /// </summary>
+        public static string ProjectNumberShort {
+            get {
+                return ResourceManager.GetString("ProjectNumberShort", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Projektverlauf ähnelt.
         /// </summary>
         public static string ProjectProgress {
@@ -3504,6 +3828,15 @@ namespace PAP.Resources {
         public static string ProjectView {
             get {
                 return ResourceManager.GetString("ProjectView", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Antrag (FDPG, PDF) ähnelt.
+        /// </summary>
+        public static string ProposalPdfFiles {
+            get {
+                return ResourceManager.GetString("ProposalPdfFiles", resourceCulture);
             }
         }
         
@@ -3850,6 +4183,15 @@ namespace PAP.Resources {
         }
         
         /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Diese Rolle dürfen Sie nicht vergeben oder entziehen ähnelt.
+        /// </summary>
+        public static string RoleNotAssignable {
+            get {
+                return ResourceManager.GetString("RoleNotAssignable", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Rollen ähnelt.
         /// </summary>
         public static string Roles {
@@ -3864,6 +4206,15 @@ namespace PAP.Resources {
         public static string RolesManagement {
             get {
                 return ResourceManager.GetString("RolesManagement", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Rollen je Mandant ähnelt.
+        /// </summary>
+        public static string RolesPerTenant {
+            get {
+                return ResourceManager.GetString("RolesPerTenant", resourceCulture);
             }
         }
         
@@ -4066,6 +4417,60 @@ namespace PAP.Resources {
         }
         
         /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Text formatiert anzeigen ähnelt.
+        /// </summary>
+        public static string ShowFormattedText {
+            get {
+                return ResourceManager.GetString("ShowFormattedText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Entspricht Standardrolle {0} ähnelt.
+        /// </summary>
+        public static string StandardRoleExact {
+            get {
+                return ResourceManager.GetString("StandardRoleExact", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Zusätzlich zur Standardrolle ähnelt.
+        /// </summary>
+        public static string StandardRoleExtra {
+            get {
+                return ResourceManager.GetString("StandardRoleExtra", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Fehlt gegenüber der Standardrolle ähnelt.
+        /// </summary>
+        public static string StandardRoleMissing {
+            get {
+                return ResourceManager.GetString("StandardRoleMissing", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Individuelle Rolle ähnelt.
+        /// </summary>
+        public static string StandardRoleNone {
+            get {
+                return ResourceManager.GetString("StandardRoleNone", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Ähnlich Standardrolle {0} ähnelt.
+        /// </summary>
+        public static string StandardRoleSimilar {
+            get {
+                return ResourceManager.GetString("StandardRoleSimilar", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Daten- und Probenanfrage starten ähnelt.
         /// </summary>
         public static string startBiobankDIZRequest {
@@ -4179,6 +4584,33 @@ namespace PAP.Resources {
         public static string Submit {
             get {
                 return ResourceManager.GetString("Submit", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Zum Einreichen der Nachforderung müssen eine neue Datenanfrage und eine neue Material- oder Materiallistenanfrage angelegt sein. ähnelt.
+        /// </summary>
+        public static string SubmitFollowUpRequiresDataAndMaterialRequest {
+            get {
+                return ResourceManager.GetString("SubmitFollowUpRequiresDataAndMaterialRequest", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Zum Einreichen der Nachforderung muss eine neue Datenanfrage angelegt sein. ähnelt.
+        /// </summary>
+        public static string SubmitFollowUpRequiresDataRequest {
+            get {
+                return ResourceManager.GetString("SubmitFollowUpRequiresDataRequest", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Zum Einreichen der Nachforderung muss eine neue Material- oder Materiallistenanfrage angelegt sein. ähnelt.
+        /// </summary>
+        public static string SubmitFollowUpRequiresMaterialRequest {
+            get {
+                return ResourceManager.GetString("SubmitFollowUpRequiresMaterialRequest", resourceCulture);
             }
         }
         
@@ -4372,6 +4804,15 @@ namespace PAP.Resources {
         }
         
         /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Mindestens eine Rolle je Mandant ist erforderlich. ähnelt.
+        /// </summary>
+        public static string TenantNeedsOneRole {
+            get {
+                return ResourceManager.GetString("TenantNeedsOneRole", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Mandanten ähnelt.
         /// </summary>
         public static string Tenants {
@@ -4435,6 +4876,15 @@ namespace PAP.Resources {
         }
         
         /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Alle Berechtigungen der Gruppe an- oder abschalten ähnelt.
+        /// </summary>
+        public static string ToggleGroup {
+            get {
+                return ResourceManager.GetString("ToggleGroup", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Mir zugewiesene Projekte in Abstimmung ähnelt.
         /// </summary>
         public static string ToMyAssignedVotes {
@@ -4480,6 +4930,15 @@ namespace PAP.Resources {
         }
         
         /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Zusätzlicher Anmeldeschutz ähnelt.
+        /// </summary>
+        public static string TwoFactorHint {
+            get {
+                return ResourceManager.GetString("TwoFactorHint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Nicht zugewiesene Projekte ähnelt.
         /// </summary>
         public static string UnassignedProjects {
@@ -4503,6 +4962,24 @@ namespace PAP.Resources {
         public static string Unknown {
             get {
                 return ResourceManager.GetString("Unknown", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Ungespeicherte Änderungen ähnelt.
+        /// </summary>
+        public static string UnsavedChanges {
+            get {
+                return ResourceManager.GetString("UnsavedChanges", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die {0} ungespeicherte Änderung(en) ähnelt.
+        /// </summary>
+        public static string UnsavedChangesCount {
+            get {
+                return ResourceManager.GetString("UnsavedChangesCount", resourceCulture);
             }
         }
         
@@ -4597,6 +5074,15 @@ namespace PAP.Resources {
         }
         
         /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die In den letzten 5 Minuten aktiv ähnelt.
+        /// </summary>
+        public static string UserOnlineHint {
+            get {
+                return ResourceManager.GetString("UserOnlineHint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Rollen in Mandanten ähnelt.
         /// </summary>
         public static string UserRoleTenant {
@@ -4611,6 +5097,33 @@ namespace PAP.Resources {
         public static string Users {
             get {
                 return ResourceManager.GetString("Users", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Gesperrt bis {0} ähnelt.
+        /// </summary>
+        public static string UserStatusLockedUntil {
+            get {
+                return ResourceManager.GetString("UserStatusLockedUntil", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Nicht freigegeben ähnelt.
+        /// </summary>
+        public static string UserStatusNotApproved {
+            get {
+                return ResourceManager.GetString("UserStatusNotApproved", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Permanent deaktiviert ähnelt.
+        /// </summary>
+        public static string UserStatusPermanentlyDisabled {
+            get {
+                return ResourceManager.GetString("UserStatusPermanentlyDisabled", resourceCulture);
             }
         }
         
@@ -4777,15 +5290,6 @@ namespace PAP.Resources {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Text formatiert anzeigen ähnelt.
-        /// </summary>
-        public static string ShowFormattedText {
-            get {
-                return ResourceManager.GetString("ShowFormattedText", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Die Verbindung zum Worker ist nicht konfiguriert (WorkerAdmin). ähnelt.
         /// </summary>
         public static string WorkerNotConfigured {
@@ -4822,6 +5326,24 @@ namespace PAP.Resources {
         }
         
         /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Die Verarbeitung ist angehalten. ähnelt.
+        /// </summary>
+        public static string WorkerPausedText {
+            get {
+                return ResourceManager.GetString("WorkerPausedText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Status neu laden ähnelt.
+        /// </summary>
+        public static string WorkerReload {
+            get {
+                return ResourceManager.GetString("WorkerReload", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Fortsetzen ähnelt.
         /// </summary>
         public static string WorkerResume {
@@ -4836,6 +5358,15 @@ namespace PAP.Resources {
         public static string WorkerResumed {
             get {
                 return ResourceManager.GetString("WorkerResumed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Der Worker ist aktiv und verarbeitet Aufträge. ähnelt.
+        /// </summary>
+        public static string WorkerRunningText {
+            get {
+                return ResourceManager.GetString("WorkerRunningText", resourceCulture);
             }
         }
         
@@ -4899,492 +5430,6 @@ namespace PAP.Resources {
         public static string YourPosition {
             get {
                 return ResourceManager.GetString("YourPosition", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Inaktiv ähnelt.
-        /// </summary>
-        public static string Inactive {
-            get {
-                return ResourceManager.GetString("Inactive", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Permanent deaktiviert ähnelt.
-        /// </summary>
-        public static string UserStatusPermanentlyDisabled {
-            get {
-                return ResourceManager.GetString("UserStatusPermanentlyDisabled", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Gesperrt bis {0} ähnelt.
-        /// </summary>
-        public static string UserStatusLockedUntil {
-            get {
-                return ResourceManager.GetString("UserStatusLockedUntil", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Nicht freigegeben ähnelt.
-        /// </summary>
-        public static string UserStatusNotApproved {
-            get {
-                return ResourceManager.GetString("UserStatusNotApproved", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die In den letzten 5 Minuten aktiv ähnelt.
-        /// </summary>
-        public static string UserOnlineHint {
-            get {
-                return ResourceManager.GetString("UserOnlineHint", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Persönliche Angaben ähnelt.
-        /// </summary>
-        public static string PersonalDetails {
-            get {
-                return ResourceManager.GetString("PersonalDetails", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Kontostatus &amp; Sicherheit ähnelt.
-        /// </summary>
-        public static string AccountStatusAndSecurity {
-            get {
-                return ResourceManager.GetString("AccountStatusAndSecurity", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Aktivität &amp; Kontoverlauf ähnelt.
-        /// </summary>
-        public static string ActivityAndAccountHistory {
-            get {
-                return ResourceManager.GetString("ActivityAndAccountHistory", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Benutzer bearbeiten ähnelt.
-        /// </summary>
-        public static string EditUser {
-            get {
-                return ResourceManager.GetString("EditUser", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Nicht hinterlegt ähnelt.
-        /// </summary>
-        public static string NotSet {
-            get {
-                return ResourceManager.GetString("NotSet", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Deutsch ähnelt.
-        /// </summary>
-        public static string LanguageGerman {
-            get {
-                return ResourceManager.GetString("LanguageGerman", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Englisch ähnelt.
-        /// </summary>
-        public static string LanguageEnglish {
-            get {
-                return ResourceManager.GetString("LanguageEnglish", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Zugang wurde genehmigt ähnelt.
-        /// </summary>
-        public static string ApprovedHint {
-            get {
-                return ResourceManager.GetString("ApprovedHint", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die E-Mail-Adresse ist verifiziert ähnelt.
-        /// </summary>
-        public static string EmailConfirmedHint {
-            get {
-                return ResourceManager.GetString("EmailConfirmedHint", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Zusätzlicher Anmeldeschutz ähnelt.
-        /// </summary>
-        public static string TwoFactorHint {
-            get {
-                return ResourceManager.GetString("TwoFactorHint", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Konto kann nach fehlgeschlagenen Anmeldungen gesperrt werden ähnelt.
-        /// </summary>
-        public static string LockoutEnabledHint {
-            get {
-                return ResourceManager.GetString("LockoutEnabledHint", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Administrative Deaktivierung des Kontos – der Benutzer kann sich nicht mehr anmelden ähnelt.
-        /// </summary>
-        public static string LockoutPermanentHint {
-            get {
-                return ResourceManager.GetString("LockoutPermanentHint", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Keine Änderungen ähnelt.
-        /// </summary>
-        public static string NoPendingChanges {
-            get {
-                return ResourceManager.GetString("NoPendingChanges", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Ungespeicherte Änderungen ähnelt.
-        /// </summary>
-        public static string UnsavedChanges {
-            get {
-                return ResourceManager.GetString("UnsavedChanges", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die {0} ungespeicherte Änderung(en) ähnelt.
-        /// </summary>
-        public static string UnsavedChangesCount {
-            get {
-                return ResourceManager.GetString("UnsavedChangesCount", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Rollen je Mandant ähnelt.
-        /// </summary>
-        public static string RolesPerTenant {
-            get {
-                return ResourceManager.GetString("RolesPerTenant", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die {0} aktiv ähnelt.
-        /// </summary>
-        public static string ActiveCount {
-            get {
-                return ResourceManager.GetString("ActiveCount", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Diese Rolle dürfen Sie nicht vergeben oder entziehen ähnelt.
-        /// </summary>
-        public static string RoleNotAssignable {
-            get {
-                return ResourceManager.GetString("RoleNotAssignable", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Der Benutzer ist keinem Mandanten zugeordnet, den Sie verwalten dürfen. ähnelt.
-        /// </summary>
-        public static string NoTenantsForUser {
-            get {
-                return ResourceManager.GetString("NoTenantsForUser", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Mindestens eine Rolle je Mandant ist erforderlich. ähnelt.
-        /// </summary>
-        public static string TenantNeedsOneRole {
-            get {
-                return ResourceManager.GetString("TenantNeedsOneRole", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Berechtigung suchen … ähnelt.
-        /// </summary>
-        public static string PermissionSearch {
-            get {
-                return ResourceManager.GetString("PermissionSearch", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Inaktive ähnelt.
-        /// </summary>
-        public static string Inactives {
-            get {
-                return ResourceManager.GetString("Inactives", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Aktive ähnelt.
-        /// </summary>
-        public static string Actives {
-            get {
-                return ResourceManager.GetString("Actives", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Alle Berechtigungen der Gruppe an- oder abschalten ähnelt.
-        /// </summary>
-        public static string ToggleGroup {
-            get {
-                return ResourceManager.GetString("ToggleGroup", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Gruppe deaktivieren ähnelt.
-        /// </summary>
-        public static string DisableGroupTitle {
-            get {
-                return ResourceManager.GetString("DisableGroupTitle", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Alle Berechtigungen der Gruppe „{0}“ werden entzogen. Die Änderung wird erst beim Speichern übernommen. ähnelt.
-        /// </summary>
-        public static string DisableGroupText {
-            get {
-                return ResourceManager.GetString("DisableGroupText", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Deaktivieren ähnelt.
-        /// </summary>
-        public static string Deactivate {
-            get {
-                return ResourceManager.GetString("Deactivate", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Keine Berechtigungen gefunden. ähnelt.
-        /// </summary>
-        public static string NoPermissionsFound {
-            get {
-                return ResourceManager.GetString("NoPermissionsFound", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Gremien &amp; Abstimmungen ähnelt.
-        /// </summary>
-        public static string PermissionGroup_Committee {
-            get {
-                return ResourceManager.GetString("PermissionGroup_Committee", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Benutzer &amp; Mandanten ähnelt.
-        /// </summary>
-        public static string PermissionGroup_Users {
-            get {
-                return ResourceManager.GetString("PermissionGroup_Users", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Schnittstelle ähnelt.
-        /// </summary>
-        public static string PermissionGroup_Integration {
-            get {
-                return ResourceManager.GetString("PermissionGroup_Integration", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Weitere Berechtigungen ähnelt.
-        /// </summary>
-        public static string PermissionGroup_Other {
-            get {
-                return ResourceManager.GetString("PermissionGroup_Other", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Zugewiesene Berechtigungen ähnelt.
-        /// </summary>
-        public static string AssignedPermissions {
-            get {
-                return ResourceManager.GetString("AssignedPermissions", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Berechtigungen nach Kategorie ähnelt.
-        /// </summary>
-        public static string PermissionsByCategory {
-            get {
-                return ResourceManager.GetString("PermissionsByCategory", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die {0} Bereiche ähnelt.
-        /// </summary>
-        public static string CategoriesCount {
-            get {
-                return ResourceManager.GetString("CategoriesCount", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Dieser Rolle sind keine Berechtigungen zugewiesen. ähnelt.
-        /// </summary>
-        public static string NoPermissionsAssigned {
-            get {
-                return ResourceManager.GetString("NoPermissionsAssigned", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Entspricht Standardrolle {0} ähnelt.
-        /// </summary>
-        public static string StandardRoleExact {
-            get {
-                return ResourceManager.GetString("StandardRoleExact", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Ähnlich Standardrolle {0} ähnelt.
-        /// </summary>
-        public static string StandardRoleSimilar {
-            get {
-                return ResourceManager.GetString("StandardRoleSimilar", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Individuelle Rolle ähnelt.
-        /// </summary>
-        public static string StandardRoleNone {
-            get {
-                return ResourceManager.GetString("StandardRoleNone", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Fehlt gegenüber der Standardrolle ähnelt.
-        /// </summary>
-        public static string StandardRoleMissing {
-            get {
-                return ResourceManager.GetString("StandardRoleMissing", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Zusätzlich zur Standardrolle ähnelt.
-        /// </summary>
-        public static string StandardRoleExtra {
-            get {
-                return ResourceManager.GetString("StandardRoleExtra", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Der Worker ist aktiv und verarbeitet Aufträge. ähnelt.
-        /// </summary>
-        public static string WorkerRunningText {
-            get {
-                return ResourceManager.GetString("WorkerRunningText", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Die Verarbeitung ist angehalten. ähnelt.
-        /// </summary>
-        public static string WorkerPausedText {
-            get {
-                return ResourceManager.GetString("WorkerPausedText", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Status neu laden ähnelt.
-        /// </summary>
-        public static string WorkerReload {
-            get {
-                return ResourceManager.GetString("WorkerReload", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Nr. ähnelt.
-        /// </summary>
-        public static string ProjectNumberShort {
-            get {
-                return ResourceManager.GetString("ProjectNumberShort", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Aktualisiert ähnelt.
-        /// </summary>
-        public static string ColumnUpdated {
-            get {
-                return ResourceManager.GetString("ColumnUpdated", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Erstellt ähnelt.
-        /// </summary>
-        public static string ColumnCreated {
-            get {
-                return ResourceManager.GetString("ColumnCreated", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Antworten ähnelt.
-        /// </summary>
-        public static string Answers {
-            get {
-                return ResourceManager.GetString("Answers", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Beantwortete / alle Stimmen der aktuellen Abstimmungsrunde ähnelt.
-        /// </summary>
-        public static string AnswersHint {
-            get {
-                return ResourceManager.GetString("AnswersHint", resourceCulture);
             }
         }
     }

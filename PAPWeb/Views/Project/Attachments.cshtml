@@ -50,7 +50,7 @@
                         <tr class="imported-attachment" title="@Localizer["ImportedFileNotDeletable"]">
                             <th scope="row" style="width: 20px;"><i class="bi bi-lock-fill text-secondary" aria-hidden="true"></i></th>
                             <td><a href="@Url.Action("Show", "File", new { id = imported.ID })">@imported.FileName</a></td>
-                            <td>@imported.UploadDate.ToLocalTime().ToString("dd.MM.yyyy HH:mm:ss")</td>
+                            <td>@imported.UploadDate.ToLocalTime().ToDisplayDateTime()</td>
                         </tr>
                     }
                     @foreach (var attachment in Model.Attachments)

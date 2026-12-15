@@ -13,14 +13,14 @@
     ViewData["Title"] = @Localizer["Error"];
 }
 <h1 class="text-danger">@Localizer["Error"]</h1>
-<h2 class="text-danger">An error occurred while processing your request.</h2>
+<h2 class="text-danger">@Localizer["ErrorProcessingRequest"]</h2>
 
 <p>
-    ErrorCode is <strong>@(Model?.RequestId ?? "N/A")</strong>
+    @Localizer["ErrorCode"]: <strong>@(Model?.RequestId ?? "N/A")</strong>
 </p>
 
 <p>
-    If the error occurs frequently, please contact the administrator stating the error code.
+    @Localizer["ErrorContactAdmin"]
 </p>
 
 <div class="pt-3">

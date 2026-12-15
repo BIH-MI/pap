@@ -53,7 +53,7 @@
 }
 
 @section Styles {
-    <link rel="stylesheet" href="~/css/timeline.css" />
+    <link rel="stylesheet" href="~/css/timeline.css" asp-append-version="true" />
 }
 
 <partial name="_HeadingBanner" model="@heading" />
@@ -188,7 +188,7 @@
                 <div class="accordion-body">
                     <h5 class="fw-bold">@Localizer["NewTaskReceived"]</h5>
                     <small>@Localizer["CorrectionRequired"]</small>
-                    <p class="text-muted mb-2 fw-bold"><i class="bi-calendar"></i> @Model.Timeline[Model.Timeline.Count - 1].CreationDate.ToLocalTime().ToString("dd.MM.yyyy HH:mm:ss")</p>
+                    <p class="text-muted mb-2 fw-bold"><i class="bi-calendar"></i> @Model.Timeline[Model.Timeline.Count - 1].CreationDate.ToLocalTime().ToDisplayDateTime()</p>
                     @if (!string.IsNullOrEmpty(@Model.Timeline[Model.Timeline.Count - 1].Comment))
                         {
                             <div class="bd-callout bd-callout-warning">
@@ -237,7 +237,7 @@
                 @if (Model.VoteDeadline.HasValue) {
                     <div class="col-md-auto">
                         <i class="bi bi-calendar3"></i>
-                        <strong>@Localizer["VoteDeadline"]</strong> @Model.VoteDeadline.Value!.ToString("dd.MM.yyyy")
+                        <strong>@Localizer["VoteDeadline"]</strong> @Model.VoteDeadline.Value!.ToDisplayDate()
                     </div>
                 }
                 <partial name="View/_voteDetails" for="VotesCluster" />
@@ -383,7 +383,7 @@
                         @Localizer["ModalStatusQuestion"]
                         <div class="form-floating mb-3">
 
-                            <textarea id="Comment" name="Comment" placeholder="Kommentar" class="form-control" style="height:200px;"></textarea>
+                            <textarea id="Comment" name="Comment" placeholder="@Localizer["Comment"]" class="form-control" style="height:200px;"></textarea>
                             <label for="Comment">@Html.DisplayNameForInnerType((ProjectTimelineViewModel m) => m.Comment)</label>
                         </div>
                         </div>

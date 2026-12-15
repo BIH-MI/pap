@@ -133,16 +133,16 @@
     <value>Prof. Dr.</value>
   </data>
   <data name="MaterialStatus_Delivered" xml:space="preserve">
-    <value>delivered</value>
+    <value>Delivered</value>
   </data>
   <data name="MaterialStatus_NotAvailable" xml:space="preserve">
-    <value>not available</value>
+    <value>Not available</value>
   </data>
   <data name="MaterialStatus_PartiallyDelivered" xml:space="preserve">
-    <value>partially delivered</value>
+    <value>Partially delivered</value>
   </data>
   <data name="MaterialStatus_Requested" xml:space="preserve">
-    <value>requested</value>
+    <value>Requested</value>
   </data>
   <data name="ProjectStatus_Approved" xml:space="preserve">
     <value>Approved</value>
@@ -157,7 +157,7 @@
     <value>Draft</value>
   </data>
   <data name="ProjectStatus_InCommittee" xml:space="preserve">
-    <value>In Committee</value>
+    <value>In committee</value>
   </data>
   <data name="ProjectStatus_Rejected" xml:space="preserve">
     <value>Rejected</value>
@@ -178,7 +178,7 @@
     <value>Rejection</value>
   </data>
   <data name="VoteStatus_WithReservations" xml:space="preserve">
-    <value>Conditional approval</value>
+    <value>Approval with conditions</value>
   </data>
   <data name="LegalBasis_Other" xml:space="preserve">
     <value>Other legal basis</value>
@@ -214,13 +214,13 @@
     <value>Pseudonyms are to be created</value>
   </data>
   <data name="EthicsApplication_Approved" xml:space="preserve">
-    <value>approved</value>
+    <value>Approved</value>
   </data>
   <data name="EthicsApplication_InReview" xml:space="preserve">
-    <value>in review</value>
+    <value>In review</value>
   </data>
   <data name="EthicsApplication_NotRequired" xml:space="preserve">
-    <value>not required</value>
+    <value>Not required</value>
   </data>
   <data name="funding_thirdparty" xml:space="preserve">
     <value>Third-party funds</value>
@@ -322,10 +322,10 @@
     <value>Synthetic test data</value>
   </data>
   <data name="MaterialStatus_Created" xml:space="preserve">
-    <value>created</value>
+    <value>Created</value>
   </data>
   <data name="MaterialStatus_Completed" xml:space="preserve">
-    <value>completed</value>
+    <value>Completed</value>
   </data>
   <data name="LegalBasis_Research_BroadConsent" xml:space="preserve">
     <value>Broad consent</value>

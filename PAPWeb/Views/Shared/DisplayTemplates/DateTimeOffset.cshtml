@@ -10,4 +10,4 @@
 
 @model DateTimeOffset?
 
-@(Model?.ToLocalTime().ToString("dd.MM.yyyy HH:mm:ss"))
+@(Model?.ToLocalTime().ToDisplayDateTime())

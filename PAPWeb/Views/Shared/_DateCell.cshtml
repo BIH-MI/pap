@@ -14,7 +14,7 @@
 @if (Model is { } value)
 {
     var local = value.ToLocalTime();
-    <td class="text-nowrap" data-order="@value.UtcDateTime.ToString("yyyy-MM-ddTHH:mm:ss")" title="@local.ToString("dd.MM.yyyy HH:mm")">@local.ToString("dd.MM.yyyy")</td>
+    <td class="text-nowrap" data-order="@value.UtcDateTime.ToString("yyyy-MM-ddTHH:mm:ss")" title="@local.ToDisplayDateTime(seconds: false)">@local.ToDisplayDate()</td>
 }
 else
 {
