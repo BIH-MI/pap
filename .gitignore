@@ -363,5 +363,6 @@ MigrationBackup/
 /certs/
 /emails/
 /logs/
+/dpkeys/
 /backups/
 /data/
