@@ -103,8 +103,11 @@ services:
       - ${WORKER_CERTFOLDER:-./certs/worker}:/worker-certs:ro
       - ${EMAILPICKUPDIR:-./emails}:/tmp/emails
       - ${LOGDIR:-./logs}:/app/logs
+      # Data Protection keys (sign-in cookie, antiforgery, mail links); must survive a new container
+      - ${DPKEYDIR:-./dpkeys}:/app/keys
     environment:
       - ASPNETCORE_ENVIRONMENT=${ENVIRONMENT:-Development}
+      - DataProtection__KeysPath=/app/keys
       - ASPNETCORE_URLS=https://+:443
       - PublicBaseUrl=${PUBLICBASEURL:-https://localhost:8443}
       - ASPNETCORE_Kestrel__Certificates__Default__Password=${CERTPWD:-devcertpassword}

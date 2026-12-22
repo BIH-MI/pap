@@ -160,6 +160,9 @@ builder.Services.AddMultiTenancy()
 builder.Services.AddScoped<IUserClaimsPrincipalFactory<ApplicationUser>, PAPUserClaimsPrincipalFactory>();
 
 // Security / Cookies
+// keys for cookies and antiforgery tokens survive a new container when DataProtection:KeysPath is a volume
+builder.Services.AddPapDataProtection(builder.Configuration);
+
 builder.Services.AddAntiforgery(options =>
 {
     options.FormFieldName = "AntiforgeryFieldname";

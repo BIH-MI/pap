@@ -274,8 +274,22 @@ is their common tag. A release is always the same version of PAP and the worker.
 - `LDAPSERVER`, `LDAPPORT`, `LDAPSEARCHBASE`
 - `ORGANISATION`, `STDROLE`
 - `WORKER_*` (worker admin API, see [Worker Admin API (mutual TLS)](#worker-admin-api-mutual-tls))
+- `DPKEYDIR` (Data Protection keys, see below)
 
 All variables: [.env.schema.md](.env.schema.md).
+
+### Data Protection Keys
+
+PAP protects the sign-in cookie, the antiforgery tokens of forms and the tokens in mail links (password reset, e-mail
+confirmation) with ASP.NET Core Data Protection keys. They are stored in the volume `DPKEYDIR` (default `./dpkeys`,
+mounted at `/app/keys`). If the keys are lost, e.g. because the folder is not persisted, every new container signs
+all users out, open forms fail once and mailed links stop working.
+
+- Keep the folder across deployments; create it before the first start and make it readable only for the container
+  user, e.g. `mkdir -p dpkeys && chmod 700 dpkeys`. The keys in it are not encrypted.
+- Include it in the server backup (it is not part of the database dump).
+- Without the setting `DataProtection__KeysPath` (e.g. when running from Visual Studio) the keys are kept in the
+  user profile.
 
 ### Stopping
 
