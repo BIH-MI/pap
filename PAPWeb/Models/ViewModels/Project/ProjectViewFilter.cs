@@ -19,6 +19,8 @@ namespace PAP.Web.Models.ViewModels.Project
         All,
         UnAssigned,
         Assigned,
-        External
+        External,
+        // drafts of human requesters returned for correction, assigned to the coordinator (P3)
+        ReturnedForCorrection
     }
 }

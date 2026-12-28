@@ -1965,4 +1965,7 @@
   <data name="FilesSelected" xml:space="preserve">
     <value>{0} Dateien ausgewählt</value>
   </data>
+  <data name="ProjectsReturnedForCorrection" xml:space="preserve">
+    <value>Zur Korrektur beim Anfragenden</value>
+  </data>
 </root>

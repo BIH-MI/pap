@@ -135,7 +135,7 @@ namespace PAPWorker.Services
 
                         var payload = _payloadMapper.Map(details, _tenantId, payloadFiles);
 
-                        await _stagingProposalWriter.WriteAsync(
+                        var written = await _stagingProposalWriter.WriteAsync(
                             _tenantId,
                             SourceSystem,
                             details.Id,
@@ -143,6 +143,15 @@ namespace PAPWorker.Services
                             payload,
                             stagedFiles,
                             cancellationToken);
+
+                        if (!written)
+                        {
+                            _logger.LogInformation(
+                                "Proposal {ExternalRequestId} wurde inzwischen von einem anderen Lauf ins Staging geschrieben und wird uebersprungen.",
+                                details.Id);
+
+                            continue;
+                        }
 
                         _logger.LogInformation(
                             "Proposal {ExternalRequestId} wurde erfolgreich ins Staging geschrieben. Dateien: {FileCount}",

@@ -56,6 +56,9 @@ namespace PAP.Web.Components
 
         public int AssignedProjects { get; set; }
 
+        /// <summary>Drafts of human requesters returned for correction, assigned to the coordinator (P3).</summary>
+        public int ReturnedForCorrection { get; set; }
+
         public int ExternalProjects { get; set; }
 
         public int MyProjects { get; set; }

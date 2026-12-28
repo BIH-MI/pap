@@ -11,6 +11,7 @@
 // limitations under the License.
 
 using Microsoft.EntityFrameworkCore;
+using Npgsql;
 using PAP.Domain.DAL;
 using PAP.Domain.Models.Staging;
 using PAPIntegration.Contracts;
@@ -40,7 +41,7 @@ namespace PAPWorker.Services
                 cancellationToken);
         }
 
-        public async Task WriteAsync(
+        public async Task<bool> WriteAsync(
             Guid tenantId,
             string sourceSystem,
             string externalRequestId,
@@ -66,7 +67,17 @@ namespace PAPWorker.Services
             };
 
             _stagingContext.Set<StagingProposal>().Add(proposal);
-            await _stagingContext.SaveChangesAsync(cancellationToken);
+            try
+            {
+                await _stagingContext.SaveChangesAsync(cancellationToken);
+                return true;
+            }
+            catch (DbUpdateException ex) when (ex.InnerException is PostgresException { SqlState: PostgresErrorCodes.UniqueViolation })
+            {
+                // another run staged the same proposal in the meantime (unique index); nothing to do
+                _stagingContext.ChangeTracker.Clear();
+                return false;
+            }
         }
     }
 }

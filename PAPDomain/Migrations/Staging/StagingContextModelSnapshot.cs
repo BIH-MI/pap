@@ -80,6 +80,9 @@ namespace PAP.Domain.Migrations.Staging
 
                     b.HasKey("Id");
 
+                    b.HasIndex("TenantId", "SourceSystem", "ExternalRequestId")
+                        .IsUnique();
+
                     b.ToTable("StagingProposal", "PAP");
                 });
 
