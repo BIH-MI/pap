@@ -61,16 +61,7 @@ namespace PAP.Web.Controllers
             return View(model);
         }
 
-        // GET: Roles/Create
-        [Authorize(Policy = SystemAdminRequirement.PolicyName)]
-        public IActionResult Create()
-        {
-            return View();
-        }
-
-        // POST: Roles/Create
-        // To protect from overposting attacks, enable the specific properties you want to bind to.
-        // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
+        // POST: Roles/Create (form on the index page; there is no separate create page)
         [HttpPost]
         [Authorize(Policy = SystemAdminRequirement.PolicyName)]
         public async Task<IActionResult> Create([Bind("Description,Id,Name,NormalizedName,ConcurrencyStamp")] ApplicationRole applicationRole)

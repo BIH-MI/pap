@@ -153,10 +153,6 @@ builder.Services.Configure<SecurityStampValidatorOptions>(o =>
 
 identityBuilder.AddSignInManager<ApplicationSignInManager>();
 
-builder.Services.AddMultiTenancy()
-    .WithStore<TenantStore>()
-    .WithResolutionStrategy<UserResolutionStrategy>();
-
 builder.Services.AddScoped<IUserClaimsPrincipalFactory<ApplicationUser>, PAPUserClaimsPrincipalFactory>();
 
 // Security / Cookies
