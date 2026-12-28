@@ -21,29 +21,30 @@ The application might be configured differently depending on the which tenant co
 
 We need to ensure that tenant data is isolated from other tenants. This could be at the database level, or at the code level; regardless, we need to ensure that a tenant can’t access another tenant’s data.
 
-### Implentation in the app
+### Implementation in the app
 
-**Tenant Resolution**
+All tenants share one database; every project belongs to exactly one tenant (column `Tenant`). A user holds roles per
+tenant (`UserRoleTenant`), a service principal per tenant (`ServicePrincipalRoleTenant`).
 
-To do this, we need to be able to extract something from the HTTP request that indicates which tenant we need to load. We use an *ITenantResolutionStrategy* to extract the tenant identifier from the request. This could be the domain, the path, or a header in the request. In the application, we define a *UserResolutionStrategy* that uses the user object (username) to resolve the tenant later.
+**Tenants of the current request**
 
-Once we have the identifier (the username), we need a way to exchange it for one or more tenants. This is where the TenantService comes into play. We use it to retrieve the tenant information for this user. This can come from a database, a configuration file, or another data source suitable for your application. Here, the tenants associated with a user are loaded from a tenant store, which is later linked to a DB context to load the information from the database.
-
-**TenantMiddleware**
-
-Calls the *TenantService* for authenticated users who do not yet have a tenant claim and adds the tenant information to the user claim.
-
-**HttpContextExtensions**
-
-To access the claim information, we use the HttpContext and extend it with a method that returns the information about a user's tenants according to the claims.
+- Users: `PapClaimsTransformation` adds a claim `PAPClaimTypes.TenantKey` for every tenant of the user on each request
+  (from `EffectiveAccessResolver`, cached and invalidated on changes).
+- Service principals (background services, e.g. the FDPG import): `ServicePrincipalClaimsFactory` issues the tenant of
+  the run; `IBackgroundExecutionContextAccessor` carries it.
+- `HttpContextExtensions.GetTenants()` reads the tenant claims.
 
 **TenantAccessor**
 
-The *HttpContextAccessor* is injected into the *TenantAccessor* and provides the desired information to the appropriate consumer. In our case, the TenantAccessor is injected into the *DBContext* and can be used there as a *QueryFilter*.
+Implements `PAP.Domain.Tenant.ITenantAccessor<string>`: the tenant of the background run if there is one, otherwise the
+tenant claims of the HTTP request. It is injected into `PAPContext` and `IdentityContext`, whose query filters show only
+rows of these tenants (`DisableTenantFilter` switches them off for system tasks), and into the `PermissionHandler`.
 
-**Development experience**
+**TenantManager / TenantStore**
 
-To provide a familiar developer experience to other ASP.NET Core services, we will use the builder pattern to register the tenant resolution strategy and lookup services. For that we used *TenantBuilder* and *ServiceCollectionExtension* *AddMultiTenancy* as well as *ApplicationBuilderExtension* to add multitenancy middleware to the request pipeline. 
+Management of the tenants (list, find by id or name, membership of a user, remove a user from tenants), used by the
+controllers.
 
-
-
+Both are registered in `AddPapManagersAndStores` (`PapBusinessServiceCollectionExtensions`). The former middleware
+approach (`TenantMiddleware`, `UseMultiTenancy`, `AddMultiTenancy`, `TenantService`, resolution strategies) was never
+active and has been removed.

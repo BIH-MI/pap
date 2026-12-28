@@ -22,6 +22,10 @@ namespace PAP.Web.Shared.Common
     {
         public static IServiceCollection AddPapManagersAndStores(this IServiceCollection services)
         {
+            // tenants: management and the tenants of the current user or background run (query filters of the contexts)
+            services.AddScoped<TenantManager>();
+            services.AddScoped<Domain.Tenant.ITenantAccessor<string>, TenantAccessor>();
+
             // Stores (konkret!)
             services.AddScoped<TenantStore>();
             services.AddScoped<UserRoleTenantStore>();

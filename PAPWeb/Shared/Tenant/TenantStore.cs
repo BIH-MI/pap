@@ -17,7 +17,7 @@ using PAP.Web.Shared.Common;
 
 namespace PAP.Web.Shared.Tenant
 {
-    public class TenantStore(IdentityContext identityContext) : StoreBase<IdentityContext>(identityContext), ITenantStore<ApplicationTenant, string>
+    public class TenantStore(IdentityContext identityContext) : StoreBase<IdentityContext>(identityContext)
     {
         public DbSet<ApplicationTenant> Tenants => Context.Set<ApplicationTenant>();
         public DbSet<ApplicationUser> Users => Context.Set<ApplicationUser>();
