@@ -35,7 +35,18 @@ You can also add authorisations and their checks as well as other services as re
 
 ## Add new permissions
 
-Add the new authorisation in *PAPPermissions* **_all** in */Shared/Authorisation*.
+Permissions are defined in `PAPWeb/Shared/Authorization/PAPPermissions.cs` (catalog v2, `Permission.Resource.Action`).
+For a new permission:
+
+1. add the constant in `PAPPermissions` (it is listed in `AllPermissions` automatically);
+2. add the German and English description (resource key from `PAPPermissions.DescriptionKey`) in `PAPResources`
+   and in your branding package;
+3. check it in the code with `[Permission(...)]` or `AuthorizePermissionInTenantAsync` in the tenant of the project;
+4. if a standard role should have it, add it in `StandardRolePermissions` (new installations) and grant it to existing
+   roles under *Administration -> Roles* or with a data migration;
+5. adjust `PermissionCatalogTests` (number of permissions).
+
+See [ADMIN_GUIDE.md](ADMIN_GUIDE.md) for the permission model.
 
 ## Customise Labels
 
