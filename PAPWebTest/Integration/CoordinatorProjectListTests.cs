@@ -42,7 +42,7 @@ namespace PAP.Web.Test.Integration
         }
 
         [Fact]
-        public async Task Drafts_OnlyOfServicePrincipalsOrAssignedToTheCoordinator()
+        public async Task Drafts_OfServicePrincipalsListed_ReturnedDraftsOnlyInTheirOwnFilter()
         {
             var suffix = Guid.NewGuid().ToString("N");
             var spDraft = $"SP draft {suffix}";
@@ -58,13 +58,20 @@ namespace PAP.Web.Test.Integration
 
             var all = await (await client.GetAsync("/Project?filter=All")).Content.ReadAsStringAsync();
             var assigned = await (await client.GetAsync("/Project?filter=Assigned")).Content.ReadAsStringAsync();
+            var returned = await (await client.GetAsync("/Project?filter=ReturnedForCorrection")).Content.ReadAsStringAsync();
 
+            // drafts of service principals: corrected by the coordinators, always listed
             Assert.Contains(spDraft, all);
-            Assert.Contains(assignedDraft, all);
-            Assert.DoesNotContain(foreignDraft, all);
             Assert.Contains(spDraft, assigned);
-            Assert.Contains(assignedDraft, assigned);
+            Assert.DoesNotContain(spDraft, returned);
+            // a draft of a human requester returned for correction: only in its own filter (P3)
+            Assert.DoesNotContain(assignedDraft, all);
+            Assert.DoesNotContain(assignedDraft, assigned);
+            Assert.Contains(assignedDraft, returned);
+            // a draft never submitted: nowhere for coordinators
+            Assert.DoesNotContain(foreignDraft, all);
             Assert.DoesNotContain(foreignDraft, assigned);
+            Assert.DoesNotContain(foreignDraft, returned);
         }
 
         [Fact]
@@ -80,9 +87,11 @@ namespace PAP.Web.Test.Integration
             using var client = fixture.Factory.CreateClientFor(P.CoordinatorA2.UserId);
 
             var all = await (await client.GetAsync("/Project?filter=All")).Content.ReadAsStringAsync();
+            var returned = await (await client.GetAsync("/Project?filter=ReturnedForCorrection")).Content.ReadAsStringAsync();
 
             Assert.Contains(spDraft, all);
             Assert.DoesNotContain(assignedDraft, all);
+            Assert.DoesNotContain(assignedDraft, returned);
         }
     }
 }

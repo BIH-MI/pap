@@ -23,7 +23,8 @@ namespace PAPWorker.Services
         string externalRequestId,
         CancellationToken cancellationToken);
 
-        Task WriteAsync(
+        /// <summary>Stages the proposal; false if it is already staged (unique per tenant, source and external id).</summary>
+        Task<bool> WriteAsync(
             Guid tenantId,
             string sourceSystem,
             string externalRequestId,

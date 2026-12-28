@@ -48,6 +48,11 @@ namespace PAP.Domain.DAL
                 .HasForeignKey(x => x.ProposalId)
                 .OnDelete(DeleteBehavior.Cascade);
 
+            // a proposal of a source system is staged once per tenant, also with two workers running at the same time
+            modelBuilder.Entity<StagingProposal>()
+                .HasIndex(x => new { x.TenantId, x.SourceSystem, x.ExternalRequestId })
+                .IsUnique();
+
             modelBuilder.Entity<StagingProposal>()
                 .Property(x => x.Status)
                 .HasConversion<int>()

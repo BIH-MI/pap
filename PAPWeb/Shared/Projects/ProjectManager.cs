@@ -11,6 +11,7 @@
 // limitations under the License.
 
 using Microsoft.EntityFrameworkCore;
+using System.Linq.Expressions;
 using System.Security.Claims;
 using PAP.Web.Models.ViewModels.Project;
 using PAP.Domain.DAL;
@@ -114,15 +115,34 @@ namespace PAP.Web.Shared.Projects
         }
 
         /// <summary>
-        /// Projects of the tenants in the coordinators' list (F05): no drafts of human requesters, except the drafts the
-        /// coordinator is assigned to (returned for correction). Drafts of service principals are always listed, because
-        /// only coordinators correct them.
+        /// Projects of the tenants in the coordinators' list (F05): no drafts of human requesters. Drafts of service
+        /// principals are always listed, because only coordinators correct them. Drafts of human requesters that were
+        /// returned for correction are listed separately (<see cref="GetReturnedForCorrection"/>, P3), so the waiting
+        /// for the requester does not fill the standard list.
         /// </summary>
         public IQueryable<Project> GetForCoordinatorList(ApplicationUser user, IEnumerable<string> tenantIds) =>
             GetAllForTenantId(tenantIds).Where(p => p.Status != ProjectStatus.Draft
-                || p.Requester.PrincipalType == UserModels.PrincipalType.ServicePrincipal
-                || (p.PrimaryCoordinator != null && p.PrimaryCoordinator.PrincipalId == user.Id)
-                || (p.SecondaryCoordinator != null && p.SecondaryCoordinator.PrincipalId == user.Id));
+                || p.Requester.PrincipalType == UserModels.PrincipalType.ServicePrincipal);
+
+        /// <summary>
+        /// Drafts of human requesters returned for correction that the coordinator is assigned to. A draft of a human
+        /// requester gets coordinators only when it is submitted, so an assigned one is always a returned one.
+        /// </summary>
+        public IQueryable<Project> GetReturnedForCorrection(ApplicationUser user, IEnumerable<string> tenantIds) =>
+            GetAllForTenantId(tenantIds).Where(ReturnedForCorrection)
+                .Where(p => (p.PrimaryCoordinator != null && p.PrimaryCoordinator.PrincipalId == user.Id)
+                    || (p.SecondaryCoordinator != null && p.SecondaryCoordinator.PrincipalId == user.Id));
+
+        /// <summary>A draft of a human requester that has coordinators, i.e. was returned for correction (query form).</summary>
+        public static readonly Expression<Func<Project, bool>> ReturnedForCorrection = p =>
+            p.Status == ProjectStatus.Draft
+            && p.Requester.PrincipalType != UserModels.PrincipalType.ServicePrincipal
+            && (p.PrimaryCoordinator != null || p.SecondaryCoordinator != null);
+
+        private static readonly Func<Project, bool> ReturnedForCorrectionCompiled = ReturnedForCorrection.Compile();
+
+        /// <summary>Same rule as <see cref="ReturnedForCorrection"/> for projects already loaded.</summary>
+        public static bool IsReturnedForCorrection(Project project) => ReturnedForCorrectionCompiled(project);
 
         public Task<Project> UpdateAsync(Project project)
         {

@@ -243,8 +243,12 @@ namespace PAP.Web.Controllers
                         rawProjects = await listed.ToListAsync();
                         break;
                     case ProjectViewFilter.Assigned:
-                        // includes his drafts returned for correction
-                        rawProjects = await projectManager.GetCoordinatedForStatusAsync(currentUser!, ProjectStatus.Unknown, tenantIds: [.. tenantIdsCoord]);
+                        // drafts returned for correction have their own filter (P3)
+                        rawProjects = (await projectManager.GetCoordinatedForStatusAsync(currentUser!, ProjectStatus.Unknown, tenantIds: [.. tenantIdsCoord]))
+                            .Where(p => !ProjectManager.IsReturnedForCorrection(p));
+                        break;
+                    case ProjectViewFilter.ReturnedForCorrection:
+                        rawProjects = await projectManager.GetReturnedForCorrection(currentUser!, tenantIdsCoord).ToListAsync();
                         break;
                     case ProjectViewFilter.UnAssigned:
                         rawProjects = await projectManager.GetNotCoordinated(tenantIds: [.. tenantIdsCoord], excluded: ProjectStatus.Draft).ToListAsync();
@@ -284,8 +288,7 @@ namespace PAP.Web.Controllers
 
             if (req != null
                 && await authService.AuthorizePermissionInTenantAsync(User, req.Tenant, PAPPermissions.Projects.Delete)
-                && req.Timeline.Count < 2
-                && req.Status.Equals(ProjectStatus.Draft)
+                && !req.WasSubmitted // only a draft that was never submitted (P2)
                 && req.Requester.PrincipalId == userManager.GetUserId(HttpContext.User)!) // only the requester can delete the project
             {
                 return Ok(await projectManager.DeleteProjectByIdAsync(id) > 0);

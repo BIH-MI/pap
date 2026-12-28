@@ -249,8 +249,8 @@ namespace PAP.Web.Models.Mappers
             // the requester always sees their projects
             model.IsAccessable = !project.Assigned
                 || project.Coordinators.Append(project.Requester).Any(u => u != null && u.Email.Equals(currentUserEmail));
-            model.Isdeletable = project.Status.Equals(ProjectStatus.Draft)
-                && project.Timeline.Count < 2
+            // only a draft that was never submitted can be deleted (P2), same rule as DeleteProject
+            model.Isdeletable = !project.WasSubmitted
                 && project.Requester.Email.Equals(currentUserEmail);
             return model;
         }
