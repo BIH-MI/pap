@@ -57,19 +57,19 @@ namespace PAP.Web.Test.Integration
                 INSERT INTO "PAP"."ServicePrincipal" ("Id", "ClientId", "DisplayName", "IsActive", "CreatedAtUtc")
                     VALUES ('{ServicePrincipal}', 'client', 'Import', true, now());
                 """);
-            await CreateRoleAsync("Requester", SeedData.RequesterLegacy);
-            await CreateRoleAsync("Coordinator", SeedData.CoordinatorLegacy);
-            await CreateRoleAsync("Voter", SeedData.VoterLegacy);
-            await CreateRoleAsync("Administrator", SeedData.AdministratorLegacy);
-            await CreateRoleAsync("CoordinatorCopy", SeedData.CoordinatorLegacy);
-            await CreateRoleAsync("VoterCopy", SeedData.VoterLegacy);
+            await CreateRoleAsync("Requester", LegacyRoleClaims.Requester);
+            await CreateRoleAsync("Coordinator", LegacyRoleClaims.Coordinator);
+            await CreateRoleAsync("Voter", LegacyRoleClaims.Voter);
+            await CreateRoleAsync("Administrator", LegacyRoleClaims.Administrator);
+            await CreateRoleAsync("CoordinatorCopy", LegacyRoleClaims.Coordinator);
+            await CreateRoleAsync("VoterCopy", LegacyRoleClaims.Voter);
             await CreateRoleAsync("ReadOnlyFiles", ReadOnlyFiles);
-            await CreateRoleAsync("Interface", SeedData.RequesterLegacy);
+            await CreateRoleAsync("Interface", LegacyRoleClaims.Requester);
             // role names of the production system
-            await CreateRoleAsync("Anfragender", SeedData.RequesterLegacy);
-            await CreateRoleAsync("Koordinator", SeedData.CoordinatorLegacy);
-            await CreateRoleAsync("Gremium", SeedData.VoterLegacy);
-            await CreateRoleAsync("Fakultatives Gremium", SeedData.VoterLegacy);
+            await CreateRoleAsync("Anfragender", LegacyRoleClaims.Requester);
+            await CreateRoleAsync("Koordinator", LegacyRoleClaims.Coordinator);
+            await CreateRoleAsync("Gremium", LegacyRoleClaims.Voter);
+            await CreateRoleAsync("Fakultatives Gremium", LegacyRoleClaims.Voter);
             await ExecuteAsync($"""
                 INSERT INTO "PAP"."ServicePrincipalRoleTenant" ("RoleId", "ServicePrincipalId", "TenantId")
                     VALUES ('Interface', '{ServicePrincipal}', '{Tenant}');

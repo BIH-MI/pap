@@ -15,8 +15,9 @@ using System.Reflection;
 namespace PAP.Web.Shared.Authorization
 {
     /// <summary>
-    /// Permissions before catalog v2. They stay in the role claims until P5 for rollback; no authorization decision
-    /// reads them any more, only the seed data and the tests of the role claim migration.
+    /// Permissions before catalog v2, for tests only. The application removed them with P5 (migration
+    /// RemoveLegacyPermissions); the tests use them to rebuild the state before the P1 migration and to show that
+    /// legacy permissions grant nothing.
     /// </summary>
     public static class LegacyPermissions
     {
