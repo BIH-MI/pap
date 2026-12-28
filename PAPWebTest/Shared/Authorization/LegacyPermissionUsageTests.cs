@@ -13,17 +13,11 @@
 namespace PAP.Web.Test.Shared.Authorization
 {
     /// <summary>
-    /// Since P1-3 the application checks catalog v2 only. The legacy permissions remain in the role claims until P5
-    /// and may only be named where the migration and its tests need them.
+    /// Since P1-3 the application checks catalog v2 only, and since P5 it does not know the legacy permissions at all
+    /// (migration RemoveLegacyPermissions). They exist only in the test project, for the tests of the P1 migration.
     /// </summary>
     public class LegacyPermissionUsageTests
     {
-        private static readonly string[] Allowed =
-        [
-            Path.Combine("PAPWeb", "Shared", "Authorization", "LegacyPermissions.cs"),
-            Path.Combine("PAPWeb", "Data", "SeedData.cs"),
-        ];
-
         [Fact]
         public void ApplicationCode_DoesNotCheckLegacyPermissions()
         {
@@ -36,8 +30,7 @@ namespace PAP.Web.Test.Shared.Authorization
                 .Where(f => f.EndsWith(".cs") || f.EndsWith(".cshtml"))
                 .Where(f => !f.Contains($"{Path.DirectorySeparatorChar}bin{Path.DirectorySeparatorChar}")
                          && !f.Contains($"{Path.DirectorySeparatorChar}obj{Path.DirectorySeparatorChar}"))
-                .Where(f => !Allowed.Any(a => f.EndsWith(a)))
-                .Where(f => File.ReadAllText(f).Contains("LegacyPermissions.") || File.ReadAllText(f).Contains("NameFor(PAPResource."))
+                .Where(f => File.ReadAllText(f).Contains("LegacyPermissions") || File.ReadAllText(f).Contains("NameFor(PAPResource."))
                 .Select(f => Path.GetRelativePath(dir.FullName, f))
                 .ToList();
 
