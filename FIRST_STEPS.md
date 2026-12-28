@@ -52,10 +52,13 @@ Please change the initial password and your first and last name before continuin
 
 ### Roles and authorisations
 
-Your current role is _administrator_. There are four roles predefined in PAP. These consist of different authorisations and can also be freely defined or adapted.
-In the menu _Administration -> Roles_ roles can be edited and created with their corresponding permissions.
+Your current role is _administrator_, and the initial account is a system administrator. PAP comes with the roles
+Requester, Coordinator, Committee, Administrator and Integration (for interfaces). In the menu
+_Administration -> Roles_ roles can be created and edited with their permissions and their assignment level.
 
-An authorisation is the scope of a user's access to a resource in the application and a role is the sum of the authorisations or a user group.
+A permission is the scope of a user's access to a resource in the application (e.g. `Projects.View`) and a role is a
+bundle of permissions. A user holds roles per tenant; for actions on a request PAP also checks the relationship to the
+project (requester, assigned coordinator or committee member) and its state. Details: [ADMIN_GUIDE.md](ADMIN_GUIDE.md).
 
 Authorisations are also inherently linked to the assignment to a tenant (visibility of data).
 A tenant is the logical separation of PAP projects and users within the application.

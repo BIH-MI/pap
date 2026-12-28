@@ -18,6 +18,7 @@ The [first steps guide](FIRST_STEPS.md) walks you through the main workflows. An
 
 Further documentation:
 
+- [Administration guide](ADMIN_GUIDE.md) (roles, permissions, users, revoking access, interfaces, worker control)
 - [How to extend PAP](EXTEND_PAP.md) (tenants, labels, customisation)
 - [Environment variable schema](.env.schema.md)
 - [Rate limiting](RATE_LIMITING.md)
